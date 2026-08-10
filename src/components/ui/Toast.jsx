@@ -460,7 +460,8 @@ function Toast({
   const styles = typeStyles[type] || typeStyles.success;
 
   return createPortal(
-    <div className="toast-container position-fixed bottom-0 end-0 p-3">
+    <div className="toast-container position-fixed bottom-0 end-0 p-3"
+    style={{ zIndex: 99999 }} >
       <div
         ref={toastRef}
         className="toast border-0"

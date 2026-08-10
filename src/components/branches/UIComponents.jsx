@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 
 // Toast Component
@@ -7,7 +8,7 @@ export const Toast = ({ show, message, type, onClose }) => {
 
   if (!show) return null;
 
-  return (
+    return createPortal(
     <div className="toast-modern">
       <div className={`toast-header-modern ${type === 'success' ? 'toast-header-success' : 'toast-header-error'}`}>
         <i className={`fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-triangle'}`}></i>
@@ -17,7 +18,8 @@ export const Toast = ({ show, message, type, onClose }) => {
         </button>
       </div>
       <div className="toast-body-modern">{message}</div>
-    </div>
+    </div>,
+    document.body   
   );
 };
 
@@ -27,7 +29,7 @@ export const ConfirmModal = ({ show, title, message, onConfirm, onCancel, confir
 
   if (!show) return null;
 
-  return (
+  return createPortal(
     <>
       <div className="modal-backdrop-modern" onClick={onCancel}></div>
       <div className="modal-container-modern">
@@ -54,7 +56,8 @@ export const ConfirmModal = ({ show, title, message, onConfirm, onCancel, confir
           </div>
         </div>
       </div>
-    </>
+    </>,
+    document.body
   );
 };
 

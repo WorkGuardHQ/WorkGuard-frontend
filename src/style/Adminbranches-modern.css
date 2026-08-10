@@ -373,6 +373,7 @@
 /* === Toast Notifications === */
 .toast-modern {
   position: fixed;
+  
   top: 2rem;
   right: 2rem;
   min-width: 350px;
