@@ -626,6 +626,145 @@
 .att-min-badge.dang { background:#fee2e2; color:#991b1b; }
 
 /* transit section */
+/* ══════════════════════════════════════════════════════════
+   ✅ FIX: TABLE HORIZONTAL-SCROLL WRAPPER (unified)
+   -------------------------------------------------------------
+   السبب: الجدولين (transit / gaps) كانوا بيترندروا من غير أي
+   ستايل تحكم في العرض (.att-transit-table كان مش معرّف خالص في
+   الملف ده)، فالأعمدة كانت بتنضغط وتختفي بدل ما ياخدوا سكرول.
+   الحل: كل الجداول التلاتة (records / transit / gaps) بقت
+   بتتلف في نفس الـ wrapper، بحد أدنى عرض يمنع الانضغاط، وسكرول
+   أفقي منظم بدل الاختفاء.
+══════════════════════════════════════════════════════════ */
+.att-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--att-radius-sm);
+
+  /* سكرول بار رفيع ومتناسق مع هوية اللون بدل الشكل الافتراضي */
+  scrollbar-width: thin;
+  scrollbar-color: var(--att-navy-2) #eef2fb;
+}
+.att-table-scroll::-webkit-scrollbar {
+  height: 7px;
+}
+.att-table-scroll::-webkit-scrollbar-track {
+  background: #eef2fb;
+  border-radius: 10px;
+}
+.att-table-scroll::-webkit-scrollbar-thumb {
+  background: var(--att-navy-2);
+  border-radius: 10px;
+}
+.att-table-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--att-navy);
+}
+
+/* لمسة احترافية: ظل خفيف بيدّل إن فيه محتوى إضافي جانبي
+   ممكن تسكرولي له، بدون ما نحتاج جافاسكريبت */
+.att-table-scroll {
+  position: relative;
+  background:
+    linear-gradient(to right, var(--att-white) 30%, rgba(255,255,255,0)),
+    linear-gradient(to left,  var(--att-white) 30%, rgba(255,255,255,0)) 100% 0,
+    linear-gradient(to right, rgba(15,31,61,.08), rgba(255,255,255,0) 20px),
+    linear-gradient(to left,  rgba(15,31,61,.08), rgba(255,255,255,0) 20px) 100% 0;
+  background-repeat: no-repeat;
+  background-size: 40px 100%, 40px 100%, 14px 100%, 14px 100%;
+  background-attachment: local, local, scroll, scroll;
+}
+
+/* حد أدنى لعرض الجداول: بيمنع انضغاط الأعمدة قبل ما السكرول
+   يشتغل — بدل ما النص يتكسر أو يختفي، الجدول كله بيبقى قابل
+   للسكرول ككتلة واحدة */
+.att-records-table,
+.att-transit-table {
+  min-width: 620px;
+}
+
+/* ══════════════════════════════════════════════════════════
+   ✅ TRANSIT TABLE (كان تعريفها ناقص خالص)
+   -------------------------------------------------------------
+   نفس منطق ولغة .att-records-table بالظبط عشان الجدولين
+   يبانوا كوحدة تصميم واحدة متسقة
+══════════════════════════════════════════════════════════ */
+.att-transit-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: .83rem;
+  font-family: var(--att-font);
+}
+.att-transit-table thead th {
+  background: var(--att-navy-3);
+  color: rgba(255,255,255,.85);
+  font-size: .67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  padding: .72rem 1rem;
+  border: none;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+}
+.att-transit-table tbody tr {
+  border-bottom: 1px solid var(--att-border);
+  transition: background var(--att-t);
+}
+.att-transit-table tbody tr:last-child { border-bottom: none; }
+.att-transit-table tbody tr:hover { background: rgba(255,255,255,.6); }
+.att-transit-table td {
+  padding: .7rem 1rem;
+  vertical-align: middle;
+  color: var(--att-navy);
+  white-space: nowrap;
+}
+.att-transit-deduction {
+  color: var(--att-danger);
+  font-weight: 700;
+}
+
+/* ── Responsive: تدرّج بدل قفزة واحدة ───────────────────── */
+@media (max-width: 992px) {
+  .att-records-table,
+  .att-transit-table {
+    min-width: 560px;
+    font-size: .8rem;
+  }
+  .att-records-table td, .att-records-table th,
+  .att-transit-table td, .att-transit-table th {
+    padding: .6rem .8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .att-records-table,
+  .att-transit-table {
+    min-width: 500px;
+    font-size: .76rem;
+  }
+  .att-records-table td, .att-records-table th,
+  .att-transit-table td, .att-transit-table th {
+    padding: .55rem .65rem;
+  }
+  .att-time-in, .att-time-out, .att-min-badge {
+    font-size: .68rem;
+    padding: .16rem .5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .att-records-table,
+  .att-transit-table {
+    min-width: 440px;
+    font-size: .72rem;
+  }
+  .att-transit-header {
+    font-size: .78rem;
+    padding: .6rem 1rem;
+  }
+}
 .att-transit-card {
   background: #f8faff;
   border: 1.5px solid #c7d7f5;

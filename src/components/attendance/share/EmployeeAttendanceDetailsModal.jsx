@@ -4130,7 +4130,7 @@ checkOutTime: createForm.checkOutTime
                 {t('attendanceRecords')} ({records.length})
               </div>
 
-              <div style={{ overflowX: 'auto' }}>
+              <div className="att-table-scroll">
                 <table className="att-records-table">
                   <thead>
                     <tr>
@@ -4267,6 +4267,7 @@ checkOutTime: createForm.checkOutTime
                     <i className="fas fa-route" />
                     {t('transitDetails')}
                   </div>
+                  <div className="att-table-scroll">
                   <table className="att-transit-table">
                     <thead>
                       <tr>
@@ -4291,6 +4292,7 @@ checkOutTime: createForm.checkOutTime
                       ))}
                     </tbody>
                   </table>
+                  </div>
                 </div>
               )}
 
@@ -4304,6 +4306,7 @@ checkOutTime: createForm.checkOutTime
       {t('breakDetails')}
     </div>
 
+<div className="att-table-scroll">
     <table className="att-transit-table">
       <thead>
         <tr>
@@ -4354,7 +4357,7 @@ checkOutTime: createForm.checkOutTime
         })}
       </tbody>
     </table>
-
+</div>
   </div>
 )}
             </>
