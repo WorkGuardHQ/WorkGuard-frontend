@@ -373,7 +373,7 @@ html {
 }
 
 /* === Body Padding for Fixed Navbar === */
-body {
+/* body {
   padding-top: 70px;
 }
 
@@ -381,8 +381,37 @@ body {
   body {
     padding-top: 75px;
   }
+} */
+/* === Body Padding for Fixed Navbar ===
+   ✅ FIX: بدل رقم ثابت (70px) كان بيفترض إن النافبار دايمًا نفس
+   الارتفاع، دلوقتي بناخد الارتفاع الحقيقي المحسوب لحظيًا من
+   Navbar.jsx (عن طريق ResizeObserver) والمخزّن في المتغيّر
+   --app-navbar-height على <html>. الأرقام اللي فاضلة هنا (70px /
+   75px) بقت مجرد fallback احتياطي للحظة الأولى قبل ما الـ JS
+   يشتغل، أو لو الـ JS اتعطل لأي سبب.
+*/
+body {
+  padding-top: var(--app-navbar-height, 70px);
+  transition: padding-top 0.15s ease;
 }
 
+@media (min-width: 992px) {
+  body {
+    padding-top: var(--app-navbar-height, 75px);
+  }
+}
+
+/* تأكيد إضافي: النافبار نفسها المفروض تاخد عرض الشاشة كاملة وتقعد
+   فوق كل حاجة، وأي محتوى تحتها (بما فيه الـ dropdowns بتاعتها)
+   بيبقى فوق باقي عناصر الصفحة */
+.modern-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1030;
+}
 /* === Animations === */
 @keyframes fadeInDown {
   from {

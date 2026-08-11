@@ -1,161 +1,346 @@
-
-
-/* ========================================== */
-
+/* =========================================================
+   APP FOOTER
+   ========================================================= */
 
 .app-footer {
-  /* position: fixed; */
-  bottom: 0;
-  left: 0;
+  position: relative;
+
   width: 100%;
-  z-index: 100;
-  backdrop-filter: blur(12px);
-  /* ✅ خلفية أكثر وضوحاً */
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.18) 100%);
-  border-top: 1px solid rgba(255, 255, 255, 0.25);
-  /* ✅ إضافة ظل خفيف للعمق */
-  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+
+  padding: 14px 28px;
+
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    180deg,
+    rgba(20, 12, 45, 0.88) 0%,
+    rgba(10, 8, 32, 0.94) 100%
+  );
+
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.25);
+
+  overflow: hidden;
+
+  z-index: 20;
 }
 
+/* subtle top glow line, consistent with login card accent */
+.app-footer::before {
+  content: "";
+
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(25, 211, 255, 0.55) 50%,
+    transparent 100%
+  );
+
+  pointer-events: none;
+}
+
+/* slow shimmer sweep across the footer */
+.app-footer::after {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: -100%;
+
+  width: 100%;
+  height: 100%;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+
+  animation: footerShimmer 9s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   CONTENT LAYOUT
+   ========================================================= */
+
 .footer-content {
+  position: relative;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 2rem;
-  font-size: 0.875rem;
-  /* ✅ أبيض مع شفافية خفيفة - الأفضل للقراءة */
+
+  gap: 20px;
+
+  max-width: 1400px;
+  margin: 0 auto;
+
+  font-size: 0.85rem;
   color: rgba(255, 255, 255, 0.95);
   font-weight: 500;
   letter-spacing: 0.3px;
 }
 
-/* Brand */
-.footer-brand {
-  font-weight: 700;
-  letter-spacing: 0.5px;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
-  background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.footer-left,
+.footer-center,
+.footer-right {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
 }
 
+.footer-center {
+  flex: 1;
+  justify-content: center;
+}
+
+
+/* =========================================================
+   DIVIDER
+   ========================================================= */
+
 .footer-divider {
-  margin: 0 0.5rem;
-  opacity: 0.5;
-  color: rgba(255, 255, 255, 0.6);
+  display: inline-block;
+
+  width: 1px;
+  height: 14px;
+
+  background: rgba(255, 255, 255, 0.18);
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   LEFT: BRAND + TAGLINE
+   ========================================================= */
+
+.footer-brand {
+  font-size: 0.92rem;
+  font-weight: 700;
+
+  letter-spacing: 0.5px;
+
+  color: #ffffff;
+
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+
+  white-space: nowrap;
+
+  transition: transform 0.25s ease;
+}
+
+.footer-content:hover .footer-brand {
+  transform: scale(1.02);
+}
+
+.footer-brand-accent {
+  background: linear-gradient(135deg, #1ea7ff 0%, #00d2ff 45%, #7b5cff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .footer-tagline {
-  opacity: 0.9;
-  font-weight: 500;
-}
-
-/* Center */
-.footer-center {
-  opacity: 0.85;
-  font-weight: 600;
-}
-
-/* Right */
-.footer-secure {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
   font-size: 0.8rem;
-  opacity: 0.9;
-  /* ✅ خلفية خفيفة للأيقونة */
-  padding: 0.3rem 0.8rem;
-  background: rgba(255, 255, 255, 0.1);
+  font-weight: 500;
+
+  color: rgba(255, 255, 255, 0.65);
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   CENTER: STATUS + COPYRIGHT
+   ========================================================= */
+
+.footer-status {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  font-size: 0.78rem;
+  font-weight: 600;
+
+  color: rgba(255, 255, 255, 0.7);
+
+  white-space: nowrap;
+}
+
+.footer-status-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #10b981;
+
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+
+  animation: statusPulse 2.2s ease-out infinite;
+
+  flex-shrink: 0;
+}
+
+.footer-copyright {
+  font-size: 0.78rem;
+  font-weight: 500;
+
+  color: rgba(255, 255, 255, 0.55);
+
+  white-space: nowrap;
+}
+
+
+/* =========================================================
+   RIGHT: SECURE BADGE
+   ========================================================= */
+
+.footer-secure {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 7px;
+
+  padding: 6px 14px;
+
+  font-size: 0.78rem;
+  font-weight: 600;
+
+  color: #bdefff;
+
+  background: rgba(255, 255, 255, 0.08);
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+
   border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  white-space: nowrap;
+
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-.footer-secure i {
-  color: #10b981;
-  filter: drop-shadow(0 2px 4px rgba(16, 185, 129, 0.3));
+.footer-secure:hover {
+  background: rgba(25, 211, 255, 0.14);
+  border-color: rgba(25, 211, 255, 0.4);
+}
+
+.footer-secure-icon {
   font-size: 0.9rem;
+
+  color: #10b981;
+
+  filter: drop-shadow(0 2px 4px rgba(16, 185, 129, 0.35));
 }
 
-/* ✅ تأثير Hover احترافي */
-.footer-content:hover .footer-brand {
-  transform: scale(1.02);
-  transition: transform 0.3s ease;
-}
 
-/* Responsive */
-@media (max-width: 768px) {
-  .footer-content {
-    flex-direction: column;
-    /* gap: 0.6rem; */
-    gap: .3rem;
-    text-align: center;
-    padding: 1rem 1.5rem;
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes statusPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
   }
-  
-  /* .footer-divider {
-    display: none;
-  } */
-}
-
-/* ✅ إضافة تأثير للشاشات الكبيرة */
-@media (min-width: 1200px) {
-  .footer-content {
-    padding: 0.85rem 3rem;
-    font-size: 0.9rem;
+  70% {
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
   }
-}
-
-/* ✅ تأثير Glass Morphism محسّن */
-.app-footer {
-  background: linear-gradient(
-    180deg, 
-    rgba(102, 126, 234, 0.15) 0%, 
-    rgba(118, 75, 162, 0.2) 100%
-  );
-  backdrop-filter: blur(16px) saturate(180%);
-  border-top: 1px solid rgba(255, 255, 255, 0.3);
-  box-shadow: 0 -8px 32px rgba(31, 38, 135, 0.15);
-}
-
-/* ✅ تأثير متحرك خفيف */
-.footer-content::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-  animation: footerShimmer 8s infinite;
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
 }
 
 @keyframes footerShimmer {
-  0% { left: -100%; }
-  100% { left: 100%; }
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
 }
 
 
-/* '''''' */
-.app-footer {
-  /* position: fixed; */
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  z-index: 100;
-  backdrop-filter: blur(16px) saturate(180%);
-  /* ✅ خلفية متدرجة داكنة */
-  background: linear-gradient(
-    180deg, 
-    rgba(50, 30, 90, 0.7) 0%, 
-    rgba(40, 20, 80, 0.85) 100%
-  );
-  border-top: 2px solid rgba(102, 126, 234, 0.4);
-  box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.25);
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (min-width: 1200px) {
+
+  .app-footer {
+    padding: 14px 40px;
+  }
+
 }
 
-.footer-content {
-  padding: 0.5rem 1.5rem;
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.95);
+@media (max-width: 992px) {
+
+  .footer-content {
+    flex-wrap: wrap;
+    justify-content: center;
+
+    row-gap: 8px;
+  }
+
+  .footer-center {
+    order: 3;
+
+    width: 100%;
+    justify-content: center;
+  }
+
+}
+
+@media (max-width: 576px) {
+
+  .app-footer {
+    padding: 12px 16px;
+  }
+
+  .footer-tagline {
+    display: none;
+  }
+
+  .footer-left .footer-divider {
+    display: none;
+  }
+
+  .footer-center {
+    flex-direction: column;
+
+    gap: 4px;
+  }
+
+  .footer-center .footer-divider {
+    display: none;
+  }
+
+  .footer-status,
+  .footer-copyright {
+    font-size: 0.72rem;
+  }
+
+  .footer-secure {
+    font-size: 0.72rem;
+
+    padding: 5px 12px;
+  }
+
 }

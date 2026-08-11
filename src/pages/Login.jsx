@@ -13,7 +13,7 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import '../style/Login.css';
 import logo from '../assets/loginlogo.png';
-
+import mokamuLogo from '../assets/mokamu-logo.png';
 function Login() {
   const { t } = useTranslation();
   const [formData, setFormData] = useState({ email: '', password: '' });
@@ -123,7 +123,7 @@ useEffect(() => {
           </div>
         )}
         <form onSubmit={handleSubmit}>
-          <div className="mb-3">
+          {/* <div className="mb-3">
             <label className="form-label">{t('email')}</label>
             <div className="input-group">
               <span className="input-group-text">
@@ -166,7 +166,70 @@ useEffect(() => {
   ></i>
 </button>
             </div>
-          </div>
+          </div> */}
+
+          <div className="login-fields-row">
+
+  <div className="mb-3 login-field">
+    <label className="form-label">
+      {t('email')}
+    </label>
+
+    <div className="input-group">
+      <span className="input-group-text">
+        <i className="fas fa-envelope"></i>
+      </span>
+
+      <input
+        type="email"
+        name="email"
+        value={formData.email}
+        onChange={handleInputChange}
+        className="form-control glow-input"
+        required
+      />
+    </div>
+  </div>
+
+
+  <div className="mb-3 login-field">
+    <label className="form-label">
+      {t('password')}
+    </label>
+
+    <div className="input-group">
+
+      <span className="input-group-text">
+        <i className="fas fa-lock"></i>
+      </span>
+
+      <input
+        type={showPassword ? 'text' : 'password'}
+        name="password"
+        value={formData.password}
+        onChange={handleInputChange}
+        className="form-control glow-input"
+        required
+      />
+
+      <button
+        type="button"
+        className="input-group-text"
+        onClick={() => setShowPassword(!showPassword)}
+        style={{ cursor: 'pointer' }}
+      >
+        <i
+          className={`fas ${
+            showPassword ? 'fa-eye-slash' : 'fa-eye'
+          }`}
+        ></i>
+      </button>
+
+    </div>
+  </div>
+
+</div>
+
           <button type="submit" className="btn btn-success w-100 animate-button">
             <i className="fas fa-sign-in-alt me-2"></i>{t('login')}
           </button>
@@ -220,7 +283,19 @@ useEffect(() => {
             </div>
           </div>
         </div>
+
+    
+        
       </div>
+
+      <div className="mokamu-brand">
+  <img
+    src={mokamuLogo}
+    alt="Mokamu - Technology That Moves Business"
+    className="mokamu-brand__logo"
+  />
+</div>
+
     </div>
   );
 }

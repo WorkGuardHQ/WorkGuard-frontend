@@ -1,180 +1,403 @@
+/* =========================================================
+   LOGIN PAGE
+   ========================================================= */
 
-.login-container {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  
-}
 body.login-page {
-  padding-top: 0 !important
-;
+  margin: 0 !important;
+  padding: 0 !important;
 
-  margin: 0;
   min-height: 100vh;
-  /* background-image: url('../assets/image-53.webp'); */
-  background-image: url('../assets/bglogin.png'); /* صورة واحدة ثابتة */
+  min-height: 100dvh;
+
+  background-image: url("../assets/bglogin.png");
   background-size: cover;
-  /* filter: brightness(.8); */
   background-position: center;
   background-repeat: no-repeat;
-  
 
-;
+  background-color: #050a24;
 }
+
+
+/* Dark overlay over background */
 body.login-page::before {
-  content: '';
+  content: "";
   position: fixed;
-  
   inset: 0;
- background: linear-gradient(
-    180deg,
-    rgba(8, 10, 35, 0.18),
-    rgba(8, 10, 35, 0.32)
-  );/* background: rgba(26, 5, 101, 0.349); */
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(5, 8, 35, 0.16),
+      rgba(5, 8, 35, 0.34)
+    );
+
+  pointer-events: none;
   z-index: 0;
 }
 
-.logo{
-  width: 20rem;
-   height: 8rem;
-   
-}
-/* .login-card {
-  max-width: 500px;
-  width: 100%;
-  padding: 2rem;
-  
-} */
-.login-card {
-  max-width: 500px;
-  width: 100%;
-  padding: 2rem;
-overflow: hidden;
 
-background: rgba(5, 10, 30, 0.85); backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(18px);
+/* =========================================================
+   MAIN LOGIN CONTAINER
+   ========================================================= */
+/*
+   IMPORTANT: switched from a fixed-height flex-centered box with
+   overflow:hidden to a flex column that centers content AND is
+   allowed to grow / scroll. This guarantees the Mokamu logo below
+   the card is always reachable, even on very short/small screens,
+   instead of being clipped by overflow:hidden.
+*/
 
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 24px;
-
-  /* box-shadow:
-    0 8px 32px rgba(191, 196, 213, 0.45),
-    0 0 20px rgba(0, 183, 255, 0.12); */
-box-shadow:
-  0 18px 40px rgba(0,0,0,.45),
-  0 0 30px rgba(0,183,255,.18);
-
+.login-container {
   position: relative;
-  z-index: 2;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 22px;
+
+  padding: 40px 20px 40px;
+
+  z-index: 1;
+
+  overflow-y: auto;
+  overflow-x: hidden;
 }
+
+
+/* =========================================================
+   LOGIN CARD
+   ========================================================= */
+
+.login-card {
+  position: relative;
+
+  z-index: 5;
+
+  width: min(620px, 100%);
+
+  box-sizing: border-box;
+
+  padding: 24px 30px 22px;
+
+  background: rgba(5, 10, 30, 0.86);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(255, 255, 255, 0.13);
+
+  border-radius: 22px;
+
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 0 30px rgba(0, 183, 255, 0.16);
+
+  animation: fadeIn 0.5s ease-in-out;
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   WORKGUARD LOGO
+   ========================================================= */
+
 .login-logo {
+  display: block;
+
+  width: auto;
   max-width: 300px;
+
   height: auto;
-  margin-bottom: 1rem;
-  /* border-radius: 50%; */
-  /* transition: transform 0.3s ease, box-shadow 0.3s ease; */
+
+  margin: 0 auto 1rem;
 }
 
-/* .login-logo:hover {
-  transform: scale(1.1);
-  box-shadow: 0 0 15px var(--secondary-amber);
-} */
 
-.logo-fallback {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: var(--text-dark);
-  margin-bottom: 1rem;
+/* Your existing logo class */
+.logo {
+  display: block;
+
+  width: 14rem;
+  max-width: 100%;
+  height: auto;
+
+  margin: 0 auto;
 }
+
+
+/* =========================================================
+   TITLE
+   ========================================================= */
 
 .card-title {
-  font-size: 2rem;
+  margin-top: 0.7rem;
+  margin-bottom: 1.15rem;
+
+  font-size: 1.9rem;
   font-weight: 700;
+
+  line-height: 1.2;
+
   color: #ffffff;
 
-  text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+  text-align: center;
 
-  margin-top: 1rem;
-  margin-bottom: 1.5rem;
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.35);
 }
 
-.login-page.form-label {
+
+/* =========================================================
+   LABELS
+   ========================================================= */
+
+.login-card .form-label {
+  display: block;
+
+  margin-bottom: 0.45rem;
+
   font-weight: 500;
-  color: rgba(255,255,255,0.88);
-  margin-bottom: 0.4rem;
+
+  color: rgba(255, 255, 255, 0.9);
 }
+
+
+/* =========================================================
+   LOGIN FIELDS
+   ========================================================= */
+
+.login-fields-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+}
+
+.login-field {
+  min-width: 0;
+}
+
+.login-field .form-label {
+  margin-bottom: 7px;
+}
+
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
 .login-page .form-control,
 .login-page .input-group-text {
-  background: rgba(255,255,255,0.12) !important;
-  border: 1px solid rgba(255,255,255,0.10) !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+
   color: #ffffff !important;
+
+  min-height: 48px;
+}
+
+.login-page .form-control {
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  box-shadow: none;
 }
 
 .login-page .input-group-text {
-  width: 52px;
+  width: 46px;
+
+  padding: 0;
+  flex-shrink: 0;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
+  color: #bdefff !important;
 }
 
+.login-page .form-control::placeholder {
+  color: rgba(255, 255, 255, 0.45);
+}
 
-.login-page.form-control:focus {
-  background: rgba(255,255,255,0.12) !important;
-  color: white !important;
-
+.login-page .form-control:focus {
+  background: rgba(255, 255, 255, 0.13) !important;
+  color: #ffffff !important;
   border-color: #19d3ff !important;
 
   box-shadow:
-    0 0 0 0.2rem rgba(25, 211, 255, 0.15) !important;
+    0 0 0 0.2rem rgba(25, 211, 255, 0.14) !important;
 }
 
-.form-control::placeholder {
-  color: rgba(255,255,255,0.45);
-}
-
-.input-group-text i {
+.login-page .input-group-text i {
   color: #bdefff;
 }
+
+
+/* =========================================================
+   LOGIN BUTTON
+   ========================================================= */
+
+.btn-success.animate-button {
+  width: 100%;
+
+  min-height: 50px;
+
+  margin-top: 4px;
+
+  border: none;
+
+  background:
+    linear-gradient(
+      135deg,
+      #1ea7ff 0%,
+      #00d2ff 45%,
+      #7b5cff 100%
+    );
+
+  color: #ffffff;
+
+  font-weight: 600;
+
+  letter-spacing: 0.5px;
+
+  border-radius: 10px;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn-success.animate-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 20px rgba(20, 225, 255, 0.25);
+}
+
+.btn-success.animate-button:active {
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   FORGOT PASSWORD
+   ========================================================= */
+
 .forgot-password-link {
   color: #7fe7ff !important;
+
   font-size: 0.95rem;
   font-weight: 600;
-   background-color: #393d5e7e;
+
+  background-color: rgba(57, 61, 94, 0.48);
+
+  border: none;
+
+  border-radius: 10px;
+
   text-decoration: none;
+
+  padding: 10px 18px;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
 }
 
 .forgot-password-link:hover {
   color: #ffffff !important;
-  text-decoration: underline;
- 
+
+  background-color: rgba(70, 76, 115, 0.7);
+
+  text-decoration: none;
+}
+
+
+/* =========================================================
+   RESET PASSWORD MODAL
+   ========================================================= */
+/*
+   Previously missing entirely, which is why the header title and
+   the close (X) button were invisible/blended into the page behind.
+   Modal now gets its own solid, opaque dark background so it never
+   shows the Sign In form bleeding through it, plus visible white
+   title text and a visible white close icon.
+*/
+
+.modal-backdrop.show {
+  opacity: 0.6;
 }
 
 .modal-content.glass-card {
-  /* background: var(--glass-bg); */
-  /* backdrop-filter: var(--glass-blur); */
-  border: 1px solid rgba(255, 255, 255, 0.914);
-  border-radius: 12px;
+  background: rgb(10, 15, 40);
+
+  border: 1px solid rgba(255, 255, 255, 0.16);
+
+  border-radius: 16px;
+
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.55),
+    0 0 30px rgba(0, 183, 255, 0.18);
+
+  overflow: hidden;
 }
 
-/* .modal-header {
-  border-bottom: none;
-  color: var(--text-dark);
-} */
-.modal-header {
-  background: white;
+.modal-content.glass-card .modal-header {
+  background: rgba(255, 255, 255, 0.04);
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+  padding: 18px 22px;
 }
-.modal-title {
-  font-size: 1.25rem;
+
+.modal-content.glass-card .modal-title {
+  color: #ffffff;
+
+  font-size: 1.2rem;
   font-weight: 600;
 }
 
+.modal-content.glass-card .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+
+  opacity: 0.85;
+}
+
+.modal-content.glass-card .btn-close:hover {
+  opacity: 1;
+}
+
+.modal-content.glass-card .modal-body {
+  padding: 22px;
+}
+
+
+/* =========================================================
+   TOASTS (error / success notifications)
+   ========================================================= */
+
 .toast {
   animation: slideInRight 0.5s ease-in-out;
+
   border-radius: 8px;
+
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+
   border: none;
+
   background: transparent;
+
+  overflow: hidden;
 }
 
 .toast-error {
@@ -190,7 +413,7 @@ box-shadow:
 .toast-success .toast-header,
 .toast-success .toast-body {
   background: transparent !important;
-  color: var(--text-light);
+  color: #ffffff;
 }
 
 .toast-header {
@@ -202,86 +425,330 @@ box-shadow:
   font-weight: 500;
 }
 
-
-.btn-success.animate-button {
-  background:
-    linear-gradient(135deg, #1ea7ff 0%, #00d2ff 45%, #7b5cff 100%);
-}
-
-.btn-success.animate-button:hover {
-  transform: translateY(-2px);
-
-  box-shadow:
-    0 10px 20px rgba(20, 225, 255, 0.25);
-}
-
-.btn-success.animate-button {
-  letter-spacing: 0.5px;
-}
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.5s ease-in-out;
-}
-
 @keyframes slideInRight {
   from {
     transform: translateX(100%);
     opacity: 0;
   }
+
   to {
     transform: translateX(0);
     opacity: 1;
   }
 }
 
-@media (max-width: 576px) {
+
+/* =========================================================
+   MOKAMU CORPORATE BRAND
+   ========================================================= */
+/*
+   Now a normal-flow element (sibling after .login-card, both inside
+   the flex-column .login-container), NOT position:absolute. This is
+   what guarantees it always renders below the card and is never
+   clipped on small / short screens.
+*/
+
+.mokamu-brand {
+  position: relative;
+
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+
+  flex-shrink: 0;
+
+  animation: mokamuFadeIn 0.7s ease-out both;
+}
+
+.mokamu-brand__logo {
+  display: block;
+
+  /* width: 420px;
+  max-width: 80vw; */
+ width: 300px;
+  max-width: 75vw;
+  height: auto;
+  object-fit: contain;
+  height: auto;
+
+  object-fit: contain;
+
+  user-select: none;
+
+  filter:
+    drop-shadow(0 3px 12px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 0 10px rgba(40, 120, 255, 0.08));
+}
+
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mokamuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   DESKTOP / LAPTOP SHORT HEIGHT
+   ========================================================= */
+
+@media (max-height: 800px) and (min-width: 769px) {
+
+  .login-container {
+    padding-top: 28px;
+    padding-bottom: 25px;
+    gap: 16px;
+  }
+
   .login-card {
-    padding: 1.5rem;
-    max-width: 90%;
+    padding: 24px 28px;
+  }
+
+  .mokamu-brand__logo {
+    width: 280px;
+  }
+
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 992px) {
+
+  .login-container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .login-card {
+    width: min(540px, 100%);
+  }
+
+}
+
+@media (min-width: 769px) and (max-width: 992px) {
+
+  .login-fields-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .login-card {
+    width: min(600px, calc(100% - 30px));
+    padding: 24px 22px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 768px) {
+
+  body.login-page {
+    background-position: center center;
+  }
+
+  .login-container {
+    padding: 20px 16px 24px;
+    gap: 14px;
+  }
+
+  .login-fields-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .login-field {
+    margin-bottom: 0.85rem !important;
+  }
+
+  .login-card {
+    width: calc(100vw - 28px);
+
+    max-width: 500px;
+
+    max-height: none;
+
+    padding: 22px 18px;
+
+    border-radius: 16px;
+  }
+
+  .logo {
+    width: 12rem !important;
+    max-width: 85%;
   }
 
   .card-title {
-    font-size: 1.25rem;
+    font-size: 1.4rem;
+
+    margin-top: 0.65rem;
+    margin-bottom: 1rem;
   }
 
-  .login-logo {
-    max-width: 300px;
-  }
-
-  .logo-fallback {
-    font-size: 1.25rem;
-  }
-
-  .form-label {
+  .login-card .form-label {
     font-size: 0.9rem;
+  }
+
+  .login-page .form-control,
+  .login-page .input-group-text {
+    min-height: 46px;
+  }
+
+  .login-page .input-group-text {
+    width: 45px;
+  }
+
+  .btn-success.animate-button {
+    min-height: 50px;
   }
 
   .forgot-password-link {
     font-size: 0.85rem;
+
+    padding: 9px 15px;
   }
 
-  .modal-title {
-    font-size: 1.1rem;
+  .mokamu-brand__logo {
+    width: 260px;
+  }
+
+  .modal-content.glass-card .modal-header {
+    padding: 14px 16px;
+  }
+
+  .modal-content.glass-card .modal-body {
+    padding: 16px;
   }
 
   .toast-body {
     font-size: 0.9rem;
   }
-}
 
-.login-card h2,
-.login-card label {
-  color: #ffffff !important;
 }
 
 
+/* =========================================================
+   SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 420px) {
+
+  .login-container {
+    padding: 11px 16px;
+    gap: 1px;
+  }
+
+  .login-card {
+    padding: 18px 14px;
+
+    border-radius: 15px;
+  }
+
+  .logo {
+    width: 10.5rem !important;
+  }
+
+  .card-title {
+    font-size: 1.3rem;
+
+    margin-bottom: 1rem;
+  }
+
+  .login-card .mb-3 {
+    margin-bottom: 0.85rem !important;
+  }
+
+  .login-page .form-control,
+  .login-page .input-group-text {
+    min-height: 45px;
+  }
+
+  .login-page .input-group-text {
+    width: 44px;
+  }
+
+  .btn-success.animate-button {
+    min-height: 47px;
+  }
+
+  .mokamu-brand__logo {
+    width: 220px;
+  }
+
+}
+
+
+/* =========================================================
+   VERY SHORT MOBILE
+   ========================================================= */
+/*
+   Previously this hid the logo entirely (display:none). Since the
+   logo is now normal-flow (not absolute+clipped), we keep it visible
+   here too -- just smaller, so it never gets lost again.
+*/
+
+@media (max-width: 768px) and (max-height: 680px) {
+
+  .login-container {
+    gap: 10px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+
+  .login-card {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+
+  .logo {
+    width: 9.5rem !important;
+  }
+
+  .card-title {
+    font-size: 1.2rem;
+
+    margin-top: 0.4rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .login-card .mb-3 {
+    margin-bottom: 0.65rem !important;
+  }
+
+  .mokamu-brand__logo {
+    width: 190px;
+  }
+
+}
