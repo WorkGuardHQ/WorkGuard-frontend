@@ -195,7 +195,9 @@ export default function UserHeader({ user, isAdmin }) {
 // const tz = user.workTimezone || user.branch?.timezone || 'UTC';
 
 
-const tz = user.workTimezone || 'UTC';
+// ✅ effectiveWorkTimezone جاية جاهزة من الباك (getUserById) — نفس منطق shiftTZ
+// المستخدم في حساب التأخير/الانصراف، مصدر حقيقة واحد
+const tz = user.effectiveWorkTimezone ||'UTC';
 
 const workHours = user.workStartTime && user.workEndTime ? (
   <>

@@ -1558,7 +1558,9 @@
 
 //=================================toast 
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback,useMemo } from 'react';
+import { debounce } from '../helpers/debounce';
+
 import { useNavigate, useParams }            from 'react-router-dom';
 import { useTranslation }                    from 'react-i18next';
 import { TIMEZONES } from '../constants/timezones';
@@ -1717,6 +1719,32 @@ export default function EditEmployee() {
      عشان يحسب preview (dailySalary/hourlySalary/الأمثلة) بنفسه — مفيش أي
      ضرب/قسمة مالية بتحصل هنا في الفرونت.
   ──────────────────────────────────────────────────────────────────────── */
+  // const fetchPolicy = useCallback(async (
+  //   branchesArg, roleArg, salaryArg, workingDaysNamesArg,
+  //   workStartTimeArg, workEndTimeArg, isNightShiftArg
+  // ) => {
+  //   setPolicyLoading(true);
+  //   try {
+  //     const hours = calcWorkingHours(workStartTimeArg, workEndTimeArg, isNightShiftArg);
+  //     const days  = workingDaysNamesArg?.length || 0;
+
+  //     const res = await resolvePolicy({
+  //       role:     roleArg || null,
+  //       branchId: branchesArg.length === 1 ? branchesArg[0] : null,
+  //       salary:             salaryArg || 0,
+  //       workingDaysCount:   days,
+  //       workingHoursPerDay: hours,
+  //     });
+  //     setPolicy(res.data?.data || null);
+  //     setPreview(res.data?.preview || null);
+  //   } catch {
+  //     setPolicy(null);
+  //     setPreview(null);
+  //   } finally {
+  //     setPolicyLoading(false);
+  //   }
+  // }, []);
+
   const fetchPolicy = useCallback(async (
     branchesArg, roleArg, salaryArg, workingDaysNamesArg,
     workStartTimeArg, workEndTimeArg, isNightShiftArg
@@ -1724,14 +1752,16 @@ export default function EditEmployee() {
     setPolicyLoading(true);
     try {
       const hours = calcWorkingHours(workStartTimeArg, workEndTimeArg, isNightShiftArg);
-      const days  = workingDaysNamesArg?.length || 0;
+      const now   = new Date();
 
       const res = await resolvePolicy({
         role:     roleArg || null,
         branchId: branchesArg.length === 1 ? branchesArg[0] : null,
-        salary:             salaryArg || 0,
-        workingDaysCount:   days,
-        workingHoursPerDay: hours,
+        salary:              salaryArg || 0,
+        workingDaysNames:    (workingDaysNamesArg || []).join(','), // 👈 بدل workingDaysCount
+        year:                now.getFullYear(),
+        month:               now.getMonth() + 1,
+        workingHoursPerDay:  hours,
       });
       setPolicy(res.data?.data || null);
       setPreview(res.data?.preview || null);
@@ -1743,27 +1773,36 @@ export default function EditEmployee() {
     }
   }, []);
 
-  useEffect(() => {
-    if (!form) return;
-    fetchPolicy(
-      form.branches,
-      form.role,
-      form.salary,
-      form.workingDaysNames,
-      form.workStartTime,
-      form.workEndTime,
-      form.isNightShift,
-    );
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    form?.branches.join(','),
-    form?.role,
-    form?.salary,
-    form?.workingDaysNames.join(','),
-    form?.workStartTime,
-    form?.workEndTime,
-    form?.isNightShift,
-  ]);
+  const branchesKey    = form?.branches?.join(',')         ?? '';
+const workingDaysKey = form?.workingDaysNames?.join(',')  ?? '';
+
+const debouncedFetchPolicy = useMemo(
+  () => debounce(fetchPolicy, 400),
+  [fetchPolicy]
+);
+
+useEffect(() => {
+  if (!form) return;
+  debouncedFetchPolicy(
+    form.branches,
+    form.role,
+    form.salary,
+    form.workingDaysNames,
+    form.workStartTime,
+    form.workEndTime,
+    form.isNightShift,
+  );
+  return () => debouncedFetchPolicy.cancel();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+}, [
+  branchesKey,
+  form?.role,
+  form?.salary,
+  workingDaysKey,
+  form?.workStartTime,
+  form?.workEndTime,
+  form?.isNightShift,
+]);
 
   /* ── helpers ──────────────────────────────────────────────────────────── */
   const showToast = (type, msg) => {
@@ -1801,7 +1840,7 @@ export default function EditEmployee() {
     ev,
     forceConfirm = false
   ) => {
-
+ev.preventDefault();
     setErrors({});
 
     const errs = validate();

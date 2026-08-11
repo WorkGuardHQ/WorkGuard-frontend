@@ -1438,7 +1438,8 @@
 
 //===========toast
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback ,useMemo } from 'react';
+import { debounce } from '../helpers/debounce';
 import { useNavigate }                       from 'react-router-dom';
 import { useTranslation }                    from 'react-i18next';
 import { TIMEZONES } from '../constants/timezones';
@@ -1559,31 +1560,67 @@ export default function AddEmployee() {
   }, []);
 
   /* ── fetch policy + preview when relevant fields change ────────────────── */
-const fetchPolicy = useCallback(async (branchesArg, roleArg, salaryArg, workingDaysNamesArg, workStartTimeArg, workEndTimeArg, isNightShiftArg) => {
-  setPolicyLoading(true);
-  try {
-    const hours = calcWorkingHours(workStartTimeArg, workEndTimeArg, isNightShiftArg);
-    const days  = workingDaysNamesArg.length; // أو * 4.33 لو عايزة تقريب شهري
+// const fetchPolicy = useCallback(async (branchesArg, roleArg, salaryArg, workingDaysNamesArg, workStartTimeArg, workEndTimeArg, isNightShiftArg) => {
+//   setPolicyLoading(true);
+//   try {
+//     const hours = calcWorkingHours(workStartTimeArg, workEndTimeArg, isNightShiftArg);
+//     const days  = workingDaysNamesArg.length; // أو * 4.33 لو عايزة تقريب شهري
 
-    const res = await resolvePolicy({
-      role:     roleArg || null,
-      branchId: branchesArg.length === 1 ? branchesArg[0] : null,
-      salary:             salaryArg || 0,
-      workingDaysCount:   days,
-      workingHoursPerDay: hours,
-    });
-    setPolicy(res.data?.data || null);
-    setPreview(res.data?.preview || null);
-  } catch {
-    setPolicy(null);
-    setPreview(null);
-  } finally {
-    setPolicyLoading(false);
-  }
-}, []);
+//     const res = await resolvePolicy({
+//       role:     roleArg || null,
+//       branchId: branchesArg.length === 1 ? branchesArg[0] : null,
+//       salary:             salaryArg || 0,
+//       workingDaysCount:   days,
+//       workingHoursPerDay: hours,
+//     });
+//     setPolicy(res.data?.data || null);
+//     setPreview(res.data?.preview || null);
+//   } catch {
+//     setPolicy(null);
+//     setPreview(null);
+//   } finally {
+//     setPolicyLoading(false);
+//   }
+// }, []);
+
+
+const fetchPolicy = useCallback(async (
+    branchesArg, roleArg, salaryArg, workingDaysNamesArg,
+    workStartTimeArg, workEndTimeArg, isNightShiftArg
+  ) => {
+    setPolicyLoading(true);
+    try {
+      const hours = calcWorkingHours(workStartTimeArg, workEndTimeArg, isNightShiftArg);
+      const now   = new Date();
+
+      const res = await resolvePolicy({
+        role:     roleArg || null,
+        branchId: branchesArg.length === 1 ? branchesArg[0] : null,
+        salary:              salaryArg || 0,
+        workingDaysNames:    (workingDaysNamesArg || []).join(','), // 👈 بدل workingDaysCount
+        year:                now.getFullYear(),
+        month:               now.getMonth() + 1,
+        workingHoursPerDay:  hours,
+      });
+      setPolicy(res.data?.data || null);
+      setPreview(res.data?.preview || null);
+    } catch {
+      setPolicy(null);
+      setPreview(null);
+    } finally {
+      setPolicyLoading(false);
+    }
+  }, []);
+
+const workingDaysKey = form.workingDaysNames.join(',');
+const branchesKey    = form.branches.join(',');
+const debouncedFetchPolicy = useMemo(
+  () => debounce(fetchPolicy, 400),
+  [fetchPolicy]
+);
 
   useEffect(() => {
-    fetchPolicy(
+    debouncedFetchPolicy(
       form.branches,
       form.role,
       form.salary,
@@ -1592,15 +1629,16 @@ const fetchPolicy = useCallback(async (branchesArg, roleArg, salaryArg, workingD
       form.workEndTime,
       form.isNightShift,
     );
+    return () => debouncedFetchPolicy.cancel();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
-    form.branches.join(','),
-    form.role,
-    form.salary,
-    form.workingDaysNames.join(','),
-    form.workStartTime,
-    form.workEndTime,
-    form.isNightShift,
+   branchesKey,
+  form.role,
+  form.salary,
+  workingDaysKey,
+  form.workStartTime,
+  form.workEndTime,
+  form.isNightShift,
   ]);
 
   /* ── helpers ──────────────────────────────────────────────────────────── */
