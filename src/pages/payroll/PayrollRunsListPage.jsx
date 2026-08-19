@@ -574,7 +574,24 @@ function RunRow({ run, navigate, t, isMultiBranch = false }) {
         {(run.policyTimeline?.length || 0) > 1 && (
           <span className="badge bg-warning ms-1" style={{ fontSize: 10 }}>Multi-Policy</span>
         )}
+        {run.manualAdjustment?.amount ? (
+          <span
+            className={`badge ms-1 ${run.manualAdjustment.amount > 0 ? 'bg-success' : 'bg-danger'}`}
+            style={{ fontSize: 10 }}
+            title={run.manualAdjustment.reason}
+          >
+            <i className="fas fa-user-edit me-1" />
+            {run.manualAdjustment.amount > 0 ? '+' : ''}{run.manualAdjustment.amount.toFixed(2)}
+          </span>
+        ) : null}
       </td>
+      
+      {/* <td>
+        {String(run.period.month).padStart(2,'0')}/{run.period.year}
+        {(run.policyTimeline?.length || 0) > 1 && (
+          <span className="badge bg-warning ms-1" style={{ fontSize: 10 }}>Multi-Policy</span>
+        )}
+      </td> */}
       <td className="text-end">{run.baseSalary?.toFixed(2)}</td>
       <td className="text-end text-danger">
         {(run.deductions?.total || 0) > 0 ? `- ${run.deductions.total.toFixed(2)}` : '—'}

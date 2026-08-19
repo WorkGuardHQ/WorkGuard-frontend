@@ -239,10 +239,10 @@ export const getAllAttendance = (params = {}) => {
 };
 
 /** 👤 حضور موظف واحد — DailyAttendanceSummary */
-export const getAttendanceByUser = (userId, params = {}) => {
-  const queryParams = new URLSearchParams(params);
-  return apiGet(`/admin/attendance/${userId}?${queryParams.toString()}`);
-};
+// export const getAttendanceByUser = (userId, params = {}) => {
+//   const queryParams = new URLSearchParams(params);
+//   return apiGet(`/admin/attendance/${userId}?${queryParams.toString()}`);
+// };
 
 /** ✏️ تعديل سجل حضور خام */
 // export const adminUpdateAttendance = (attendanceId, data) => {
@@ -273,10 +273,10 @@ export const getAttendanceDayDetails = (userId, date, bust = false) => {
 };
 
 /** 📅 حضور أسبوعي لموظف */
-export const getAdminWeeklyAttendance = (userId, params = {}) => {
-  const queryParams = new URLSearchParams(params);
-  return apiGet(`/admin/users/${userId}/attendance-week?${queryParams.toString()}`);
-};
+// export const getAdminWeeklyAttendance = (userId, params = {}) => {
+//   const queryParams = new URLSearchParams(params);
+//   return apiGet(`/admin/users/${userId}/attendance-week?${queryParams.toString()}`);
+// };
 
 /** ➕ إضافة حضور يدوي */
 export const createManualAttendance = (data) => {
@@ -288,26 +288,26 @@ export const createManualAttendance = (data) => {
 ====================================================== */
 
 /** 💰 مجموع الرواتب شهري */
-export const getTotalSalaries = (params = {}) => {
-  const queryParams = new URLSearchParams(params);
-  return apiGet(`/admin/total-salaries?${queryParams.toString()}`);
-};
+// export const getTotalSalaries = (params = {}) => {
+//   const queryParams = new URLSearchParams(params);
+//   return apiGet(`/admin/total-salaries?${queryParams.toString()}`);
+// };
 
 /** 📊 الرواتب السنوية */
-export const getYearlySalaries = (params = {}) => {
-  const queryParams = new URLSearchParams(params);
-  return apiGet(`/admin/yearly-salaries?${queryParams.toString()}`);
-};
+// export const getYearlySalaries = (params = {}) => {
+//   const queryParams = new URLSearchParams(params);
+//   return apiGet(`/admin/yearly-salaries?${queryParams.toString()}`);
+// };
 
 /* ======================================================
    Admin - Devices
 ====================================================== */
 
 /** 📱 أجهزة الموظفين */
-export const getAdminDevices = (params = {}) => {
-  const queryParams = new URLSearchParams(params);
-  return apiGet(`/admin/devices?${queryParams.toString()}`);
-};
+// export const getAdminDevices = (params = {}) => {
+//   const queryParams = new URLSearchParams(params);
+//   return apiGet(`/admin/devices?${queryParams.toString()}`);
+// };
 
 /* ======================================================
    Admin - Reports
@@ -324,16 +324,16 @@ export const getUserMonthlyReport = (params = {}) => {
 ====================================================== */
 
 /** 📊 ملخص حضوري الشهري */
-export const getSelfAttendanceSummary = (params = {}) => {
-  const queryParams = new URLSearchParams(params);
-  return apiGet(`/admin/my-attendance-summary?${queryParams.toString()}`);
-};
+// export const getSelfAttendanceSummary = (params = {}) => {
+//   const queryParams = new URLSearchParams(params);
+//   return apiGet(`/admin/my-attendance-summary?${queryParams.toString()}`);
+// };
 
 /** 📅 تفاصيل يوم من حضوري */
-export const getSelfDayDetails = (params = {}) => {
-  const queryParams = new URLSearchParams(params);
-  return apiGet(`/admin/my-attendance/day-details?${queryParams.toString()}`);
-};
+// export const getSelfDayDetails = (params = {}) => {
+//   const queryParams = new URLSearchParams(params);
+//   return apiGet(`/admin/my-attendance/day-details?${queryParams.toString()}`);
+// };
 
 
 

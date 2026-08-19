@@ -394,6 +394,12 @@ import logo from '../../assets/loginlogo.png';
 ────────────────────────────────────────────────────────────────────────── */
 const QUICK_ACTIONS = [
   { id: 'addEmployee',      icon: 'fa-user-plus',      color: '#10b981', path: '/add-employee'          },
+  {
+    id: 'bulkImportEmployees',
+    icon: 'fa-file-import',
+    color: '#06b6d4',
+    path: '/admin/employees/bulk-import',
+  },
   { id: 'viewEmployees',    icon: 'fa-users',           color: '#3b82f6', path: '/admin/employees'       },
   { id: 'reports',          icon: 'fa-chart-line',      color: '#8b5cf6', path: '/admin/reports'         },
 ];

@@ -287,8 +287,10 @@ useEffect(() => {
     
         
       </div>
-
+                
       <div className="mokamu-brand">
+  
+  <span className="powered-by-text">Powered by</span>
   <img
     src={mokamuLogo}
     alt="Mokamu - Technology That Moves Business"

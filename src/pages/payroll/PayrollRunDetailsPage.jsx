@@ -453,7 +453,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useParams, useNavigate }           from 'react-router-dom';
 import { useTranslation }                   from 'react-i18next';
-import { getPayrollRunById, approvePayroll, previewPayroll } from '../../services/payroll.api';
+import { getPayrollRunById, approvePayroll, previewPayroll, updateManualAdjustment } from '../../services/payroll.api';
 import Toast from '../../components/ui/Toast';
 
 import { formatDisplayDate, formatDisplayTime } from '../../helpers/timezone';
@@ -614,6 +614,9 @@ const DAY_STATUS_CLASS = {
   LEAVE_UNPAID:           'table-warning',
   WORKING:                '',
   LEAVE_PAID:             'table-success',
+  NOT_EMPLOYED:           'table-secondary',
+  PRE_WORKGUARD: 'table-info',
+
 };
 
 function renderDayStatus(d, t) {
@@ -622,7 +625,7 @@ function renderDayStatus(d, t) {
     if (d.nonWorkingReason === 'HOLIDAY')   return t('attendance.holiday');
     return t('attendance.nonWorkingDay');
   }
-  return t(`attendance.${d.decisionType}`) || d.decisionType;
+  return t(`attendance.${d.decisionType}`, { defaultValue: d.decisionType });
 }
 
 function DailyTable({ daily, t ,tz}) {
@@ -671,7 +674,7 @@ function DailyTable({ daily, t ,tz}) {
               
               <th className="text-center text-success">{t('payroll.overtime')}</th>
               <th className="text-center text-info">{t('payroll.bonus')}</th>
-              <th className="text-end fw-bold">{t('payroll.dayTotal')}</th>
+              <th className="text-end fw-bold">{t('payroll.dayTotalDeduction')}</th>
             </tr>
           </thead>
           <tbody>
@@ -726,13 +729,14 @@ const bonusAmt = d.bonus?.total || 0;
                     {ded.absence ? fmt(ded.absence) : '—'}
                   </td> */}
                   
-                  <td className="small">
+           <td className="small">
   {(
     ded.late ||
     ded.earlyLeave ||
     ded.transit ||
     ded.gap ||
-    ded.absence
+    ded.absence ||
+    ded.notEmployed
   ) ? (
     <div className="d-flex flex-column gap-1">
 
@@ -771,6 +775,12 @@ const bonusAmt = d.bonus?.total || 0;
         <div className="d-flex justify-content-between text-danger">
           <span>Absence</span>
           <span>{fmt(ded.absence)}</span>
+        </div>
+      )}
+  {ded.notEmployed > 0 && (
+        <div className="d-flex justify-content-between text-secondary">
+          <span>Not Employed</span>
+          <span>{fmt(ded.notEmployed)}</span>
         </div>
       )}
 
@@ -839,7 +849,10 @@ const bonusAmt = d.bonus?.total || 0;
       <span className="text-muted small">Absence</span>
       <span>{fmt(daily.reduce((s,d)=>s+(d.deductions?.absence||0),0))}</span>
     </div>
-
+<div className="d-flex justify-content-between text-secondary">
+      <span className="text-muted small">Not Employed</span>
+      <span>{fmt(daily.reduce((s,d)=>s+(d.deductions?.notEmployed||0),0))}</span>
+    </div>
   </div>
 </td>
 
@@ -914,7 +927,10 @@ const PayrollRunDetailsPage = () => {
   const [daily,         setDaily]         = useState(null);
   const [toast,         setToast]         = useState(null);
   const [confirmAction, setConfirmAction] = useState(null);
-
+const [adjustAmount, setAdjustAmount] = useState('');
+  const [adjustReason, setAdjustReason] = useState('');
+  const [savingAdjustment, setSavingAdjustment] = useState(false);
+  const [editingAdjustment, setEditingAdjustment] = useState(false);
   const loadRun = useCallback(async () => {
     try {
       setLoading(true);
@@ -941,6 +957,15 @@ const PayrollRunDetailsPage = () => {
   }, []);
 
   useEffect(() => { loadRun(); }, [loadRun]);
+useEffect(() => {
+    if (run?.manualAdjustment?.amount) {
+      setAdjustAmount(String(run.manualAdjustment.amount));
+      setAdjustReason(run.manualAdjustment.reason || '');
+    } else {
+      setAdjustAmount('');
+      setAdjustReason('');
+    }
+  }, [run?._id, run?.manualAdjustment?.amount]);
 
   useEffect(() => {
     if (run?.user?._id && run?.period) {
@@ -965,6 +990,40 @@ const PayrollRunDetailsPage = () => {
         }
       },
     });
+  };
+
+const handleSaveAdjustment = async () => {
+    const amount = Number(adjustAmount) || 0;
+    if (amount !== 0 && !adjustReason.trim()) {
+      setToast({ type: 'error', message: t('payroll.adjustmentReasonRequired') });
+      return;
+    }
+    try {
+      setSavingAdjustment(true);
+      const res = await updateManualAdjustment(run._id, { amount, reason: adjustReason.trim() });
+      setRun(res.payrollRun);
+      setEditingAdjustment(false);
+      setToast({ type: 'success', message: t('payroll.adjustmentSaved') });
+    } catch (err) {
+      setToast({ type: 'error', message: err.response?.data?.message || t('payroll.adjustmentError') });
+    } finally {
+      setSavingAdjustment(false);
+    }
+  };
+
+  const handleClearAdjustment = async () => {
+    try {
+      setSavingAdjustment(true);
+      const res = await updateManualAdjustment(run._id, { amount: 0, reason: '' });
+      setRun(res.payrollRun);
+      setAdjustAmount(''); setAdjustReason('');
+      setEditingAdjustment(false);
+      setToast({ type: 'success', message: t('payroll.adjustmentCleared') });
+    } catch (err) {
+      setToast({ type: 'error', message: err.response?.data?.message || t('payroll.adjustmentError') });
+    } finally {
+      setSavingAdjustment(false);
+    }
   };
 
   if (loading) return (
@@ -1026,18 +1085,140 @@ const PayrollRunDetailsPage = () => {
               </div>
             ))}
           </div>
-          {/* Formula */}
+
+          {/* System Formula */}
           <div className="alert alert-light border mt-3 mb-0 small font-monospace">
             <i className="fas fa-calculator me-2 text-primary" />
-            <strong>{t('payroll.netSalary')}:</strong>{' '}
+            <strong>{t('payroll.systemCalculated')}:</strong>{' '}
             {fmt(run.baseSalary)}
             {' − '}<span className="text-danger">{fmt(run.deductions?.total)}</span>
             {overtime.total > 0 && <> + <span className="text-success">{fmt(overtime.total)} OT</span></>}
             {bonus.total > 0    && <> + <span className="text-info">{fmt(bonus.total)} Bonus</span></>}
-            {' = '}<strong className="text-success">{fmt(run.netSalary)}</strong>
+            {' = '}<strong>{fmt(run.netSalaryBeforeAdjustment ?? run.netSalary)}</strong>
+          </div>
+
+          {/* Adjustment line — تظهر بس لو فيه تعديل مطبّق */}
+          {run.manualAdjustment?.amount ? (
+            <div className="alert alert-light border mt-2 mb-0 small font-monospace">
+              <i className="fas fa-user-edit me-2 text-warning" />
+              <strong>{t('payroll.manualAdjustment')}:</strong>{' '}
+              <span className={run.manualAdjustment.amount > 0 ? 'text-success' : 'text-danger'}>
+                {run.manualAdjustment.amount > 0 ? '+' : ''}{fmt(run.manualAdjustment.amount)}
+              </span>
+            </div>
+          ) : null}
+
+          {/* Final */}
+          <div className="alert alert-success bg-opacity-10 border-success border-opacity-25 mt-2 mb-0 small font-monospace d-flex justify-content-between align-items-center">
+            <span><i className="fas fa-flag-checkered me-2 text-success" /><strong>{t('payroll.finalNet')}:</strong></span>
+            <strong className="text-success fs-6">{fmt(run.netSalary)}</strong>
           </div>
         </div>
       </div>
+
+      {/* Manual Adjustment Card — قبل approve بس */}
+      {!isApproved && (
+        <div className="card mb-4 border-warning border-opacity-50">
+          <div className="card-header bg-warning bg-opacity-10 d-flex align-items-center justify-content-between">
+            <h5 className="mb-0 text-warning-emphasis">
+              <i className="fas fa-user-edit me-2" />{t('payroll.manualAdjustment')}
+              <span className="badge bg-secondary ms-2" style={{ fontSize: 10 }}>{t('common.optional')}</span>
+            </h5>
+            {run.manualAdjustment?.amount && !editingAdjustment ? (
+              <button className="btn btn-sm btn-outline-secondary" onClick={() => setEditingAdjustment(true)}>
+                <i className="fas fa-edit me-1" />{t('common.edit')}
+              </button>
+            ) : null}
+          </div>
+          <div className="card-body">
+
+            {/* حالة عرض — فيه تعديل مطبّق بالفعل ومش في وضع التعديل */}
+            {run.manualAdjustment?.amount && !editingAdjustment ? (
+              <div className="row g-3 align-items-center">
+                <div className="col-md-3">
+                  <div className="text-muted small">{t('payroll.adjustmentAmount')}</div>
+                  <div className={`fw-bold fs-5 ${run.manualAdjustment.amount > 0 ? 'text-success' : 'text-danger'}`}>
+                    {run.manualAdjustment.amount > 0 ? '+' : ''}{fmt(run.manualAdjustment.amount)}
+                  </div>
+                </div>
+                <div className="col-md-6">
+                  <div className="text-muted small">{t('payroll.adjustmentReason')}</div>
+                  <div className="small">{run.manualAdjustment.reason || '—'}</div>
+                </div>
+                <div className="col-md-3">
+                  <div className="text-muted small">{t('payroll.adjustmentBy')}</div>
+                  <div className="small">
+                    {run.manualAdjustment.appliedBy?.name || '—'}
+                    <div className="text-muted" style={{ fontSize: 11 }}>
+                      {run.manualAdjustment.appliedAt ? formatDisplayDate(run.manualAdjustment.appliedAt, tz) : ''}
+                    </div>
+                  </div>
+                </div>
+                <div className="col-12">
+                  <button className="btn btn-sm btn-outline-danger" disabled={savingAdjustment} onClick={handleClearAdjustment}>
+                    <i className="fas fa-times me-1" />{t('payroll.removeAdjustment')}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              /* حالة الإدخال/التعديل */
+              <div className="row g-3">
+                <div className="col-md-3">
+                  <label className="form-label small fw-semibold">{t('payroll.adjustmentAmount')}</label>
+                  <input
+                    type="number" step="0.01" className="form-control"
+                    placeholder={t('payroll.adjustmentAmountPlaceholder')}
+                    value={adjustAmount}
+                    onChange={e => setAdjustAmount(e.target.value)}
+                  />
+                  <div className="form-text">{t('payroll.adjustmentAmountHint')}</div>
+                </div>
+                <div className="col-md-6">
+                  <label className="form-label small fw-semibold">{t('payroll.adjustmentReason')}</label>
+                  <input
+                    type="text" className="form-control"
+                    placeholder={t('payroll.adjustmentReasonPlaceholder')}
+                    value={adjustReason}
+                    onChange={e => setAdjustReason(e.target.value)}
+                  />
+                </div>
+                <div className="col-md-3 d-flex align-items-end gap-2">
+                  <button className="btn btn-warning flex-grow-1" disabled={savingAdjustment || !adjustAmount} onClick={handleSaveAdjustment}>
+                    {savingAdjustment ? <span className="spinner-border spinner-border-sm me-1" /> : <i className="fas fa-check me-1" />}
+                    {t('payroll.applyAdjustment')}
+                  </button>
+                  {editingAdjustment && (
+                    <button className="btn btn-outline-secondary" onClick={() => {
+                      setEditingAdjustment(false);
+                      setAdjustAmount(run.manualAdjustment?.amount ? String(run.manualAdjustment.amount) : '');
+                      setAdjustReason(run.manualAdjustment?.reason || '');
+                    }}>
+                      {t('common.cancel')}
+                    </button>
+                  )}
+                </div>
+
+                {/* Live preview */}
+                {adjustAmount && Number(adjustAmount) !== 0 && (
+                  <div className="col-12">
+                    <div className="alert alert-light border small font-monospace mb-0">
+                      {fmt(run.netSalaryBeforeAdjustment ?? run.netSalary)}
+                      {' '}
+                      <span className={Number(adjustAmount) > 0 ? 'text-success' : 'text-danger'}>
+                        {Number(adjustAmount) > 0 ? '+' : ''}{fmt(Number(adjustAmount))}
+                      </span>
+                      {' = '}
+                      <strong className="text-success">
+                        {fmt((run.netSalaryBeforeAdjustment ?? run.netSalary) + Number(adjustAmount))}
+                      </strong>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Details row */}
       {run.details && (
@@ -1074,6 +1255,7 @@ const PayrollRunDetailsPage = () => {
                 [t('payroll.earlyLeave'), run.deductions?.earlyLeave],
                 [t('payroll.transit'),    run.deductions?.transit],
                 [t('payroll.gap'), run.deductions?.gap],
+                [t('payroll.notEmployed'), run.deductions?.notEmployed],
               ].map(([label, val]) => (
                 <tr key={label}>
                   <td>{label}</td>
@@ -1252,79 +1434,6 @@ const PayrollRunDetailsPage = () => {
           </div>
         </div>
       )}
-
-  {/* Policy Timeline */}
-      {/* {run.policyTimeline?.length > 0 && (
-        <div className="card mb-4">
-          <div className="card-header bg-white border-0 py-3 d-flex align-items-center justify-content-between">
-            <h5 className="mb-0 fw-semibold">
-              <i className="fas fa-history me-2 text-primary" />{t('payroll.policyTimeline')}
-              
-            </h5>
-            {run.policyTimeline.length > 1 && (
-              <span className="badge bg-warning text-dark">{t('payroll.multiplePolicies')}</span>
-            )}
-          </div>
-          <div className="table-responsive">
-            <table className="table table-sm table-bordered mb-0">
-              <thead className="table-light">
-                <tr>
-                  <th>{t('payroll.policyScope')}</th>
-                  <th>{t('payroll.from')}</th>
-                  <th>{t('payroll.to')}</th>
-                  <th>Late Grace</th><th>Early Grace</th>
-                  <th>{t('payroll.lateRate')}</th>
-                  <th>{t('payroll.earlyRate')}</th>
-                  <th>{t('payroll.transitRate')}</th>
-                  <th>Absence</th>
-                </tr>
-              </thead>
-              <tbody>
-                {run.policyTimeline.map((p, idx) => {
- 
-  const policyTZ = tz; 
-  return(
-                  <tr key={idx}>
-                    <td><PolicyScopeBadge p={p} t={t} /></td>
-                  
-                   <td className="small">
-        <div>{formatDisplayDate(p.from, policyTZ)}</div>
-        <span className="badge bg-light text-dark border small mt-1">
-          {policyTZ}
-        </span>
-      </td>
-
-                 
-                   
-                 <td className="small">
-        <div>{formatDisplayDate(p.to, policyTZ)}</div>
-        <span className="badge bg-light text-dark border small mt-1">
-          {policyTZ}
-        </span>
-      </td>
-
-                    <td className="small">{p.grace?.lateMinutes ?? 0}m</td>
-                    <td className="small">{p.grace?.earlyLeaveMinutes ?? 0}m</td>
-                    <td className="small">{p.rates?.latePerMinute ?? 0}</td>
-                    <td className="small">{p.rates?.earlyLeavePerMinute ?? 0}</td>
-                    <td className="small">{p.rates?.transitPerMinute ?? 0}</td>
-                    <td className="small">
-                      {p.absence?.deductSalary === false ? t('payroll.noDeduction')
-                        : p.absence?.paid ? t('payroll.paidAbsence')
-                        : `${t('payroll.unpaid')} / ${((p.absence?.dayRate ?? 1)*100).toFixed(0)}%`}
-                    </td>
-                  </tr>
-                 );
-})}
-              </tbody>
-            </table>
-          </div>
-        </div> 
-        
-       
-      )}<span className="badge bg-light text-dark border small">
-  {tz}
-</span> */}
 
 
 

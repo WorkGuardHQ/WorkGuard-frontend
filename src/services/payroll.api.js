@@ -63,7 +63,7 @@
 
 
 // src/services/payroll.api.js
-import { apiGet, apiPost } from '../helpers/api';
+import { apiGet, apiPost,apiPatch } from '../helpers/api';
 
 /** 👀 Preview Payroll */
 export const previewPayroll = async (params) => {
@@ -110,5 +110,12 @@ export const bulkGeneratePayroll = async (payload) => {
 /** ✅ Bulk Approve */
 export const bulkApprovePayroll = async (payload) => {
   const { data } = await apiPost('/payroll/bulk-approve', payload);
+  return data;
+};
+
+
+/** ✏️ Update Manual Adjustment (draft فقط — قبل approve) */
+export const updateManualAdjustment = async (payrollRunId, payload) => {
+  const { data } = await apiPatch(`/payroll/${payrollRunId}/adjustment`, payload);
   return data;
 };

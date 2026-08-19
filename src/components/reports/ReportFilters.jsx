@@ -439,7 +439,13 @@ export default function ReportFilters({
       setEmpLoading(true);
       try {
         // ✅ pass branchId so backend enforces scope
-        const res = await searchUsers(empSearch, branchId || '');
+        const res = await searchUsers(
+  empSearch,
+  branchId || '',
+  deptId || '',
+  true
+);
+        // const res = await searchUsers(empSearch, branchId || '');
         // ✅ robust extraction — handles any response shape
         setEmpResults(extractArray(res));
       } catch {

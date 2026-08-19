@@ -49,7 +49,9 @@
     "confirmApproveMultiplePolicies": "This payroll was calculated with multiple policies. Are you sure you want to approve?",
     "confirmGenerate": "Are you sure you want to generate payroll for this employee?",
     "confirmApprove": "Are you sure you want to approve this payroll? This action cannot be undone.",
-
+"deductionTotal": "Deduction Total",
+"date": "Date",
+"status": "Status",
     "allowedMinutes": "Allowed Minutes",
     "LateGrace":"Late Allowance",
     "EarlyGrace":"Early Leave Allowance",
@@ -68,7 +70,7 @@
     "userSpecific": "User-Specific",
     "dailyBreakdown": "Daily Breakdown",
     "days": "days",
-    "dayTotal": "Day Net",
+    "dayTotalDeduction": "Day Total Deduction",
     "loadingDaily": "Loading daily breakdown...",
     "audit": "Audit Trail",
     "generatedAt": "Generated At",
@@ -126,7 +128,23 @@
     "averageNet": "Monthly Average",
     "highestNet": "Highest Month",
     "approvedCount": "Approved",
-    "salaryTrend": "Net Salary Trend"
+    "salaryTrend": "Net Salary Trend",
+     "notEmployed": "Not Employed",
+    "systemCalculated": "System Calculated",
+    "manualAdjustment": "Manual Adjustment",
+    "finalNet": "Final Net Salary",
+    "adjustmentAmount": "Adjustment Amount",
+    "adjustmentReason": "Reason",
+    "adjustmentBy": "Applied By",
+    "applyAdjustment": "Apply Adjustment",
+    "removeAdjustment": "Remove Adjustment",
+    "adjustmentAmountPlaceholder": "e.g. -500 or +1000",
+    "adjustmentReasonPlaceholder": "Explain why this adjustment is needed...",
+    "adjustmentAmountHint": "Use negative for deduction, positive for addition",
+    "adjustmentReasonRequired": "Reason is required for a non-zero adjustment",
+    "adjustmentSaved": "Adjustment saved successfully",
+    "adjustmentCleared": "Adjustment removed",
+    "adjustmentError": "Failed to save adjustment"
   },
   "overtimeEntry": {
     "types": {
@@ -196,12 +214,17 @@
     "skipped": "Skipped",
     "errors": "Errors",
     "close": "Close",
-    "details": "Details"
+    "details": "Details",
+        "optional": "Optional",
+        "edit": "Edit"
+
   },
   "attendance": {
     "WORKING": "Working",
         "WORKING_DAY":"WORKING DAY",
-
+    "NOT_EMPLOYED": "Not Employed Yet"
+,
+"PRE_WORKGUARD": "Before WorkGuard",
     "ABSENT_NO_PERMISSION": "Absent (No Permission)",
     "LEAVE_PAID": "Paid Leave",
     "LEAVE_UNPAID": "Unpaid Leave",

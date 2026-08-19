@@ -1485,6 +1485,8 @@ const fmtTime = (val) => {
 /* ─── constants ────────────────────────────────────────────────────────────── */
 const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
+const EMPTY_ARRAY = [];
+
 const DEFAULTS = {
   name: '', email: '', role: 'staff',
   branches: [], departments: [],
@@ -1494,6 +1496,9 @@ const DEFAULTS = {
   workEndTime:          '17:00',
   workTimezone: '',
   isNightShift:         false,
+  employmentStartDate:  new Date().toISOString().slice(0, 10), 
+  originalEmploymentStartDate: '',
+  workforceParticipation: 'INCLUDED',  
   allowRemoteAbsence:   false,
   allowedTransitMinutes:0,
   adminScopeType:       'BRANCH',
@@ -1525,6 +1530,8 @@ export default function AddEmployee() {
 
   /* ── derived (validation/UI فوري فقط، مش حسابات مالية) ─────────────────── */
   const workingHours = calcWorkingHours(form.workStartTime, form.workEndTime, form.isNightShift);
+
+   const isViewControlSelected = form.role === 'admin' && form.workforceParticipation === 'VIEW_CONTROL';
 
   // كل الأرقام المالية بقت جايه من preview (اللي جاي من resolvePolicy في الباك)
   const dailySalary       = preview?.dailySalary        ?? null;
@@ -1612,34 +1619,78 @@ const fetchPolicy = useCallback(async (
     }
   }, []);
 
-const workingDaysKey = form.workingDaysNames.join(',');
-const branchesKey    = form.branches.join(',');
+// const workingDaysKey = form.workingDaysNames.join(',');
+// const branchesKey    = form.branches.join(',');
+
+const policyBranches = form?.branches ?? EMPTY_ARRAY;
+const policyWorkingDays = form?.workingDaysNames ?? EMPTY_ARRAY;
+
+const policyRole = form?.role ?? null;
+const policySalary = form?.salary ?? 0;
+const policyStartTime = form?.workStartTime ?? '';
+const policyEndTime = form?.workEndTime ?? '';
+const policyNightShift = form?.isNightShift ?? false;
+
 const debouncedFetchPolicy = useMemo(
   () => debounce(fetchPolicy, 400),
   [fetchPolicy]
 );
+const hasForm = form !== null;
+useEffect(() => {
+  if (!hasForm || isViewControlSelected) {
+    debouncedFetchPolicy.cancel();
+    setPolicy(null);
+    setPreview(null);
+    return;
+  }
 
-  useEffect(() => {
-    debouncedFetchPolicy(
-      form.branches,
-      form.role,
-      form.salary,
-      form.workingDaysNames,
-      form.workStartTime,
-      form.workEndTime,
-      form.isNightShift,
-    );
-    return () => debouncedFetchPolicy.cancel();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-   branchesKey,
-  form.role,
-  form.salary,
-  workingDaysKey,
-  form.workStartTime,
-  form.workEndTime,
-  form.isNightShift,
-  ]);
+  debouncedFetchPolicy(
+    policyBranches,
+    policyRole,
+    policySalary,
+    policyWorkingDays,
+    policyStartTime,
+    policyEndTime,
+    policyNightShift
+  );
+
+  return () => {
+    debouncedFetchPolicy.cancel();
+  };
+}, [
+  hasForm,
+  isViewControlSelected,
+  debouncedFetchPolicy,
+  policyBranches,
+  policyRole,
+  policySalary,
+  policyWorkingDays,
+  policyStartTime,
+  policyEndTime,
+  policyNightShift,
+]);
+
+  // useEffect(() => {
+  //   debouncedFetchPolicy(
+  //     form.branches,
+  //     form.role,
+  //     form.salary,
+  //     form.workingDaysNames,
+  //     form.workStartTime,
+  //     form.workEndTime,
+  //     form.isNightShift,
+  //   );
+  //   return () => debouncedFetchPolicy.cancel();
+  //   // eslint-disable-next-line react-hooks/exhaustive-deps
+  // }, [
+  //  branchesKey,
+  // form.role,
+  // form.salary,
+  // workingDaysKey,
+  // form.workStartTime,
+  // form.workEndTime,
+  // form.isNightShift,
+  // ]);
 
   /* ── helpers ──────────────────────────────────────────────────────────── */
   const showToast = (type, msg) => {
@@ -1664,9 +1715,23 @@ const debouncedFetchPolicy = useMemo(
     if (!form.name.trim())                 e.name             = t('nameRequired');
     if (!form.email.trim())                e.email            = t('emailRequired');
     if (!form.branches.length)             e.branches         = t('branchesRequired');
-    if (!form.salary || +form.salary <= 0) e.salary           = t('salaryRequired');
-    if (!form.workingDaysNames.length)     e.workingDaysNames = t('workingDaysRequired');
-    if (workingHours <= 0)                 e.time             = t('endTimeAfterStart');
+    // if (!form.salary || +form.salary <= 0) e.salary           = t('salaryRequired');
+    // if (!form.workingDaysNames.length)     e.workingDaysNames = t('workingDaysRequired');
+    // if (workingHours <= 0)                 e.time             = t('endTimeAfterStart');
+    if (!isViewControlSelected && (!form.salary || +form.salary <= 0)) e.salary = t('salaryRequired');
+if (!isViewControlSelected && !form.workingDaysNames.length) e.workingDaysNames = t('workingDaysRequired');
+if (!isViewControlSelected && workingHours <= 0) e.time = t('endTimeAfterStart');
+
+if (
+      form.originalEmploymentStartDate &&
+      form.employmentStartDate &&
+      new Date(form.originalEmploymentStartDate) > new Date(form.employmentStartDate)
+    ) {
+      e.originalEmploymentStartDate =
+        t('addEmployee.validation.originalDateAfterStart') ||
+        'Original hire date cannot be after the WorkGuard start date';
+    }
+
     if (!isGlobal && form.role === 'admin')
       e.role = t('addEmployee.validation.branchAdminCannotCreateAdmin');
     if (form.role === 'admin' && form.adminScopeType === 'BRANCH' && !form.adminScopeBranches.length)
@@ -1685,21 +1750,36 @@ const debouncedFetchPolicy = useMemo(
       const body = {
         name:                 form.name,
         email:                form.email,
+        employmentStartDate: form.employmentStartDate, 
+                originalEmploymentStartDate: form.originalEmploymentStartDate || undefined,
+
         role:                 form.role,
         branches:             form.branches,
         departments:          form.departments,
         phone:                form.phone,
         address:              form.address,
-        salary:               Number(form.salary),
-        workingDaysNames:     form.workingDaysNames,
-        workStartTime:        fmtTime(form.workStartTime),
-        workEndTime:          fmtTime(form.workEndTime),
+        // salary:               Number(form.salary),
+        // workingDaysNames:     form.workingDaysNames,
+        // workStartTime:        fmtTime(form.workStartTime),
+        // workEndTime:          fmtTime(form.workEndTime),
+        salary:               isViewControlSelected ? 0 : Number(form.salary),
+  workingDaysNames:     isViewControlSelected ? [] : form.workingDaysNames,
+  workStartTime:        isViewControlSelected ? '09:00' : fmtTime(form.workStartTime),
+  workEndTime:          isViewControlSelected ? '17:00' : fmtTime(form.workEndTime),
         workTimezone:         form.workTimezone || null,
         isNightShift:         form.isNightShift,
-        workingHoursPerDay:   workingHours, // بيتبعت للباك، الباك برضه بيحسبها تاني في calcPayrollForUser
-        requiredWorkingDays:  form.workingDaysNames.length,
+        // workingHoursPerDay:   workingHours, // بيتبعت للباك، الباك برضه بيحسبها تاني في calcPayrollForUser
+        // requiredWorkingDays:  form.workingDaysNames.length,
+        workingHoursPerDay:   isViewControlSelected ? 8 : workingHours,
+  requiredWorkingDays:  isViewControlSelected ? 0 : form.workingDaysNames.length,
         allowRemoteAbsence:   form.allowRemoteAbsence,
         allowedTransitMinutes:Number(form.allowedTransitMinutes),
+        workforceParticipation:
+  isGlobal && form.role === 'admin'
+    ? form.workforceParticipation
+    : undefined,
+          // workforceParticipation: isGlobal ? form.workforceParticipation : undefined,  
+
       };
 
       if (form.role === 'admin') {
@@ -1753,6 +1833,8 @@ const debouncedFetchPolicy = useMemo(
     },
   ];
 
+
+ 
   /* ══════════════════════════════════════════════════════════════════════
      Render
   ══════════════════════════════════════════════════════════════════════ */
@@ -1767,7 +1849,7 @@ const debouncedFetchPolicy = useMemo(
         onClose={closeToast}
       />
 
-      <h2 className="mb-4">{t('addEmployee.title')}</h2>
+      <h2 className="mb-4"><i className="fas fa-user-plus me-2" /> {t('addEmployee.title')}</h2>
 
       <form onSubmit={handleSubmit} noValidate>
 
@@ -1800,6 +1882,61 @@ const debouncedFetchPolicy = useMemo(
                 {errors.email && <div className="invalid-feedback">{errors.email}</div>}
               </div>
 
+<div className="col-md-4 mb-3">
+  <label className="form-label">{t('addEmployee.fields.employmentStartDate') || 'Employment Start Date'} *</label>
+  <input
+    type="date"
+    className="form-control"
+    value={form.employmentStartDate}
+    onChange={e => set('employmentStartDate', e.target.value)}
+  />
+  <small className="text-muted">
+   {t('addEmployee.fields.employmentStartDateNote')||"Choose the first actual workday — if you’re adding the employee after today’s shift ends, pick the next workday instead of today."}
+  </small>
+</div>
+
+
+<div className="col-md-4 mb-3">
+  <label className="form-label">
+    {t('addEmployee.fields.originalEmploymentStartDate') || 'Original Hire Date'}
+    <span className="badge bg-secondary ms-2" style={{ fontSize: 10 }}>
+      {t('common.optional') || 'Optional'}
+    </span>
+  </label>
+  <input
+    type="date"
+    className={`form-control ${errors.originalEmploymentStartDate ? 'is-invalid' : ''}`}
+    value={form.originalEmploymentStartDate}
+    max={form.employmentStartDate || undefined}
+    onChange={e => set('originalEmploymentStartDate', e.target.value)}
+  />
+  {errors.originalEmploymentStartDate && (
+    <div className="invalid-feedback">{errors.originalEmploymentStartDate}</div>
+  )}
+  <small className="text-muted">
+    {t('addEmployee.fields.originalEmploymentStartDateNote') ||
+      "Leave empty for a new hire. Fill this in only if the employee actually joined the company before this date — e.g. you're migrating an existing team into WorkGuard. Days between this date and the WorkGuard start date won't be counted as absence."}
+  </small>
+</div>
+
+{isGlobal && form.role === 'admin' && (
+  <div className="col-md-4 mb-3">
+    <label className="form-label">{t('addEmployee.fields.workforceStatus') || 'Workforce Status'}</label>
+    <select
+      className="form-select"
+      value={form.workforceParticipation}
+      onChange={e => set('workforceParticipation', e.target.value)}
+    >
+      <option value="INCLUDED">{t('addEmployee.workforce.included') || 'Included in attendance & payroll'}</option>
+      <option value="VIEW_CONTROL">{t('addEmployee.workforce.viewControl') || 'View & Control only'}</option>
+    </select>
+    <small className="text-muted">
+      {t('addEmployee.fields.workforceStatusNote') ||
+        'View & Control means this account manages the system but is not counted as an employee in attendance, payroll, or reports.'}
+    </small>
+  </div>
+)}
+
               <div className="col-md-4 mb-3">
                 <label className="form-label">{t('role')}</label>
                 {!isGlobal ? (
@@ -1808,11 +1945,13 @@ const debouncedFetchPolicy = useMemo(
                   <select
                     className={`form-select ${errors.role ? 'is-invalid' : ''}`}
                     value={form.role}
-                    onChange={e => {
-                      set('role', e.target.value);
-                      set('adminScopeType', 'BRANCH');
-                      set('adminScopeBranches', []);
-                    }}
+                   onChange={e => {
+    const newRole = e.target.value;
+    set('role', newRole);
+    set('adminScopeType', 'BRANCH');
+    set('adminScopeBranches', []);
+    if (newRole === 'staff') set('workforceParticipation', 'INCLUDED'); 
+  }}
                   >
                     <option value="staff">{t('addEmployee.roles.staff')}</option>
                     <option value="admin">{t('addEmployee.roles.admin')}</option>
@@ -1833,7 +1972,7 @@ const debouncedFetchPolicy = useMemo(
                   onChange={e => set('address', e.target.value)} />
               </div>
 
-              <div className="col-md-4 mb-3">
+              {/* <div className="col-md-4 mb-3">
                 <label className="form-label">
                   {t('salary')} * <small className="text-muted">({t('addEmployee.salary.monthly')})</small>
                 </label>
@@ -1844,7 +1983,22 @@ const debouncedFetchPolicy = useMemo(
                   onChange={e => set('salary', e.target.value)}
                 />
                 {errors.salary && <div className="invalid-feedback">{errors.salary}</div>}
-              </div>
+              </div> */}
+
+{!isViewControlSelected && (
+  <div className="col-md-4 mb-3">
+    <label className="form-label">
+      {t('salary')} * <small className="text-muted">({t('addEmployee.salary.monthly')})</small>
+    </label>
+    <input
+      type="number" min="0" step="0.01"
+      className={`form-control ${errors.salary ? 'is-invalid' : ''}`}
+      value={form.salary}
+      onChange={e => set('salary', e.target.value)}
+    />
+    {errors.salary && <div className="invalid-feedback">{errors.salary}</div>}
+  </div>
+)}
 
             </div>
           </div>
@@ -1967,6 +2121,8 @@ const debouncedFetchPolicy = useMemo(
         )}
 
         {/* ══ Work Schedule ═══════════════════════════════════════════════ */}
+
+        {!isViewControlSelected && (
         <div className="card mb-3">
           <div className="card-header fw-semibold">
             {t('addEmployee.sections.workSchedule')}
@@ -2054,8 +2210,10 @@ const debouncedFetchPolicy = useMemo(
 
           </div>
         </div>
+        )}
 
         {/* workTimezone */}
+        {!isViewControlSelected && (
         <div className="col-md-5 mb-2">
           <label className="form-label">{t('addEmployee.fields.workTimezone')}</label>
 
@@ -2075,8 +2233,9 @@ const debouncedFetchPolicy = useMemo(
 
           <small className="text-muted">{t('addEmployee.fields.workTimezoneNote')}</small>
         </div>
-
+)}
         {/* ══ Salary Summary + Policy ══════════════════════════════════════ */}
+        {!isViewControlSelected && (
         <div className="card mb-4">
           <div className="card-header fw-semibold">
             {t('addEmployee.sections.salarySummary')}
@@ -2172,7 +2331,7 @@ const debouncedFetchPolicy = useMemo(
 
           </div>
         </div>
-
+)}
         {/* ══ Actions ═════════════════════════════════════════════════════ */}
         <div className="d-flex gap-2">
           <button type="submit" className="btn btn-primary btn-lg" disabled={submitting}>

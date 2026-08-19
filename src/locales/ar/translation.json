@@ -1152,6 +1152,7 @@
     "earlyLeaveDeductionRate": "نسبة خصم المغادرة المبكرة (%)",
     "allowRemoteAbsence": "السماح بتسجيل الغياب عن بعد",
     "addEmployee": "إضافة موظف",
+    "bulkImportEmployees":"استيراد الموظفين",
     "totalSalaries": "إجمالي المرتبات",
     "calculateSalaries": "حساب المرتبات للشهر",
     "year": "السنة",
@@ -1420,6 +1421,15 @@
 "disable":"تعطيل",
 "approve":"موافقة"
   }}
+
+  ,
+  "workforce": {
+  "viewControl": "عرض التحكم"
+},
+"adminScope":"نطاق الإدارة",
+"globalAdmin":"مدير عام",
+"branchAdmin":"مدير الفرع",
+"department":"القسم"
 }
 
 

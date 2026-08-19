@@ -171,4 +171,22 @@ export const apiDelete = (url) => api.delete(url);
 export const apiPatch = (url, data, config = {}) =>
   api.patch(url, data, config);
 
+
+// export const apiPostFile = (url, formData) => {
+//   return api.post(url, formData, {
+//     headers: {
+//       'Content-Type': undefined,
+//     },
+//   });
+// };
+export const apiPostFile = (url, formData, config = {}) => {
+  return api.post(url, formData, {
+    ...config,
+    headers: {
+      ...config.headers,
+      'Content-Type': undefined, // ✅ يخلي axios/browser يحددوا multipart + boundary تلقائيًا
+    },
+  });
+};
+
 export default api;

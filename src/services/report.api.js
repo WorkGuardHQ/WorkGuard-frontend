@@ -127,18 +127,61 @@ function toQuery(params = {}) {
 }
 
 /** Blob download — بيستخدم axios instance مباشرة */
+// export async function downloadReportFile(url, filename) {
+//   const response = await apiInstance.get(url, { responseType: 'blob' });
+//   const blob     = new Blob([response.data], { type: response.headers['content-type'] });
+//   const link     = document.createElement('a');
+//   link.href      = URL.createObjectURL(blob);
+//   link.download  = filename;
+//   document.body.appendChild(link);
+//   link.click();
+//   document.body.removeChild(link);
+//   URL.revokeObjectURL(link.href);
+// }
+
 export async function downloadReportFile(url, filename) {
   const response = await apiInstance.get(url, { responseType: 'blob' });
-  const blob     = new Blob([response.data], { type: response.headers['content-type'] });
-  const link     = document.createElement('a');
-  link.href      = URL.createObjectURL(blob);
-  link.download  = filename;
+
+  // ✅ لو مفيش filename متبعت يدويًا، هات الاسم من الـ header
+  //    اللي الباك إند بيبعته أصلاً في Content-Disposition
+  let resolvedFilename = filename;
+
+  if (!resolvedFilename) {
+    const disposition = response.headers['content-disposition'];
+
+    if (disposition) {
+      // يدعم الصيغتين: filename="x.xlsx" و filename*=UTF-8''x.xlsx
+      const utf8Match  = disposition.match(/filename\*=UTF-8''([^;]+)/i);
+      const plainMatch = disposition.match(/filename="?([^";]+)"?/i);
+
+      if (utf8Match?.[1]) {
+        resolvedFilename = decodeURIComponent(utf8Match[1]);
+      } else if (plainMatch?.[1]) {
+        resolvedFilename = plainMatch[1];
+      }
+    }
+  }
+
+  // ✅ fallback أخير لو الـ header مش موجود لأي سبب (مثلاً CORS
+  // مش سامح بقراءة الـ header ده من الفرونت)
+  if (!resolvedFilename) {
+    resolvedFilename = 'report.xlsx';
+  }
+
+  const blob = new Blob(
+    [response.data],
+    { type: response.headers['content-type'] }
+  );
+
+  const link    = document.createElement('a');
+  link.href     = URL.createObjectURL(blob);
+  link.download = resolvedFilename;
+
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
   URL.revokeObjectURL(link.href);
 }
-
 /* ─────────────────────────────────────────────────────────────
    COMPANY MONTH
    params: { year, month, branchId?, departmentId?,
@@ -189,8 +232,16 @@ export const downloadUserMonthPdf = (userId, params = {}) =>
     `employee_report_${params.year}_${String(params.month).padStart(2,'0')}.pdf`
   );
 
+// export const downloadUserMonthExcel = (userId, params = {}) =>
+//   downloadReportFile(
+//     `/reports/user/${userId}/month?${toQuery({ ...params, format:'excel' })}`,
+//     `employee_report_${params.year}_${String(params.month).padStart(2,'0')}.xlsx`
+//   );
+
 export const downloadUserMonthExcel = (userId, params = {}) =>
   downloadReportFile(
-    `/reports/user/${userId}/month?${toQuery({ ...params, format:'excel' })}`,
-    `employee_report_${params.year}_${String(params.month).padStart(2,'0')}.xlsx`
+    `/reports/user/${userId}/month?${toQuery({
+      ...params,
+      format: 'excel',
+    })}`
   );

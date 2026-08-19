@@ -402,8 +402,8 @@ import React, { useState, useEffect, useRef } from "react";
 
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useLocation } from "react-router-dom";
-import { apiGet } from "../helpers/api";
-import { isGlobalAdmin } from '../helpers/auth';
+
+import { isAdmin,isGlobalAdmin ,isViewControlOnly, } from '../helpers/auth';
 import Toast from "./ui/Toast";
 import { updateUserLanguage } from "../services/user.api";
 import { openDocumentation } from "../services/docsService";
@@ -413,8 +413,12 @@ import "../style/navbar-modern.css";
 
 function Navbar() {
   const { t, i18n } = useTranslation();
+  const admin = isAdmin();
+const globalAdmin = isGlobalAdmin();
+const viewControlOnly = isViewControlOnly();
+
   const [lang, setLang] = useState(localStorage.getItem("lang") || "en");
-  const [isAdmin, setIsAdmin] = useState(false);
+  // const [isAdmin, setIsAdmin] = useState(false);
   const [error, setError] = useState("");
   const [isCollapsed, setIsCollapsed] = useState(true);
   const [scrolled, setScrolled] = useState(false);
@@ -455,18 +459,18 @@ function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    const checkRole = async () => {
-      try {
-        const res = await apiGet("/users/profile");
-        setIsAdmin(res.data.role === "admin");
-      } catch (err) {
-        setError(t("error") || "Error");
-        setTimeout(() => setError(""), 3000);
-      }
-    };
-    checkRole();
-  }, [t]);
+  // useEffect(() => {
+  //   const checkRole = async () => {
+  //     try {
+  //       const res = await apiGet("/users/profile");
+  //       setIsAdmin(res.data.role === "admin");
+  //     } catch (err) {
+  //       setError(t("error") || "Error");
+  //       setTimeout(() => setError(""), 3000);
+  //     }
+  //   };
+  //   checkRole();
+  // }, [t]);
 
   useEffect(() => {
     setIsCollapsed(true);
@@ -538,7 +542,7 @@ function Navbar() {
     return () => resizeObserver.disconnect();
     // بنعيد التركيب/المراقبة كل ما أي حاجة ممكن تغيّر ارتفاع
     // النافبار تتغيّر، عشان القياس الأولي يبقى دايمًا صح
-  }, [isCollapsed, error, isAdmin, lang, showLangMenu]);
+  }, [isCollapsed, error, admin, lang, showLangMenu]);
 
   return (
     <>
@@ -580,7 +584,18 @@ function Navbar() {
             {/* Navigation Links */}
             <ul className="navbar-nav me-auto navbar-nav-modern">
               {/* Attendance */}
-              <li className="nav-item nav-item-modern">
+              {!viewControlOnly && (
+  <li className="nav-item nav-item-modern">
+    <Link
+      className={`nav-link nav-link-modern ${isActiveLink('/attendance') ? 'active' : ''}`}
+      to="/attendance"
+    >
+      <i className="fa-solid fa-user-check"></i>
+      {t("attendance.attendance")}
+    </Link>
+  </li>
+)}
+              {/* <li className="nav-item nav-item-modern">
                 <Link
                   className={`nav-link nav-link-modern ${isActiveLink('/attendance') ? 'active' : ''}`}
                   to="/attendance"
@@ -588,7 +603,7 @@ function Navbar() {
                   <i className="fa-solid fa-user-check"></i>
                   {t("attendance.attendance")}
                 </Link>
-              </li>
+              </li> */}
 
               {/* Admin Links */}
               {isAdmin && (
@@ -627,7 +642,7 @@ function Navbar() {
               </li>
 
               {/* Leaves */}
-              <li className="nav-item nav-item-modern">
+              {/* <li className="nav-item nav-item-modern">
                 <Link
                   className={`nav-link nav-link-modern ${isActiveLink('/my-leaves') ? 'active' : ''}`}
                   to="/my-leaves"
@@ -635,7 +650,20 @@ function Navbar() {
                   <i className="fas fa-calendar-plus"></i>
                   {t('leave.MyLeaves')}
                 </Link>
-              </li>
+              </li> */}
+
+              {!viewControlOnly && (
+  <li className="nav-item nav-item-modern">
+    <Link
+      className={`nav-link nav-link-modern ${isActiveLink('/my-leaves') ? 'active' : ''}`}
+      to="/my-leaves"
+    >
+      <i className="fas fa-calendar-plus"></i>
+      {t('leave.MyLeaves')}
+    </Link>
+  </li>
+)}
+
             </ul>
 
             {/* Right Section - Language & Logout */}
@@ -681,7 +709,7 @@ function Navbar() {
               </div>
 
               {/* Settings — Global Admin Only */}
-              {isGlobalAdmin() && (
+              {globalAdmin && (
                 <Link
                   to="/settings/email"
                   className={`nav-link-icon-btn ${isActiveLink('/settings/email') ? 'active' : ''}`}
@@ -693,7 +721,7 @@ function Navbar() {
 
               <button
                 className="nav-link-icon-btn"
-                onClick={() => openDocumentation(isAdmin)}
+                onClick={() => openDocumentation(admin)}
               >
                 <i className="fas fa-circle-question"></i>
               </button>

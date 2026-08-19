@@ -9,6 +9,11 @@
       "title":       "إضافة موظف جديد",
       "description": "تسجيل موظف جديد في النظام"
     },
+    
+    "bulkImportEmployees": {
+      "title": "استيراد الموظفين",
+      "description": "إضافة عدد كبير من الموظفين باستخدام ملف Excel"
+    },
     "viewEmployees": {
       "title":       "دليل الموظفين",
       "description": "عرض وإدارة ملفات الموظفين"

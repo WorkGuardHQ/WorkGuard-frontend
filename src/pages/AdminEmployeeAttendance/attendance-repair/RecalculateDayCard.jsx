@@ -374,7 +374,7 @@ export default function RecalculateDayCard() {
     if (q.length < 2) { setUserOptions([]); return; }
     setUserLoading(true);
     try {
-      const res = await searchUsers(q);
+      const res = await searchUsers(q, '', '', true);
       setUserOptions(res.data?.data || res.data || []);
     } catch { setUserOptions([]); }
     finally  { setUserLoading(false); }
@@ -501,16 +501,31 @@ setUserQuery('');
                 {userLoading && <span className="repair-spinner" />}
                 {userOptions.length > 0 && (
                   <ul className="repair-dropdown">
-                    {userOptions.map(u => (
-                      <li key={u._id} onClick={() => {
-                        setSelectedUser(u);
-                        setUserQuery(u.name);
-                        setUserOptions([]);
-                      }}>
-                        {u.name}
-                        {u.branches?.length > 1 &&
-                          <span className="repair-badge-multi">{t('recalculate.multiBranch')}</span>}
-                      </li>
+                   {userOptions.map(u => (
+  <li
+    key={u._id}
+    onClick={() => {
+      setSelectedUser(u);
+      setUserQuery(u.name);
+      setUserOptions([]);
+    }}
+  >
+    <span>{u.name}</span>
+
+    {u.currentEmploymentStatus &&
+      u.currentEmploymentStatus !== 'active' && (
+        <span className="repair-badge-status">
+          {u.currentEmploymentStatus}
+        </span>
+      )}
+
+    {u.branches?.length > 1 && (
+      <span className="repair-badge-multi">
+        {t('recalculate.multiBranch')}
+      </span>
+    )}
+  </li>
+
                     ))}
                   </ul>
                 )}

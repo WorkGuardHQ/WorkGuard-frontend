@@ -59,6 +59,7 @@
     "confirmApproveMultiplePolicies": "تم احتساب هذا المرتب بسياسات متعددة. هل أنت متأكد من الاعتماد؟",
     "confirmGenerate": "هل تريد توليد المرتب لهذا الموظف؟",
     "confirmApprove": "هل أنت متأكد من اعتماد هذا المرتب؟ لا يمكن التراجع عن هذه العملية.",
+    
     "from": "من",
     "to": "إلى",
     "Absence": "معدل خصم الغياب (يوم)",
@@ -68,7 +69,7 @@
     "userSpecific": "خاص بالموظف",
     "dailyBreakdown": "التفاصيل اليومية",
     "days": "يوم",
-    "dayTotal": "صافي اليوم",
+    "dayTotalDeduction": "إجمالي الخصومات اليومية",
     "loadingDaily": "جاري تحميل التفاصيل اليومية...",
     "audit": "سجل العمليات",
     "generatedAt": "تاريخ التوليد",
@@ -127,7 +128,23 @@
     "averageNet": "متوسط شهري",
     "highestNet": "أعلى شهر",
     "approvedCount": "معتمد",
-    "salaryTrend": "مسار صافي الراتب"
+    "salaryTrend": "مسار صافي الراتب",
+    "notEmployed": "لم يبدأ العمل بعد",
+    "systemCalculated": "المحسوب آليًا",
+    "manualAdjustment": "تعديل يدوي",
+    "finalNet": "الصافي النهائي",
+    "adjustmentAmount": "قيمة التعديل",
+    "adjustmentReason": "السبب",
+    "adjustmentBy": "تم بواسطة",
+    "applyAdjustment": "تطبيق التعديل",
+    "removeAdjustment": "إزالة التعديل",
+    "adjustmentAmountPlaceholder": "مثال: -500 أو +1000",
+    "adjustmentReasonPlaceholder": "وضح سبب الحاجة لهذا التعديل...",
+    "adjustmentAmountHint": "استخدم قيمة سالبة للخصم، وموجبة للإضافة",
+    "adjustmentReasonRequired": "السبب مطلوب عند وجود تعديل غير صفري",
+    "adjustmentSaved": "تم حفظ التعديل بنجاح",
+    "adjustmentCleared": "تمت إزالة التعديل",
+    "adjustmentError": "فشل حفظ التعديل"
   },
   "overtimeEntry": {
     "types": {
@@ -197,12 +214,15 @@
     "skipped": "تم التخطي",
     "errors": "أخطاء",
     "close": "إغلاق",
-    "details": "التفاصيل"
+    "details": "التفاصيل",
+    "optional": "اختياري",
+    "edit":"تعديل"
   },
   "attendance": {
     "WORKING": "حضور",
         "WORKING_DAY":"يوم عمل",
-
+ "NOT_EMPLOYED": "لم يبدأ العمل بعد",
+ "PRE_WORKGUARD": "قبل  WorkGuard",
     "ABSENT_NO_PERMISSION": "غياب بدون إذن",
     "LEAVE_PAID": "إجازة مدفوعة",
     "LEAVE_UNPAID": "إجازة غير مدفوعة",

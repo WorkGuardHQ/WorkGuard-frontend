@@ -1589,6 +1589,23 @@ const calcWorkingHours = (start, end, nightShift = false) => {
   return Math.max(0, (e - s) / 60);
 };
 
+
+/* ── يحوّل تاريخ UTC مخزّن لصيغة YYYY-MM-DD الصحيحة حسب تايم زون الموظف —
+   نفس المنطق اللي formatDisplayDate بتستخدمه، بدل القص الخام اللي بيطلع
+   تاريخ غلط لو التايم زون له إزاحة موجبة عن UTC (زي Cairo/Dubai) ── */
+function toDateInputValue(dateValue, timeZone = 'UTC') {
+  if (!dateValue) return '';
+  try {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone,
+      year: 'numeric', month: '2-digit', day: '2-digit',
+    }).format(new Date(dateValue));
+  } catch {
+    return String(dateValue).slice(0, 10);
+  }
+}
+
+
 const fmtTime = (val) => {
   if (!val) return '';
 
@@ -1606,6 +1623,7 @@ const fmtTime = (val) => {
 
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
+const EMPTY_ARRAY = [];
 /* ══════════════════════════════════════════════════════════════════════════════
    Component
 ══════════════════════════════════════════════════════════════════════════════ */
@@ -1620,6 +1638,7 @@ export default function EditEmployee() {
 
   /* ── state ────────────────────────────────────────────────────────────── */
   const [targetUser,    setTargetUser]    = useState(null);
+  const [originalHireDateFromServer, setOriginalHireDateFromServer] = useState(null); // القيمة الخام من السيرفر — للمقارنة بس، مش للعرض
   const [form,          setForm]          = useState(null);
   const [branches,      setBranches]      = useState([]);
   const [departments,   setDepartments]   = useState([]);
@@ -1640,6 +1659,11 @@ export default function EditEmployee() {
   /* ── derived calculations (validation/UI فوري فقط) ──────────────────────── */
   const workingHours = form ? calcWorkingHours(form.workStartTime, form.workEndTime, form.isNightShift) : 0;
 
+  //  const isViewControlSelected = form.role === 'admin' && form.workforceParticipation === 'VIEW_CONTROL';
+const isViewControlSelected =
+  form?.role === 'admin' &&
+  form?.workforceParticipation === 'VIEW_CONTROL';
+
   // كل الأرقام المالية بقت جايه من preview (اللي راجع من resolvePolicy في الباك)
   const dailySalary       = preview?.dailySalary          ?? null;
   const hourlySalary      = preview?.hourlySalary         ?? null;
@@ -1658,21 +1682,33 @@ export default function EditEmployee() {
         const res  = await getUserById(id);
         const user = res.data?.user || res.data;
         setTargetUser(user);
-
+setOriginalHireDateFromServer(user.originalEmploymentStartDate || null);
         if (!isGlobal && user.role === 'admin') {
           setForbidden(true);
           return;
         }
 
         setForm({
-          name:                  user.name                  || '',
-          email:                 user.email                 || '',
-          role:                  user.role                  || 'staff',
-          phone:                 user.phone                 || '',
-          address:               user.address               || '',
-          salary:                user.salary                || '',
-          branches:              (user.branches    || []).map(b => b._id || b),
-          departments:           (user.departments || []).map(d => d._id || d),
+          name: user.name || '',
+          email:   user.email  || '',
+          role:  user.role   || 'staff',
+          // originalEmploymentStartDate: user.originalEmploymentStartDate
+          //   ? String(user.originalEmploymentStartDate).slice(0, 10)
+          //   : '',
+         // ✅ نستخدم snapshot التايم زون الثابت من أول تسجيل (employmentHistory[0])
+          // بدل effectiveWorkTimezone المتغيّر — عشان العرض يفضل ثابت حتى لو
+          // الأدمن غيّر Work Timezone الحالي للموظف لاحقًا
+          originalEmploymentStartDate: user.originalEmploymentStartDate
+            ? toDateInputValue(
+                user.originalEmploymentStartDate,
+                user.employmentHistory?.[0]?.startTimezoneSnapshot || user.effectiveWorkTimezone || 'UTC'
+              )
+            : '',
+          phone:    user.phone   || '',
+          address:  user.address   || '',
+          salary:  user.salary   || '',
+          branches: (user.branches    || []).map(b => b._id || b),
+          departments: (user.departments || []).map(d => d._id || d),
           workingDaysNames:      user.workingDaysNames      || ['Sunday','Monday','Tuesday','Wednesday','Thursday'],
           workStartTime: fmtTime(user.workStartTime) || '09:00',
           workEndTime: fmtTime(user.workEndTime) || '17:00',
@@ -1681,7 +1717,9 @@ export default function EditEmployee() {
           allowRemoteAbsence:    user.allowRemoteAbsence    || false,
           allowedTransitMinutes: user.allowedTransitMinutes ?? 0,
           adminScopeType:        user.adminScope?.type      || 'BRANCH',
-          adminScopeBranches:    user.adminScope?.branches  || [],
+          adminScopeBranches: (user.adminScope?.branches || []).map(b => b?._id || b),
+          // adminScopeBranches:    user.adminScope?.branches  || [],
+           workforceParticipation: user.workforceParticipation || 'INCLUDED', 
         });
       } catch {
         showToast('error', t('toast.loadError'));
@@ -1773,8 +1811,25 @@ export default function EditEmployee() {
     }
   }, []);
 
-  const branchesKey    = form?.branches?.join(',')         ?? '';
-const workingDaysKey = form?.workingDaysNames?.join(',')  ?? '';
+//   const branchesKey    = form?.branches?.join(',')         ?? '';
+// const workingDaysKey = form?.workingDaysNames?.join(',')  ?? '';
+
+const policyBranches = useMemo(
+  () => form?.branches ?? EMPTY_ARRAY,
+  [form?.branches]
+);
+
+const policyWorkingDays = useMemo(
+  () => form?.workingDaysNames ?? EMPTY_ARRAY,
+  [form?.workingDaysNames]
+);
+
+const policyRole = form?.role ?? null;
+const policySalary = form?.salary ?? 0;
+const policyStartTime = form?.workStartTime ?? '';
+const policyEndTime = form?.workEndTime ?? '';
+const policyNightShift = form?.isNightShift ?? false;
+const hasForm = form !== null;
 
 const debouncedFetchPolicy = useMemo(
   () => debounce(fetchPolicy, 400),
@@ -1782,27 +1837,61 @@ const debouncedFetchPolicy = useMemo(
 );
 
 useEffect(() => {
-  if (!form) return;
+  if (!hasForm || isViewControlSelected) {
+    debouncedFetchPolicy.cancel();
+    setPolicy(null);
+    setPreview(null);
+    return;
+  }
+
   debouncedFetchPolicy(
-    form.branches,
-    form.role,
-    form.salary,
-    form.workingDaysNames,
-    form.workStartTime,
-    form.workEndTime,
-    form.isNightShift,
+    policyBranches,
+    policyRole,
+    policySalary,
+    policyWorkingDays,
+    policyStartTime,
+    policyEndTime,
+    policyNightShift
   );
-  return () => debouncedFetchPolicy.cancel();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+
+  return () => {
+    debouncedFetchPolicy.cancel();
+  };
 }, [
-  branchesKey,
-  form?.role,
-  form?.salary,
-  workingDaysKey,
-  form?.workStartTime,
-  form?.workEndTime,
-  form?.isNightShift,
+  hasForm,
+  isViewControlSelected,
+  debouncedFetchPolicy,
+  policyBranches,
+  policyRole,
+  policySalary,
+  policyWorkingDays,
+  policyStartTime,
+  policyEndTime,
+  policyNightShift,
 ]);
+
+// useEffect(() => {
+//   if (!form ) return;
+//   debouncedFetchPolicy(
+//     form.branches,
+//     form.role,
+//     form.salary,
+//     form.workingDaysNames,
+//     form.workStartTime,
+//     form.workEndTime,
+//     form.isNightShift,
+//   );
+//   return () => debouncedFetchPolicy.cancel();
+//   // eslint-disable-next-line react-hooks/exhaustive-deps
+// }, [
+//   branchesKey,
+//   form?.role,
+//   form?.salary,
+//   workingDaysKey,
+//   form?.workStartTime,
+//   form?.workEndTime,
+//   form?.isNightShift,
+// ]);
 
   /* ── helpers ──────────────────────────────────────────────────────────── */
   const showToast = (type, msg) => {
@@ -1827,14 +1916,51 @@ useEffect(() => {
     if (!form.name.trim())                 e.name             = t('validation.nameRequired');
     if (!form.email.trim())                e.email            = t('validation.emailRequired');
     if (!form.branches.length)             e.branches         = t('validation.branchesRequired');
-    if (!form.salary || +form.salary <= 0) e.salary           = t('validation.salaryRequired');
-    if (!form.workingDaysNames.length)     e.workingDaysNames = t('validation.workingDaysRequired');
-    if (workingHours <= 0)                 e.time             = t('validation.endTimeAfterStart');
+    // if (!form.salary || +form.salary <= 0) e.salary           = t('validation.salaryRequired');
+    // if (!form.workingDaysNames.length)     e.workingDaysNames = t('validation.workingDaysRequired');
+    // if (workingHours <= 0)                 e.time             = t('validation.endTimeAfterStart');
+    if (!isViewControlSelected && (!form.salary || +form.salary <= 0))
+  e.salary = t('validation.salaryRequired');
+
+if (!isViewControlSelected && !form.workingDaysNames.length)
+  e.workingDaysNames = t('validation.workingDaysRequired');
+
+if (!isViewControlSelected && workingHours <= 0)
+  e.time = t('validation.endTimeAfterStart');
+
     if (showAdminScope && form.adminScopeType === 'BRANCH' && !form.adminScopeBranches.length)
       e.adminScopeBranches = t('validation.adminScopeBranchesRequired');
+
+    if (form.originalEmploymentStartDate && targetUser?.employmentStartDate) {
+      // ✅ نقارن نص بنص (YYYY-MM-DD) بنفس التايم زون الثابت — مش Date objects خام،
+      // عشان نتجنب مقارنة instant محوّل بتايم زون مع نص لسه ما اتحوّلش (بيطلع false positive
+      // لو الأدمن كتب نفس يوم الـ Employment Start Date بالظبط في تايم زون له إزاحة موجبة عن UTC)
+      const tzRef = targetUser?.employmentHistory?.[0]?.startTimezoneSnapshot
+        || targetUser?.effectiveWorkTimezone || 'UTC';
+      const startDateDisplayed = toDateInputValue(targetUser.employmentStartDate, tzRef);
+
+      if (form.originalEmploymentStartDate > startDateDisplayed) {
+        e.originalEmploymentStartDate =
+          t('validation.originalDateAfterStart') ||
+          'Original hire date cannot be after the WorkGuard start date';
+      }
+    }
+
     return e;
   };
 
+
+  /* ── هل المستخدم فعليًا غيّر Original Hire Date عن القيمة اللي جت من السيرفر؟ ── */
+  const hasOriginalHireDateChanged = () => {
+    const currentDisplayed = form.originalEmploymentStartDate || '';
+    const originalDisplayed = originalHireDateFromServer
+      ? toDateInputValue(
+          originalHireDateFromServer,
+          targetUser?.employmentHistory?.[0]?.startTimezoneSnapshot || targetUser?.effectiveWorkTimezone || 'UTC'
+        )
+      : '';
+    return currentDisplayed !== originalDisplayed;
+  };
   /* ── submit ───────────────────────────────────────────────────────────── */
   const handleSubmit = async (
     ev,
@@ -1853,18 +1979,45 @@ ev.preventDefault();
         email:                 form.email,
         phone:                 form.phone,
         address:               form.address,
-        salary:                Number(form.salary),
+        // salary:                Number(form.salary),
+          salary:               isViewControlSelected ? 0 : Number(form.salary),
+        // ✅ نبعت الحقل ده بس لو المستخدم فعليًا غيّره — منعًا لإعادة كتابته
+        // بقيمة معاد تفسيرها من input التاريخ كل مرة يتم فيها أي submit تاني
+        ...(hasOriginalHireDateChanged() ? { originalEmploymentStartDate: form.originalEmploymentStartDate || null } : {}),
+
         branches:              form.branches,
         departments:           form.departments,
-        workingDaysNames:      form.workingDaysNames,
-        workStartTime:         fmtTime(form.workStartTime),
-        workEndTime:           fmtTime(form.workEndTime),
-        workTimezone: form.workTimezone || null,
-        isNightShift:          form.isNightShift,
-        workingHoursPerDay:    workingHours,
-        requiredWorkingDays: form.workingDaysNames.length,
-        allowRemoteAbsence:    form.allowRemoteAbsence,
-        allowedTransitMinutes: Number(form.allowedTransitMinutes),
+        // workingDaysNames:      form.workingDaysNames,
+        // workStartTime:         fmtTime(form.workStartTime),
+        // workEndTime:           fmtTime(form.workEndTime),
+        workingDaysNames:     isViewControlSelected ? [] : form.workingDaysNames,
+  workStartTime:        isViewControlSelected ? '09:00' : fmtTime(form.workStartTime),
+  workEndTime:          isViewControlSelected ? '17:00' : fmtTime(form.workEndTime),
+  workTimezone: isViewControlSelected
+  ? null
+  : (form.workTimezone || null),
+
+isNightShift: isViewControlSelected
+  ? false
+  : form.isNightShift,
+
+        // workTimezone: form.workTimezone || null,
+        // isNightShift:          form.isNightShift,
+        // workingHoursPerDay:    workingHours,
+        // requiredWorkingDays: form.workingDaysNames.length,
+        workingHoursPerDay:   isViewControlSelected ? 8 : workingHours,
+  requiredWorkingDays:  isViewControlSelected ? 0 : form.workingDaysNames.length,
+        // allowRemoteAbsence:    form.allowRemoteAbsence,
+        // allowedTransitMinutes: Number(form.allowedTransitMinutes),
+        allowRemoteAbsence: isViewControlSelected
+  ? false
+  : form.allowRemoteAbsence,
+
+allowedTransitMinutes: isViewControlSelected
+  ? 0
+  : Number(form.allowedTransitMinutes),
+          workforceParticipation: isGlobal ? form.workforceParticipation : undefined,  
+
       };
 
       if (isGlobal)        body.role = form.role;
@@ -2015,6 +2168,26 @@ ev.preventDefault();
                 {errors.email && <div className="invalid-feedback">{errors.email}</div>}
               </div>
 
+
+
+{isGlobal && form.role === 'admin' && (
+  <div className="col-md-4 mb-3">
+    <label className="form-label">{t('fields.workforceStatus') || 'Workforce Status'}</label>
+    <select
+      className="form-select"
+      value={form.workforceParticipation}
+      onChange={e => set('workforceParticipation', e.target.value)}
+    >
+      <option value="INCLUDED">{t('workforce.included') || 'Included in attendance & payroll'}</option>
+      <option value="VIEW_CONTROL">{t('workforce.viewControl') || 'View & Control only'}</option>
+    </select>
+    <small className="text-muted">
+      {t('fields.workforceStatusNote') ||
+        'Changing to "View & Control only" is blocked if this user has existing attendance or payroll history.'}
+    </small>
+  </div>
+)}
+
               <div className="col-md-4 mb-3">
                 <label className="form-label">{t('fields.role')}</label>
                 {!isGlobal ? (
@@ -2028,12 +2201,14 @@ ev.preventDefault();
                     className="form-select"
                     value={form.role}
                     onChange={e => {
-                      set('role', e.target.value);
-                      if (e.target.value === 'staff') {
-                        set('adminScopeType', 'BRANCH');
-                        set('adminScopeBranches', []);
-                      }
-                    }}
+    const newRole = e.target.value;
+    set('role', newRole);
+    if (newRole === 'staff') {
+      set('adminScopeType', 'BRANCH');
+      set('adminScopeBranches', []);
+      set('workforceParticipation', 'INCLUDED');   
+    }
+  }}
                   >
                     <option value="staff">{t('roles.staff')}</option>
                     <option value="admin">{t('roles.admin')}</option>
@@ -2053,6 +2228,30 @@ ev.preventDefault();
                   onChange={e => set('address', e.target.value)} />
               </div>
 
+<div className="col-md-4 mb-3">
+  <label className="form-label">
+    {t('fields.originalEmploymentStartDate') || 'Original Hire Date'}
+    <span className="badge bg-secondary ms-2" style={{ fontSize: 10 }}>
+      {t('common.optional') || 'Optional'}
+    </span>
+  </label>
+  <input
+    type="date"
+    className={`form-control ${errors.originalEmploymentStartDate ? 'is-invalid' : ''}`}
+    value={form.originalEmploymentStartDate}
+    onChange={e => set('originalEmploymentStartDate', e.target.value)}
+  />
+  {errors.originalEmploymentStartDate && (
+    <div className="invalid-feedback">{errors.originalEmploymentStartDate}</div>
+  )}
+  <small className="text-muted">
+    {t('fields.originalEmploymentStartDateNote') ||
+      "Set this only if the employee actually joined before their WorkGuard tracking started (migration case). Leave empty to clear it."}
+  </small>
+</div>
+
+{!isViewControlSelected && (
+
               <div className="col-md-4 mb-3">
                 <label className="form-label">
                   {t('fields.salary')} * <small className="text-muted">({t('salary.monthly')})</small>
@@ -2065,7 +2264,7 @@ ev.preventDefault();
                 />
                 {errors.salary && <div className="invalid-feedback">{errors.salary}</div>}
               </div>
-
+)}
             </div>
           </div>
         </div>
@@ -2182,6 +2381,8 @@ ev.preventDefault();
         )}
 
         {/* ══ Work Schedule ═══════════════════════════════════════════════ */}
+        {!isViewControlSelected && (
+
         <div className="card mb-3">
           <div className="card-header fw-semibold">{t('sections.workSchedule')}</div>
           <div className="card-body">
@@ -2264,8 +2465,11 @@ ev.preventDefault();
 
           </div>
         </div>
+)}
 
         {/* Work Timezone */}
+        {!isViewControlSelected && (
+
         <div className="col-md-5 mb-2">
           <label className="form-label">{t('fields.workTimezone')}</label>
 
@@ -2285,8 +2489,10 @@ ev.preventDefault();
 
           <small className="text-muted">{t('fields.workTimezoneNote')}</small>
         </div>
-
+)}
         {/* ══ Salary + Policy ═════════════════════════════════════════════ */}
+        {!isViewControlSelected && (
+
         <div className="card mb-4">
           <div className="card-header fw-semibold">{t('sections.salarySummary')}</div>
           <div className="card-body">
@@ -2365,7 +2571,7 @@ ev.preventDefault();
 
           </div>
         </div>
-
+)}
         {/* ══ Actions ═════════════════════════════════════════════════════ */}
         <div className="d-flex gap-2">
           <button type="submit" className="btn btn-primary btn-lg" disabled={submitting}>

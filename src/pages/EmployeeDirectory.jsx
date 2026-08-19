@@ -684,9 +684,28 @@ export default function EmployeeDirectory() {
             )}
           </p>
         </div>
-        <button className="btn btn-primary" onClick={() => navigate('/add-employee')}>
+        <div className="d-flex gap-2 flex-wrap">
+
+  <button
+    className="btn btn-primary"
+    onClick={() => navigate('/add-employee')}
+  >
+    <i className="fas fa-user-plus me-2" />
+    {t('addEmployee')}
+  </button>
+
+  <button
+    className="btn btn-info text-white"
+    onClick={() => navigate('/admin/employees/bulk-import')}
+  >
+    <i className="fas fa-file-import me-2" />
+    {t('bulkImportEmployees')}
+  </button>
+
+</div> 
+        {/* <button className="btn btn-primary" onClick={() => navigate('/add-employee')}>
           <i className="fas fa-user-plus me-2" />{t('addEmployee')}
-        </button>
+        </button> */}
       </div>
 
       {/* Filters */}

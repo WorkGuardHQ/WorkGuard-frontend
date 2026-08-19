@@ -1,0 +1,69 @@
+{
+  "title": "استيراد الموظفين بالجملة",
+
+  "steps": {
+    "upload": "رفع الملف",
+    "report": "مراجعة النتائج",
+    "result": "تم"
+  },
+
+  "upload": {
+    "description": "ارفع ملف إكسل لإضافة عدة موظفين مرة واحدة. حمّل القالب أولًا — يحتوي على فروعك وأقسامك وقواعد التحقق.",
+    "downloadTemplate": "تحميل قالب الإكسل",
+    "selectFile": "اختر ملف الإكسل",
+    "validating": "جاري التحقق...",
+    "validate": "التحقق من الملف"
+  },
+
+  "report": {
+    "totalRows": "إجمالي الصفوف",
+    "validRows": "صحيحة",
+    "invalidRows": "بها أخطاء",
+    "errorsTitle": "صفوف بها أخطاء — يرجى تصحيحها في الملف وإعادة الرفع",
+    "row": "الصف",
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "errors": "الأخطاء",
+    "subscriptionBlocked": "هذا الاستيراد يتجاوز حدود اشتراكك الحالي.",
+    "readyMessage_one": "موظف واحد جاهز للاستيراد.",
+    "readyMessage_two": "موظفان جاهزان للاستيراد.",
+    "readyMessage_few": "{{count}} موظفين جاهزين للاستيراد.",
+    "readyMessage_many": "{{count}} موظفًا جاهزين للاستيراد.",
+    "readyMessage_other": "{{count}} موظف جاهزين للاستيراد.",
+    "pageOf": "صفحة {{page}} من {{total}}"
+  },
+
+  "actions": {
+    "back": "رجوع",
+    "uploadDifferent": "رفع ملف آخر",
+    "importing": "جاري الاستيراد...",
+    "confirmImport_one": "استيراد موظف واحد",
+    "confirmImport_two": "استيراد موظفين",
+    "confirmImport_few": "استيراد {{count}} موظفين",
+    "confirmImport_many": "استيراد {{count}} موظفًا",
+    "confirmImport_other": "استيراد {{count}} موظف"
+  },
+
+  "result": {
+    "title": "اكتمل الاستيراد",
+    "viewEmployees": "عرض الموظفين",
+    "importMore": "استيراد المزيد",
+     "partialTitle": "تم الاستيراد بشكل جزئي",
+    "totalImported": "إجمالي المستورد",
+    "employees": "الموظفون",
+    "admins": "المسؤولون",
+    "failed": "لم يتم استيرادهم",
+    "billingPending": "تتم معالجة تعديل الفوترة وسيكتمل قريبًا.",
+    "partialNote": "لم يتم استيراد باقي الصفوف. يرجى التواصل مع الدعم مع ذكر رقم جلسة الاستيراد إذا لزم الأمر."
+  },
+
+  "errors": {
+    "templateDownloadFailed": "فشل تحميل القالب",
+    "validateFailed": "فشل التحقق من الملف",
+    "confirmFailed": "فشل استيراد الموظفين",
+    "loadErrorsFailed": "فشل تحميل الأخطاء",
+     "alreadyProcessing": "عملية الاستيراد هذه بالفعل قيد التنفيذ أو اكتملت.",
+    "invalidFileType": "مسموح فقط بملفات Excel من نوع (.xlsx, .xls).",
+    "fileTooLarge": "حجم الملف أكبر من الحد المسموح وهو 15 ميجابايت."
+  }
+}

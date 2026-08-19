@@ -532,15 +532,26 @@ const BONUS_TYPE_CONFIG = {
   EXCEPTIONAL:      { color: 'warning', icon: 'fa-star'       }
 };
 
-
 const renderDayStatus = (d) => {
   if (d.decisionType === 'NON_WORKING_DAY') {
     if (d.nonWorkingReason === 'WEEKLY_OFF') return 'Weekly Off';
     if (d.nonWorkingReason === 'HOLIDAY')   return 'Holiday';
     return 'Non Working Day';
   }
+  if (d.decisionType === 'NOT_EMPLOYED') return 'Not Employed Yet';
+    if (d.decisionType === 'PRE_WORKGUARD') return 'Before WorkGuard Tracking';
+
   return d.decisionType;
 };
+
+// const renderDayStatus = (d) => {
+//   if (d.decisionType === 'NON_WORKING_DAY') {
+//     if (d.nonWorkingReason === 'WEEKLY_OFF') return 'Weekly Off';
+//     if (d.nonWorkingReason === 'HOLIDAY')   return 'Holiday';
+//     return 'Non Working Day';
+//   }
+//   return d.decisionType;
+// };
 
 /* ==============================================
    PayrollPreviewPage
@@ -702,6 +713,16 @@ const PayrollPreviewPage = () => {
   <td>{t('payroll.gap') || 'Gap'}</td>
   <td className="text-danger">{payroll.deductions.gap}</td>
 </tr>
+<tr>
+  <td>{t('payroll.gap') || 'Gap'}</td>
+  <td className="text-danger">{payroll.deductions.gap}</td>
+</tr>
+{payroll.deductions.notEmployed > 0 && (
+  <tr>
+    <td>{t('payroll.notEmployed') || 'Not Employed'}</td>
+    <td className="text-danger">{payroll.deductions.notEmployed}</td>
+  </tr>
+)}
                   <tr className="table-light">
                     <td><strong>{t('payroll.totalDeductions')}</strong></td>
                     <td><strong className="text-danger">{payroll.deductions.total}</strong></td>
@@ -1144,8 +1165,8 @@ const policyTZ = tz; // 🔥 tenant timezone
                 <table className="table table-sm table-bordered">
                   <thead className="table-light">
                     <tr>
-                      <th>Date</th>
-                      <th>Status</th>
+                      <th>{t('payroll.date')}</th>
+                      <th>{t('payroll.status')}</th>
                       {/* <th className="text-danger">Late</th>
                       <th className="text-danger">Early</th>
                       <th className="text-danger">Transit</th>
@@ -1155,19 +1176,28 @@ const policyTZ = tz; // 🔥 tenant timezone
 
                       <th>{t('payroll.deductions')}</th>
 
-                      <th className="text-success">OT</th>
-<th className="text-info">Bonus</th>
+                      <th className="text-success">{t('payroll.overtime')}</th>
+<th className="text-info">{t('payroll.bonus')}</th>
 
-                      <th>Total</th>
+                      <th>{t('payroll.deductionTotal')}</th>
                     </tr>
                   </thead>
                   <tbody>
                     {payroll?.audit?.daily?.map((d, idx) => (
+                      // <tr key={idx}
+                      //   className={
+                      //     d.decisionType === 'NON_WORKING_DAY' ? 'table-light text-muted' :
+                      //     d.decisionType === 'ABSENT_NO_PERMISSION' ? 'table-danger' :
+                      //     d.decisionType === 'LEAVE_UNPAID' ? 'table-warning' :
+                      //     ''
+                      //   }>
+
                       <tr key={idx}
                         className={
                           d.decisionType === 'NON_WORKING_DAY' ? 'table-light text-muted' :
                           d.decisionType === 'ABSENT_NO_PERMISSION' ? 'table-danger' :
                           d.decisionType === 'LEAVE_UNPAID' ? 'table-warning' :
+                          d.decisionType === 'NOT_EMPLOYED' ? 'table-secondary' :
                           ''
                         }>
 
@@ -1191,7 +1221,8 @@ const policyTZ = tz; // 🔥 tenant timezone
     d.deductions?.earlyLeave ||
     d.deductions?.transit ||
     d.deductions?.gap ||
-    d.deductions?.absence
+    d.deductions?.absence||
+    d.deductions?.notEmployed
   ) ? (
     <div className="d-flex flex-column gap-1">
 
@@ -1229,6 +1260,16 @@ const policyTZ = tz; // 🔥 tenant timezone
           <span>{d.deductions.absence}</span>
         </div>
       )}
+
+
+
+      {d.deductions?.notEmployed > 0 && (
+        <div className="d-flex justify-content-between text-secondary">
+          <span className="text-muted small">Not Employed</span>
+          <span>{d.deductions.notEmployed}</span>
+        </div>
+      )}
+
 
     </div>
   ) : '—'}

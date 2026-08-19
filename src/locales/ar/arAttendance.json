@@ -70,6 +70,8 @@
   "deletedUser": "موظف محذوف",
   "loading": "جاري التحميل",
 "deductionMinutes":"دقائق الخصم",
+"gapMinutes":"مدة الفجوة",
+"threshold":"فترة السماح",
   "save": "حفظ",
   "saving": "جاري الحفظ…",
   "cancel": "إلغاء",

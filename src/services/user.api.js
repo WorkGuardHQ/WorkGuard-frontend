@@ -40,13 +40,16 @@ import { apiGet, apiPost, apiPut, apiPatch, apiDelete } from '../helpers/api';
 export const searchUsers = (
   query,
   branch = '',
-  department = ''
+  department = '',
+   includeInactive = false
 ) => {
   return apiGet('/users/lookup', {
     params: {
       q: query,
       ...(branch && { branch }),
       ...(department && { department }),
+          ...(includeInactive && { includeInactive: 'true' }),
+
     }
   });
 };

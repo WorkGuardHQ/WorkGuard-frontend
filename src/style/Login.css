@@ -752,3 +752,10 @@ body.login-page::before {
   }
 
 }
+
+.powered-by-text {
+
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 400;
+}

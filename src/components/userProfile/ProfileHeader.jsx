@@ -129,7 +129,7 @@
 // src/components/userProfile/ProfileHeader.jsx
 import { useTranslation } from 'react-i18next';
 import { employmentStatusMap } from '../../helpers/userHelpers';
-import { formatDisplayTime } from '../../helpers/timezone';
+import { formatDisplayTime , formatDisplayDate,} from '../../helpers/timezone';
 /* ── helpers ── */
 function fmt12(time) {
   if (!time) return null;
@@ -178,7 +178,8 @@ function Badge({ color, icon, text }) {
   );
 }
 
-export default function UserHeader({ user, isAdmin }) {
+export default function UserHeader({ user, isAdmin ,  isViewControlOwnProfile = false,
+}) {
   const { t } = useTranslation();
   if (!user) return null;
 
@@ -187,7 +188,12 @@ export default function UserHeader({ user, isAdmin }) {
   const isGlobal       = user.adminScope?.type === 'GLOBAL';
   const isBranchAdmin  = user.adminScope?.type === 'BRANCH';
   const adminBranches  = user.adminScope?.branches || [];
-
+const isViewControl =
+  user.role === 'admin' &&
+  (
+    user.workforceParticipation === 'VIEW_CONTROL' ||
+    isViewControlOwnProfile
+  );
   // const workHours = user.workStartTime && user.workEndTime
   //   ? `${fmt12(user.workStartTime)} – ${fmt12(user.workEndTime)}`
   //   : null;
@@ -212,14 +218,18 @@ const workHours = user.workStartTime && user.workEndTime ? (
   //    ${formatDisplayTime(new Date(`1970-01-01T${user.workEndTime}:00`), user.workTimezone || user.branch?.timezone)}`
   // : null;
 
-  const adminScopeLabel = isGlobal
-    ? 'Global Admin'
-   // ✅ بعد
-: isBranchAdmin
-  ? `Branch Admin${adminBranches.filter(b => b?.name).length 
-      ? ` (${adminBranches.filter(b => b?.name).map(b => b.name).join(', ')})` 
-      : ''}`
-      : null;
+const adminScopeLabel = isGlobal
+  ? t('globalAdmin')
+  : isBranchAdmin
+    ? `${t('branchAdmin')}${
+        adminBranches.filter(b => b?.name).length
+          ? ` (${adminBranches
+              .filter(b => b?.name)
+              .map(b => b.name)
+              .join(', ')})`
+          : ''
+      }`
+    : null;
 
   return (
     <div style={{ background: '#fff', borderRadius: 16, border: '1px solid #e2e8f0',
@@ -263,8 +273,29 @@ const workHours = user.workStartTime && user.workEndTime ? (
                 icon="fa-user-tag"
                 text={t(user.role) || user.role}
               />
-              {user.isNightShift && <Badge color="purple" icon="fa-moon" text="Night Shift" />}
-              {user.allowRemoteAbsence && <Badge color="info" icon="fa-house-laptop" text="Remote" />}
+              {isViewControl && (
+  <Badge
+    color="info"
+    icon="fa-eye"
+    text={t('workforce.viewControl')}
+  />
+)}
+
+           {!isViewControlOwnProfile && user.isNightShift && (
+  <Badge
+    color="purple"
+    icon="fa-moon"
+    text={t('nightShift')}
+  />
+)}
+
+{!isViewControlOwnProfile && user.allowRemoteAbsence && (
+  <Badge
+    color="info"
+    icon="fa-house-laptop"
+    text={t('remote')}
+  />
+)}
             </div>
 
             <div style={{ color: '#64748b', fontSize: '0.83rem', marginBottom: 8 }}>
@@ -283,16 +314,50 @@ const workHours = user.workStartTime && user.workEndTime ? (
               <div className="col-md-6">
                 <InfoRow icon="fa-building"      label={t('branches')}      value={user.branches?.filter(b=>b?.name).map(b=>b.name).join(', ')} />
                 <InfoRow icon="fa-sitemap"       label={t('department')}    value={user.departments?.filter(d=>d?.name).map(d=>d.name).join(', ')} />
-                <InfoRow icon="fa-calendar-day"  label={t('startDate')}     value={user.employmentStartDate ? new Date(user.employmentStartDate).toLocaleDateString('en-GB') : null} />
+                {/* <InfoRow icon="fa-calendar-day"  label={t('startDate')}     value={user.employmentStartDate ? new Date(user.employmentStartDate).toLocaleDateString('en-GB') : null} /> */}
+
+
+
+                <InfoRow
+  icon="fa-calendar-day"
+  label={t('startDate')}
+  value={
+    user.employmentStartDate
+      ? formatDisplayDate(
+          user.employmentStartDate,
+          user.employmentHistory?.[0]?.startTimezoneSnapshot ||
+            user.effectiveWorkTimezone ||
+            'UTC'
+        )
+      : null
+  }
+/>
+
+{user.originalEmploymentStartDate && (
+  <InfoRow
+    icon="fa-calendar-check"
+    label={t('originalHireDate')}
+    value={formatDisplayDate(
+      user.originalEmploymentStartDate,
+      user.effectiveWorkTimezone || 'UTC'
+    )}
+  />
+)}
+
+{!isViewControlOwnProfile && (
                 <InfoRow icon="fa-calendar-week" label={t('workingDays')}   value={user.workingDaysNames?.join(', ')} />
+                )}
               </div>
               <div className="col-md-6">
+                
+{!isViewControlOwnProfile && (
                 <InfoRow icon="fa-clock"         label={t('workingHours')}  value={workHours} />
+                )}
                 <InfoRow icon="fa-location-dot"  label={t('address')}       value={user.address} />
                 {adminScopeLabel && (
-                  <InfoRow icon="fa-shield-halved" label="Admin Scope" value={adminScopeLabel} />
+                  <InfoRow icon="fa-shield-halved" label={t('adminScope')} value={adminScopeLabel} />
                 )}
-                {isAdmin && user.salary && (
+                {isAdmin && !isViewControlOwnProfile && user.salary && (
                   <InfoRow icon="fa-coins"       label={t('salary')}        value={`${user.salary} ${t('currency')}`} />
                 )}
               </div>

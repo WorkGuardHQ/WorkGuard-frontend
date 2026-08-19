@@ -67,6 +67,8 @@
   "deletedUser": "Deleted employee",
   "loading": "Loading",
 "deductionMinutes":"deduction Minutes",
+"gapMinutes":"Gap Minutes",
+"threshold":"Threshold",
   "save": "Save",
   "saving": "Saving…",
   "cancel": "Cancel",

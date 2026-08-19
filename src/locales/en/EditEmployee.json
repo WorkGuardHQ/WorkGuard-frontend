@@ -9,12 +9,19 @@
     "workSchedule":  "Work Schedule",
     "salarySummary": "Salary Summary & Applied Policy"
   },
-
+"workforce": {
+  "included": "Included in attendance & payroll",
+  "viewControl": "View & Control only"
+},
   "fields": {
     "name":            "Full Name",
     "email":           "Email Address",
     "role":            "Role",
     "phone":           "Phone Number",
+    "workforceStatus": "Workforce Status",
+    "workforceStatusNote": "View & Control means this account manages the system but is not counted as an employee in attendance, payroll, or reports.",
+    "originalEmploymentStartDate": "Original Hire Date",
+    "originalEmploymentStartDateNote":      "Set this only if the employee actually joined before their WorkGuard tracking started (migration case). Leave empty to clear it.",
     "address":         "Address",
     "salary":          "Monthly Salary",
     "workingDays":     "Working Days",
@@ -83,6 +90,7 @@
     "salaryRequired":              "Salary must be greater than zero",
     "workingDaysRequired":         "Please select at least one working day",
     "endTimeAfterStart":           "End time must be after start time",
+    "originalDateAfterStart":"Original hire date cannot be after the WorkGuard start date",
     "adminScopeBranchesRequired":  "Please select at least one branch for this admin"
   },
 
@@ -103,6 +111,10 @@
     "error":     "An error occurred. Please try again.",
     "loadError": "Failed to load employee data"
   },
+
+  
+"common": {
+  "optional": "Optional"},
 
   "minutes": "min",
   "currency": "EGP"

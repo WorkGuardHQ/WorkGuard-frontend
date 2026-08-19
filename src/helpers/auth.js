@@ -61,3 +61,8 @@ export const isGlobalAdmin = () => {
   if (!p || p.role !== 'admin') return false;
   return !p.adminScope || p.adminScope.type === 'GLOBAL';
 };
+
+export const isViewControlOnly = () => {
+  const p = getTokenPayload();
+  return p?.workforceParticipation === 'VIEW_CONTROL';
+};

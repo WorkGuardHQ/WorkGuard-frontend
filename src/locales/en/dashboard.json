@@ -9,6 +9,13 @@
       "title":       "Add New Employee",
       "description": "Register a new employee in the system"
     },
+    
+ 
+    "bulkImportEmployees": {
+      "title": "Bulk Import Employees",
+      "description": "Import multiple employees from an Excel file"
+    }
+  ,
     "viewEmployees": {
       "title":       "Employee Directory",
       "description": "View and manage employee profiles"

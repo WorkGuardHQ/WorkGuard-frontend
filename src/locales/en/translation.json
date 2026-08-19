@@ -1316,6 +1316,7 @@
     "lateDeductionRate": "Late Deduction Rate (%)",
     "allowRemoteAbsence": "Allow Remote Absence",
     "addEmployee": "Add Employee",
+    "bulkImportEmployees":"bulk Import Employees",
     "totalSalaries": "Total Salaries",
     "calculateSalaries": "Calculate Salaries for Month",
     "year": "Year",
@@ -1563,6 +1564,12 @@
 "FeedbackWarnings": "Feedback & Warnings",
 "Dashboard": "Dashboard",
 "logoutConfirm": "Do you want to log out of the system?"
-
- 
+,
+"workforce": {
+  "viewControl": "View Control"
+},
+"adminScope":"Admin Scope",
+"globalAdmin":"Global Admin",
+"branchAdmin":"Branch Admin",
+"department":"Department"
 }

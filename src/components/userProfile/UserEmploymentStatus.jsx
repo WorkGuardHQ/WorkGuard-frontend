@@ -302,8 +302,8 @@ function HistoryTimeline({ history, user, t }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
                 <StatusBadge status={item.status} />
                 <span style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
-                  {/* {new Date(item.startDate).toLocaleDateString()} */}
-                  {formatDisplayDate(
+                  
+                  {/* {formatDisplayDate(
   item.startDate,
   user?.workTimezone
 )}
@@ -326,7 +326,35 @@ function HistoryTimeline({ history, user, t }) {
         user?.workTimezone
       )}
     </>
-  )}
+  )} */}
+
+{formatDisplayDate(
+  item.startDate,
+  item.startTimezoneSnapshot || user?.workTimezone || 'UTC'
+)}
+{' • '}
+{formatDisplayTime(
+  item.startDate,
+  item.startTimezoneSnapshot || user?.workTimezone || 'UTC'
+)}
+
+{item.endDate && (
+  <>
+    {' → '}
+
+    {formatDisplayDate(
+      item.endDate,
+      item.endTimezoneSnapshot || user?.workTimezone || 'UTC'
+    )}
+
+    {' • '}
+
+    {formatDisplayTime(
+      item.endDate,
+      item.endTimezoneSnapshot || user?.workTimezone || 'UTC'
+    )}
+  </>
+)}
 
 </span>
               </div>

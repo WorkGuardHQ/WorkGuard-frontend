@@ -51,6 +51,7 @@
       "salaryRequired":              "Salary must be greater than zero",
       "workingDaysRequired":         "Please select at least one working day",
       "endTimeAfterStart":           "End time must be after start time",
+      "originalDateAfterStart":"Original hire date cannot be after the WorkGuard start date",
       "branchAdminCannotCreateAdmin":"Branch admin cannot create another admin",
       "adminScopeBranchesRequired":  "Please select at least one branch for this admin"
     },
@@ -58,9 +59,19 @@
     "staff": "Staff",
     "admin": "Admin"
   },
+  "workforce": {
+  "included": "Included in attendance & payroll",
+  "viewControl": "View & Control only"
+},
 "fields": {
     "name":            "Full Name",
     "email":           "Email Address",
+    "employmentStartDate": "Employment Start Date",
+    "employmentStartDateNote": "Choose the first actual workday — if you’re adding the employee after today’s shift ends, pick the next workday instead of today.",
+    "workforceStatus": "Workforce Status",
+    "workforceStatusNote": "View & Control means this account manages the system but is not counted as an employee in attendance, payroll, or reports.",
+    "originalEmploymentStartDate": "Original Hire Date",
+    "originalEmploymentStartDateNote":      "Leave empty for a new hire. Fill this in only if the employee actually joined the company before this date — e.g. you're migrating an existing team into WorkGuard. Days between this date and the WorkGuard start date won't be counted as absence.",
     "role":            "Role",
     "phone":           "Phone Number",
     "address":         "Address",
@@ -118,4 +129,9 @@
   "divDays":          "÷ {{days}} days",
   "divHours":         "÷ {{hours}} hrs",
   "fillPrompt":       "Enter salary and work schedule to see the breakdown"
+
+  ,
+"common": {
+  "optional": "Optional"}
 }
+

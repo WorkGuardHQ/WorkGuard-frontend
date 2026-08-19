@@ -1,0 +1,64 @@
+{
+  "title": "Bulk Import Employees",
+
+  "steps": {
+    "upload": "Upload File",
+    "report": "Review Results",
+    "result": "Done"
+  },
+
+  "upload": {
+    "description": "Upload an Excel file to create multiple employees at once. Download the template below first — it includes your branches/departments and validation rules.",
+    "downloadTemplate": "Download Excel Template",
+    "selectFile": "Select Excel File",
+    "validating": "Validating...",
+    "validate": "Validate File"
+  },
+
+  "report": {
+    "totalRows": "Total Rows",
+    "validRows": "Valid",
+    "invalidRows": "Invalid",
+    "errorsTitle": "Rows with errors — fix these in your file and re-upload",
+    "row": "Row",
+    "name": "Name",
+    "email": "Email",
+    "errors": "Errors",
+    "subscriptionBlocked": "This import exceeds your subscription limits.",
+    "readyMessage_one": "{{count}} employee is ready to be imported.",
+    "readyMessage_other": "{{count}} employees are ready to be imported.",
+    "pageOf": "Page {{page}} of {{total}}"
+  },
+
+  "actions": {
+    "back": "Back",
+    "uploadDifferent": "Upload a Different File",
+    "importing": "Importing...",
+    "confirmImport_one": "Import {{count}} Employee",
+    "confirmImport_other": "Import {{count}} Employees"
+  },
+
+  "result": {
+    "title": "Import Complete",
+    "viewEmployees": "View Employees",
+    "importMore": "Import More",
+     "partialTitle": "Import Partially Completed",
+    "totalImported": "Total Imported",
+    "employees": "Employees",
+    "admins": "Admins",
+    "failed": "Not Imported",
+    "billingPending": "A billing adjustment is being processed and will complete shortly.",
+    "partialNote": "The remaining rows were not imported. Please contact support with the session ID if needed."
+  
+  },
+
+  "errors": {
+    "templateDownloadFailed": "Failed to download template",
+    "validateFailed": "Failed to validate file",
+    "confirmFailed": "Failed to import employees",
+    "loadErrorsFailed": "Failed to load errors",
+     "alreadyProcessing": "This import is already being processed or completed.",
+    "invalidFileType": "Only Excel files (.xlsx, .xls) are allowed.",
+    "fileTooLarge": "File exceeds the 15MB limit."
+  }
+}

@@ -78,7 +78,8 @@ import endepartment from './locales/en/endepartment.json';
 
 import arsubscriptionBanner from './locales/ar/subscriptionBanner.json';
 import ensubscriptionBanner from './locales/en/subscriptionBanner.json';
-
+import enBulkImport from './locales/en/BulkImport.json';
+import arBulkImport from './locales/ar/BulkImport.json';
 i18n
   .use(initReactI18next)
   .init({
@@ -101,6 +102,7 @@ i18n
         attendanceRepair: arattendanceRepair,
         department: ardepartment,
         subscriptionBanner:arsubscriptionBanner,
+        BulkImport: arBulkImport,
       },
       en: {
         translation: en,
@@ -119,13 +121,14 @@ i18n
           attendanceRepair: enattendanceRepair,
           department: endepartment,
           subscriptionBanner:ensubscriptionBanner,
+          BulkImport: enBulkImport,
       }
     },
 
     lng: "en",
     fallbackLng: "en",
 
-    ns: ["translation","notifications", "overtimePolicy", "bonusPolicy","leave" ,"Addemployee","EditEmployee","Dashboard","attendanceRepair","department","overtimeEntry","attendance","companyReport","tenantEmail","Payroll","subscriptionBanner"],   
+    ns: ["translation","notifications", "overtimePolicy", "bonusPolicy","leave" ,"Addemployee","EditEmployee","Dashboard","attendanceRepair","department","overtimeEntry","attendance","companyReport","tenantEmail","Payroll","subscriptionBanner","BulkImport"],   
     defaultNS: "translation",
 
     interpolation: {

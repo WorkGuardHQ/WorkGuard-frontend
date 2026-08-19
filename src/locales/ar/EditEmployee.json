@@ -9,10 +9,19 @@
     "workSchedule":  "جدول العمل",
     "salarySummary": "ملخص الراتب والسياسة المطبّقة"
   },
-
+ "workforce": {
+      "included": "مشمول في الحضور والانصراف والرواتب",
+      "viewControl": "عرض وتحكم فقط"
+    },
   "fields": {
     "name":            "الاسم الكامل",
     "email":           "البريد الإلكتروني",
+       "workforceStatus": "حالة الموظف في نظام القوى العاملة",
+    "workforceStatusNote": "حساب العرض والتحكم فقط يمكنه إدارة النظام، ولكنه لا يُحتسب كموظف في الحضور والانصراف أو الرواتب أو التقارير.",
+
+    
+    "originalEmploymentStartDate": "تاريخ التوظيف الأصلي",
+    "originalEmploymentStartDateNote":      "اضبط هذا فقط إذا انضم الموظف فعلياً قبل بدء تتبع WorkGuard (حالة الهجرة). اتركه فارغاً لمسحه.",
     "role":            "الدور الوظيفي",
     "phone":           "رقم الهاتف",
     "address":         "العنوان",
@@ -83,6 +92,7 @@
     "salaryRequired":              "يجب أن يكون الراتب أكبر من صفر",
     "workingDaysRequired":         "يجب اختيار يوم عمل واحد على الأقل",
     "endTimeAfterStart":           "يجب أن يكون وقت الانتهاء بعد وقت البدء",
+     "originalDateAfterStart":"تاريخ التوظيف الأصلي لا يمكن أن يكون بعد تاريخ بدء WorkGuard",
     "adminScopeBranchesRequired":  "يجب تحديد فرع واحد على الأقل لهذا الأدمن"
   },
 
@@ -103,7 +113,8 @@
     "error":     "حدث خطأ، يرجى المحاولة مرة أخرى.",
     "loadError": "فشل تحميل بيانات الموظف"
   },
-
+"common": {
+  "optional": "اختياري"},
   "minutes": "د",
   "currency": "جنيه"
 }

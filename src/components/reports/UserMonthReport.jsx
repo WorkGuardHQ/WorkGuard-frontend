@@ -1333,6 +1333,10 @@ function SalarySummary({ payrollRun }) {
     { label:'Deductions',         value: p.deductions?.total,       sign:'−', color:'#dc2626' },
   ];
 
+  // ✅ الرقم اللي حسبه النظام آليًا قبل أي تعديل يدوي — للـ audit trail
+  const systemNet = p.netSalaryBeforeAdjustment ?? p.netSalary;
+  const hasAdjustment = !!p.manualAdjustment?.amount;
+
   return (
     <div className="umr-salary-summary">
       {/* Top figures */}
@@ -1353,8 +1357,37 @@ function SalarySummary({ payrollRun }) {
           </div>
         ))}
         <div className="umr-wf-divider" />
+
+        {hasAdjustment ? (
+          <>
+            {/* System calculated (قبل التعديل) */}
+            <div className="umr-wf-net" style={{ opacity: 0.75 }}>
+              <span>System Calculated Net</span>
+              <span className="umr-wf-net-value">{fmt(systemNet)}</span>
+            </div>
+
+            {/* Manual adjustment */}
+            <div className="umr-wf-row">
+              <span className={`umr-wf-sign ${p.manualAdjustment.amount > 0 ? 'umr-wf-sign--plus' : 'umr-wf-sign--minus'}`}>
+                {p.manualAdjustment.amount > 0 ? '+' : '−'}
+              </span>
+              <span className="umr-wf-label">
+                Manual Adjustment
+                {p.manualAdjustment.reason && (
+                  <span className="umr-wf-label-note"> — {p.manualAdjustment.reason}</span>
+                )}
+              </span>
+              <span className="umr-wf-value" style={{ '--wc': '#d97706' }}>
+                {fmt(Math.abs(p.manualAdjustment.amount))}
+              </span>
+            </div>
+
+            <div className="umr-wf-divider" />
+          </>
+        ) : null}
+
         <div className="umr-wf-net">
-          <span>Net Salary</span>
+          <span>{hasAdjustment ? 'Final Net Salary' : 'Net Salary'}</span>
           <span className="umr-wf-net-value">{fmt(p.netSalary)}</span>
         </div>
       </div>
@@ -1410,19 +1443,28 @@ const totalBreakDed =
       color: '#8b5cf6',
       detail: `${fmtMin(totalTransMin)} total`,
     },
-    {
+    
+  {
   label: 'Break Deductions',
   amount: d.gap,
   icon: '☕',
   color: '#7c3aed',
   detail: `${fmtMin(totalBreakDed)} total`,
 },
+    {
+  label: 'Not Employed',
+  amount: d.notEmployed,
+  icon: '📆',
+  color: '#6b7280',
+  detail: 'Days before employment start',
+  hide: !d.notEmployed,
+},
   ];
 
   return (
     <div>
       <div className="umr-deduct-grid">
-        {items.map(item => (
+        {items.filter(item => !item.hide).map(item => (
           <div key={item.label} className="umr-deduct-card" style={{ '--dc': item.color }}>
             <div className="umr-deduct-icon">{item.icon}</div>
             <div className="umr-deduct-body">

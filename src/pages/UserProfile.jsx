@@ -1158,7 +1158,7 @@ import { useEffect, useMemo, useState, useCallback ,lazy, Suspense } from 'react
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useRegisterOverlay } from "../helpers/keyboardActions";
-
+import { isViewControlOnly } from '../helpers/auth';
 import { getProfile, getUserById } from '../services/user.api';
 import { getUserMonthlyReport }    from '../services/admin.api';
 import { getAttendanceDayDetails } from '../services/admin.api';
@@ -1233,6 +1233,10 @@ function UserProfile() {
   const { id } = useParams();
   const navigate = useNavigate();
 
+  const viewControlOnly = isViewControlOnly();
+const isOwnProfile = id === 'me';
+const isViewControlOwnProfile = viewControlOnly && isOwnProfile;
+
   const [user, setUser] = useState(null);
   const [isAdmin, setIsAdmin] = useState(false);
   const [year, setYear] = useState(new Date().getFullYear());
@@ -1272,23 +1276,52 @@ function UserProfile() {
   }, [id, navigate, t]);
 
   /* Load Monthly Report */
-  const reloadMonth = useCallback(async () => {
-    if (!user?._id) return;
-    setLoadingMonth(true);
-    try {
-      const res = await getUserMonthlyReport({ userId: user._id, year, month });
-      setMonthlySummary(res.data.report);
-    } finally {
-      setLoadingMonth(false);
-    }
-  }, [user?._id, year, month]);
+  // const reloadMonth = useCallback(async () => {
+  //   if (!user?._id) return;
+  //   setLoadingMonth(true);
+  //   try {
+  //     const res = await getUserMonthlyReport({ userId: user._id, year, month });
+  //     setMonthlySummary(res.data.report);
+  //   } finally {
+  //     setLoadingMonth(false);
+  //   }
+  // }, [user?._id, year, month]);
+const reloadMonth = useCallback(async () => {
+  if (!user?._id || isViewControlOwnProfile) return;
 
-  useEffect(() => {
-    if (!user?._id) return;
+  setLoadingMonth(true);
+
+  try {
+    const res = await getUserMonthlyReport({
+      userId: user._id,
+      year,
+      month,
+    });
+
+    setMonthlySummary(res.data.report);
+  } finally {
+    setLoadingMonth(false);
+  }
+}, [user?._id, year, month, isViewControlOwnProfile]);
+
+useEffect(() => {
+  if (!user?._id || isViewControlOwnProfile) {
     setMonthlySummary(null);
     setPage(1);
-    reloadMonth();
-  }, [user?._id, year, month]);
+    return;
+  }
+
+  setMonthlySummary(null);
+  setPage(1);
+  reloadMonth();
+}, [user?._id, year, month, isViewControlOwnProfile, reloadMonth]);
+
+  // useEffect(() => {
+  //   if (!user?._id) return;
+  //   setMonthlySummary(null);
+  //   setPage(1);
+  //   reloadMonth();
+  // }, [user?._id, year, month]);
 
   /* Open Details - Get full dayDetails with effectiveTimezone */
   const openDetails = async (row) => {
@@ -1334,31 +1367,65 @@ useRegisterOverlay(!!detailsDate, closeDetails);
     <div className="up-root animate-fade-in">
 
       <div className="up-header-wrap">
-        <UserHeader user={user} isAdmin={isAdmin} />
+        <UserHeader user={user} isAdmin={isAdmin}   isViewControlOwnProfile={isViewControlOwnProfile}
+ />
       </div>
 
-      <div className="up-quick-actions">
+      {/* <div className="up-quick-actions">
         <QuickBtn icon="fa-solid fa-calendar-xmark" 
         
       label={t("LeaveAbsence")} variant="warning" onClick={() => navigate(`/admin/employees/${user._id}/leave-profile`)} />
         {isAdmin && <QuickBtn icon="fas fa-calculator"
         
     label={t("PayrollPreview")} variant="success" onClick={() => navigate(`/employees/${user._id}/payroll/preview?year=${year}&month=${month}`)} />}
-      </div>
+      </div> */}
 
+{!isViewControlOwnProfile && (
+  <div className="up-quick-actions">
+
+    <QuickBtn
+      icon="fa-solid fa-calendar-xmark"
+      label={t("LeaveAbsence")}
+      variant="warning"
+      onClick={() =>
+        navigate(`/admin/employees/${user._id}/leave-profile`)
+      }
+    />
+
+    {isAdmin && (
+      <QuickBtn
+        icon="fas fa-calculator"
+        label={t("PayrollPreview")}
+        variant="success"
+        onClick={() =>
+          navigate(
+            `/employees/${user._id}/payroll/preview?year=${year}&month=${month}`
+          )
+        }
+      />
+    )}
+
+  </div>
+)}
       <div className="up-body">
 
         {isAdmin && (
          <div className="up-admin-grid">
+
+          {!isViewControlOwnProfile && (
             <Section icon="fas fa-fingerprint" title={t("BiometricsSettings")}accent="#8b5cf6">
               <UserBiometricsSettings user={user} isAdmin={isAdmin} />
             </Section>
+            )}
             <Section icon="fas fa-briefcase" title={t("EmploymentStatus")}  accent="#f59e0b">
               <UserEmploymentStatus user={user} isAdmin={isAdmin} onUpdated={() => window.location.reload()} />
             </Section>
+
+            {!isViewControlOwnProfile && (
             <Section icon="fas fa-shield-alt" title={t("AttendancePolicies")} accent="#0ea5e9">
               <UserAssignedAttendancePolicies userId={user._id} />
-            </Section>
+            </Section>)}
+            {!isViewControlOwnProfile && (
             <Section icon="fas fa-file-invoice-dollar"
              title={t("PayrollHistory")} accent="#10b981">
               {/* <EmployeePayrollHistory userId={user._id} /> */}
@@ -1366,7 +1433,7 @@ useRegisterOverlay(!!detailsDate, closeDetails);
   <EmployeePayrollHistory userId={user._id} />
 </Suspense>
 
-            </Section>
+            </Section>)}
            </div>
         )}
 
@@ -1376,7 +1443,8 @@ useRegisterOverlay(!!detailsDate, closeDetails);
  />
         </Section>
 
-        {isAdmin && (
+        {isAdmin && !isViewControlOwnProfile && (
+
           <Section icon="fas fa-laptop" title={t("RegisteredDevices")} accent="#6366f1">
 <Suspense fallback={<div>Loading...</div>}>
   <UserDevices user={user} isAdmin={isAdmin} />
@@ -1385,6 +1453,7 @@ useRegisterOverlay(!!detailsDate, closeDetails);
         )}
 
         {/* Attendance Section */}
+        {!isViewControlOwnProfile && (
         <div className="up-attendance">
           <UserMonthSelector year={year} month={month} onChange={({ year, month }) => { setYear(year); setMonth(month); }} />
 
@@ -1412,7 +1481,7 @@ useRegisterOverlay(!!detailsDate, closeDetails);
               </button>
             </div>
           )}
-        </div>
+        </div>)}
       </div>
 
       {/* Details Modal - Using the shared component with full dayDetails */}
