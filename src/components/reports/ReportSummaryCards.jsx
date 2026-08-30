@@ -46,6 +46,19 @@ export function CompanyKpiCards({ totals = {}, empCount = 0 , multiBranch = 0}) 
     { key: 'netSalary',       val: fmt(totals.netSalary, 2),           color: 'green',  icon: 'fa-sack-dollar' },
   ];
 
+    // ✅ لو فيه تعديلات يدوية مجمّعة (موجب أو سالب) — أظهرها ككارت منفصل
+  // بنفس الشرط اللي في companySummarySheet.js (Excel)
+  if ((totals.manualAdjustmentTotal ?? 0) !== 0) {
+    cards.push({
+      key: 'manualAdjustmentTotal',
+      val:
+        (totals.manualAdjustmentTotal > 0 ? '+' : '') +
+        fmt(totals.manualAdjustmentTotal, 2),
+      color: totals.manualAdjustmentTotal > 0 ? 'green' : 'red',
+      icon: 'fa-user-edit',
+    });
+  }
+
   return (
     <div className="kpi-grid">
       {cards.map(c => (

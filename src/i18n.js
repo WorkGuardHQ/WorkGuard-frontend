@@ -80,6 +80,9 @@ import arsubscriptionBanner from './locales/ar/subscriptionBanner.json';
 import ensubscriptionBanner from './locales/en/subscriptionBanner.json';
 import enBulkImport from './locales/en/BulkImport.json';
 import arBulkImport from './locales/ar/BulkImport.json';
+import enAdminJobScheduling from'./locales/en/AdminJobScheduling.json';
+import arAdminJobScheduling from'./locales/ar/AdminJobScheduling.json';
+
 i18n
   .use(initReactI18next)
   .init({
@@ -103,6 +106,7 @@ i18n
         department: ardepartment,
         subscriptionBanner:arsubscriptionBanner,
         BulkImport: arBulkImport,
+        AdminJobScheduling:arAdminJobScheduling
       },
       en: {
         translation: en,
@@ -122,13 +126,14 @@ i18n
           department: endepartment,
           subscriptionBanner:ensubscriptionBanner,
           BulkImport: enBulkImport,
+          AdminJobScheduling:enAdminJobScheduling
       }
     },
 
     lng: "en",
     fallbackLng: "en",
 
-    ns: ["translation","notifications", "overtimePolicy", "bonusPolicy","leave" ,"Addemployee","EditEmployee","Dashboard","attendanceRepair","department","overtimeEntry","attendance","companyReport","tenantEmail","Payroll","subscriptionBanner","BulkImport"],   
+    ns: ["translation","notifications", "overtimePolicy", "bonusPolicy","leave" ,"Addemployee","EditEmployee","Dashboard","attendanceRepair","department","overtimeEntry","attendance","companyReport","tenantEmail","Payroll","subscriptionBanner","BulkImport","AdminJobScheduling"],   
     defaultNS: "translation",
 
     interpolation: {

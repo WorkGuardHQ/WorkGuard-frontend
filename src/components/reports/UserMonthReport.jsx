@@ -1253,6 +1253,14 @@ function EmployeeInfoCard({ user, period, payrollStatus, payrollRun , timezone =
 
   return (
     <div className="umr-info-card">
+
+            {user.isSnapshotData && (
+        <div className="umr-snapshot-notice">
+          <i className="fa-solid fa-camera" />
+          Employee details below reflect their record as of {monthName} {period.year} — not current data.
+        </div>
+      )}
+
       <div className="umr-info-avatar">
         {(user.name || '?').charAt(0).toUpperCase()}
       </div>
@@ -2071,6 +2079,212 @@ function LeavesSection({ leaves = [], leaveBalance, timezone = 'UTC' }) {
   );
 }
 
+
+
+
+/* ═══════════════════════════════════════════════════════════
+   FEEDBACK SECTION — mirrors excel/user/sheets/feedbackSheet.js
+═══════════════════════════════════════════════════════════ */
+function FeedbackSection({ feedback, timezone = 'UTC' }) {
+  if (!feedback) {
+    return <p className="umr-empty-note">No feedback data available.</p>;
+  }
+
+  const entries = feedback.entries || [];
+
+  return (
+    <div>
+      {/* Summary pills — mirrors the "📋 Feedback Summary" kvRows in Excel */}
+      <div className="umr-feedback-summary">
+        <div className="umr-fb-stat">
+          <span className="umr-fb-stat-value">{feedback.total ?? 0}</span>
+          <span className="umr-fb-stat-label">Total Entries</span>
+        </div>
+        <div className="umr-fb-stat umr-fb-stat--warning">
+          <span className="umr-fb-stat-value">{feedback.warnings ?? 0}</span>
+          <span className="umr-fb-stat-label">Warnings</span>
+        </div>
+        <div className="umr-fb-stat umr-fb-stat--note">
+          <span className="umr-fb-stat-value">{feedback.notes ?? 0}</span>
+          <span className="umr-fb-stat-label">Notes</span>
+        </div>
+      </div>
+
+      {/* Entries list — mirrors the "📝 Feedback Entries" table in Excel */}
+      {entries.length > 0 ? (
+        <div className="umr-feedback-list">
+          {entries.map(entry => (
+            <div
+              key={entry.id}
+              className={`umr-feedback-card ${entry.isWarning ? 'umr-feedback-card--warning' : 'umr-feedback-card--note'}`}
+            >
+              <div className="umr-feedback-card-header">
+                <span className="umr-feedback-type">
+                  {entry.isWarning ? '⚠️ Warning' : '📝 Note'}
+                </span>
+                <span className="umr-feedback-visibility">
+                  {entry.visibleToEmployee
+                    ? <span title="Visible to employee"><i className="fa-solid fa-eye" /> Visible</span>
+                    : <span title="Hidden from employee"><i className="fa-solid fa-eye-slash" /> Internal Only</span>}
+                </span>
+              </div>
+              <div className="umr-feedback-message">{entry.message}</div>
+              <div className="umr-feedback-meta">
+                <span>{fmtDate(entry.createdAt, timezone)}</span>
+                {entry.isEdited && (
+                  <span className="umr-feedback-edited">
+                    Edited {fmtDate(entry.editedAt, timezone)}
+                  </span>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="umr-empty-note">No feedback entries this period.</p>
+      )}
+    </div>
+  );
+}
+
+
+
+ 
+/* ═══════════════════════════════════════════════════════════
+   EMPLOYMENT HISTORY SECTION
+   Mirrors excel/user/sheets/summarySheet.js:
+     - Phone / Address
+     - Employment Ended / End Reason
+     - Employment Start / Original Hire Date / Rehire Date
+       (each shown with the timezone it was actually recorded in
+        — a snapshot, not the report's current timezone)
+     - Full Employment Timeline table with per-entry Reason
+═══════════════════════════════════════════════════════════ */
+function EmploymentHistorySection({ user, fallbackTimezone = 'UTC' }) {
+  if (!user) return null;
+
+  const history = user.employmentHistory || [];
+  const historyLength = history.length;
+
+  // ✅ lastHistoryEntry — used only for rehire logic, same condition as Excel
+  const lastHistoryEntry = historyLength > 1 ? history[historyLength - 1] : null;
+  const rehireDate = lastHistoryEntry?.startDate || null;
+
+  // ✅ Contractual dates must display in the timezone they were actually
+  //    recorded in (a fixed snapshot) — not the report's current timezone.
+  const hireTz   = history[0]?.startTimezoneSnapshot || user.workTimezone || fallbackTimezone;
+  const rehireTz = lastHistoryEntry?.startTimezoneSnapshot || hireTz;
+
+  // ✅ endTz must use the actual latest history entry — regardless of
+  //    whether the employee was hired once or multiple times.
+  const latestHistoryEntry = historyLength > 0 ? history[historyLength - 1] : null;
+  const endTz = latestHistoryEntry?.endTimezoneSnapshot || hireTz;
+
+  const statusColor = s => ({
+    active:      { bg: '#d1f5e0', color: '#0a7a3e' },
+    resigned:    { bg: '#fff3cd', color: '#856404' },
+    terminated:  { bg: '#f8d7da', color: '#842029' },
+    suspended:   { bg: '#e5e7eb', color: '#374151' },
+  }[s] || { bg: '#f1f1f1', color: '#6b7280' });
+
+  return (
+    <div>
+      {/* Personal info */}
+      <div className="umr-emp-info-grid">
+        <div className="umr-emp-info-item">
+          <span className="umr-emp-info-label"><i className="fa-solid fa-phone" /> Phone</span>
+          <span className="umr-emp-info-value">{user.phone || '—'}</span>
+        </div>
+        <div className="umr-emp-info-item">
+          <span className="umr-emp-info-label"><i className="fa-solid fa-location-dot" /> Address</span>
+          <span className="umr-emp-info-value">{user.address || '—'}</span>
+        </div>
+        <div className="umr-emp-info-item">
+          <span className="umr-emp-info-label"><i className="fa-solid fa-calendar-plus" /> Employment Start</span>
+          <span className="umr-emp-info-value">
+            {fmtDate(user.employmentStartDate, hireTz)}
+            {user.employmentStartDate && <span className="umr-emp-info-tz"> ({hireTz})</span>}
+          </span>
+        </div>
+        <div className="umr-emp-info-item">
+          <span className="umr-emp-info-label"><i className="fa-solid fa-clock-rotate-left" /> Original Hire Date</span>
+          <span className="umr-emp-info-value">
+            {user.originalEmploymentStartDate
+              ? <>{fmtDate(user.originalEmploymentStartDate, hireTz)}<span className="umr-emp-info-tz"> ({hireTz})</span></>
+              : '—'}
+          </span>
+        </div>
+        {rehireDate && (
+          <div className="umr-emp-info-item">
+            <span className="umr-emp-info-label"><i className="fa-solid fa-rotate" /> Rehire Date</span>
+            <span className="umr-emp-info-value">
+              {fmtDate(rehireDate, rehireTz)}<span className="umr-emp-info-tz"> ({rehireTz})</span>
+            </span>
+          </div>
+        )}
+        {user.employmentEndedAt && (
+          <>
+            <div className="umr-emp-info-item umr-emp-info-item--danger">
+              <span className="umr-emp-info-label"><i className="fa-solid fa-calendar-xmark" /> Employment Ended</span>
+              <span className="umr-emp-info-value">
+                {fmtDate(user.employmentEndedAt, endTz)}<span className="umr-emp-info-tz"> ({endTz})</span>
+              </span>
+            </div>
+            <div className="umr-emp-info-item umr-emp-info-item--danger">
+              <span className="umr-emp-info-label"><i className="fa-solid fa-circle-info" /> End Reason</span>
+              <span className="umr-emp-info-value">{user.employmentEndReason || '—'}</span>
+            </div>
+          </>
+        )}
+      </div>
+
+      {/* Timeline table */}
+      {history.length > 0 ? (
+        <table className="umr-mini-table umr-timeline-table">
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Start Date</th>
+              <th>End Date</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            {history.map((h, i) => {
+              const startTz = h.startTimezoneSnapshot || user.workTimezone || fallbackTimezone;
+              const endTz2  = h.endTimezoneSnapshot || startTz;
+              const sc = statusColor(h.status);
+              return (
+                <tr key={i}>
+                  <td>
+                    <span
+                      className="umr-timeline-status"
+                      style={{ background: sc.bg, color: sc.color }}
+                    >
+                      {h.status}
+                    </span>
+                  </td>
+                  <td>
+                    {fmtDate(h.startDate, startTz)}
+                    <span className="umr-emp-info-tz"> ({startTz})</span>
+                  </td>
+                  <td>
+                    {h.endDate
+                      ? <>{fmtDate(h.endDate, endTz2)}<span className="umr-emp-info-tz"> ({endTz2})</span></>
+                      : '—'}
+                  </td>
+                  <td className="umr-notes-cell">{h.reason || '—'}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      ) : (
+        <p className="umr-empty-note">No employment history records.</p>
+      )}
+    </div>
+  );
+}
 /* ═══════════════════════════════════════════════════════════
    MAIN — UserMonthReport
    report = buildUserReportData() output
@@ -2081,7 +2295,7 @@ export default function UserMonthReport({ report }) {
   const {
     userBasic, period, payrollStatus, payrollRun,
     attendanceStats, days = [],
-    leaves = [], overtime: _ot, leaveBalance,
+    leaves = [], overtime: _ot, leaveBalance,feedback,
   } = report;
 const TZ = report?.timezone || 'UTC';
   // ✅ Overtime/Bonus come from payrollRun (stored) when available,
@@ -2114,6 +2328,16 @@ const bonusPolicies =
          timezone={TZ}
       />
 
+      {/* ── Employment History ── */}
+      <Section
+        title="Employment History"
+        icon={<i className="fa-solid fa-id-card-clip" />}
+        color="#1F3864"
+        badge={userBasic?.employmentHistory?.length || 0}
+        defaultOpen={false}
+      >
+        <EmploymentHistorySection user={userBasic} fallbackTimezone={TZ} />
+      </Section>
       {/* ── Salary summary ── */}
       <Section title="Salary Summary" icon={<i className="fa-solid fa-coins" />} color="#1e40af">
         <SalarySummary payrollRun={payrollRun} />
@@ -2228,6 +2452,18 @@ const bonusPolicies =
   leaveBalance={leaveBalance}
   timezone={TZ}
 />
+      </Section>
+
+
+  {/* ── Feedback ── */}
+      <Section
+        title="Feedback"
+        icon={<i className="fa-solid fa-comment-dots" />}
+        color={feedback?.warnings > 0 ? '#dc2626' : '#6366f1'}
+        badge={feedback?.total || 0}
+        defaultOpen={feedback?.warnings > 0}
+      >
+        <FeedbackSection feedback={feedback} timezone={TZ} />
       </Section>
 
       {/* ── Policy Timeline ── */}

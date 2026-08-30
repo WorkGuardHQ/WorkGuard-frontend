@@ -1,0 +1,181 @@
+{
+  "title": "Automated Job Scheduling",
+
+  "subtitle": "Configure when WorkGuard automated background jobs run for this company.",
+
+  "loading": "Loading job scheduling...",
+
+  "permissions": {
+    "globalAdmin": "Global Admin",
+    "readOnly": "View Only"
+  },
+
+  "tenant": {
+    "company": "Company",
+    "timezone": "Tenant Timezone",
+    "timezoneHelp": "Custom schedules are interpreted in this timezone.",
+        "currentTime": "Company Current Time"
+
+  },
+
+  "notices": {
+    "timezoneTitle": "Timezone-aware scheduling",
+    "serverAuthorityTitle":"WorkGuard-controlled scheduling",
+"serverAuthorityBody":"WorkGuard determines the effective execution time, timezone, next run, and processing period. This page only displays the values provided by WorkGuard and allows Global Admins to change the configured hour.",
+    "timezoneBody": "When a custom hour is configured, it is interpreted using the company timezone shown above. Companies without a custom schedule continue using the existing Production Default behavior.",
+
+    "adminTitle": "Before changing a schedule",
+
+    "adminBody": "Changing a job hour affects when the automated process becomes due for this company. Custom hours are interpreted in the tenant timezone. Clearing a custom value restores the server-side Production Default."
+  },
+
+  "errors": {
+    "title": "Unable to load scheduling"
+  },
+
+  "section": {
+    "jobs": "Automated Jobs",
+
+    "jobsDescription": "Configure the execution hour for each automated background process."
+  },
+
+  "jobs": {
+    "closeOpenAttendances": {
+      "title": "Automatic Attendance Invalidation",
+      "description": "Automatically invalidates open attendance records after the configured grace period."
+    },
+    "dailyAttendanceSummary": {
+      "title": "Daily Attendance Summary",
+      "description": "Recalculates and maintains daily attendance summaries."
+    },
+
+    "autoPayroll": {
+      "title": "Automatic Payroll",
+      "description": "Generates payroll runs automatically for eligible employees."
+    },
+
+    "yearlyLeaveReset": {
+      "title": "Yearly Leave Reset",
+      "description": "Creates the annual leave year and resets yearly leave balances."
+    }
+  },
+
+  "status": {
+    "custom": "Custom",
+
+    "productionDefault": "Production Default",
+
+    "customDescription": "This job is using a tenant-specific schedule.",
+
+    "storedHour": "Configured hour",
+
+    "productionDescription": "This job is using the existing Production Default schedule. No tenant-specific customization is active."
+  },
+
+  "fields": {
+    "effectiveTime": "Effective Time",
+
+    "timezone": "Timezone",
+
+    "scheduleHour": "Custom Schedule Hour",
+
+    "productionDefault": "Production Default",
+
+    "productionDefaultPreview": "Production Default",
+
+    "productionTimezone": "UTC / Production behavior",
+
+    "hourHelp": "Enter a whole hour from 0 to 23. Minutes are fixed at :00.",
+    "nextRun": "Next Run",
+    "nextRunToday": "Scheduled for today",
+    "nextRunTomorrowOrLater": "Next scheduled day",
+    "today": "Today",
+    "tomorrow": "Tomorrow"
+  },
+
+  "warnings": {
+    "custom": "Changing this value changes when the automated job becomes due for this company.",
+
+   
+
+    "productionDefaultTitle": "Production Default is active",
+    "productionDefault": "No custom hour is configured. This job runs using the server-side Production Default in UTC."
+  
+  },
+
+  "readonly": {
+    "title": "View-only access",
+
+    "body": "Branch Admins can view job schedules and timezone information, but only Global Admins can make changes."
+  },
+
+  "validation": {
+    "invalidHour": "Each job hour must be between 0 and 23.",
+    "invalidMinutes": "Minutes must be zero or greater.",
+"invalidWarningMinutes": "Warning time cannot be greater than the grace period."
+  },
+
+  "messages": {
+    "noChanges": "No changes to save.",
+
+    "saved": "Job scheduling updated successfully.",
+
+    "restored": "Production Default schedule restored successfully."
+  },
+
+  "confirm": {
+    "save": "Are you sure you want to update the automated job schedule?",
+
+    "restore": "Restore all automated jobs to the Production Default schedule?"
+  },
+
+  "actions": {
+    "retry": "Retry",
+
+    "restore": "Restore Production Defaults",
+
+    "save": "Save Changes",
+
+    "saving": "Saving..."
+  },
+  
+  "processing": {
+    "previousBusinessDay": "Previous business day",
+    "previousMonth": "Previous month",
+    "currentYear": "Current year",
+    "period": "Processing period"
+  }
+, "frequency": {
+    "daily": "Daily",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "other": "Other"
+  },
+    "attendanceInvalidation": {
+    "fields": {
+      "gracePeriod": "Grace Period",
+      "warningBeforeInvalidation": "Warning Before Invalidation",
+      "minutes": "minutes",
+      "effectiveConfiguration": "Effective Configuration",
+      "source": "Source"
+    },
+
+    "help": {
+      "gracePeriod": "Time allowed after the expected checkout before an open attendance record is automatically invalidated.",
+      "warningMinutes": "How long before automatic invalidation the employee receives a warning."
+    },
+
+    "notice": {
+      "title": "Configuration Guidance",
+      "body": "Consider the maximum expected overtime when setting the grace period. A grace period that is too short may invalidate an open attendance record before the employee has a reasonable opportunity to check out."
+    },
+
+    "recommendation": "Recommendation: Consider the maximum expected overtime when setting the grace period.",
+
+    "source": {
+      "custom": "Tenant Configuration",
+      "production": "Production Default"
+    }
+  }
+
+}

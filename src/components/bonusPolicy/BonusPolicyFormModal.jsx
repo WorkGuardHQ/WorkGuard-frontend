@@ -74,7 +74,9 @@ export default function BonusPolicyFormModal({
       setForm({
         name:       editingPolicy.name    || '',
         scope:      editingPolicy.scope   || 'global',
-        scopeId:    editingPolicy.scopeId || '',
+       scopeId:    editingPolicy.scope === 'role'
+          ? (editingPolicy.role || '')
+          : (editingPolicy.scopeId || ''),
         scopeLabel: '',
         rules: {
           attendanceBonus: {
@@ -149,7 +151,8 @@ export default function BonusPolicyFormModal({
     if (!form.name.trim())
       e.name = t('common.required', { ns: "translation" });
 
-    if (form.scope !== 'global' && !form.scopeId?.toString().trim())
+     if (!isEdit && form.scope !== 'global' && !form.scopeId?.toString().trim())
+
       e.scopeId = t('common.required', { ns: "translation" });
 
     const ab = form.rules.attendanceBonus;
@@ -217,6 +220,9 @@ export default function BonusPolicyFormModal({
       if (!isEdit) {
         payload.scope   = form.scope;
         payload.scopeId = form.scope !== 'global' ? form.scopeId : null;
+
+         if (form.scope === 'role') payload.role = form.scopeId; // لو ScopeSelector بيبعت اسم الـ role في scopeId
+
       }
 
       if (isEdit) {
@@ -288,7 +294,12 @@ export default function BonusPolicyFormModal({
                   <i className="fas fa-lock me-2 text-muted" />
                   <strong>{t('bonusPolicy.fields.scope')}:</strong>{' '}
                   {t(`bonusPolicy.scopes.${form.scope}`)}
-                  {form.scope && <span className="ms-2 text-muted">({form.scope})</span>}
+                  {form.scope === 'role' && form.scopeId && (
+                    <span className="ms-2 text-muted">({form.scopeId})</span>
+                  )}
+                  {form.scope !== 'role' && editingPolicy?.scopeName && (
+                    <span className="ms-2 text-muted">({editingPolicy.scopeName})</span>
+                  )}
                 </div>
               )}
 

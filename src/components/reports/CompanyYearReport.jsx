@@ -468,6 +468,7 @@ export default function CompanyYearReport({ report, onPageChange, }) {
        <EmployeesTable
   employees={employees}
   pagination={report.pagination}
+  period={report.period}
   onPageChange={onPageChange}
   // onSelectUser={onSelectUser}
 />

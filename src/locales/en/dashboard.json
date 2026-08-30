@@ -70,6 +70,10 @@
     "remotePermission": {
       "title":       "Remote Permission Management",
       "description": "Grant employees permission to check in/out from outside branch location"
-    }
+    },
+    "jobScheduling": {
+  "title": "Automated Jobs",
+  "description": "Configure when automated system jobs run"
+}
   }
 }

@@ -410,8 +410,20 @@ from '../../components/platform/TenantBillingCard';
 import Toast          from '../../components/ui/Toast';
 
 /* ── helpers ── */
-const fmtDate  = (d) => d ? new Date(d).toLocaleDateString('en-GB')  : '—';
-const fmtDTime = (d) => d ? new Date(d).toLocaleString('en-GB')      : '—';
+// const fmtDate  = (d) => d ? new Date(d).toLocaleDateString('en-GB')  : '—';
+// const fmtDTime = (d) => d ? new Date(d).toLocaleString('en-GB')      : '—';
+
+const fmtDate  = (d, tz = 'UTC') =>
+  d ? new Date(d).toLocaleDateString('en-GB', { timeZone: tz }) : '—';
+
+const fmtDTime = (d, tz = 'UTC') =>
+  d ? new Date(d).toLocaleString('en-GB', {
+        timeZone: tz,
+        day: '2-digit', month: '2-digit', year: 'numeric',
+        hour: '2-digit', minute: '2-digit',
+      })
+    : '—';
+
 const daysLeft = (d) => {
   if (!d) return null;
   return Math.ceil((new Date(d) - Date.now()) / 86400000);
@@ -544,7 +556,7 @@ function EditModal({ tenant, onClose, onSaved }) {
 }
 
 /* ── Renewal History Table ── */
-function RenewalHistorySection({ tenantId }) {
+function RenewalHistorySection({ tenantId, tz }) {
   const [rows, setRows]       = useState([]);
   const [loading, setLoading] = useState(true);
   const [loaded, setLoaded]   = useState(false);
@@ -594,7 +606,7 @@ function RenewalHistorySection({ tenantId }) {
                     <span className="badge bg-secondary ms-1" style={{ fontSize: 10 }}>{r.paymentMethod}</span>
                   </td>
                   <td style={{ borderColor: '#334155', fontSize: 12, color: '#94a3b8' }}>{r.renewedBy?.name || '—'}</td>
-                  <td style={{ borderColor: '#334155', fontSize: 12, color: '#64748b' }}>{fmtDate(r.createdAt)}</td>
+                  <td style={{ borderColor: '#334155', fontSize: 12, color: '#64748b' }}>{fmtDate(r.createdAt, tz)}</td>
                 </tr>
               ))}
             </tbody>
@@ -742,7 +754,7 @@ export default function PlatformTenantDetails() {
           <InfoRow label="Status">
             <span className={`badge bg-${STATUS_COLORS[tenant.status]}`}>{tenant.status}</span>
           </InfoRow>
-          <InfoRow label="Created">{fmtDTime(tenant.createdAt)}</InfoRow>
+          <InfoRow label="Created">{fmtDTime(tenant.createdAt, tenant.timezone)}</InfoRow>
           {/* ✅ عرض إضافي — إجمالي كل من مر على الشركة (وليس النشط فقط) */}
           {(tenant.totalEmployees != null) && (
             <InfoRow label="Total Ever (All-time)">
@@ -760,6 +772,27 @@ export default function PlatformTenantDetails() {
           )}
         </Section>
 
+
+{tenant.adminUser && (
+  <Section title="Company Administrator" icon="fa-user-shield">
+    <InfoRow label="Name">{tenant.adminUser.name}</InfoRow>
+    <InfoRow label="Email">
+      <a href={`mailto:${tenant.adminUser.email}`} style={{ color: '#7dd3fc' }}>
+        {tenant.adminUser.email}
+      </a>
+    </InfoRow>
+    <InfoRow label="Phone">
+      {tenant.adminUser.phone
+        ? <a href={`tel:${tenant.adminUser.phone}`} style={{ color: '#7dd3fc' }}>{tenant.adminUser.phone}</a>
+        : <span style={{ color: '#64748b' }}>—</span>}
+    </InfoRow>
+    <InfoRow label="Account Status">
+      <span className={`badge ${tenant.adminUser.isActive ? 'bg-success' : 'bg-secondary'}`}>
+        {tenant.adminUser.isActive ? 'Activated' : 'Pending Activation'}
+      </span>
+    </InfoRow>
+  </Section>
+)}
         {/* ── Current Subscription ── */}
         <Section title="Current Subscription" icon="fa-credit-card"
           action={
@@ -780,10 +813,10 @@ export default function PlatformTenantDetails() {
                 <span className={`badge bg-${sub.status === 'active' ? 'success' : 'danger'}`}>{sub.status}</span>
               </InfoRow>
               <InfoRow label="Price">{sub.price} {sub.currency}</InfoRow>
-              <InfoRow label="Start Date">{fmtDate(sub.startDate)}</InfoRow>
+              <InfoRow label="Start Date">{fmtDate(sub.startDate, tenant.timezone)}</InfoRow>
               <InfoRow label="End Date">
                 <span style={{ color: expired ? '#ef4444' : '#e2e8f0' }}>
-                  {fmtDate(sub.endDate)}
+                  {fmtDate(sub.endDate, tenant.timezone)}
                   {expired && <span className="badge bg-danger ms-2">Expired</span>}
                   {!expired && days != null && days <= 7 && (
                     <span className="badge bg-warning text-dark ms-2">{days}d left</span>
@@ -850,8 +883,8 @@ export default function PlatformTenantDetails() {
                         </span>
                       </td>
                       <td style={{ borderColor: '#334155', fontSize: 12 }}>{s.price} {s.currency}</td>
-                      <td style={{ borderColor: '#334155', fontSize: 12, color: '#94a3b8' }}>{fmtDate(s.startDate)}</td>
-                      <td style={{ borderColor: '#334155', fontSize: 12, color: '#94a3b8' }}>{fmtDate(s.endDate)}</td>
+                      <td style={{ borderColor: '#334155', fontSize: 12, color: '#94a3b8' }}>{fmtDate(s.startDate , tenant.timezone)}</td>
+                      <td style={{ borderColor: '#334155', fontSize: 12, color: '#94a3b8' }}>{fmtDate(s.endDate , tenant.timezone)}</td>
                       <td style={{ borderColor: '#334155' }}>
                         <span className={`badge ${s.paymentStatus === 'paid' ? 'bg-success' : 'bg-warning text-dark'}`}>
                           {s.paymentStatus}
@@ -870,7 +903,7 @@ export default function PlatformTenantDetails() {
         </Section>
 
         {/* ── Renewal History (السجل المالي — Lazy loaded) ── */}
-        <RenewalHistorySection tenantId={tenant._id} />
+        <RenewalHistorySection tenantId={tenant._id}  tz={tenant.timezone} />
 
       </div>
 

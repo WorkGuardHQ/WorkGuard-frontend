@@ -44,7 +44,8 @@
     "overtimeTotal":    "Overtime",
     "bonusTotal":       "Bonus",
     "remoteDays":       "Remote Days",
-    "onsiteDays":       "Onsite Days"
+    "onsiteDays":       "Onsite Days",
+     "manualAdjustmentTotal": "Manual Adjustments"
   },
   "payrollStatus": {
     "approved":      "Approved",

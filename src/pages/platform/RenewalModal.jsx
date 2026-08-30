@@ -469,6 +469,8 @@ import {
   renewSubscription,
 } from '../../services/platform/platformSubscriptionRenewal.service';
 
+
+
 const PAYMENT_METHODS = [
   'manual', 'cash', 'bank_transfer', 'vodafone_cash',
   'instapay', 'free', 'stripe', 'fawry', 'other',
@@ -513,6 +515,17 @@ maximumFractionDigits:0,
 + ` ${currency}`;
 
 
+
+
+
+function fmtDateTime(date, timezone = 'UTC') {
+  if (!date) return '—';
+  return new Date(date).toLocaleString('en-GB', {
+    timeZone: timezone,
+    day: '2-digit', month: '2-digit', year: 'numeric',
+    hour: '2-digit', minute: '2-digit',
+  });
+}
 
 /* ── صف تفصيل التكلفة ── */
 function CostRow({ label, value, muted, bold }) {
@@ -647,7 +660,7 @@ preview?.plan?.currency
 
    const summary =
 preview?.summary;
-
+const tz = tenant?.timezone || 'UTC';
   return (
     <div
       className="modal fade show d-block renewal-modal-backdrop"
@@ -719,6 +732,28 @@ preview?.summary;
                 ) : preview ? (
                   <>
 
+
+{preview.renewal && (
+  <PreviewSection title="Renewal Timing">
+    {preview.renewal.wasCutOff ? (
+      <div style={{ color: '#f59e0b', fontSize: 12, marginBottom: 8 }}>
+        <i className="fas fa-exclamation-triangle me-1" />
+        Previous subscription had already ended — the new period starts now.
+      </div>
+    ) : (
+      <div style={{ color: '#22c55e', fontSize: 12, marginBottom: 8 }}>
+        <i className="fas fa-check-circle me-1" />
+        Remaining paid time is preserved — new period starts right when the current one ends.
+      </div>
+    )}
+    <CostRow label="New Start" value={fmtDateTime(preview.renewal.startDate, tz)} />
+    <CostRow label="New End"   value={fmtDateTime(preview.renewal.endDate, tz)} />
+    <div style={{ fontSize: 11, color: '#64748b', marginTop: 6 }}>
+      <i className="fas fa-globe me-1" />
+      Times shown in company timezone ({tz})
+    </div>
+  </PreviewSection>
+)}
                   <PreviewSection title="Current Usage">
 
   {RESOURCES.map(resource => {

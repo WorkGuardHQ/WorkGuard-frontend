@@ -50,7 +50,10 @@
     "skippedReason_payroll_locked": "Payroll locked",
     "notes": "Notes",
     "multiBranch": "Multi-Branch",
-    "timezoneNote": "Dates are processed using the employee, branch, or organization timezone depending on the selected repair scope."
+    "timezoneNote": "Dates are processed using the employee, branch, or organization timezone depending on the selected repair scope.",
+    "skippedNotEmployed": "Recalculation skipped: employee was not employed on this date.",
+  "skippedGeneric": "Day recalculation was skipped."
+
   },
   "closeOpen": {
     "title": "Close Open Attendances",

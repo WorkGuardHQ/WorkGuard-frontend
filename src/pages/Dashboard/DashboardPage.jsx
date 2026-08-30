@@ -416,6 +416,12 @@ const ADMIN_MODULES = [
   { id: 'branches',         icon: 'fa-building',        color: '#f97316', path: '/adminbranches'                },
   { id: 'departments',      icon: 'fa-sitemap',         color: '#8b5cf6', path: '/admin/departments'            },
   { id: 'remotePermission', icon: 'fa-map-marker-alt',  color: '#0d4f7a', path: '/admin/RemotePermission'       },
+  {
+  id: 'jobScheduling',
+  icon: 'fa-clock',
+  color: '#6366f1',
+  path: '/admin/job-scheduling',
+},
 ];
 
 /* ══════════════════════════════════════════════════════════════════════════════

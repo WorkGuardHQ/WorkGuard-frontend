@@ -1,7 +1,9 @@
-// // // src/pages/Reports/components/EmployeesTable.jsx
+
+// // src/pages/Reports/components/EmployeesTable.jsx
+
 
 // import React, { useState } from 'react';
-// // src/pages/Reports/components/EmployeesTable.jsx
+
 // import { useTranslation } from 'react-i18next';
 // import '../../style/Reports.css';
 
@@ -16,6 +18,38 @@
 // //   return `${Math.floor(m / 60)}h ${m % 60}m`;
 // // }
 
+
+// /* ── Deductions breakdown tooltip text — mirrors Excel's
+// +   buildDeductionsText() in companyEmployeesSheet.js ────────── */
+
+// function buildDeductionsTooltip(ded) {
+//   if (!ded) return '';
+//   const lines = [];
+//   if ((ded.absence     ?? 0) > 0) lines.push(`Absence: ${fmt(ded.absence, 2)}`);
+//   if ((ded.late        ?? 0) > 0) lines.push(`Late: ${fmt(ded.late, 2)}`);
+//   if ((ded.earlyLeave  ?? 0) > 0) lines.push(`Early Leave: ${fmt(ded.earlyLeave, 2)}`);
+//   if ((ded.transit     ?? 0) > 0) lines.push(`Transit: ${fmt(ded.transit, 2)}`);
+//   if ((ded.gap         ?? 0) > 0) lines.push(`Break: ${fmt(ded.gap, 2)}`);
+//   if ((ded.notEmployed ?? 0) > 0) lines.push(`Not Employed: ${fmt(ded.notEmployed, 2)}`);
+//   return lines.join('\n');
+// }
+
+// /* ── Manual adjustment badge — shown next to employee name
+// +   when a manual adjustment was applied to their payroll ───── */
+// function ManualAdjustmentBadge({ adjustment }) {
+//   if (!adjustment?.amount) return null;
+//   const isPositive = adjustment.amount > 0;
+//   const label = `${isPositive ? '+' : ''}${fmt(adjustment.amount, 2)}`;
+//   const reason = adjustment.reason || 'No reason provided';
+//   return (
+//     <span
+//       className={`et-adjustment-badge ${isPositive ? 'et-adjustment-badge--positive' : 'et-adjustment-badge--negative'}`}
+//       title={`Manual Adjustment: ${label}\nReason: ${reason}`}
+//     >
+//       <i className="fa-solid fa-pen" />
+//     </span>
+//   );
+// }
 // /* Payroll status mini-badge */
 // function PayrollStatusBadge({ status }) {
 //   if (!status) return null;
@@ -40,27 +74,21 @@
 //     // not_generated: { bg:'#f8d7da', color:'#842029', label:'✗' },
 //   };
 //   const c = cfg[status] || cfg.not_generated;
+//   const cls = status === 'not_generated' ? 'not-generated' : (status || 'not-generated');
 //   return (
-//     <span style={{
-//       background: c.bg, color: c.color,
-//       borderRadius: 10, padding: '1px 7px',
-//       fontSize: '0.72rem', fontWeight: 700,
-//     }}>
+//     <span className={`et-payroll-badge et-payroll-badge--${cls}`}>
 //       {c.label}
 //     </span>
 //   );
 // }
 
 // /* Sort indicator */
-// function SortTh({ label, skey, sortKey, sortAsc, onSort, style }) {
+// function SortTh({ label, skey, sortKey, sortAsc, onSort, className }) {
 //   return (
-//     <th style={{ cursor:'pointer', userSelect:'none', ...style }} onClick={() => onSort(skey)}>
+//     <th className={`et-sort-th ${className || ''}`} onClick={() => onSort(skey)}>
 //       {label}
 //       {sortKey === skey && (
-//         <i
-//           className={`fa-solid fa-sort-${sortAsc ? 'up' : 'down'} ms-1`}
-//           style={{ fontSize:'0.65rem', opacity:0.8 }}
-//         />
+//         <i className={`fa-solid fa-sort-${sortAsc ? 'up' : 'down'} ms-1 et-sort-icon`} />
 //       )}
 //     </th>
 //   );
@@ -140,8 +168,8 @@
 //         <table className="report-table">
 //           <thead>
 //             <tr>
-//               <th style={{ width:32 }}>#</th>
-//               <SortTh label={t('table.name')}       skey="name"            {...thProps} style={{ textAlign:'left', minWidth:140 }} />
+//               <th className="et-th-num">#</th>
+//               <SortTh label={t('table.name')}       skey="name"            {...thProps} className="et-th-name" />
 //               <th>{t('table.branch')}</th>
 //               <th>{t('table.department')}</th>
 //               <th>{t('table.payrollStatus')}</th>
@@ -184,16 +212,18 @@
 
 //               return (
 //                 <tr key={emp.userId}>
-//                   <td style={{ color:'#aaa', fontSize:'0.72rem' }}>{rowNum}</td>
+//                   <td className="et-td-num">{rowNum}</td>
 
-//                   <td className="text-start" style={{ fontWeight:600 }}>
+//                   <td className="text-start et-td-name">
 //                     {emp.name}
+//                                        <ManualAdjustmentBadge adjustment={emp.payroll?.manualAdjustment} />
+
 //                   </td>
 
-//                   <td style={{ fontSize:'0.8rem', color:'#495057' }}>{branchStr}</td>
+//                   <td className="et-td-meta">{branchStr}</td>
 
 //                   {/* ✅ Department column */}
-//                   <td style={{ fontSize:'0.8rem', color:'#495057' }}>{deptStr}</td>
+//                   <td className="et-td-meta">{deptStr}</td>
 
 //                   {/* Payroll status badge */}
 //                   <td>
@@ -223,33 +253,34 @@
 //                   <td>{p ? fmt(p.baseSalary, 2) : '—'}</td>
 
 //                   <td>
-//                     <span style={{ color: (p?.deductions?.total ?? 0) > 0 ? '#dc3545' : 'inherit' }}>
+
+                    
+//                     {/* <span className={(p?.deductions?.total ?? 0) > 0 ? 'et-val-deduction' : ''}> */}
+
+// <span  className={(p?.deductions?.total ?? 0) > 0 ? 'et-val-deduction' : ''} 
+//  title={p ? buildDeductionsTooltip(p.deductions) : ''}
+//  >
+
 //                       {p ? fmt(p.deductions?.total, 2) : '—'}
 //                     </span>
 //                   </td>
 
-//                   <td style={{ color: (p?.overtime?.total ?? 0) > 0 ? '#6f42c1' : 'inherit' }}>
+//                   <td className={(p?.overtime?.total ?? 0) > 0 ? 'et-val-overtime' : ''}>
 //                     {p ? fmt(p.overtime?.total, 2) : '—'}
 //                   </td>
-// <td
-//   style={{
-//     color:
-//       (p?.bonus?.total ?? 0) > 0
-//         ? '#0d6efd'
-//         : 'inherit'
-//   }}
-// >
-//   {p ? fmt(p.bonus?.total, 2) : '—'}
-// </td>
-//                   <td style={{ fontWeight:700, color:'#1F3864' }}>
+
+//                   <td className={(p?.bonus?.total ?? 0) > 0 ? 'et-val-bonus' : ''}>
+//                     {p ? fmt(p.bonus?.total, 2) : '—'}
+//                   </td>
+
+//                   <td className="et-td-net">
 //                     {p ? fmt(p.netSalary, 2) : '—'}
 //                   </td>
 
 //                   {onSelectUser && (
 //                     <td>
 //                       <button
-//                         className="btn btn-sm btn-outline-primary py-0 px-2"
-//                         style={{ fontSize:'0.72rem' }}
+//                         className="btn btn-sm btn-outline-primary py-0 px-2 et-btn-view"
 //                         onClick={() => onSelectUser(emp.userId, emp.name)}
 //                         title="View Employee Report"
 //                       >
@@ -267,7 +298,7 @@
 //       {/* ── Backend Pagination ───────────────────────────── */}
 //       {pagination && pagination.totalPages > 1 && (
 //         <div className="d-flex align-items-center justify-content-between mt-3 flex-wrap gap-2">
-//           <span style={{ fontSize:'0.8rem', color:'#6c757d' }}>
+//           <span className="et-pagination-meta">
 //             {t('meta.employees')}: {pagination.total} &nbsp;|&nbsp;
 //             Page {pagination.page} / {pagination.totalPages}
 //           </span>
@@ -325,20 +356,7 @@
 // }
 
 
-
-
-
-
-
-
-
-
-
-
-
-//----------------css
 // src/pages/Reports/components/EmployeesTable.jsx
-
 
 import React, { useState } from 'react';
 
@@ -356,28 +374,170 @@ function fmt(v, dec = 0) {
 //   return `${Math.floor(m / 60)}h ${m % 60}m`;
 // }
 
+/* ── Simple date formatter — respects a given timezone ─────── */
+function fmtDate(value, tz) {
+  if (!value) return '';
+  try {
+    return new Date(value).toLocaleDateString('en-GB', {
+      timeZone: tz || 'UTC',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+    });
+  } catch {
+    return new Date(value).toLocaleDateString('en-GB');
+  }
+}
+
+/* ── Deductions breakdown tooltip text — mirrors Excel's
+   buildDeductionsText() in companyEmployeesSheet.js ────────── */
+function buildDeductionsTooltip(ded) {
+  if (!ded) return '';
+  const lines = [];
+  if ((ded.absence     ?? 0) > 0) lines.push(`Absence: ${fmt(ded.absence, 2)}`);
+  if ((ded.late        ?? 0) > 0) lines.push(`Late: ${fmt(ded.late, 2)}`);
+  if ((ded.earlyLeave  ?? 0) > 0) lines.push(`Early Leave: ${fmt(ded.earlyLeave, 2)}`);
+  if ((ded.transit     ?? 0) > 0) lines.push(`Transit: ${fmt(ded.transit, 2)}`);
+  if ((ded.gap         ?? 0) > 0) lines.push(`Break: ${fmt(ded.gap, 2)}`);
+  if ((ded.notEmployed ?? 0) > 0) lines.push(`Not Employed: ${fmt(ded.notEmployed, 2)}`);
+  return lines.join('\n');
+}
+
+/* ── Manual adjustment badge — shown next to employee name
+   when a manual adjustment was applied to their payroll ───── */
+function ManualAdjustmentBadge({ adjustment }) {
+  if (!adjustment?.amount) return null;
+  const isPositive = adjustment.amount > 0;
+  const label = `${isPositive ? '+' : ''}${fmt(adjustment.amount, 2)}`;
+  const reason = adjustment.reason || 'No reason provided';
+  return (
+    <span
+      className={`et-adjustment-badge ${isPositive ? 'et-adjustment-badge--positive' : 'et-adjustment-badge--negative'}`}
+      title={`Manual Adjustment: ${label}\nReason: ${reason}`}
+    >
+      <i className="fa-solid fa-pen" />
+    </span>
+  );
+}
+
+/* ── Period Activity — lightweight mirror of the Excel
+   getPeriodActivity() in companyEmployeesSheet.js. Returns a
+   short label for the table cell + a detailed tooltip. ────── */
+function isWorkGuardTrackingStartEvent(emp, joinEntry) {
+  if (!emp.originalEmploymentStartDate || !joinEntry?.startDate) return false;
+  const entryTs    = new Date(joinEntry.startDate).getTime();
+  const empStartTs = emp.employmentStartDate ? new Date(emp.employmentStartDate).getTime() : null;
+  const origTs     = new Date(emp.originalEmploymentStartDate).getTime();
+  return empStartTs === entryTs && origTs < empStartTs;
+}
+
+function getPeriodActivity(emp, period) {
+  const fallback = { label: period?.month ? 'Full Period' : 'Full Year', tooltip: '', variant: 'neutral' };
+  if (!period) return fallback;
+
+  const reportStart = period.month
+    ? new Date(Date.UTC(period.year, period.month - 1, 1))
+    : new Date(Date.UTC(period.year, 0, 1));
+  const reportEnd = period.month
+    ? new Date(Date.UTC(period.year, period.month, 0, 23, 59, 59))
+    : new Date(Date.UTC(period.year, 11, 31, 23, 59, 59));
+
+  const history = emp.employmentHistory || [];
+  if (!history.length) return fallback;
+
+  const changes = history.filter(h => {
+    if (!h.startDate) return false;
+    const d = new Date(h.startDate);
+    return d >= reportStart && d <= reportEnd;
+  });
+
+  const joinEvents  = changes.filter(h => h.status === 'active');
+  const leaveEvents = changes.filter(h => ['terminated', 'resigned'].includes(h.status));
+  const joinCount   = joinEvents.length;
+  const leaveCount  = leaveEvents.length;
+
+  if (joinCount === 0 && leaveCount === 0) return fallback;
+
+  if (joinCount >= 2 && leaveCount >= 1 && emp.employmentStatus === 'active') {
+    return { label: 'Rejoined', tooltip: 'Employee rejoined during this period.', variant: 'info' };
+  }
+
+  if (joinCount + leaveCount >= 3) {
+    return { label: 'Multiple Changes', tooltip: 'Multiple status changes occurred during this period.', variant: 'warn' };
+  }
+
+  const firstJoin  = [...joinEvents].sort((a, b) => new Date(a.startDate) - new Date(b.startDate))[0];
+  const firstLeave = [...leaveEvents].sort((a, b) => new Date(a.startDate) - new Date(b.startDate))[0];
+
+  const firstJoinTz  = firstJoin?.startTimezoneSnapshot  || emp.workTimezone || 'UTC';
+  const firstLeaveTz = firstLeave?.startTimezoneSnapshot || emp.workTimezone || 'UTC';
+
+  const isMigration = firstJoin && isWorkGuardTrackingStartEvent(emp, firstJoin);
+  const joinLabel   = isMigration ? 'WorkGuard Started' : 'Joined';
+
+  if (joinCount >= 1 && leaveCount >= 1) {
+    return {
+      label: 'Joined & Left',
+      tooltip:
+        `${joinLabel} ${fmtDate(firstJoin.startDate, firstJoinTz)} (${firstJoinTz})\n` +
+        `Left ${fmtDate(firstLeave.startDate, firstLeaveTz)} (${firstLeaveTz})`,
+      variant: 'warn',
+    };
+  }
+
+  if (joinCount >= 1) {
+    const migrationNote = isMigration && emp.originalEmploymentStartDate
+      ? `\nOriginally hired ${fmtDate(emp.originalEmploymentStartDate, firstJoinTz)}`
+      : '';
+    return {
+      label: joinLabel,
+      tooltip: `${fmtDate(firstJoin.startDate, firstJoinTz)} (${firstJoinTz})${migrationNote}`,
+      variant: 'positive',
+    };
+  }
+
+  if (leaveCount >= 1) {
+    return {
+      label: 'Left',
+      tooltip: `${fmtDate(firstLeave.startDate, firstLeaveTz)} (${firstLeaveTz})`,
+      variant: 'negative',
+    };
+  }
+
+  return fallback;
+}
+
+function PeriodActivityBadge({ emp, period }) {
+  const { label, tooltip, variant } = getPeriodActivity(emp, period);
+  return (
+    <span
+      className={`et-activity-badge et-activity-badge--${variant}`}
+      title={tooltip}
+    >
+      {label}
+    </span>
+  );
+}
+
 /* Payroll status mini-badge */
 function PayrollStatusBadge({ status }) {
   if (!status) return null;
   const cfg = {
     approved: {
-  bg:'#d1f5e0',
-  color:'#0a7a3e',
-  label:'✓ Approved'
-},
-draft: {
-  bg:'#fff3cd',
-  color:'#856404',
-  label:'⏳ Draft'
-},
-not_generated: {
-  bg:'#f8d7da',
-  color:'#842029',
-  label:'✗ Missing'
-},
-    // approved:      { bg:'#d1f5e0', color:'#0a7a3e', label:'✓' },
-    // draft:         { bg:'#fff3cd', color:'#856404', label:'⏳' },
-    // not_generated: { bg:'#f8d7da', color:'#842029', label:'✗' },
+      bg:'#d1f5e0',
+      color:'#0a7a3e',
+      label:'✓ Approved'
+    },
+    draft: {
+      bg:'#fff3cd',
+      color:'#856404',
+      label:'⏳ Draft'
+    },
+    not_generated: {
+      bg:'#f8d7da',
+      color:'#842029',
+      label:'✗ Missing'
+    },
   };
   const c = cfg[status] || cfg.not_generated;
   const cls = status === 'not_generated' ? 'not-generated' : (status || 'not-generated');
@@ -405,12 +565,14 @@ function SortTh({ label, skey, sortKey, sortAsc, onSort, className }) {
    props:
      employees   — report.employees[]
      pagination  — { page, limit, total, totalPages, hasMore } from backend
+     period      — report.period, e.g. { year, month } (month omitted for year reports)
      onPageChange — (page) => void
      onSelectUser — (userId) => void
 ═══════════════════════════════════════════════════════════ */
 export default function EmployeesTable({
   employees   = [],
   pagination  = null,
+  period      = null,
   onPageChange,
   onSelectUser,
 }) {
@@ -478,6 +640,9 @@ else {
               <SortTh label={t('table.name')}       skey="name"            {...thProps} className="et-th-name" />
               <th>{t('table.branch')}</th>
               <th>{t('table.department')}</th>
+              <th>Timezone</th>
+              <th>Period Activity</th>
+              <th>Original Hire Date</th>
               <th>{t('table.payrollStatus')}</th>
               {/* <SortTh label={t('table.workDays')}   skey="workingDays"     {...thProps} />
               <SortTh label={t('table.absent')}     skey="absentDays"      {...thProps} />
@@ -516,18 +681,45 @@ const branchStr =
 
               // const deptStr   = (emp.departments || []).map(d => d.name).join(', ') || '—';
 
+              const hireTz = emp.employmentHistory?.[0]?.startTimezoneSnapshot || emp.workTimezone || 'UTC';
+
               return (
                 <tr key={emp.userId}>
                   <td className="et-td-num">{rowNum}</td>
 
                   <td className="text-start et-td-name">
                     {emp.name}
+                    <ManualAdjustmentBadge adjustment={emp.payroll?.manualAdjustment} />
+                    {emp.isSnapshotData && (
+                      <span className="et-snapshot-badge" title="Showing frozen data as of this payroll period">
+                        <i className="fa-solid fa-camera" />
+                      </span>
+                    )}
                   </td>
 
                   <td className="et-td-meta">{branchStr}</td>
 
                   {/* ✅ Department column */}
                   <td className="et-td-meta">{deptStr}</td>
+
+                  {/* ✅ Work Timezone column */}
+                  <td className="et-td-meta">{emp.workTimezone || '—'}</td>
+
+                  {/* ✅ Period Activity column */}
+                  <td className="et-td-meta">
+                    <PeriodActivityBadge emp={emp} period={period} />
+                  </td>
+
+                  {/* ✅ Original Hire Date column — useful for migrated employees */}
+                  <td className="et-td-meta">
+                    {emp.originalEmploymentStartDate
+                      ? (
+                        <span title={`Timezone: ${hireTz}`}>
+                          {fmtDate(emp.originalEmploymentStartDate, hireTz)}
+                        </span>
+                      )
+                      : '—'}
+                  </td>
 
                   {/* Payroll status badge */}
                   <td>
@@ -557,7 +749,10 @@ const branchStr =
                   <td>{p ? fmt(p.baseSalary, 2) : '—'}</td>
 
                   <td>
-                    <span className={(p?.deductions?.total ?? 0) > 0 ? 'et-val-deduction' : ''}>
+                    <span
+                      className={(p?.deductions?.total ?? 0) > 0 ? 'et-val-deduction' : ''}
+                      title={p ? buildDeductionsTooltip(p.deductions) : ''}
+                    >
                       {p ? fmt(p.deductions?.total, 2) : '—'}
                     </span>
                   </td>

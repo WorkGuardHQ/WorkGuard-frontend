@@ -301,10 +301,8 @@ function SkippedList({ skipped = [] }) {
         {t('sections.skipped')}
         <span className="ms-2 badge bg-warning text-dark">{skipped.length}</span>
       </div>
-      <div className="skipped-list">
-        {/* {skipped.map(s => (
-          <span key={s.userId} className="skipped-chip" title={s.reason}>{s.name}</span>
-        ))} */}
+      {/* <div className="skipped-list">
+       
 
         {skipped.slice(0,20).map(s => (
   <span
@@ -325,7 +323,36 @@ function SkippedList({ skipped = [] }) {
       </div>
       <p className="cmr-skipped-note">
         No approved payroll for this period.
+      </p> */}
+
+            <p className="cmr-skipped-note">
+        Employees below were excluded because no approved payroll record exists for this period.
       </p>
+      <div className="skipped-cards-grid">
+        {skipped.slice(0, 20).map(s => {
+          const branchStr = (s.branches || []).map(b => b.name).join(', ') || '—';
+          const deptStr   = (s.departments || []).map(d => d.name).join(', ') || '—';
+          return (
+            <div key={s.userId} className="skipped-card">
+              <div className="skipped-card-name">{s.name}</div>
+              <div className="skipped-card-meta">
+                <i className="fa-solid fa-building" /> {branchStr}
+              </div>
+              <div className="skipped-card-meta">
+                <i className="fa-solid fa-sitemap" /> {deptStr}
+              </div>
+              <div className="skipped-card-status">
+                {s.employmentStatusLabel || s.employmentStatus || '—'}
+              </div>
+            </div>
+          );
+        })}
+        {skipped.length > 20 && (
+          <div className="skipped-card skipped-card--more">
+            +{skipped.length - 20} more
+          </div>
+        )}
+      </div>
     </div>
   );
 }
@@ -412,6 +439,7 @@ TZ: {meta.timezone}
         <EmployeesTable
           employees={employees}
           pagination={pagination}
+          period={report.period}
           onPageChange={onPageChange}
           onSelectUser={onSelectUser}
         />

@@ -367,6 +367,22 @@ const getEntryTimezone = (entry) => {
     null
   );
 };
+
+
+
+  /* =========================
+     Monthly Cap warning
+     ✅ لو الـ overtime policy المطبّقة على الـ entry ده عندها
+     monthlyCap مفعّل، فالمبلغ المعروض هنا (entry.amount) هو
+     المبلغ الخام قبل تطبيق الـ pro-rata ratio اللي بيحصل في
+     calcPayrollForUser وقت جمع كل شهر الموظف مع بعض. المبلغ
+     الفعلي المدفوع فعليًا ممكن يكون أقل — بيبان صح بس في
+     PayrollRun.overtime.breakdown بعد الـ generate.
+  ========================= */
+  const isSubjectToMonthlyCap = (entry) =>
+    entry.type !== 'EXCEPTIONAL' &&
+    entry.policySnapshot?.monthlyCap?.enabled === true;
+
   /* =========================
      Delete EXCEPTIONAL
   ========================= */
@@ -528,6 +544,20 @@ const getEntryTimezone = (entry) => {
       style={{ fontSize: 11 }}
     >
       {entry.policySnapshot.name}
+    </div>
+  )}
+
+ {isSubjectToMonthlyCap(entry) && (
+    <div
+      className="text-warning mt-1"
+      style={{ fontSize: 10 }}
+      title={t('overtimeEntry.monthlyCapNoteTooltip', {
+        defaultValue:
+          'This policy has a monthly cap. The amount shown may be reduced when combined with the employee\u2019s total overtime for the month at payroll time.',
+      })}
+    >
+      <i className="fas fa-triangle-exclamation me-1" />
+      {t('overtimeEntry.monthlyCapNote', { defaultValue: 'Subject to monthly cap' })}
     </div>
   )}
 

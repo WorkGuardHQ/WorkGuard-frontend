@@ -2,6 +2,9 @@
 
 
 import { createContext, useCallback, useEffect, useRef, useState } from 'react';
+import { registerServiceWorker, subscribeToPush, unsubscribeFromPush } from '../pwa/registerSW';
+
+
 import { getToken } from "../helpers/tokenHelper";
 import {
   fetchNotifications,
@@ -20,15 +23,30 @@ export function NotificationProvider({ children }) {
   const [loading, setLoading] = useState(false);
   const initialized = useRef(false);
 
-  const reset = useCallback(() => {
-  initialized.current = false;
+//   const reset = useCallback(() => {
+//   initialized.current = false;
 
+//   setNotifications([]);
+//   setUnreadCount(0);
+//   setNextCursor(null);
+//   setLoading(false);
+
+//   disconnectNotificationSocket();
+// }, []);
+
+const reset = useCallback(async () => {
+  initialized.current = false;
   setNotifications([]);
   setUnreadCount(0);
   setNextCursor(null);
   setLoading(false);
 
+  const reg = await navigator.serviceWorker?.getRegistration();
+  if (reg) await unsubscribeFromPush(reg);
+
   disconnectNotificationSocket();
+
+  if ('clearAppBadge' in navigator) navigator.clearAppBadge();
 }, []);
 
   const loadFirstPage = useCallback(async () => {
@@ -93,8 +111,14 @@ const initialize = useCallback(async () => {
     refreshUnreadCount(),
   ]);
 
+
+  const reg = await registerServiceWorker();
+  if (reg) subscribeToPush(reg).catch((e) => console.warn('Push subscribe failed:', e));
+
   return connectNotificationSocket();
 }, [loadFirstPage, refreshUnreadCount]);
+
+
 
 // Socket event handlers
 // const onNew = useCallback((notification) => {
@@ -140,6 +164,27 @@ const onUpdated = useCallback((update) => {
         )
   );
 }, []);
+
+// جوه NotificationProvider، useEffect منفصل:
+useEffect(() => {
+  if ('setAppBadge' in navigator) {
+    if (unreadCount > 0) navigator.setAppBadge(unreadCount);
+    else navigator.clearAppBadge();
+  }
+}, [unreadCount]);
+
+// واستقبال رسايل من الـ SW (postMessage) عشان لو الـ push وصل والـ tab مفتوح:
+useEffect(() => {
+  const handler = (event) => {
+    if (event.data?.type === 'PUSH_RECEIVED') {
+      refreshUnreadCount();
+      loadFirstPage(); // أو تحديث incremental لو مش عايز تعيد تحميل الصفحة كلها
+    }
+  };
+  navigator.serviceWorker?.addEventListener('message', handler);
+  return () => navigator.serviceWorker?.removeEventListener('message', handler);
+}, [refreshUnreadCount, loadFirstPage]);
+
 
 useEffect(() => {
   let socket = null;

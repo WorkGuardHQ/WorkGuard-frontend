@@ -226,7 +226,7 @@
 
 // src/services/admin.api.js
 
-import { apiGet, apiPost, apiPut } from '../helpers/api';
+import { apiGet, apiPost, apiPut,apiPatch } from '../helpers/api';
 
 /* ======================================================
    Admin - Attendance
@@ -361,4 +361,48 @@ export const adminBulkRecalculateDay = (data) => {
 /** 🚫 إغلاق/إبطال فردي او جماعي للسجلات المفتوحة */
 export const adminBulkCloseOpenAttendances = (data) => {
   return apiPost('/admin/attendance/close-open-bulk', data);
+};
+
+
+
+/* ======================================================
+   Admin - Job Scheduling
+====================================================== */
+
+/**
+ * ⏰ جلب إعدادات مواعيد الـ automated jobs
+ *
+ * Global Admin:
+ *   - view
+ *   - modify
+ *
+ * Branch Admin:
+ *   - view only
+ *
+ * الـ backend هو المسؤول عن تحديد:
+ *   - tenantId
+ *   - timezone
+ *   - legacy/custom schedule
+ *   - effective hour
+ */
+export const getJobScheduling = () => {
+  return apiGet('/admin/job-scheduling');
+};
+
+/**
+ * ✏️ تحديث مواعيد الـ automated jobs
+ *
+ * ⚠️ الـ backend يتحقق من أن المستخدم Global Admin.
+ * Branch Admin لا يمكنه التعديل حتى لو حاول استدعاء
+ * الـ endpoint مباشرة.
+ *
+ * @param {Object} data
+ * {
+ *   dailyAttendanceSummary: { hour: 3 },
+ *   autoPayroll: { hour: 6 },
+ *   yearlyLeaveReset: { hour: 0 }
+ * }
+ */
+export const updateJobScheduling = (data) => {
+  return apiPatch('/admin/job-scheduling', data);
 };

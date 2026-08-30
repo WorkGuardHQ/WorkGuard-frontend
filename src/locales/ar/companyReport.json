@@ -43,7 +43,8 @@
     "overtimeTotal":    "الأوفرتايم",
     "bonusTotal":       "المكافآت",
     "remoteDays":       "أيام ريموت",
-    "onsiteDays":       "أيام حضور"
+    "onsiteDays":       "أيام حضور",
+    "manualAdjustmentTotal":"إجمالي التعديل اليدوي"
   },
   "payrollStatus": {
     "approved":      "معتمد",
