@@ -734,7 +734,8 @@ useEffect(() => {
 
               <button
                 className="nav-link-icon-btn"
-                onClick={() => openDocumentation(admin)}
+                // onClick={() => openDocumentation(admin)}
+                onClick={() => openDocumentation()}
               >
                 <i className="fas fa-circle-question"></i>
               </button>

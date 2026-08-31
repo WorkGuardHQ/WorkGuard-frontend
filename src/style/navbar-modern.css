@@ -1623,25 +1623,32 @@ html[dir="rtl"] .notification-dropdown {
   .navbar-collapse-modern.show {
     display: flex !important;
 
-    position: absolute;
+    position: absolute!important;
 
-    top: calc(100% + 10px);
-    left: 12px;
-    right: 12px;
+    top: calc(100% + 10px)!important;
+    left: 12px!important;
+    right: 12px!important;
 
     width: auto !important;
 
-    flex-direction: column;
+    flex-direction: column!important;
 
     margin: 0 !important;
     padding: 14px !important;
 
-    background: rgba(255, 255, 255, 0.98) !important;
+    background: linear-gradient(
+  145deg,
+  rgba(248, 248, 255, 0.98),
+  rgba(238, 237, 252, 0.97)
+) !important;
 
-    border-radius: 14px;
+    border: 1px solid rgba(77, 76, 167, 0.18)!important;
+
+border-radius: 18px !important;
 
     box-shadow:
-      0 12px 30px rgba(0, 0, 0, 0.14);
+  0 18px 40px rgba(45, 38, 110, 0.16),
+  0 4px 12px rgba(45, 38, 110, 0.08)!important;
 
     z-index: 1040;
   }
@@ -1725,3 +1732,4 @@ html[dir="rtl"] .notification-dropdown {
     min-width: 40px;
   }
 }
+
