@@ -476,9 +476,22 @@ const viewControlOnly = isViewControlOnly();
     setIsCollapsed(true);
   }, [location.pathname]);
 
-  const toggleNavbar = () => {
-    setIsCollapsed(!isCollapsed);
+ const toggleNavbar = () => {
+  setIsCollapsed(prev => !prev);
+};
+useEffect(() => {
+  const handleClickOutside = (event) => {
+    if (!isCollapsed && navRef.current && !navRef.current.contains(event.target)) {
+      setIsCollapsed(true);
+    }
   };
+
+  document.addEventListener("mousedown", handleClickOutside);
+
+  return () => {
+    document.removeEventListener("mousedown", handleClickOutside);
+  };
+}, [isCollapsed]);
 
   const isActiveLink = (path) => {
     return location.pathname === path;
@@ -606,7 +619,7 @@ const viewControlOnly = isViewControlOnly();
               </li> */}
 
               {/* Admin Links */}
-              {isAdmin && (
+              {admin && (
                 <>
                   <li className="nav-item nav-item-modern">
                     <Link

@@ -547,6 +547,7 @@ export default function ActivateCompanyAccount() {
   const [company,  setCompany]  = useState(null); // من الـ token decoded
   const [countdown,setCountdown]= useState(5);
 
+  const [redirectUrl, setRedirectUrl] = useState('');
   /* ── Decode token info (client-side) ── */
   useEffect(() => {
     if (!token) { setStep('error'); setErrMsg('No activation token found.'); return; }
@@ -587,15 +588,37 @@ export default function ActivateCompanyAccount() {
       const data = res.data;
 
       // ✅ بنحفظ الـ token
-      if (data.token) localStorage.setItem('token', data.token);
+      // if (data.token) localStorage.setItem('token', data.token);
 
-      setStep('success');
+      // setStep('success');
 
       // ✅ redirect للـ subdomain من الـ response
-      const redirectUrl = data.redirectUrl || '/';
-      setTimeout(() => { window.location.href = redirectUrl; }, 5000);
+      // const redirectUrl = data.redirectUrl || '/';
+      // setTimeout(() => { window.location.href = redirectUrl; }, 5000);
 
-    } catch (err) {
+
+    //  const redirectUrl = data.redirectUrl || '/login';
+
+    //   setTimeout(() => {
+    //    window.location.href = redirectUrl;
+    //    }, 5000);
+    
+
+const targetUrl = data.redirectUrl;
+
+if (!targetUrl) {
+  setErrMsg('Activation succeeded, but login URL could not be determined.');
+  return;
+}
+
+setRedirectUrl(targetUrl);
+setStep('success');
+
+setTimeout(() => {
+  window.location.href = targetUrl;
+}, 5000);
+
+     } catch (err) {
       const msg = err.response?.data?.message || 'Activation failed. Please try again.';
       if (msg.toLowerCase().includes('expired')) {
         setStep('error'); setErrMsg('This activation link has expired.');
@@ -814,7 +837,7 @@ export default function ActivateCompanyAccount() {
                     {loading ? (
                       <><span className="spinner-border spinner-border-sm me-2" />Activating...</>
                     ) : (
-                      <><i className="fas fa-rocket me-2" />Activate & Login</>
+                      <><i className="fas fa-rocket me-2" />Activate Account</>
                     )}
                   </button>
                 </form>
@@ -854,14 +877,15 @@ export default function ActivateCompanyAccount() {
                 }} />
               </div>
 
-              <button onClick={() => { window.location.href = '/'; }}
+              <button  onClick={() => window.location.assign(redirectUrl)}
+              
                 style={{
                   padding: '12px 32px', borderRadius: 10, border: 'none',
                   background: 'linear-gradient(135deg, #3b82f6, #6366f1)',
                   color: '#fff', fontWeight: 600, cursor: 'pointer', fontSize: 14,
                   boxShadow: '0 4px 16px rgba(59,130,246,.3)',
                 }}>
-                <i className="fas fa-arrow-right me-2" />Go to Dashboard
+                <i className="fas fa-arrow-right me-2" />Go to Login
               </button>
             </div>
           )}
@@ -869,8 +893,8 @@ export default function ActivateCompanyAccount() {
 
         {/* Footer */}
         <div style={{ textAlign: 'center', marginTop: 20, color: 'rgba(255,255,255,.4)', fontSize: 12 }}>
-          Need help? Contact <a href="mailto:support@workguard.app" style={{ color: 'rgba(255,255,255,.6)' }}>
-            support@workguard.app
+          Need help? Contact <a href="mailto:contact@mokamu.com" style={{ color: 'rgba(255,255,255,.6)' }}>
+            contact@mokamu.com
           </a>
         </div>
       </div>

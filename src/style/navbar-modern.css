@@ -1303,3 +1303,425 @@ html[dir="rtl"] .notification-dropdown {
     z-index: -1;
   }
 }
+
+/* ============================================================
+   MOBILE / TABLET NAVBAR — CLEAN COMPACT MODE
+   ============================================================ */
+
+@media (max-width: 991px) {
+
+  /* ------------------------------------------------------------
+     1. Main navbar layout
+     ------------------------------------------------------------ */
+
+  .modern-navbar .navbar-container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    min-height: 64px;
+  }
+
+  /* Logo stays on the left */
+  .modern-navbar .navbar-logo-wrapper {
+    flex: 0 0 auto;
+  }
+
+  .modern-navbar .navbar-logo {
+    height: 42px;
+  }
+
+
+  /* ------------------------------------------------------------
+     2. Hamburger
+     ------------------------------------------------------------ */
+
+  .modern-navbar .modern-navbar-toggler {
+    order: 3;
+    margin-left: 8px;
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+
+  /* ------------------------------------------------------------
+     3. Actions area
+        Closed state:
+        ONLY notification bell is visible
+     ------------------------------------------------------------ */
+
+  .modern-navbar .navbar-collapse-modern {
+    order: 4;
+    flex: 1 0 100%;
+  }
+
+  .modern-navbar .navbar-collapse-modern .navbar-actions {
+    order: 1;
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    width: auto;
+    margin-left: auto;
+    padding: 0;
+    border: none;
+    gap: 8px;
+  }
+
+  /* Hide everything except notification bell
+     while menu is closed */
+  .modern-navbar
+  .navbar-collapse-modern:not(.show)
+  .navbar-actions > *:not(.notification-bell) {
+    display: none !important;
+  }
+
+  /* Bell remains visible */
+  .modern-navbar
+  .navbar-collapse-modern:not(.show)
+  .navbar-actions
+  .notification-bell {
+    display: flex !important;
+    flex: 0 0 auto;
+  }
+
+
+  /* ------------------------------------------------------------
+     4. When hamburger menu is OPEN
+     ------------------------------------------------------------ */
+
+  .modern-navbar .navbar-collapse-modern.show {
+    display: flex !important;
+    flex-direction: column;
+    width: 100%;
+    flex-basis: 100%;
+    margin-top: 12px;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.98);
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
+  }
+
+  /* Show navigation links */
+  .modern-navbar
+  .navbar-collapse-modern.show
+  .navbar-nav-modern {
+    display: flex !important;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .modern-navbar
+  .navbar-collapse-modern.show
+  .navbar-nav-modern
+  .nav-link-modern {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 11px 14px !important;
+  }
+
+
+  /* ------------------------------------------------------------
+     5. Actions inside OPEN menu
+     ------------------------------------------------------------ */
+
+  .modern-navbar
+  .navbar-collapse-modern.show
+  .navbar-actions {
+    width: 100%;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #e5e7eb;
+
+    display: flex !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /*
+     In the opened menu:
+     show Language / Settings / Help / Logout.
+
+     Bell is also allowed to remain visible.
+  */
+
+  .modern-navbar
+  .navbar-collapse-modern.show
+  .navbar-actions > * {
+    display: flex;
+  }
+
+  /* Don't let logout take the entire row */
+  .modern-navbar
+  .navbar-collapse-modern.show
+  .navbar-actions
+  .logout-btn {
+    width: auto;
+    min-width: 110px;
+    justify-content: center;
+  }
+
+
+  /* ------------------------------------------------------------
+     6. Icon buttons
+     ------------------------------------------------------------ */
+
+  .modern-navbar
+  .navbar-collapse-modern.show
+  .navbar-actions
+  .nav-link-icon-btn,
+  .modern-navbar
+  .navbar-collapse-modern.show
+  .navbar-actions
+  .lang-trigger,
+  .modern-navbar
+  .navbar-collapse-modern.show
+  .navbar-actions
+  .notification-bell__button {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 10px;
+  }
+
+
+  /* ------------------------------------------------------------
+     7. Bell dropdown
+     ------------------------------------------------------------ */
+
+  .modern-navbar .notification-dropdown {
+    z-index: 20000 !important;
+  }
+
+
+  /* ------------------------------------------------------------
+     8. Language dropdown
+     ------------------------------------------------------------ */
+
+  .modern-navbar .lang-menu {
+    z-index: 20000 !important;
+  }
+}
+
+
+/* ============================================================
+   VERY SMALL PHONES
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+  .modern-navbar .navbar-container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .modern-navbar .navbar-logo {
+    height: 38px;
+  }
+
+  .modern-navbar .modern-navbar-toggler {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ============================================================
+   MOBILE NAVBAR — BELL + HAMBURGER ON SAME ROW
+   ============================================================ */
+
+@media (max-width: 991px) {
+
+  .modern-navbar .navbar-container {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    min-height: 64px;
+  }
+
+  /* Logo */
+  .modern-navbar .navbar-logo-wrapper {
+    flex: 0 0 auto;
+  }
+
+  .modern-navbar .navbar-logo {
+    height: 42px;
+  }
+
+  /* Collapse itself must NOT create a new row */
+  .modern-navbar .navbar-collapse-modern {
+    display: contents !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  /* Actions become direct flex items of navbar-container */
+  .modern-navbar .navbar-collapse-modern .navbar-actions {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+
+    width: auto !important;
+    flex: 0 0 auto !important;
+
+    margin: 0 0 0 auto !important;
+    padding: 0 !important;
+    border: none !important;
+
+    gap: 8px;
+  }
+
+  /* Closed state:
+     show ONLY notification bell */
+  .modern-navbar
+  .navbar-collapse-modern:not(.show)
+  .navbar-actions > *:not(.notification-bell) {
+    display: none !important;
+  }
+
+  .modern-navbar
+  .navbar-collapse-modern:not(.show)
+  .navbar-actions .notification-bell {
+    display: flex !important;
+    flex: 0 0 auto;
+  }
+
+  /* Hamburger */
+  .modern-navbar .modern-navbar-toggler {
+    order: 3;
+
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+
+    margin: 0 0 0 8px !important;
+    padding: 8px;
+
+    flex: 0 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ----------------------------------------------------------
+     OPEN MENU
+     ---------------------------------------------------------- */
+
+  .modern-navbar
+  .navbar-collapse-modern.show {
+    display: flex !important;
+
+    position: absolute;
+
+    top: calc(100% + 10px);
+    left: 12px;
+    right: 12px;
+
+    width: auto !important;
+
+    flex-direction: column;
+
+    margin: 0 !important;
+    padding: 14px !important;
+
+    background: rgba(255, 255, 255, 0.98) !important;
+
+    border-radius: 14px;
+
+    box-shadow:
+      0 12px 30px rgba(0, 0, 0, 0.14);
+
+    z-index: 1040;
+  }
+
+  /* Navigation links inside opened menu */
+  .modern-navbar
+  .navbar-collapse-modern.show
+  .navbar-nav-modern {
+    display: flex !important;
+
+    width: 100%;
+
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 4px;
+  }
+
+  .modern-navbar
+  .navbar-collapse-modern.show
+  .nav-link-modern {
+    width: 100%;
+
+    justify-content: flex-start;
+
+    padding: 11px 14px !important;
+  }
+
+  /* Actions inside opened menu */
+  .modern-navbar
+  .navbar-collapse-modern.show
+  .navbar-actions {
+    width: 100% !important;
+
+    margin: 12px 0 0 0 !important;
+    padding-top: 12px !important;
+
+    border-top: 1px solid #e5e7eb !important;
+
+    display: flex !important;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 10px;
+  }
+
+  .modern-navbar
+  .navbar-collapse-modern.show
+  .navbar-actions > * {
+    display: flex !important;
+  }
+
+  /* Logout inside menu */
+  .modern-navbar
+  .navbar-collapse-modern.show
+  .logout-btn {
+    width: auto !important;
+    min-width: 110px;
+    justify-content: center;
+  }
+}
+
+
+/* Small phones */
+@media (max-width: 480px) {
+
+  .modern-navbar .navbar-container {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .modern-navbar .navbar-logo {
+    height: 38px;
+  }
+
+  .modern-navbar .modern-navbar-toggler {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+  }
+}
