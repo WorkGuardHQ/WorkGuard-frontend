@@ -8,6 +8,9 @@ import {
   saveTenantTimezone,
 } from "../helpers/tokenHelper";
 
+// import BsToast from 'bootstrap/js/dist/toast';
+import { useToast } from '../context/ToastContext';
+
 import { apiPost } from '../helpers/api';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
@@ -18,20 +21,25 @@ function Login() {
   const { t } = useTranslation();
   const [formData, setFormData] = useState({ email: '', password: '' });
   const [resetEmail, setResetEmail] = useState('');
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
+  // const [error, setError] = useState('');
+  // const [success, setSuccess] = useState('');
   const [showModal, setShowModal] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (window.bootstrap && window.bootstrap.Toast && (error || success)) {
-      const toastElList = [].slice.call(document.querySelectorAll('.toast'));
-      toastElList.forEach((toastEl) => {
-        new window.bootstrap.Toast(toastEl, { autohide: true, delay: 5000 }).show();
-      });
-    }
-  }, [error, success]);
+const { showToast } = useToast();
+//   useEffect(() => {
+//     // if (window.bootstrap && window.bootstrap.Toast && (error || success)) {
+//     if (error || success) {
+//       const toastElList = [].slice.call(document.querySelectorAll('.toast'));
+//       toastElList.forEach((toastEl) => {
+//         // new window.bootstrap.Toast(toastEl, { autohide: true, delay: 5000 }).show();
+//         new BsToast(toastEl, {
+//   autohide: true,
+//   delay: 5000
+// }).show();
+//       });
+//     }
+//   }, [error, success]);
 
 // console.log(window.location.origin);
 
@@ -58,22 +66,40 @@ window.dispatchEvent(new Event("auth-changed"));
       // localStorage.setItem('token', res.data.token);
       // navigate('/profile/me');
       navigate('/attendance');
-    } catch (err) {
-      setError(err.response?.data?.message || t('loginFailed'));
-    }
-  };
+      } catch (err) {
+  showToast(
+    'error',
+    err.response?.data?.message || t('loginFailed')
+  );
+}
+};
+  //   } catch (err) {
+  //     setError(err.response?.data?.message || t('loginFailed'));
+  //   }
+  // };
 
   const handleResetSubmit = async (e) => {
     e.preventDefault();
     try {
       const res = await apiPost('/auth/forgot-password', { email: resetEmail });
-      setSuccess(res.data.message || t('resetSuccess'));
+      // setSuccess(res.data.message || t('resetSuccess'));
+      showToast(
+  'success',
+  res.data.message || t('resetSuccess')
+);
       setResetEmail('');
       setShowModal(false);
-    } catch (err) {
-      setError(err.response?.data?.message || t('resetFailed'));
-    }
+      } catch (err) {
+  showToast(
+    'error',
+    err.response?.data?.message || t('resetFailed')
+  );
+}
   };
+  //   } catch (err) {
+  //     setError(err.response?.data?.message || t('resetFailed'));
+  //   }
+  // };
 useEffect(() => {
   document.body.classList.add('login-page');
   return () => document.body.classList.remove('login-page');
@@ -90,7 +116,7 @@ useEffect(() => {
           </div>
           <h2 className="card-title">{t('login')}</h2>
         </div>
-        {error && (
+        {/* {error && (
           <div className="toast-container position-fixed top-0 end-0 p-3">
             <div className="toast show toast-error" role="alert" aria-live="assertive" aria-atomic="true">
               <div className="toast-header toast-error text-white">
@@ -121,7 +147,7 @@ useEffect(() => {
               <div className="toast-body">{success}</div>
             </div>
           </div>
-        )}
+        )} */}
         <form onSubmit={handleSubmit}>
           {/* <div className="mb-3">
             <label className="form-label">{t('email')}</label>

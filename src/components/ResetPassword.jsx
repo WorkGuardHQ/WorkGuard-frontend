@@ -4,15 +4,20 @@ import { useTranslation } from 'react-i18next';
 import { apiPost, apiGet } from '../helpers/api';
 // import 'bootstrap/dist/css/bootstrap.min.css';
 // import '@fortawesome/fontawesome-free/css/all.min.css';
+import { useToast } from '../context/ToastContext';
+
 import logo from '../assets/loginlogo.png';
+// import BsToast from 'bootstrap/js/dist/toast';
 
 import '../style/Login.css';
 
 function ResetPassword() {
   const { t } = useTranslation();
+  const { showToast } = useToast();
+
   const [formData, setFormData] = useState({ password: '', confirmPassword: '' });
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
+  // const [error, setError] = useState('');
+  // const [success, setSuccess] = useState('');
   const [loading, setLoading] = useState(true);
   const [tokenValid, setTokenValid] = useState(false);
   const [userInfo, setUserInfo] = useState(null);
@@ -37,8 +42,11 @@ useEffect(() => {
       } catch (err) {
         console.error('Token verification failed:', err);
         setTokenValid(false);
-        setError(err.response?.data?.message || t('invalidOrExpiredToken'));
-        
+        // setError(err.response?.data?.message || t('invalidOrExpiredToken'));
+        showToast(
+  'error',
+  err.response?.data?.message || t('invalidOrExpiredToken')
+);
         // إعادة توجيه إلى صفحة forgot password بعد 3 ثواني
         setTimeout(() => {
           navigate('/forgot-password');
@@ -53,18 +61,23 @@ useEffect(() => {
     } else {
       setLoading(false);
       setTokenValid(false);
-      setError(t('invalidToken'));
+      // setError(t('invalidToken'));
     }
   }, [token, navigate, t]);
 
-  useEffect(() => {
-    if (window.bootstrap && window.bootstrap.Toast && (error || success)) {
-      const toastElList = [].slice.call(document.querySelectorAll('.toast'));
-      toastElList.forEach((toastEl) => {
-        new window.bootstrap.Toast(toastEl, { autohide: true, delay: 5000 }).show();
-      });
-    }
-  }, [error, success]);
+//   useEffect(() => {
+//     // if (window.bootstrap && window.bootstrap.Toast && (error || success)) {
+//     if (error || success) {
+//       const toastElList = [].slice.call(document.querySelectorAll('.toast'));
+//       toastElList.forEach((toastEl) => {
+//         // new window.bootstrap.Toast(toastEl, { autohide: true, delay: 5000 }).show();
+//         new BsToast(toastEl, {
+//   autohide: true,
+//   delay: 5000
+// }).show();
+//       });
+//     }
+//   }, [error, success]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -75,17 +88,23 @@ useEffect(() => {
     e.preventDefault();
     
     // التحقق من تطابق كلمات المرور
-    if (formData.password !== formData.confirmPassword) {
-      setError(t('passwordsDoNotMatch'));
-      return;
-    }
-
+    // if (formData.password !== formData.confirmPassword) {
+    //   setError(t('passwordsDoNotMatch'));
+    //   return;
+    // }
+if (formData.password !== formData.confirmPassword) {
+  showToast('error', t('passwordsDoNotMatch'));
+  return;
+}
     // التحقق من قوة كلمة المرور
-    if (formData.password.length < 6) {
-      setError(t('passwordTooShort'));
-      return;
-    }
-
+    // if (formData.password.length < 6) {
+    //   setError(t('passwordTooShort'));
+    //   return;
+    // }
+if (formData.password.length < 6) {
+  showToast('error', t('passwordTooShort'));
+  return;
+}
     try {
       setLoading(true);
       const res = await apiPost('/auth/reset-password', { 
@@ -93,17 +112,24 @@ useEffect(() => {
         password: formData.password 
       });
       
-      setSuccess(res.data.message || t('resetSuccess'));
-      setError('');
-      
+      // setSuccess(res.data.message || t('resetSuccess'));
+      // setError('');
+      showToast(
+  'success',
+  res.data.message || t('resetSuccess')
+);
       // إعادة توجيه إلى صفحة تسجيل الدخول بعد 3 ثواني
       setTimeout(() => {
         navigate('/login');
       }, 3000);
     } catch (err) {
       console.error('Reset password error:', err);
-      setError(err.response?.data?.message || t('resetFailed'));
-      setSuccess('');
+      // setError(err.response?.data?.message || t('resetFailed'));
+      // setSuccess('');
+      showToast(
+  'error',
+  err.response?.data?.message || t('resetFailed')
+);
     } finally {
       setLoading(false);
     }
@@ -131,7 +157,10 @@ useEffect(() => {
           <div className="text-center mb-4">
             <i className="fas fa-exclamation-triangle text-danger" style={{ fontSize: '4rem' }}></i>
             <h2 className="card-title text-danger mt-3">{t('invalidToken')}</h2>
-            <p className="text-muted">{error}</p>
+            {/* <p className="text-muted">{error}</p> */}
+            <p className="text-muted">
+  {t('invalidOrExpiredToken')}
+</p>
             <p className="text-muted">{t('redirectingToForgotPassword')}</p>
             <div className="mt-4">
               <button 
@@ -170,7 +199,7 @@ useEffect(() => {
         </div>
 
         {/* Toast للأخطاء */}
-        {error && (
+        {/* {error && (
           <div className="toast-container position-fixed top-0 end-0 p-3">
             <div className="toast show toast-error" role="alert" aria-live="assertive" aria-atomic="true">
               <div className="toast-header toast-error text-white">
@@ -185,10 +214,10 @@ useEffect(() => {
               <div className="toast-body">{error}</div>
             </div>
           </div>
-        )}
+        )} */}
 
         {/* Toast للنجاح */}
-        {success && (
+        {/* {success && (
           <div className="toast-container position-fixed top-0 end-0 p-3">
             <div className="toast show toast-success" role="alert" aria-live="assertive" aria-atomic="true">
               <div className="toast-header toast-success text-white">
@@ -208,7 +237,7 @@ useEffect(() => {
               </div>
             </div>
           </div>
-        )}
+        )} */}
 
         <form onSubmit={handleSubmit}>
           <div className="mb-3">

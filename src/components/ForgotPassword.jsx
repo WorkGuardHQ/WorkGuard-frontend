@@ -165,11 +165,15 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import '@fortawesome/fontawesome-free/css/all.min.css';
 import '../style/Login.css';
 import logo from '../assets/logo.png';
+import { useToast } from '../context/ToastContext';
+// import BsToast from 'bootstrap/js/dist/toast';
+
 function ForgotPassword() {
   const { t } = useTranslation();
+  const { showToast } = useToast();
   const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
-  const [error, setError] = useState('');
+  // const [message, setMessage] = useState('');
+  // const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
 
@@ -179,40 +183,77 @@ function ForgotPassword() {
 }, []);
 
 
-  useEffect(() => {
-    if (window.bootstrap && window.bootstrap.Toast && (error || message)) {
-      const toastElList = [].slice.call(document.querySelectorAll('.toast'));
-      toastElList.forEach((toastEl) => {
-        new window.bootstrap.Toast(toastEl, { autohide: true, delay: 5000 }).show();
-      });
-    }
-  }, [error, message]);
+//   useEffect(() => {
+//     // if (window.bootstrap && window.bootstrap.Toast && (error || message)) {
+//     if (error || message) {
+//       const toastElList = [].slice.call(document.querySelectorAll('.toast'));
+//       toastElList.forEach((toastEl) => {
+//         // new window.bootstrap.Toast(toastEl, { autohide: true, delay: 5000 }).show();
+//         new BsToast(toastEl, {
+//   autohide: true,
+//   delay: 5000
+// }).show();
+//       });
+//     }
+//   }, [error, message]);
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
     
-    if (!email) {
-      setError(t('forgotPassword.emailRequired'));
-      return;
-    }
+  //   if (!email) {
+  //     setError(t('forgotPassword.emailRequired'));
+  //     return;
+  //   }
 
-    try {
-      setLoading(true);
-      setError('');
-      setMessage('');
+  //   try {
+  //     setLoading(true);
+  //     setError('');
+  //     setMessage('');
       
-      const response = await apiPost('/auth/forgot-password', { email });
+  //     const response = await apiPost('/auth/forgot-password', { email });
       
-      setMessage(t('forgotPassword.successMessage'));
-      setEmail(''); // Clear field after success
-    } catch (err) {
-      console.error('Forgot password error:', err);
-      setError(err.response?.data?.message || t('forgotPassword.errorMessage'));
-    } finally {
-      setLoading(false);
-    }
-  };
+  //     setMessage(t('forgotPassword.successMessage'));
+  //     setEmail(''); // Clear field after success
+  //   } catch (err) {
+  //     console.error('Forgot password error:', err);
+  //     setError(err.response?.data?.message || t('forgotPassword.errorMessage'));
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+const handleSubmit = async (e) => {
+  e.preventDefault();
 
+  if (!email) {
+    showToast(
+      'error',
+      t('forgotPassword.emailRequired')
+    );
+    return;
+  }
+
+  try {
+    setLoading(true);
+
+    const response = await apiPost('/auth/forgot-password', { email });
+
+    showToast(
+      'success',
+      response.data?.message || t('forgotPassword.successMessage')
+    );
+
+    setEmail('');
+  } catch (err) {
+    console.error('Forgot password error:', err);
+
+    showToast(
+      'error',
+      err.response?.data?.message || t('forgotPassword.errorMessage')
+    );
+  } finally {
+    setLoading(false);
+  }
+};
   return (
     <div className="login-container bg-gradient-login">
       <div className="glass-card p-4 login-card animate-fade-in">
@@ -232,7 +273,7 @@ function ForgotPassword() {
         </div>
 
         {/* Toast for errors */}
-        {error && (
+        {/* {error && (
           <div className="toast-container position-fixed top-0 end-0 p-3">
             <div className="toast show toast-error" role="alert" aria-live="assertive" aria-atomic="true">
               <div className="toast-header toast-error text-white">
@@ -247,10 +288,10 @@ function ForgotPassword() {
               <div className="toast-body">{error}</div>
             </div>
           </div>
-        )}
+        )} */}
 
         {/* Toast for success */}
-        {message && (
+        {/* {message && (
           <div className="toast-container position-fixed top-0 end-0 p-3">
             <div className="toast show toast-success" role="alert" aria-live="assertive" aria-atomic="true">
               <div className="toast-header toast-success text-white">
@@ -265,7 +306,7 @@ function ForgotPassword() {
               <div className="toast-body">{message}</div>
             </div>
           </div>
-        )}
+        )} */}
 
         <form onSubmit={handleSubmit}>
           <div className="mb-3">

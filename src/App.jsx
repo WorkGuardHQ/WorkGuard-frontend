@@ -15,15 +15,15 @@ import SubscriptionBanner from './components/subscription/SubscriptionBanner';
 import ErrorBoundary from './components/ErrorBoundary';
 
 import Login from './pages/Login';
-import NotFound from './pages/NotFound';
+// import NotFound from './pages/NotFound';
 import Navbar from './components/Navbar';
 import AppFooter from './components/AppFooter';
 import ActivateAccount from './components/ActivateAccount';
 import ResetPassword from './components/ResetPassword';
 import ForgotPassword from './components/ForgotPassword';
-import SubmitLeavePage from './pages/leave/SubmitLeavePage';
-import EditLeavePolicyPage from './components/leave/policy/EditLeavePolicyPage';
-import CreateLeavePolicyPage from './components/leave/policy/CreateLeavePolicyPage';
+// import SubmitLeavePage from './pages/leave/SubmitLeavePage';
+// import EditLeavePolicyPage from './components/leave/policy/EditLeavePolicyPage';
+// import CreateLeavePolicyPage from './components/leave/policy/CreateLeavePolicyPage';
 import PlatformLogin from './pages/platform/PlatformLogin';
 import ActivateCompanyAccount from './pages/platform/ActivateCompanyAccount';
 
@@ -35,6 +35,19 @@ import './style/table-responsive.css';
 // Lazy-loaded pages
 // ===========================================================
 const Notifications = lazy(() => import('./pages/Notifications'));
+
+const NotFound = lazy(() => import('./pages/NotFound'));
+
+
+const EditLeavePolicyPage = lazy(() =>
+  import('./components/leave/policy/EditLeavePolicyPage')
+);
+const CreateLeavePolicyPage = lazy(() =>
+  import('./components/leave/policy/CreateLeavePolicyPage')
+);
+const SubmitLeavePage = lazy(() =>
+  import('./pages/leave/SubmitLeavePage')
+);
 const Attendance = lazy(() => import('./pages/Attendance'));
 const UserProfile = lazy(() => import('./pages/UserProfile'));
 const DashboardPage = lazy(() => import('./pages/Dashboard/DashboardPage'));

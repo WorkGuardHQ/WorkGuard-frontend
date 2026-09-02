@@ -12,7 +12,7 @@ import {
   markNotificationRead,
   markAllNotificationsRead,
 } from '../services/notification.service';
-import { connectNotificationSocket, disconnectNotificationSocket } from '../socket/notificationSocket';
+// import { connectNotificationSocket, disconnectNotificationSocket } from '../socket/notificationSocket';
 
 export const NotificationContext = createContext(null);
 
@@ -44,7 +44,8 @@ const reset = useCallback(async () => {
   const reg = await navigator.serviceWorker?.getRegistration();
   if (reg) await unsubscribeFromPush(reg);
 
-  disconnectNotificationSocket();
+ const { disconnectNotificationSocket } = await import('../socket/notificationSocket');
+disconnectNotificationSocket();
 
   if ('clearAppBadge' in navigator) navigator.clearAppBadge();
 }, []);
@@ -114,8 +115,9 @@ const initialize = useCallback(async () => {
 
   const reg = await registerServiceWorker();
   if (reg) subscribeToPush(reg).catch((e) => console.warn('Push subscribe failed:', e));
-
-  return connectNotificationSocket();
+const { connectNotificationSocket } = await import('../socket/notificationSocket');
+return connectNotificationSocket();
+  // return connectNotificationSocket();
 }, [loadFirstPage, refreshUnreadCount]);
 
 
@@ -217,8 +219,12 @@ useEffect(() => {
       socket.off("notification:new", onNew);
       socket.off("notification:updated", onUpdated);
     }
-
+import('../socket/notificationSocket')
+  .then(({ disconnectNotificationSocket }) => {
     disconnectNotificationSocket();
+  })
+  .catch(() => {});
+    // disconnectNotificationSocket();
   };
 }, [initialize, onNew, onUpdated, reset]);
 
