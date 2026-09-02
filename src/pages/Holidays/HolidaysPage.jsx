@@ -230,6 +230,12 @@ useRegisterOverlay(showModal, closeModal);
         </button>
       </div>
 
+{/* Holiday Impact Note */}
+<div className="hm-info-note">
+  <i className="fas fa-info-circle" />
+  <span>{t('holidays.holidayImpactNote')}</span>
+</div>
+
       {/* Tab Content */}
       {activeTab === 'holidays' ? (
         <>

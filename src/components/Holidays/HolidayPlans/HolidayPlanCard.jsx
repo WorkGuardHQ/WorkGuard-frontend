@@ -68,7 +68,7 @@ const PlanCard = ({ plan, onView, onEdit, onActivate, onCancel, onDelete }) => {
       return (
         <span className="hm-badge hm-badge-draft">
           <i className="fas fa-edit"></i>
-          {t('holidays.draft')}
+         {t('holidays.draft')}
         </span>
       );
     }

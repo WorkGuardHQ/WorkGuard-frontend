@@ -206,6 +206,8 @@
 
 
   "holidays": {
+    "holidayImpactNote": "Note: Newly added holidays do not retroactively affect previously approved leave requests. Paid leave balances and calculated leave days for these requests are not automatically adjusted.",
+    
     "timezone": "Timezone",
     "autoResolved": "Auto-resolved on save",
     "loadingTimezone":"Loading timezone...",
