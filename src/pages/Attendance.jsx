@@ -1348,6 +1348,8 @@ function Attendance() {
   };
 
   const showConfirmationToast = (err, requestData, apiFunction, action) => {
+     hideToast();
+
     setConfirmation({
       show: true,
       message: `You are currently checked in at "${err.response.data.previousBranch.name}". Continuing will invalidate that attendance and create a new check-in here.`,
