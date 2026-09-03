@@ -41,20 +41,51 @@ export default defineConfig({
       srcDir: 'src',
       filename: 'sw.js',
       injectRegister: false, // هنسجل الـ SW يدويًا احنا عشان نتحكم في التوقيت
+      // manifest: {
+      //   name: 'WorkGuard',
+      //   short_name: 'WorkGuard',
+      //   description: 'Workforce management platform',
+      //   theme_color: '#0d6efd',
+      //   background_color: '#ffffff',
+      //   display: 'standalone',
+      //   start_url: '/',
+      //   icons: [
+      //     { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
+      //     { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
+      //     { src: '/icons/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      //   ],
+      // },
+      
       manifest: {
-        name: 'WorkGuard',
-        short_name: 'WorkGuard',
-        description: 'Workforce management platform',
-        theme_color: '#0d6efd',
-        background_color: '#ffffff',
-        display: 'standalone',
-        start_url: '/',
-        icons: [
-          { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-          { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-          { src: '/icons/icon-512-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-        ],
-      },
+  name: 'WorkGuard',
+  short_name: 'WorkGuard',
+  description: 'Workforce management platform',
+
+  theme_color: '#0d183d',
+  background_color: '#0d183d',
+
+  display: 'standalone',
+  start_url: '/',
+
+  icons: [
+    {
+      src: '/icons/icon-192.png',
+      sizes: '192x192',
+      type: 'image/png',
+    },
+    {
+      src: '/icons/icon-512.png',
+      sizes: '512x512',
+      type: 'image/png',
+    },
+    {
+      src: '/icons/icon-512-maskable.png',
+      sizes: '512x512',
+      type: 'image/png',
+      purpose: 'maskable',
+    },
+  ],
+},
       injectManifest: {
         // ملفات كبيرة (زي bundle الـ leaflet/bootstrap) لو حابب تستثنيها من الـ precache
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
