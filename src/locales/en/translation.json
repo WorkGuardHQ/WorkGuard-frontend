@@ -206,15 +206,41 @@
 
 
   "holidays": {
+
+    "cancelHoliday": "Cancel Holiday",
+    "cancelHolidayPlan": "Cancel Holiday Plan",
+
+    "cancelFromDescription": "Choose the date from which the cancellation should take effect.",
+
+    "holiday": "Holiday",
+
+    "timezone": "Timezone",
+
+    "planTimezoneNote": "Each holiday in this plan uses its own configured timezone.",
+
+    "cancelFrom": "Cancel from",
+
+    "cancelFromHelp": "The holiday remains effective before this date. Cancellation starts on the selected date.",
+
+    "cancelPastWarning": "This action cannot be used to cancel days that have already passed.",
+
+    "cancel": "Cancel",
+
+    "close": "Close",
+
+    "processing": "Processing...",
+
+    "confirmCancellation": "Confirm Cancellation"
+  ,
     "holidayImpactNote": "Note: Newly added holidays do not retroactively affect previously approved leave requests. Paid leave balances and calculated leave days for these requests are not automatically adjusted.",
     
-    "timezone": "Timezone",
+   
     "autoResolved": "Auto-resolved on save",
     "loadingTimezone":"Loading timezone...",
     "title": "Holidays Management",
     "createdAsDraft": "This holiday will be created as Draft until activated"
 ,
-    "subtitle": "Manage company-wide and employee-specific holidays",
+   
      "from": "From",
   "to": "To",
     "addHoliday": "Add Holiday",
@@ -305,7 +331,7 @@
     "loadError": "Failed to load holidays"
 ,
 
-    "title": "Holidays Management",
+    
     "subtitle": "Manage company holidays and plans",
     "individualHolidays": "Individual Holidays",
     "holidayPlans": "Holiday Plans",

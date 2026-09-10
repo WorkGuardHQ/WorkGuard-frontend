@@ -388,10 +388,7 @@ import { useTranslation }  from 'react-i18next';
 import '../../style/dashboard.css';
 import logo from '../../assets/loginlogo.png';
 
-/* ─── data ──────────────────────────────────────────────────────────────────
-   النصوص اتشالت من هنا وبقت في ملفات الترجمة.
-   كل card بيستخدم مفتاح id للـ t('quickActions.id.title') إلخ
-────────────────────────────────────────────────────────────────────────── */
+
 const QUICK_ACTIONS = [
   { id: 'addEmployee',      icon: 'fa-user-plus',      color: '#10b981', path: '/add-employee'          },
   {

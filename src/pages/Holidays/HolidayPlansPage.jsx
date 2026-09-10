@@ -12,6 +12,8 @@ import {
 
 import HolidayPlansList from '../../components/Holidays/HolidayPlans/HolidayPlansList';
 import HolidayPlanModal from '../../components/Holidays/HolidayPlans/HolidayPlanModal';
+import HolidayCancelModal from '../../components/Holidays/HolidayCancelModal';
+
 import HolidaysToast from '../../components/Holidays/HolidaysToast';
 import '../../style/holidays-module.css';
 
@@ -27,6 +29,8 @@ const HolidayPlansPage = () => {
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
   const [toast, setToast] = useState(null);
+const [cancelTarget, setCancelTarget] = useState(null);
+const [cancelLoading, setCancelLoading] = useState(false);
 
   const [filters, setFilters] = useState({
     year: currentYear,
@@ -83,20 +87,70 @@ const HolidayPlansPage = () => {
     }
   };
 
-  const handleCancel = async (id) => {
-    if (!window.confirm(t('holidays.confirmCancel'))) return;
-    try {
-      await cancelHolidayPlan(id);
-      showToast(t('holidays.cancelled'));
-      loadPlans();
-    } catch (err) {
-      showToast(
-        err.response?.data?.message || t('holidays.cancelError'),
-        'error'
-      );
-    }
-  };
+  // const handleCancel = async (id) => {
+  //   if (!window.confirm(t('holidays.confirmCancel'))) return;
+  //   try {
+  //     await cancelHolidayPlan(id);
+  //     showToast(t('holidays.cancelled'));
+  //     loadPlans();
+  //   } catch (err) {
+  //     showToast(
+  //       err.response?.data?.message || t('holidays.cancelError'),
+  //       'error'
+  //     );
+  //   }
+  // };
+const handleCancel = (id) => {
+  const plan = plans.find(
+    p => String(p._id) === String(id)
+  );
 
+  if (!plan) {
+    showToast(
+      t('holidays.cancelError'),
+      'error'
+    );
+    return;
+  }
+
+  setCancelTarget(plan);
+};
+
+const handleConfirmCancel = async (cancelFrom) => {
+  if (!cancelTarget || !cancelFrom) return;
+
+  try {
+    setCancelLoading(true);
+
+    await cancelHolidayPlan(
+      cancelTarget._id,
+      cancelFrom
+    );
+
+    showToast(
+      t('holidays.cancelled'),
+      'success'
+    );
+
+    setCancelTarget(null);
+    loadPlans();
+
+  } catch (err) {
+    console.error(
+      'Cancel holiday plan error:',
+      err
+    );
+
+    showToast(
+      err.response?.data?.message ||
+        t('holidays.cancelError'),
+      'error'
+    );
+
+  } finally {
+    setCancelLoading(false);
+  }
+};
   const handleDelete = async (id) => {
     if (!window.confirm(t('holidays.confirmDelete'))) return;
     try {
@@ -244,6 +298,20 @@ const HolidayPlansPage = () => {
           onSave={handleSavePlan}
         />
       )}
+
+{cancelTarget && (
+  <HolidayCancelModal
+    show={!!cancelTarget}
+    target={cancelTarget}
+    mode="plan"
+    loading={cancelLoading}
+    onClose={() => {
+      if (cancelLoading) return;
+      setCancelTarget(null);
+    }}
+    onConfirm={handleConfirmCancel}
+  />
+)}
 
       {/* Toast */}
       {toast && (

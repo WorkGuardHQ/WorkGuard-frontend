@@ -1089,6 +1089,7 @@
   min-width: 180px;
   color: #495057;
   font-weight: 400;
+  
 }
 .ddt-td-deductions--active { font-weight: 600; }
 
@@ -1442,4 +1443,122 @@
   margin-inline-start: 5px;
   color: #9ca3af;
   font-size: 10px;
+}
+
+
+
+/* =========================================================
+   Daily Details — Attendance Records
+========================================================= */
+
+.ddt-records-cell {
+  min-width: 190px;
+  vertical-align: top;
+}
+
+.ddt-records-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ddt-record-item {
+  padding: 6px 8px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.ddt-record-time {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ddt-record-time--missing {
+  color: #dc3545;
+}
+
+.ddt-record-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 3px;
+}
+
+.ddt-record-branch,
+.ddt-record-tz {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  line-height: 1.2;
+  padding: 2px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.ddt-record-branch {
+  background: rgba(13, 110, 253, 0.08);
+  color: #0d6efd;
+}
+
+.ddt-record-tz {
+  background: rgba(108, 117, 125, 0.08);
+  color: #6c757d;
+}
+
+.ddt-record-statuses {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.ddt-record-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+}
+
+.ddt-record-status-index {
+  font-weight: 600;
+  color: #6c757d;
+}
+
+.ddt-record-status-invalid {
+  color: #dc3545;
+}
+
+.ddt-record-status-override {
+  color: #6f42c1;
+}
+
+.ddt-td-notes {
+  min-width: 220px;
+  white-space: normal;
+  line-height: 1.5;
+}
+
+.ddt-record-item--invalidated {
+  border: 1px solid rgba(220, 53, 69, 0.35);
+  background: rgba(220, 53, 69, 0.04);
+}
+
+.ddt-record-invalid {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(220, 53, 69, 0.10);
+  color: #dc3545;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.ddt-record-invalid-reason {
+  margin-top: 4px;
+  font-size: 10px;
+  color: #dc3545;
+  line-height: 1.3;
 }

@@ -3908,7 +3908,13 @@ const gaps = dayDetails?.gaps || [];
       onSaved?.();
     } catch (err) {
       console.error(err);
-      showToast(t('errorSaving'), 'error');
+        const message =
+    err?.response?.data?.message ||
+    t('errorSaving');
+
+  showToast(message, 'error');
+
+      // showToast(t('errorSaving'), 'error');
     } finally {
       setSaving(false);
     }
@@ -3968,7 +3974,12 @@ checkOutTime: createForm.checkOutTime
       onSaved?.();
     } catch (err) {
       console.error(err);
-      showToast(t('errorSaving'), 'error');
+        const message =
+    err?.response?.data?.message ||
+    t('errorSaving');
+
+  showToast(message, 'error');
+      // showToast(t('errorSaving'), 'error');
     }finally {
     setSaving(false);
   }
@@ -4379,6 +4390,12 @@ checkOutTime: createForm.checkOutTime
         </div>
 
       </div>
+        <Toast
+        show={toast.show}
+        message={toast.message}
+        type={toast.type}
+        onClose={closeToast}
+      />
     </div>,
     document.body
   );

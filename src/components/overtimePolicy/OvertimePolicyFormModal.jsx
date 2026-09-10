@@ -838,7 +838,13 @@ if (form.name.trim().length < 3)
       const r = form.rules[key];
       rules[key] = {
         enabled:          r.enabled,
-        maxHours:         r.maxHours !== '' ? Number(r.maxHours) : null,
+        // maxHours:         r.maxHours !== '' ? Number(r.maxHours) : null,
+        maxHours:
+  r.maxHours !== '' &&
+  r.maxHours != null &&
+  Number(r.maxHours) > 0
+    ? Number(r.maxHours)
+    : null,
         rateType:         r.rateType,
         multiplier:       r.rateType === 'multiplier' ? Number(r.multiplier) : 1,
         fixedRatePerHour: r.rateType === 'fixed'      ? Number(r.fixedRatePerHour) : null

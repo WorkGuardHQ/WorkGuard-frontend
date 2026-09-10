@@ -13,6 +13,7 @@ import {
 
 import HolidaysList from '../../components/Holidays/HolidaysList';
 import HolidayFormModal from '../../components/Holidays/HolidayFormModal';
+import HolidayCancelModal from '../../components/Holidays/HolidayCancelModal';
 import HolidaysToast from '../../components/Holidays/HolidaysToast';
 import HolidayPlansList from '../../components/Holidays/HolidayPlans/HolidayPlansList';
 
@@ -32,7 +33,8 @@ const HolidaysPage = () => {
   const [showModal, setShowModal] = useState(false);
   const [editingHoliday, setEditingHoliday] = useState(null);
   const [toast, setToast] = useState(null);
-
+const [cancelTarget, setCancelTarget] = useState(null);
+const [cancelLoading, setCancelLoading] = useState(false);
 
   const [filters, setFilters] = useState({
     year: currentYear,
@@ -153,21 +155,59 @@ useRegisterOverlay(showModal, closeModal);
     }
   };
 
-  const handleCancel = async (holiday, cancelFrom = null) => {
-    if (!window.confirm(t('holidays.confirmCancel'))) return;
+  // const handleCancel = async (holiday, cancelFrom = null) => {
+  //   if (!window.confirm(t('holidays.confirmCancel'))) return;
 
-    try {
-      await cancelHoliday(holiday._id, cancelFrom);
-      showToast(t('holidays.cancelled'), 'success');
-      loadHolidays();
-    } catch (err) {
-      showToast(
-        err.response?.data?.message || t('holidays.cancelError'),
-        'error'
-      );
-    }
-  };
+  //   try {
+  //     await cancelHoliday(holiday._id, cancelFrom);
+  //     showToast(t('holidays.cancelled'), 'success');
+  //     loadHolidays();
+  //   } catch (err) {
+  //     showToast(
+  //       err.response?.data?.message || t('holidays.cancelError'),
+  //       'error'
+  //     );
+  //   }
+  // };
+const handleCancel = (holiday) => {
+  setCancelTarget(holiday);
+};
 
+const handleConfirmCancel = async (cancelFrom) => {
+  if (!cancelTarget || !cancelFrom) return;
+
+  try {
+    setCancelLoading(true);
+
+    await cancelHoliday(
+      cancelTarget._id,
+      cancelFrom
+    );
+
+    showToast(
+      t('holidays.cancelled'),
+      'success'
+    );
+
+    setCancelTarget(null);
+    loadHolidays();
+
+  } catch (err) {
+    console.error(
+      'Cancel holiday error:',
+      err
+    );
+
+    showToast(
+      err.response?.data?.message ||
+        t('holidays.cancelError'),
+      'error'
+    );
+
+  } finally {
+    setCancelLoading(false);
+  }
+};
   /* =========================
      Filter Handlers
   ========================= */
@@ -331,6 +371,21 @@ useRegisterOverlay(showModal, closeModal);
           onSave={handleSave}
         />
       )}
+
+
+{cancelTarget && (
+  <HolidayCancelModal
+    show={!!cancelTarget}
+    target={cancelTarget}
+    mode="holiday"
+    loading={cancelLoading}
+    onClose={() => {
+      if (cancelLoading) return;
+      setCancelTarget(null);
+    }}
+    onConfirm={handleConfirmCancel}
+  />
+)}
 
       {/* Toast */}
       {toast && (

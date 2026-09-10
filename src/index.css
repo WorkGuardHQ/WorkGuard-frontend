@@ -71,8 +71,8 @@ background: #f5f7fb;
   color: var(--text-dark);
   font-family: 'Cairo', 'Inter', sans-serif;
   line-height: 1.6;
-  padding-top: 75px;
-  padding-bottom: 60px;
+  padding-top: 65px;
+  /* padding-bottom: 60px; */
 }
 
 [lang="ar"] {
@@ -438,8 +438,8 @@ body.platform-page{
 /* === Tablets & Small Desktops === */
 @media (max-width: 768px) {
   body {
-    padding-top: 60px;
-    padding-bottom: 50px;
+    padding-top: 10px;
+    /* padding-bottom: 50px; */
   }
 
   /* Cards */
@@ -500,7 +500,7 @@ body.platform-page{
 @media (max-width: 576px) {
   body {
     padding-top: 50px;
-    padding-bottom: 95px;
+    /* padding-bottom: 95px; */
   }
 
   /* Container */
@@ -793,7 +793,7 @@ width:min(95vw,360px);
 } */
  @media (max-width:991px){
  body {
-    padding-top: 90px;
+    padding-top: 80px;
   }
 }
 
