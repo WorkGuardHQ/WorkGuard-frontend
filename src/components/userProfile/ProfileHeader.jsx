@@ -281,6 +281,13 @@ const adminScopeLabel = isGlobal
   />
 )}
 
+           {!isViewControlOwnProfile && user.isFullyRemote && (
+  <Badge
+     color="purple"
+    icon="fa-laptop"
+    text={t('FullyRemote')}
+  />
+)}
            {!isViewControlOwnProfile && user.isNightShift && (
   <Badge
     color="purple"
@@ -288,6 +295,8 @@ const adminScopeLabel = isGlobal
     text={t('nightShift')}
   />
 )}
+
+
 
 {!isViewControlOwnProfile && user.allowRemoteAbsence && (
   <Badge

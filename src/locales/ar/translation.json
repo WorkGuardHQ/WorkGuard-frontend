@@ -1,5 +1,4 @@
 { 
-
   "EmployeeDirectory": {
     "title": "دليل الموظفين",
     "subtitle": "عرض وإدارة ملفات الموظفين",
@@ -1491,7 +1490,8 @@
 "adminScope":"نطاق الإدارة",
 "globalAdmin":"مدير عام",
 "branchAdmin":"مدير الفرع",
-"department":"القسم"
+"department":"القسم",
+"FullyRemote":"يعمل عن بُعد"
 }
 
 

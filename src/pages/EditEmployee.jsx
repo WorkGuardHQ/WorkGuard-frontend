@@ -1714,6 +1714,7 @@ setOriginalHireDateFromServer(user.originalEmploymentStartDate || null);
           workEndTime: fmtTime(user.workEndTime) || '17:00',
           workTimezone: user.workTimezone || '',
           isNightShift:          user.isNightShift          || false,
+          isFullyRemote:         user.isFullyRemote === true,
           allowRemoteAbsence:    user.allowRemoteAbsence    || false,
           allowedTransitMinutes: user.allowedTransitMinutes ?? 0,
           adminScopeType:        user.adminScope?.type      || 'BRANCH',
@@ -2017,7 +2018,8 @@ allowedTransitMinutes: isViewControlSelected
   ? 0
   : Number(form.allowedTransitMinutes),
           workforceParticipation: isGlobal ? form.workforceParticipation : undefined,  
-
+// ✅ أدمن الفرع ما يبعتش الحقل خالص
+          isFullyRemote: isGlobal ? form.isFullyRemote : undefined,
       };
 
       if (isGlobal)        body.role = form.role;
@@ -2451,6 +2453,25 @@ allowedTransitMinutes: isViewControlSelected
               <label className="form-check-label" htmlFor="nightShift">
                 {t('fields.isNightShift')}
               </label>
+            </div>
+
+            <div className="form-check mb-3">
+              <input
+                type="checkbox" className="form-check-input" id="fullyRemote"
+                checked={form.isFullyRemote}
+                disabled={!isGlobal}
+                onChange={e => set('isFullyRemote', e.target.checked)}
+              />
+              <label className="form-check-label" htmlFor="fullyRemote">
+                {t('fields.isFullyRemote') || 'Fully Remote Employee'}
+              </label>
+              <div className="text-muted small">
+                {isGlobal
+                  ? (t('fields.isFullyRemoteNote') ||
+                     'Can check in/out from anywhere — branch location and WiFi checks are skipped. Device approval and biometrics still apply.')
+                  : (t('fields.isFullyRemoteLocked') ||
+                     'Only a Global Admin can change this setting.')}
+              </div>
             </div>
 
             <div className="col-md-5 mb-2">

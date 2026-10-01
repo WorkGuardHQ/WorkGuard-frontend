@@ -33,7 +33,10 @@
     "transitNote":     "Extra minutes will be deducted from salary",
     "workTimezone":"work Timezone",
     "workTimezoneNote":"Determines shift timing (late / early) timezone",
-    "isNightShift":    "Night Shift (extends to next day)"
+    "isNightShift":    "Night Shift (extends to next day)",
+    "isFullyRemoteNote":"Can check in/out from anywhere — branch location and WiFi checks are skipped. Device approval and biometrics still apply.",
+    "isFullyRemoteLocked":"Only a Global Admin can change this setting.",
+    "isFullyRemote":"Fully Remote Employee"
   },
 
   "roles": {

@@ -84,7 +84,7 @@
     "title": "How Overtime Works",
     "priority": "Priority Order",
     "priorityDesc": "User → Role → Department → Branch → Global",
-    "priorityDesc2":"In the case of an employee attending more than one branch on the same day, the overtime for the branch scope and department scope is ignored. Also, in case the employee is registered in more than one department, the priorities of the department are ignored.",
+    "priorityDesc2":"Multi-branch days: If an employee works at more than one branch on the same day, branch-level and department-level policies don't apply for that day — the system falls back to role or company-wide policy. Multi-department employees: Department-level policies don't apply to employees assigned to more than one department. Role or company-wide policy is used instead.",
     "beforeShift": "Before Shift OT is calculated from earlyArrivalMinutes",
     "afterShiftDay": "After Shift Day OT applies when checkout is before nightShift.startTime",
     "afterShiftNight": "After Shift Night OT applies when checkout falls within the night window",

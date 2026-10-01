@@ -1599,5 +1599,6 @@
 "adminScope":"Admin Scope",
 "globalAdmin":"Global Admin",
 "branchAdmin":"Branch Admin",
-"department":"Department"
+"department":"Department",
+"FullyRemote":"Fully Remote"
 }

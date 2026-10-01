@@ -1500,6 +1500,7 @@ const DEFAULTS = {
   originalEmploymentStartDate: '',
   workforceParticipation: 'INCLUDED',  
   allowRemoteAbsence:   false,
+  isFullyRemote:        false, 
   allowedTransitMinutes:0,
   adminScopeType:       'BRANCH',
   adminScopeBranches:   [],
@@ -1778,7 +1779,10 @@ if (
   isGlobal && form.role === 'admin'
     ? form.workforceParticipation
     : undefined,
-          // workforceParticipation: isGlobal ? form.workforceParticipation : undefined,  
+          // ✅ Global Admin بس — الباك بيرفض غير كده بـ 403
+        isFullyRemote: isGlobal && !isViewControlSelected
+          ? form.isFullyRemote
+          : undefined, 
 
       };
 
@@ -2195,6 +2199,24 @@ if (
                 {t('isNightShift')}
               </label>
             </div>
+
+            {isGlobal && (
+              <div className="form-check mb-3">
+                <input
+                  type="checkbox" className="form-check-input" id="fullyRemote"
+                  checked={form.isFullyRemote}
+                  onChange={e => set('isFullyRemote', e.target.checked)}
+                />
+                <label className="form-check-label" htmlFor="fullyRemote">
+                  {t('addEmployee.fields.isFullyRemote') || 'Fully Remote Employee'}
+                </label>
+                <div className="text-muted small">
+                  {t('addEmployee.fields.isFullyRemoteNote') ||
+                    'Can check in/out from anywhere — branch location and WiFi checks are skipped. Device approval and biometrics still apply.'}
+                </div>
+              </div>
+            )}
+
 
             <div className="col-md-5 mb-2">
               <label className="form-label">

@@ -85,7 +85,9 @@
     "transitNote":     "Extra minutes will be deducted from salary",
     "workTimezone":"work Timezone",
     "workTimezoneNote":"Determines shift timing (late / early) timezone",
-    "isNightShift":    "Night Shift (extends to next day)"
+    "isNightShift":    "Night Shift (extends to next day)",
+    "isFullyRemote":"Fully Remote Employee",
+    "isFullyRemoteNote":"Can check in/out from anywhere — branch location and WiFi checks are skipped. Device approval and biometrics still apply."
   },
   
     "toast": {
