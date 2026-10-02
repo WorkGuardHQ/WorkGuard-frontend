@@ -84,7 +84,7 @@
     "title": "How Overtime Works",
     "priority": "Priority Order",
     "priorityDesc": "User → Role → Department → Branch → Global",
-    "priorityDesc2":"Multi-branch days: If an employee works at more than one branch on the same day, branch-level and department-level policies don't apply for that day — the system falls back to role or company-wide policy. Multi-department employees: Department-level policies don't apply to employees assigned to more than one department. Role or company-wide policy is used instead.",
+    "priorityDesc2":"Multi-branch days (daily overtime entries): For Before Shift, After Shift, Weekly Off, and Holiday overtime, the branch considered is the one the employee actually checked in/out at that specific day. If they worked at more than one branch on the same day, branch-level policy is skipped for that day's entries only — the system then checks department (if applicable), role, and finally company-wide policy.\n\nMulti-department employees: This is independent of the branch condition above. If an employee is permanently assigned to more than one department, department-level policy is never used for them, on any day — the system checks branch, role, then company-wide policy instead. A multi-branch day does not, by itself, disable department-level policy — each condition is evaluated on its own.",
     "beforeShift": "Before Shift OT is calculated from earlyArrivalMinutes",
     "afterShiftDay": "After Shift Day OT applies when checkout is before nightShift.startTime",
     "afterShiftNight": "After Shift Night OT applies when checkout falls within the night window",
