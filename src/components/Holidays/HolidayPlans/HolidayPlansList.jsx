@@ -167,14 +167,14 @@ const selectedPlan = React.useMemo(
   /* =========================
      Render
   ========================= */
-  if (loading) {
-    return (
-      <div className="hm-empty">
-        <div className="hm-spinner"></div>
-        <p>{t('holidays.loadingPlans')}</p>
-      </div>
-    );
-  }
+  // if (loading) {
+  //   return (
+  //     <div className="hm-empty">
+  //       <div className="hm-spinner"></div>
+  //       <p>{t('holidays.loadingPlans')}</p>
+  //     </div>
+  //   );
+  // }
 
   return (
     <>
@@ -218,8 +218,13 @@ const selectedPlan = React.useMemo(
       </div>
 
       {/* Plans Grid */}
-      {plans.length === 0 ? (
-        <div className="hm-empty">
+      {loading ? (
+  <div className="hm-empty">
+    <div className="hm-spinner"></div>
+    <p>{t('holidays.loadingPlans')}</p>
+  </div>
+) : plans.length === 0 ? (
+  <div className="hm-empty">
           <div className="hm-empty-icon">
             <i className="fas fa-layer-group"></i>
           </div>

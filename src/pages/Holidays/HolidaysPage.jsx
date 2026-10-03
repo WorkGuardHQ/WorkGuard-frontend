@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback  } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useRegisterOverlay } from "../../helpers/keyboardActions";
 import { 
@@ -53,6 +53,13 @@ const [cancelLoading, setCancelLoading] = useState(false);
 };
 
 useRegisterOverlay(showModal, closeModal);
+
+
+
+const showToast = useCallback((message, type = 'success') => {
+  setToast({ message, type, show: true });
+}, []);
+
   /* =========================
      Load Holidays
   ========================= */
@@ -74,7 +81,7 @@ useRegisterOverlay(showModal, closeModal);
     } finally {
       setLoading(false);
     }
-  }, [filters, activeTab, t]);
+  }, [filters, activeTab, t,showToast]);
 
   useEffect(() => {
     loadHolidays();
@@ -85,9 +92,9 @@ useRegisterOverlay(showModal, closeModal);
   /* =========================
      Toast Helper
   ========================= */
-  const showToast = (message, type = 'success') => {
-    setToast({ message, type, show: true });
-  };
+  // const showToast = (message, type = 'success') => {
+  //   setToast({ message, type, show: true });
+  // };
 
   /* =========================
      Holiday Actions
