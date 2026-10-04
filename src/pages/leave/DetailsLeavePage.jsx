@@ -14,7 +14,7 @@ import {
 
 import LeaveStatusBadge from '../../components/leave/components/LeaveStatusBadge';
 import LeaveBalanceSummary from '../../components/leave/components/LeaveBalanceSummary';
-import { formatDisplayDate, formatDisplayTime } from '../../helpers/timezone';
+import { formatDisplayDate, formatDisplayTime, formatCalendarDate } from '../../helpers/timezone';
 
 
 import Toast from '../../components/ui/Toast';
@@ -201,7 +201,8 @@ const isAdmin  = payload?.role === 'admin';
           <h4 className="fw-bold mb-0">{t('leave.details.title')}</h4>
           <div className="text-muted small">{t('leave.details.subtitle')}</div>
         </div>
-        <LeaveStatusBadge leave={{ status: leave.status, metadata: {} }} isAdmin={isAdmin} />
+        <LeaveStatusBadge leave={{ status: leave.status, metadata: leave.metadata }} isAdmin={isAdmin} />
+        {/* <LeaveStatusBadge leave={{ status: leave.status, metadata: {} }} isAdmin={isAdmin} /> */}
       </div>
 
       {/* ===== Info Cards Row ===== */}
@@ -255,6 +256,30 @@ const isAdmin  = payload?.role === 'admin';
   <strong>{t('leave.to')}:</strong>{' '}
   {formatDisplayDate(leave.endDate, tz)}
 </div>
+
+{/* ✅ جديد: تفاصيل الكنسل الجزئي */}
+{leave.metadata?.partialCancel && (
+  <div className="alert alert-warning p-2 small mt-2 mb-2">
+    <div>
+      <strong>{t('leave.originalPeriod')}:</strong>{' '}
+      {/* {formatDisplayDate(leave.startDate, tz)} → {formatDisplayDate(leave.metadata.originalEndDate, tz)} */}
+
+      {formatDisplayDate(leave.startDate, tz)} → {formatCalendarDate(leave.metadata.originalEndDate)}
+
+    </div>
+    <div>
+      <strong>{t('leave.cancelledFrom')}:</strong>{' '}
+      {formatCalendarDate(leave.metadata.cancelledFrom)}
+      
+      {/* {formatDisplayDate(leave.metadata.cancelledFrom, tz)} */}
+    </div>
+    <div>
+      <strong>{t('leave.cancelledDays')}:</strong>{' '}
+      {leave.metadata.cancelledDays?.length || 0}
+    </div>
+  </div>
+)}
+
 
 {/* <div className="text-muted small">
   {formatDisplayTime(leave.startDate, tz)}

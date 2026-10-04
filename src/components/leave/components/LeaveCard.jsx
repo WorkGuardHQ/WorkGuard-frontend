@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import LeaveStatusBadge from './LeaveStatusBadge';
 import { useNavigate } from 'react-router-dom';
-import { formatDisplayDate } from '../../../helpers/timezone';
+import { formatDisplayDate, formatCalendarDate } from '../../../helpers/timezone';
 
 function LeaveCard({
   leave,
@@ -157,7 +157,18 @@ const displayEnd = effectiveDates.length
 })}
 
           </div>
-        </div>
+                </div>
+
+{/* ✅ جديد: ملاحظة الكنسل الجزئي */}
+{leave.metadata?.partialCancel && (
+  <div className="small text-warning-emphasis mt-1">
+    <i className="fa-solid fa-scissors me-1" />
+    {t('leave.partialCancelNote', {
+      from: formatCalendarDate(leave.metadata.cancelledFrom),
+    })}
+  </div>
+)}
+
 {leave.metadata?.paidDays !== undefined && (
   <div className="small mt-1">
   <span className="text-success">

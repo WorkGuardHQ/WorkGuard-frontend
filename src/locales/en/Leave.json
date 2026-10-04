@@ -89,6 +89,7 @@
       "cancelled": "Cancelled",
       "cancelledBy": "Cancelled by",
       "cancelledByAdmin": "Cancelled by Admin",
+      "partiallyCancelled": "Partially cancelled" ,
       "unknown": "Unknown"
     },
     "statuses": {
@@ -137,6 +138,13 @@
     "errors": {
       "loadFailed": "Failed to load leave data"
     }
+
+    ,"partiallyCancelled": "Partially cancelled",
+   
+  "originalPeriod": "Original period",
+  "cancelledFrom": "Cancelled from",
+  "cancelledDays": "Cancelled days",
+  "partialCancelNote": "Partially cancelled from {{from}}"
   },
   
   "employee": {

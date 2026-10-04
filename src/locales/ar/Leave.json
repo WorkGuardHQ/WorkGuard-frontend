@@ -3,7 +3,7 @@
     "Paid": "مدفوع",
     "Unpaid": "غير مدفوع",
     "deduct": "خصم أجر",
-    
+     "partiallyCancelled": "ملغاة جزئيًا",
     "overview": "ملخص الإجازات",
     "annual": "الإجازة السنوية",
     "sick": "الإجازة المرضية",
@@ -91,6 +91,7 @@
       "cancelled": "ملغاة",
       "cancelledBy": "ألغاها",
       "cancelledByAdmin": "ألغاها المشرف",
+      "partiallyCancelled": "ملغاة جزئيًا",
       "unknown": "غير معروف"
     },
     "statuses": {
@@ -138,6 +139,11 @@
     "errors": {
       "loadFailed": "فشل في تحميل بيانات الإجازات"
     }
+,
+    "originalPeriod": "الفترة الأصلية",
+  "cancelledFrom": "ملغاة من",
+  "cancelledDays": "الأيام الملغاة",
+  "partialCancelNote": "ملغاة جزئيًا من {{from}}"
   },
   "employee": {
     "leaveProfile": "ملف إجازات الموظف",

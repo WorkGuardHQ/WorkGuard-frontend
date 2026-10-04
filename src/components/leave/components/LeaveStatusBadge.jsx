@@ -69,12 +69,22 @@ const { t: tCommon } = useTranslation('translation');
       icon = 'fa-hourglass-half';
       break;
 
-    case 'approved':
-      label = t('leave.status.approved');
-      className = 'bg-success';
-      icon = 'fa-check';
-      break;
-
+    // case 'approved':
+    //   label = t('leave.status.approved');
+    //   className = 'bg-success';
+    //   icon = 'fa-check';
+    //   break;
+case 'approved':
+  if (metadata?.partialCancel) {
+    label = t('leave.status.partiallyCancelled');
+    className = 'bg-warning text-dark';
+    icon = 'fa-scissors';
+  } else {
+    label = t('leave.status.approved');
+    className = 'bg-success';
+    icon = 'fa-check';
+  }
+  break;
     case 'rejected':
       label = t('leave.status.rejected');
       className = 'bg-danger';

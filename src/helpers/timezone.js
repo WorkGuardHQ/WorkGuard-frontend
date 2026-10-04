@@ -113,6 +113,20 @@ export const getPolicyTimezone = (form, branches, tenantTZ) => {
   return tenantTZ;
 };
 
+
+// للتواريخ اللي جاية YYYY-MM-DD (تاريخ تقويمي بدون وقت)
+export const formatCalendarDate = (isoDate, options = {}) => {
+  if (!isoDate) return '—';
+  return new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'UTC',
+    year: 'numeric',
+    month: 'short',
+    day: '2-digit',
+    ...options,
+  }).format(new Date(isoDate));
+};
+
+
 // export const getRowTimezone = (row) => {
 //   if (!row) return 'UTC';
 
