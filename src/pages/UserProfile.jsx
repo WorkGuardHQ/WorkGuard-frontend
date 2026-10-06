@@ -1463,8 +1463,7 @@ useRegisterOverlay(!!detailsDate, closeDetails);
             <EmployeeAttendanceSummaryTable
               rows={pagedDays}
               loading={loadingMonth}
-              showEmployeeColumn={false}           // مهم في بروفايل الموظف
-              
+              showEmployeeColumn={false}          
               fallbackTZ={user?.tenantTimezone || 'UTC'}
               onOpenDetails={openDetails}
             />

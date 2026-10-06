@@ -196,11 +196,12 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-
+import { getTokenPayload } from '../../helpers/auth';
 import {
   getMyLeaves,
   cancelLeave
 } from '../../services/Leave-services/leave.api';
+import { runLeaveAction } from '../../components/leave/hooks/runLeaveAction.js';
 
 import LeaveCard from '../../components/leave/components/LeaveCard';
 import LeavePagination from '../../components/leave/components/LeavePagination';
@@ -218,9 +219,10 @@ import Toast from '../../components/ui/Toast';
  */
 function MyLeavesPage() {
   const { t } = useTranslation('leave');
-const { t: tCommon } = useTranslation('translation');
+// const { t: tCommon } = useTranslation('translation');
   const navigate = useNavigate();
-
+const payload = getTokenPayload();
+const currentUserId = payload?.id || payload?._id || payload?.userId;
   /* ======================
      State
   ====================== */
@@ -297,27 +299,57 @@ const { t: tCommon } = useTranslation('translation');
      Cancel leave
      (rules validated by backend)
   ====================== */
-  const handleCancel = (leaveId) => {
-    setToast({
-      show: true,
-      type: 'warning',
-      message: t('leave.confirmCancel'),
-      onConfirm: async () => {
-        try {
-          await cancelLeave(leaveId);
-          showToast(t('leave.toastCancelled'), 'success');
-          loadLeaves();
-        } catch (err) {
-          showToast(
-            err?.response?.data?.message ||
-            t('leave.toastError'),
-            'error'
-          );
-        }
-      }
-    });
-  };
+  // const handleCancel = (leaveId) => {
+  //   setToast({
+  //     show: true,
+  //     type: 'warning',
+  //     message: t('leave.confirmCancel'),
+  //     onConfirm: async () => {
+  //       try {
+  //         await cancelLeave(leaveId);
+  //         showToast(t('leave.toastCancelled'), 'success');
+  //         loadLeaves();
+  //       } catch (err) {
+  //         showToast(
+  //           err?.response?.data?.message ||
+  //           t('leave.toastError'),
+  //           'error'
+  //         );
+  //       }
+  //     }
+  //   });
+  // };
+const handleCancel = (leaveId) => {
+  runLeaveAction({
+    call: (body) => cancelLeave(leaveId, body),
+    forceBody: { forceCancel: true },
 
+    confirm: (lock, proceed) => {
+      setToast({
+        show: true,
+        type: 'warning',
+        message: lock.message || t('leave.confirmCancel'),
+        onConfirm: async () => {
+          closeToast();
+          await proceed();
+        }
+      });
+    },
+
+    onDone: async () => {
+      showToast(t('leave.toastCancelled'), 'success');
+      await loadLeaves();
+    },
+
+    onError: (err) => {
+      showToast(
+        err?.response?.data?.message ||
+        t('leave.toastError'),
+        'error'
+      );
+    }
+  });
+};
   /* ======================
      Render
   ====================== */
@@ -385,6 +417,8 @@ const { t: tCommon } = useTranslation('translation');
               key={leave._id}
               leave={leave}
               isAdmin={false}
+             currentUserId={currentUserId}
+             isGlobalAdmin={false}
               onCancel={handleCancel}
               onOpenDetails={(id) =>
                 navigate(`/leaves/${id}`)

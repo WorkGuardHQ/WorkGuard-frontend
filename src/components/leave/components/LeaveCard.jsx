@@ -1,28 +1,31 @@
 import { useTranslation } from 'react-i18next';
 import LeaveStatusBadge from './LeaveStatusBadge';
-import { useNavigate } from 'react-router-dom';
+// import { useNavigate } from 'react-router-dom';
 import { formatDisplayDate, formatCalendarDate } from '../../../helpers/timezone';
-
+import { getTodayString } from '../../../helpers/dateHelpers';
 function LeaveCard({
   leave,
   isAdmin,
+  currentUserId,
+  isGlobalAdmin,
   onApprove,
   onReject,
   onCancel,
   onOpenDetails
 }) {
 const { t } = useTranslation('leave');
-const { t: tCommon } = useTranslation('translation');
+// const { t: tCommon } = useTranslation('translation');
+if (!leave) return null;
+
 const tz = leave.timezone || 'UTC';
-const navigate = useNavigate();
-  if (!leave) return null;
+  
 
   const {
     _id,
     leaveType,
     startDate,
     endDate,
-    totalDays,
+    // totalDays,
     status,
     reason,
     user,
@@ -44,26 +47,47 @@ const navigate = useNavigate();
 
   // const formatDate = (d) => formatDisplayDate(d);
 
-const formatDate = (d) => formatDisplayDate(d, tz);
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
+// const formatDate = (d) => formatDisplayDate(d, tz);
+const formatDate = (d) => formatCalendarDate(d);
 
-  const leaveStart = new Date(startDate);
-  leaveStart.setHours(0, 0, 0, 0);
+  // const today = new Date();
+  // today.setHours(0, 0, 0, 0);
+
+  // const leaveStart = new Date(startDate);
+  // leaveStart.setHours(0, 0, 0, 0);
 
   // ✅ Admin can cancel approved leave ONLY if it has not started yet
   // const canCancelApproved =
   //   isAdmin &&
   //   status === 'approved' &&
   //   leaveStart > today;
-const canCancelApproved =
-  isAdmin && status === 'approved';
+
+
+
+const effectiveDates = leave.metadata?.effectiveDates || [];
+const lastLeaveDay   = effectiveDates[effectiveDates.length - 1] || String(endDate).slice(0, 10);
+
+
+const isOwn     = !!user?._id && String(user._id) === String(currentUserId);
+const canManage = isAdmin && (!isOwn || isGlobalAdmin);
+const todayStr  = getTodayString(tz);
+
+const isExpiredPending = status === 'pending' && lastLeaveDay < todayStr;
+const canApprove       = canManage && status === 'pending' && !isExpiredPending;
+const canReject        = canManage && status === 'pending';
+const canCancelApproved = canManage && status === 'approved' && lastLeaveDay >= todayStr;
+const canWithdraw      = isOwn && status === 'pending';
+
+// const canCancelApproved = isAdmin && status === 'approved' && lastLeaveDay >= getTodayString(tz);
+
+// const canCancelApproved =
+//   isAdmin && status === 'approved';
 
 
  const workingDays = leave.workingDays ?? leave.totalDays;
 
 
- const effectiveDates = leave.metadata?.effectiveDates || [];
+ 
 
 const displayStart = effectiveDates.length
   ? effectiveDates[0]
@@ -207,23 +231,44 @@ const displayEnd = effectiveDates.length
           </button>
 
           {/* ===== Admin Actions ===== */}
-          {isAdmin && status === 'pending' && (
+          {/* {isAdmin && status === 'pending' && ( */}
+            {(canApprove || canReject) && (
             <div className="d-flex gap-2">
-              <button
+              {/* <button
                 className="btn btn-success btn-sm"
                 onClick={() => onApprove?.(_id)}
               >
                 <i className="fa-solid fa-check me-1" />
                 {t('leave.approve')}
-              </button>
+              </button> */}
+{canApprove && (
+  <button
+    className="btn btn-success btn-sm"
+    onClick={() => onApprove?.(_id)}
+  >
+    <i className="fa-solid fa-check me-1" />
+    {t('leave.approve')}
+  </button>
+)}
 
-              <button
+              {/* <button
                 className="btn btn-danger btn-sm"
                 onClick={() => onReject?.(_id)}
               >
                 <i className="fa-solid fa-xmark me-1" />
                 {t('leave.reject')}
-              </button>
+              </button> */}
+
+              {canReject && (
+  <button
+    className="btn btn-danger btn-sm"
+    onClick={() => onReject?.(_id)}
+  >
+    <i className="fa-solid fa-xmark me-1" />
+    {t('leave.reject')}
+  </button>
+)}
+
             </div>
           )}
 
@@ -239,7 +284,8 @@ const displayEnd = effectiveDates.length
           )}
 
           {/* ===== Cancel Pending (Employee) ===== */}
-          {!isAdmin && status === 'pending' && (
+          {/* {!isAdmin && status === 'pending' && ( */}
+            {canWithdraw && (
             <button
               className="btn btn-outline-danger btn-sm"
               onClick={() => onCancel?.(_id)}

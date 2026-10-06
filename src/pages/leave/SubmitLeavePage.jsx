@@ -3,11 +3,14 @@ import { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getTodayString } from '../../helpers/dateHelpers';
-import { calculateDays } from '../../helpers/dateHelpers';
+// import { calculateDays } from '../../helpers/dateHelpers';
+
+import { calendarDaysBetween } from '../../helpers/dateHelpers';
 
 import {
   submitLeave,
-  getMyBranches
+  getMyBranches,
+  getLeaveAvailability ,
 } from '../../services/Leave-services/leave.api';
 import Toast from '../../components/ui/Toast';
 
@@ -38,6 +41,9 @@ const { t: tCommon } = useTranslation('translation');
   const [branches, setBranches] = useState([]);
   const [branchId, setBranchId] = useState('');
   const [loading, setLoading] = useState(false);
+  const [avail, setAvail] = useState(null);
+  const [submitted, setSubmitted] = useState(false);
+
 
   const [toast, setToast] = useState({
     show: false,
@@ -47,6 +53,23 @@ const { t: tCommon } = useTranslation('translation');
 
   const selectedBranch = branches.find(b => b._id === branchId);
 const branchTZ = selectedBranch?.timezone || 'UTC';
+
+
+const leaveYear = Number((form.startDate || getTodayString(branchTZ)).slice(0, 4));
+
+useEffect(() => {
+  if (!branchId) { setAvail(null); return; }
+  let mounted = true;
+  getLeaveAvailability({ branchId, year: leaveYear })
+    .then(res => mounted && setAvail(res.data))
+    .catch(() => mounted && setAvail(null));      // الباك هو المرجع، ده للإرشاد بس
+  return () => { mounted = false; };
+}, [branchId, leaveYear]);
+
+const notInitialized = avail && avail.initialized === false;
+const crossYear = form.startDate && form.endDate &&
+  form.startDate.slice(0, 4) !== form.endDate.slice(0, 4);
+
 
   /* ======================
      Toast helpers
@@ -95,11 +118,18 @@ const branchTZ = selectedBranch?.timezone || 'UTC';
   //   if (!form.startDate || !form.endDate) return null;
 
 
-  const estimatedDays = useMemo(() => {
-  if (!form.startDate || !form.endDate) return null;
+//   const estimatedDays = useMemo(() => {
+//   if (!form.startDate || !form.endDate) return null;
 
-  return calculateDays(form.startDate, form.endDate, branchTZ);
-}, [form.startDate, form.endDate, branchTZ]);
+//   return calculateDays(form.startDate, form.endDate, branchTZ);
+// }, [form.startDate, form.endDate, branchTZ]);
+
+
+const estimatedDays = useMemo(() => {
+  if (!form.startDate || !form.endDate) return null;
+  const n = calendarDaysBetween(form.startDate, form.endDate);
+  return n > 0 ? n : null;
+}, [form.startDate, form.endDate]);
 
   //   const start = new Date(form.startDate);
   //   const end = new Date(form.endDate);
@@ -121,7 +151,9 @@ const branchTZ = selectedBranch?.timezone || 'UTC';
     !form.startDate ||
     !form.endDate ||
     !estimatedDays ||
-    estimatedDays <= 0;
+    estimatedDays <= 0||
+    notInitialized ||
+    crossYear;
 
   /* ======================
      Submit handler
@@ -140,7 +172,7 @@ const branchTZ = selectedBranch?.timezone || 'UTC';
         reason: form.reason,
         branchId
       });
-
+      setSubmitted(true);
       showToast(t('leave.toastSubmitted'), 'success');
 
       setTimeout(() => {
@@ -197,10 +229,10 @@ const branchTZ = selectedBranch?.timezone || 'UTC';
               <option value="">
                 {t('leave.selectLeaveType')}
               </option>
-              <option value="annual">
+              <option value="annual" disabled={avail?.initialized && avail.remaining.annual <= 0}>
                 {t('leave.types.annual')}
               </option>
-              <option value="sick">
+              <option value="sick" disabled={avail?.initialized && avail.remaining.sick <= 0}>
                 {t('leave.types.sick')}
               </option>
               <option value="unpaid">
@@ -301,6 +333,27 @@ min={getTodayString(branchTZ || 'UTC')}
   <i className="fas fa-globe me-1"></i>
   Timezone: <strong>{branchTZ || '—'}</strong>
 </div>
+
+
+
+{notInitialized && (
+  <div className="col-12"><div className="alert alert-warning mb-0">
+    {t('leave.submit.notInitialized', 'Leave balance is not initialized for this year. Please contact HR.')}
+  </div></div>
+)}
+{crossYear && (
+  <div className="col-12"><div className="alert alert-warning mb-0">
+    {t('leave.submit.crossYear', 'A leave request cannot span two calendar years. Please submit a separate request for each year.')}
+  </div></div>
+)}
+{avail?.initialized && (
+  <div className="col-12 form-text">
+    Annual: {avail.remaining.annual} · Sick: {avail.remaining.sick}
+    {(avail.pending.annual > 0 || avail.pending.sick > 0) &&
+      ` (pending: ${avail.pending.annual} / ${avail.pending.sick})`}
+  </div>
+)}
+
 
           {/* Estimated Days */}
           {estimatedDays && (

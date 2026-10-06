@@ -72,10 +72,13 @@ const { t: tCommon } = useTranslation('translation');
                   </div>
                 </td>
 
-                <td className="text-center fw-semibold">
+                {/* <td className="text-center fw-semibold">
                   {leave.totalDays}
-                </td>
-
+                </td> */}
+                
+<td className="text-center fw-semibold">
+  {leave.workingDays ?? leave.totalDays}
+</td>
                 <td className="text-center">
                  <LeaveStatusBadge leave={leave} isAdmin={isAdmin} />
 

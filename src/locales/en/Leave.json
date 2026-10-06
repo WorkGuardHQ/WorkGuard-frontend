@@ -18,7 +18,7 @@
     "type": "Leave Type",
     "reason": "Reason",
     "employee": "Employee",
-    "paidBalanceNote":" Any days exceeding your available paid leave balance will be calculated as unpaid leave upon approval.",
+    "paidBalanceNote":"The actual leave balance deduction is based only on working days, excluding official holidays and weekly days off.",
     "decision": "Decision",
     "breakdown": "Day Breakdown",
     "weekday": "Weekday",
@@ -60,7 +60,7 @@
     "toastCancelled": "Leave cancelled successfully",
     "toastSubmitted": "Leave submitted successfully",
     "toastError": "An error occurred",
-    "estimatedDays": "Estimated Working Days",
+    "estimatedDays": "Estimated Calendar Days",
     "selectLeaveBranch": "Select Branch for Leave",
     "selectLeaveType": "Select Leave Type",
     "details": {

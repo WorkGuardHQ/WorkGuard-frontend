@@ -108,6 +108,19 @@ export const submitLeave = (payload) => {
   return apiPost('/leaves', payload);
 };
 
+
+
+/**
+ * Get leave availability (Admin / Owner)
+ */
+export const getLeaveAvailability = ({ branchId, year }) => {
+  const params = new URLSearchParams({ branchId });
+  if (year) params.append('year', year);
+  return apiGet(`/leaves/availability?${params.toString()}`);
+};
+
+
+
 /**
  * Get my leaves
  */

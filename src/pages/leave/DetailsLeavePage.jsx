@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { getTokenPayload } from '../../helpers/auth';
+import { getTokenPayload,isGlobalAdmin  } from '../../helpers/auth';
 
 import {
   getLeaveById,
@@ -15,7 +15,8 @@ import {
 import LeaveStatusBadge from '../../components/leave/components/LeaveStatusBadge';
 import LeaveBalanceSummary from '../../components/leave/components/LeaveBalanceSummary';
 import { formatDisplayDate, formatDisplayTime, formatCalendarDate } from '../../helpers/timezone';
-
+import { runLeaveAction } from '../../components/leave/hooks/runLeaveAction.js';
+import { getTodayString } from '../../helpers/dateHelpers';
 
 import Toast from '../../components/ui/Toast';
 
@@ -46,9 +47,13 @@ const { t: tCommon } = useTranslation('translation');
 // const isAdmin    = true;
 
 
-const payload  = getTokenPayload();
-const isAdmin  = payload?.role === 'admin';
+// const payload  = getTokenPayload();
+// const isAdmin  = payload?.role === 'admin';
 
+const payload       = getTokenPayload();
+const isAdmin       = payload?.role === 'admin';
+const myId          = payload?.userId || payload?.id;
+const isGlobal      = isGlobalAdmin();   // الدالة الجاهزة عندك في helpers/auth
 
   const [leave,     setLeave]     = useState(null);
   const [breakdown, setBreakdown] = useState([]);
@@ -56,6 +61,7 @@ const isAdmin  = payload?.role === 'admin';
   const [branch,    setBranch]    = useState(null);
   const [summary,   setSummary]   = useState(null);
   const [loading,   setLoading]   = useState(true);
+const [acting, setActing] = useState(false);
 
   const [toast, setToast] = useState({
     show: false, message: '', type: 'success', onConfirm: null
@@ -97,97 +103,220 @@ const isAdmin  = payload?.role === 'admin';
 
   useEffect(() => { loadData(); }, [loadData]);
 
- const handleApprove = async () => {
+
+  const askLockConfirm = (lock, proceed) => setToast({
+  show: true, type: 'warning', onConfirm: proceed,
+  message: `⚠️ ${lock.message}\n\nLocked days: ${(lock.lockedDays || []).join(', ')}\n\nThese days will NOT be recalculated.`,
+});
+const onActionError = (e) =>
+  showToast(e?.response?.data?.message || t('leave.toastError'), 'error');
+
+// const handleApprove = () => runLeaveAction({
+//   call: (b) => approveLeave(id, b),
+//   forceBody: { forceApprove: true },
+//   onDone: async () => { showToast(t('leave.toastApproved')); await loadData(); },
+//   onError: onActionError,
+//   confirm: askLockConfirm,
+// });
+
+// const handleCancel = () => runLeaveAction({
+//   call: (b) => cancelLeave(id, b),
+//   forceBody: { forceCancel: true },
+//   onDone: async () => { showToast(t('leave.toastCancelled')); await loadData(); },
+//   onError: onActionError,
+//   confirm: askLockConfirm,
+// });
+
+const handleApprove = async () => {
+  if (acting) return;
+  setActing(true);
   try {
-    const res = await approveLeave(id);
+    await runLeaveAction({
+      call: (b) => approveLeave(id, b),
+      forceBody: { forceApprove: true },
+      onDone: async () => { showToast(t('leave.toastApproved')); await loadData(); },
+      onError: onActionError,
+      confirm: askLockConfirm,
+    });
+  } finally {
+    setActing(false);
+  }
+};
+
+const doCancel = () => runLeaveAction({
+  call: (b) => cancelLeave(id, b),
+  forceBody: { forceCancel: true },
+  onDone: async () => { showToast(t('leave.toastCancelled')); await loadData(); },
+  onError: onActionError,
+  confirm: askLockConfirm,
+});
+
+const handleCancel = async () => {
+  if (acting) return;
+
+  // الـ pending: مفيش معاينة
+  if (leave.status === 'pending') {
+    setActing(true);
+    try { await doCancel(); } finally { setActing(false); }
+    return;
+  }
+
+  // الـ approved: معاينة dryRun (مبتكتبش حاجة)
+  setActing(true);
+  try {
+    const { data: p } = await cancelLeave(id, { dryRun: true, forceCancel: true });
+    setToast({
+      show: true,
+      type: 'warning',
+      onConfirm: async () => {
+        closeToast();
+        setActing(true);
+        try { await doCancel(); } finally { setActing(false); }
+      },
+      message:
+        `${p.message}\n\n` +
+        `${t('leave.cancelledFrom')}: ${formatCalendarDate(p.effectiveCancelFrom)}\n` +
+        `Balance to restore: ${p.balanceToRestore.paid} paid / ${p.balanceToRestore.unpaid} unpaid` +
+        (p.lockedDays?.length ? `\n\n⚠️ Locked payroll days: ${p.lockedDays.join(', ')}` : ''),
+    });
+  } catch (e) {
+    onActionError(e);
+  } finally {
+    setActing(false);
+  }
+};
+
+//  const handleApprove = async () => {
+//   try {
+//     const res = await approveLeave(id);
     
-    // ✅ لو محتاج confirmation
-    if (res.data?.requiresConfirmation) {
-      const { lockedDays, message } = res.data;
+//     // ✅ لو محتاج confirmation
+//     if (res.data?.requiresConfirmation) {
+//       const { lockedDays, message } = res.data;
       
-      setToast({
-        show: true,
-        type: 'warning',
-        message: (
-          `⚠️ ${message}\n\nLocked days:\n${lockedDays.join(', ')}\n\nThese days will NOT be recalculated.`
-        ),
-        onConfirm: async () => {
-          try {
-            await approveLeave(id, { forceApprove: true }); // ✅ بعت force
-            showToast(t('leave.toastApproved'));
-            await loadData();
-          } catch (err) {
-            showToast(err?.response?.data?.message, 'error');
-          }
-        }
-      });
-      return;
-    }
+//       setToast({
+//         show: true,
+//         type: 'warning',
+//         message: (
+//           `⚠️ ${message}\n\nLocked days:\n${lockedDays.join(', ')}\n\nThese days will NOT be recalculated.`
+//         ),
+//         onConfirm: async () => {
+//           try {
+//             await approveLeave(id, { forceApprove: true }); // ✅ بعت force
+//             showToast(t('leave.toastApproved'));
+//             await loadData();
+//           } catch (err) {
+//             showToast(err?.response?.data?.message, 'error');
+//           }
+//         }
+//       });
+//       return;
+//     }
 
-    showToast(t('leave.toastApproved'));
-    await loadData();
+//     showToast(t('leave.toastApproved'));
+//     await loadData();
 
-  } catch (err) {
-    showToast(err?.response?.data?.message, 'error');
-  }
-};
+//   } catch (err) {
+//     showToast(err?.response?.data?.message, 'error');
+//   }
+// };
 
-  const handleReject = async () => {
-    const reason = prompt(t('leave.rejectReason'));
-    if (!reason) return;
-    try {
-      await rejectLeave(id, reason);
-      showToast(t('leave.toastRejected'));
-      await loadData();
-    } catch (err) {
-      showToast(err?.response?.data?.message, 'error');
-    }
-  };
 
- const handleCancel = async (force = false) => {
+
+  // const handleReject = async () => {
+  //   const reason = prompt(t('leave.rejectReason'));
+  //   if (!reason) return;
+  //   try {
+  //     await rejectLeave(id, reason);
+  //     showToast(t('leave.toastRejected'));
+  //     await loadData();
+  //   } catch (err) {
+  //     showToast(err?.response?.data?.message, 'error');
+  //   }
+  // };
+
+
+const handleReject = async () => {
+  if (acting) return;
+  const reason = prompt(t('leave.rejectReason'));
+  if (!reason) return;
+  setActing(true);
   try {
-    const res = await cancelLeave(id, force ? { forceCancel: true } : {});
-
-    // ✅ لو محتاج confirmation
-    if (res.data?.requiresConfirmation) {
-      const { lockedDays, message } = res.data;
-      setToast({
-        show: true,
-        type: 'warning',
-        message: `⚠️ ${message}\n\nLocked days: ${lockedDays.join(', ')}\n\nThese days will NOT be recalculated.`,
-        onConfirm: async () => {
-          try {
-            await cancelLeave(id, { forceCancel: true });
-            showToast(t('leave.toastCancelled'));
-            await loadData();
-          } catch (err) {
-            showToast(err?.response?.data?.message, 'error');
-          }
-        }
-      });
-      return;
-    }
-
-    showToast(t('leave.toastCancelled'));
+    await rejectLeave(id, reason);
+    showToast(t('leave.toastRejected'));
     await loadData();
-
   } catch (err) {
-    showToast(err?.response?.data?.message, 'error');
+    onActionError(err);
+  } finally {
+    setActing(false);
   }
 };
+
+//  const handleCancel = async (force = false) => {
+//   try {
+//     const res = await cancelLeave(id, force ? { forceCancel: true } : {});
+
+//     // ✅ لو محتاج confirmation
+//     if (res.data?.requiresConfirmation) {
+//       const { lockedDays, message } = res.data;
+//       setToast({
+//         show: true,
+//         type: 'warning',
+//         message: `⚠️ ${message}\n\nLocked days: ${lockedDays.join(', ')}\n\nThese days will NOT be recalculated.`,
+//         onConfirm: async () => {
+//           try {
+//             await cancelLeave(id, { forceCancel: true });
+//             showToast(t('leave.toastCancelled'));
+//             await loadData();
+//           } catch (err) {
+//             showToast(err?.response?.data?.message, 'error');
+//           }
+//         }
+//       });
+//       return;
+//     }
+
+//     showToast(t('leave.toastCancelled'));
+//     await loadData();
+
+//   } catch (err) {
+//     showToast(err?.response?.data?.message, 'error');
+//   }
+// };
 
   if (loading) return <div className="text-center py-5">{t('loading')}...</div>;
   if (!leave)  return null;
 
-    const tz = leave.timezone || 'UTC';
+//     const tz = leave.timezone || 'UTC';
 
-    
-  const canAdminCancel    = isAdmin && leave.status === 'approved';
-  const canEmployeeCancel = !isAdmin && leave.status === 'pending' &&
-    new Date(leave.startDate).getTime() > Date.now();
+//     const todayStr = getTodayString(tz);
+// const hasFutureLeaveDay = breakdown.some(d => d.isLeaveDay && d.date >= todayStr);
+// const canAdminCancel    = isAdmin && leave.status === 'approved' && hasFutureLeaveDay;
+// const canEmployeeCancel = !isAdmin && leave.status === 'pending';
+
+const tz       = leave.timezone || 'UTC';
+const todayStr = getTodayString(tz);
+
+const isOwn     = !!user && String(user._id) === String(myId);
+// const canManage = isAdmin && (!isOwn || isGlobalAdmin);
+const canManage = isAdmin && (!isOwn || isGlobal);
+const hasFutureLeaveDay = breakdown.some(d => d.isLeaveDay && d.date >= todayStr);
+const isExpired         = breakdown.length > 0 && breakdown[breakdown.length - 1].date < todayStr;
+
+const canApprove     = canManage && leave.status === 'pending' && !isExpired;
+const canReject      = canManage && leave.status === 'pending';
+const canAdminCancel = canManage && leave.status === 'approved' && hasFutureLeaveDay;
+const canWithdraw    = isOwn && leave.status === 'pending';
+
+  // const canAdminCancel    = isAdmin && leave.status === 'approved';
+  // const canEmployeeCancel = !isAdmin && leave.status === 'pending' &&
+  //   new Date(leave.startDate).getTime() > Date.now();
 
   const typeColorMap = { annual: 'primary', sick: 'danger', unpaid: 'warning' };
   const typeColor    = typeColorMap[leave.leaveType] || 'secondary';
+
+
+  const workingDaysCount = breakdown.filter(d => !d.isWeeklyOff && !d.holiday).length;
 
   return (
     <div className="container py-4">
@@ -242,19 +371,23 @@ const isAdmin  = payload?.role === 'admin';
                   {t(`leave.types.${leave.leaveType}`)}
                 </span>
                 <span className="badge bg-light text-dark">
-                  {leave.totalDays} {t('leave.days')}
+                  {/* {leave.totalDays} {t('leave.days')} */}
+                  {workingDaysCount} {t('leave.days')}
+                  
                 </span>
               </div>
               <div className="small mt-2">
 
                 <div>
   <strong>{t('leave.from')}:</strong>{' '}
-  {formatDisplayDate(leave.startDate, tz)}
+  {/* {formatDisplayDate(leave.startDate, tz)} */}
+  {formatCalendarDate(leave.startDate)}
 </div>
 
 <div>
   <strong>{t('leave.to')}:</strong>{' '}
-  {formatDisplayDate(leave.endDate, tz)}
+  {/* {formatDisplayDate(leave.endDate, tz)} */}
+  {formatCalendarDate(leave.endDate)}
 </div>
 
 {/* ✅ جديد: تفاصيل الكنسل الجزئي */}
@@ -264,7 +397,10 @@ const isAdmin  = payload?.role === 'admin';
       <strong>{t('leave.originalPeriod')}:</strong>{' '}
       {/* {formatDisplayDate(leave.startDate, tz)} → {formatDisplayDate(leave.metadata.originalEndDate, tz)} */}
 
-      {formatDisplayDate(leave.startDate, tz)} → {formatCalendarDate(leave.metadata.originalEndDate)}
+      {/* {formatDisplayDate(leave.startDate, tz)} → {formatCalendarDate(leave.metadata.originalEndDate)} */}
+
+
+{formatCalendarDate(leave.startDate)} → {formatCalendarDate(leave.metadata.originalEndDate)}
 
     </div>
     <div>
@@ -294,12 +430,22 @@ const isAdmin  = payload?.role === 'admin';
   🌍 {tz.replace('_', ' ')} 
   {leave.metadata?.timezoneSnapshot?.source === 'branch' && ' (Branch)'}
 </div>
+
+
+{leave.metadata?.approvedFutureOnly && (
+  <div className="alert alert-info p-2 small mt-2 mb-0">
+    Approved from today only. {leave.metadata.ignoredPastDays?.length || 0} past day(s) were not included.
+  </div>
+)}
               </div>
             </div>
           </div>
         
 
         </div>
+
+
+
 
         {/* Decision */}
         <div className="col-md-4">
@@ -398,12 +544,14 @@ const isAdmin  = payload?.role === 'admin';
                 >
                   {/* <td className="fw-semibold">{day.date}</td> */}
                   <td className="fw-semibold">
-  {formatDisplayDate(day.date, tz)}
+  {/* {formatDisplayDate(day.date, tz)} */}
+  {formatCalendarDate(day.date)}
   <div className="text-muted small">
-    {new Date(day.date).toLocaleDateString('en-US', {
+    {/* {new Date(day.date).toLocaleDateString('en-US', {
       weekday: 'long',
       timeZone: tz
-    })}
+    })} */}
+    {day.weekday}
   </div>
 </td>
                   <td>
@@ -430,7 +578,7 @@ const isAdmin  = payload?.role === 'admin';
       </div>
 
       {/* ===== Actions ===== */}
-      {isAdmin && leave.status === 'pending' && (
+      {/* {isAdmin && leave.status === 'pending' && (
         <div className="d-flex gap-2 mb-3">
           <button className="btn btn-success" onClick={handleApprove}>
             ✅ {t('leave.approve')}
@@ -446,7 +594,21 @@ const isAdmin  = payload?.role === 'admin';
          onClick={() => handleCancel()}>
           🚫 {t('leave.cancel')}
         </button>
-      )}
+      )} */}
+
+
+{(canApprove || canReject) && (
+  <div className="d-flex gap-2 mb-3">
+    {canApprove && <button className="btn btn-success" disabled={acting} onClick={handleApprove}>✅ {t('leave.approve')}</button>}
+    {canReject  && <button className="btn btn-danger"  disabled={acting} onClick={handleReject}>❌ {t('leave.reject')}</button>}
+  </div>
+)}
+
+{(canAdminCancel || canWithdraw) && (
+  <button className="btn btn-outline-danger mb-3" disabled={acting} onClick={handleCancel}>
+    🚫 {t('leave.cancel')}
+  </button>
+)}
 
       <Toast {...toast} onClose={closeToast} />
     </div>

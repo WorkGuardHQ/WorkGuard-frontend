@@ -238,3 +238,11 @@ export const isValidDateRange = (startDate, endDate) => {
 export const getTodayString = (timezone) => {
   return toDateInputValue(new Date(), timezone);
 };
+
+
+export const calendarDaysBetween = (start, end) => {
+  if (!start || !end) return 0;
+  const [sy, sm, sd] = start.slice(0, 10).split('-').map(Number);
+  const [ey, em, ed] = end.slice(0, 10).split('-').map(Number);
+  return Math.round((Date.UTC(ey, em - 1, ed) - Date.UTC(sy, sm - 1, sd)) / 86400000) + 1;
+};

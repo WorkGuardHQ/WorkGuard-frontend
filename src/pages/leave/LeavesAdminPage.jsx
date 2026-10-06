@@ -229,7 +229,10 @@ import LeaveCard from '../../components/leave/components/LeaveCard';
 import LeavePagination from '../../components/leave/components/LeavePagination';
 import LeavePoliciesPage from '../LeavePoliciesPage';
 import Toast from '../../components/ui/Toast';
-import { isGlobalAdmin } from '../../helpers/auth';
+import { isGlobalAdmin,getTokenPayload } from '../../helpers/auth';
+
+import { runLeaveAction } from '../../components/leave/hooks/runLeaveAction.js';
+
 /**
  * ================================
  * LeavesAdminPage
@@ -244,6 +247,10 @@ function LeavesAdminPage() {
 const { t: tCommon } = useTranslation('translation');
 
   const navigate = useNavigate();
+
+  const payload = getTokenPayload();
+const currentUserId = payload?.id || payload?._id || payload?.userId;
+const globalAdmin = isGlobalAdmin();
 
   const [leaves, setLeaves] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -408,58 +415,99 @@ const handleApprove = async (id) => {
 // };
 // ─── في LeavesAdminPage ───
 
+// const handleCancel = (id) => {
+//   setToast({
+//     show: true,
+//     type: 'warning',
+//     message: t('leave.confirmCancel'),
+//     onConfirm: async () => {
+//       closeToast(); // ← أغلق التوست الأول الأول
+//       try {
+//         setActionLoading(true);
+//         const res = await cancelLeave(id);
+
+//         if (res.data?.requiresConfirmation) {
+//           const { lockedDays, message } = res.data;
+//           setToast({
+//             show: true,
+//             type: 'warning',
+//             message: `⚠️ ${message}\n\nLocked days: ${lockedDays.join(', ')}`,
+//             onConfirm: async () => {
+//               closeToast();
+//               try {
+//                 setActionLoading(true);
+//                 await cancelLeave(id, { forceCancel: true });
+//                 showToast(t('leave.toastCancelled'));
+//                 loadLeaves();
+//               } catch (err) {
+//                 showToast(
+//                   err?.response?.data?.message || t('leave.toastError'),
+//                   'error'
+//                 );
+//               } finally {
+//                 setActionLoading(false);
+//               }
+//             }
+//           });
+//           return;
+//         }
+
+//         showToast(t('leave.toastCancelled'));
+//         loadLeaves();
+
+//       } catch (err) {
+//         // ✅ هنا بيظهر الـ message من الباك في التوست
+//         showToast(
+//           err?.response?.data?.message || t('leave.toastError'),
+//           'error'
+//         );
+//       } finally {
+//         setActionLoading(false);
+//       }
+//     }
+//   });
+// };
 const handleCancel = (id) => {
   setToast({
     show: true,
     type: 'warning',
     message: t('leave.confirmCancel'),
     onConfirm: async () => {
-      closeToast(); // ← أغلق التوست الأول الأول
-      try {
-        setActionLoading(true);
-        const res = await cancelLeave(id);
+      closeToast();
 
-        if (res.data?.requiresConfirmation) {
-          const { lockedDays, message } = res.data;
+      runLeaveAction({
+        call: (body) => cancelLeave(id, body),
+        forceBody: { forceCancel: true },
+
+        confirm: (lock, proceed) => {
           setToast({
             show: true,
             type: 'warning',
-            message: `⚠️ ${message}\n\nLocked days: ${lockedDays.join(', ')}`,
+            message: lock.message || t('leave.confirmCancel'),
             onConfirm: async () => {
               closeToast();
-              try {
-                setActionLoading(true);
-                await cancelLeave(id, { forceCancel: true });
-                showToast(t('leave.toastCancelled'));
-                loadLeaves();
-              } catch (err) {
-                showToast(
-                  err?.response?.data?.message || t('leave.toastError'),
-                  'error'
-                );
-              } finally {
-                setActionLoading(false);
-              }
+              await proceed();
             }
           });
-          return;
+        },
+
+        onDone: async () => {
+          showToast(t('leave.toastCancelled'));
+          await loadLeaves();
+        },
+
+        onError: (err) => {
+          showToast(
+            err?.response?.data?.message ||
+            t('leave.toastError'),
+            'error'
+          );
         }
-
-        showToast(t('leave.toastCancelled'));
-        loadLeaves();
-
-      } catch (err) {
-        // ✅ هنا بيظهر الـ message من الباك في التوست
-        showToast(
-          err?.response?.data?.message || t('leave.toastError'),
-          'error'
-        );
-      } finally {
-        setActionLoading(false);
-      }
+      });
     }
   });
 };
+
 
   const handleReject = async (id) => {
     const reason = prompt(t('leave.rejectReason'));
@@ -586,6 +634,8 @@ const handleCancel = (id) => {
               key={leave._id}
               leave={leave}
               isAdmin
+              currentUserId={currentUserId}
+              isGlobalAdmin={globalAdmin}
               onApprove={handleApprove}
               onReject={handleReject}
               onCancel={handleCancel}

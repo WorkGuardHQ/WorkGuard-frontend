@@ -619,13 +619,23 @@ const AttendancePolicyFormModal = ({
   if (editingPolicy) {
     return getPolicyTimezone(editingPolicy, branches, tenantTimezone);
   }
-  return getPolicyTimezone(form, branches, tenantTimezone);
-}, [
+//   return getPolicyTimezone(form, branches, tenantTimezone);
+// }
+return getPolicyTimezone(
+    {
+      scope: form.scope,
+      branch: form.branch,
+    },
+    branches,
+    tenantTimezone
+  );
+}
+, [
   editingPolicy,
   branches,
   tenantTimezone,
   form.scope,
-  form.branch
+  form.branch,
 ]);
 
   // useEffect(() => {
@@ -719,18 +729,28 @@ if (form.absence.paid && !form.absence.deductSalary) {
   return false;
 }
 
+// if (form.absence.deductSalary && !form.absence.paid) {
+//   if (form.absence.dayRate < 0 || form.absence.dayRate > 1) {
+//     showToast(t('attendancePolicy.errors.invalidDayRate'));
+//     return false;
+//   }
+// }
+
 if (form.absence.deductSalary && !form.absence.paid) {
-  if (form.absence.dayRate < 0 || form.absence.dayRate > 1) {
+  if (form.absence.dayRate < 0) {
     showToast(t('attendancePolicy.errors.invalidDayRate'));
     return false;
   }
 }
 
-    if (form.absence.dayRate < 0 || form.absence.dayRate > 1) {
-      showToast(t('attendancePolicy.errors.invalidDayRate'));
-      return false;
-    }
-
+    // if (form.absence.dayRate < 0 || form.absence.dayRate > 1) {
+    //   showToast(t('attendancePolicy.errors.invalidDayRate'));
+    //   return false;
+    // }
+if (form.absence.dayRate < 0) {
+  showToast(t('attendancePolicy.errors.invalidDayRate'));
+  return false;
+}
     return true;
   };
 
@@ -1140,7 +1160,7 @@ if (form.absence.deductSalary && !form.absence.paid) {
                         <input
                           type="number"
                           min={0}
-                          max={1}
+                          // max={1}
                           step="0.1"
                           className="form-control-modern"
                           value={form.absence.dayRate}
