@@ -203,7 +203,7 @@ const isViewControl =
 
 // ✅ effectiveWorkTimezone جاية جاهزة من الباك (getUserById) — نفس منطق shiftTZ
 // المستخدم في حساب التأخير/الانصراف، مصدر حقيقة واحد
-const tz = user.effectiveWorkTimezone ||'UTC';
+const tz = user.effectiveWorkTimezone ;
 
 const workHours = user.workStartTime && user.workEndTime ? (
   <>
