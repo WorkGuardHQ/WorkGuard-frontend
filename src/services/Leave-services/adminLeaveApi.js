@@ -73,25 +73,3 @@ export const adjustLeaveBalance = ({
     }
   );
 };
-// export const adjustLeaveBalance = ({
-
-
-
-//   userId,
-//   year,
-//   type,
-//   operation,
-//   amount,
-//   reason
-// }) => {
-//   return apiPost(
-//     `/admin/leave-policies/leave-adjustments/${userId}`,
-//     {
-//       year,
-//       type,
-//       operation,
-//       amount,
-//       reason
-//     }
-//   );
-// };

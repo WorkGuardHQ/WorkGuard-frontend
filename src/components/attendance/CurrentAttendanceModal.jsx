@@ -68,19 +68,7 @@ const CurrentAttendanceModal = ({ show, branch, onClose }) => {
 </td>
 
 
-                    {/* <td>
-
-                     
-  <div className="d-flex flex-wrap gap-1">
-    {user.departments?.length
-      ? user.departments.map(d => (
-          <span key={d._id || d} className="branch-badge">
-            {d.name || d}
-          </span>
-        ))
-      : <span className="text-muted">—</span>}
-  </div>
-</td> */}
+          
                     <td>
                       {new Date(r.checkInTime).toLocaleTimeString()}
                     </td>

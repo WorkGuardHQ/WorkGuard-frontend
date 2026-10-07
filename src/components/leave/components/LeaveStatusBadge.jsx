@@ -1,56 +1,8 @@
-// import { useTranslation } from 'react-i18next';
-
-// function LeaveStatusBadge({ status }) {
-//   const { t } = useTranslation();
-
-//   const STATUS_MAP = {
-//     pending: {
-//       label: t('leave.status.pending'),
-//       className: 'bg-warning text-dark',
-//       icon: 'fa-hourglass-half'
-//     },
-//     approved: {
-//       label: t('leave.status.approved'),
-//       className: 'bg-success',
-//       icon: 'fa-check'
-//     },
-//     rejected: {
-//       label: t('leave.status.rejected'),
-//       className: 'bg-danger',
-//       icon: 'fa-xmark'
-//     },
-//     cancelled: {
-//       label: t('leave.status.cancelled'),
-//       className: 'bg-secondary',
-//       icon: 'fa-ban'
-//     }
-//   };
-
-//   const cfg = STATUS_MAP[status];
-
-//   if (!cfg) {
-//     return (
-//       <span className="badge bg-dark">
-//         {t('leave.status.unknown')}
-//       </span>
-//     );
-//   }
-
-//   return (
-//     <span className={`badge ${cfg.className} d-inline-flex align-items-center gap-1`}>
-//       <i className={`fa-solid ${cfg.icon}`} />
-//       {cfg.label}
-//     </span>
-//   );
-// }
-
-// export default LeaveStatusBadge;
-
 import { useTranslation } from 'react-i18next';
 
 function LeaveStatusBadge({ leave, isAdmin }) {
 const { t } = useTranslation('leave');
-const { t: tCommon } = useTranslation('translation');
+// const { t: tCommon } = useTranslation('translation');
 
 
   if (!leave) return null;
@@ -69,11 +21,7 @@ const { t: tCommon } = useTranslation('translation');
       icon = 'fa-hourglass-half';
       break;
 
-    // case 'approved':
-    //   label = t('leave.status.approved');
-    //   className = 'bg-success';
-    //   icon = 'fa-check';
-    //   break;
+   
 case 'approved':
   if (metadata?.partialCancel) {
     label = t('leave.status.partiallyCancelled');

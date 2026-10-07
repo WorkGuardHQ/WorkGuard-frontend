@@ -7,15 +7,7 @@ const POLICY_LABELS = {
   contactSales: 'Contact Sales',
 };
 
-// const FEATURE_LABELS = {
-//   attendance: 'Attendance',
-//   payroll: 'Payroll',
-//   gps: 'GPS',
-//   faceRecognition: 'Face Recognition',
-//   reports: 'Reports',
-//   api: 'API',
-//   exportExcel: 'Export Excel',
-// };
+
 
 export default function PlanCard({
   plan,

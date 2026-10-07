@@ -1,86 +1,9 @@
-// // PermissionsTable.jsx
-// function PermissionsTable({
-//   data,
-//   loading,
-//   pagination,
-//   onPageChange,
-//   onRevoke
-// }) {
-//   if (loading) return <p>Loading...</p>;
-
-//   return (
-//     <div className="card">
-//       <table className="table table-hover">
-//         <thead>
-//           <tr>
-//             <th>User</th>
-//             <th>Email</th>
-//             <th>Branch</th>
-//             <th>Date</th>
-//             <th>Status</th>
-//             <th>Action</th>
-//           </tr>
-//         </thead>
-
-//         <tbody>
-//           {data.map(row => (
-//             <tr key={row.permission._id}>
-//               <td>{row.userName}</td>
-//               <td>{row.userEmail}</td>
-//               <td>{row.permission.branchName || 'All Branches'}</td>
-//               <td>{new Date(row.permission.date).toLocaleDateString()}</td>
-//               <td>
-//                 {row.permission.revoked
-//                   ? 'Revoked'
-//                   : 'Active'}
-//               </td>
-//               <td>
-//                 {!row.permission.revoked && (
-//                   <button
-//                     className="btn btn-sm btn-danger"
-//                     onClick={() =>
-//                       onRevoke({
-//                         userId: row.userId,
-//                         permissionId: row.permission._id,
-//                         reason: 'Revoked by admin'
-//                       })
-//                     }
-//                   >
-//                     Revoke
-//                   </button>
-//                 )}
-//               </td>
-//             </tr>
-//           ))}
-//         </tbody>
-//       </table>
-
-//       {/* Pagination */}
-//       <div className="p-3 d-flex justify-content-end gap-2">
-//         {Array.from({ length: pagination.pages || 0 }).map((_, i) => (
-//           <button
-//             key={i}
-//             className={`btn btn-sm ${
-//               pagination.page === i + 1 ? 'btn-primary' : 'btn-outline-primary'
-//             }`}
-//             onClick={() => onPageChange(i + 1)}
-//           >
-//             {i + 1}
-//           </button>
-//         ))}
-//       </div>
-//     </div>
-//   );
-// }
-
-// export default PermissionsTable;
-
 // src/components/RemotePermission/RemotePermissionsList/PermissionsTable.jsx
 
 import { useTranslation } from 'react-i18next';
 import {
  formatDisplayDate,
- formatDisplayTime
+ 
 } from '../../../helpers/timezone';
 
 function PermissionsTable({
@@ -166,25 +89,7 @@ const canRevoke =
  row.permission.isActive &&
  row.permission.permissionStatus === 'active';
 
-//  console.log(row.permission);
 
-              // const permissionDate = new Date(row.permission.date);
-              // permissionDate.setHours(0, 0, 0, 0);
-
-              // let status = t('REMOTE_PERMISSION.ACTIVE');
-              // let statusClass = 'badge bg-success';
-
-              // if (row.permission.revoked) {
-              //   status = t('REMOTE_PERMISSION.REVOKED');
-              //   statusClass = 'badge bg-danger';
-              // } else if (permissionDate < today) {
-              //   status = t('REMOTE_PERMISSION.EXPIRED');
-              //   statusClass = 'badge bg-secondary';
-              // }
-
-              // const canRevoke =
-              //   !row.permission.revoked &&
-              //   permissionDate >= today;
 
               return (
                 <tr key={row.permission._id}>
@@ -248,19 +153,7 @@ const canRevoke =
 )}
 </small>
 </td>
-{/* <td>
- {formatDisplayDate(
-   row.permission.grantedAt,
-   row.permission.timezone
- )}
-</td>
-<td>
- {row.permission.grantedByName || (
-   <span className="text-muted">
-     —
-   </span>
- )}
-</td> */}
+
 <td>
  <span className={statusClass}>
    {status}

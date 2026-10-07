@@ -1,94 +1,3 @@
-// import { apiGet, apiPost, apiPut } from '../../../helpers/api';
-
-// /**
-//  * ================================
-//  * Submit new leave (Employee)
-//  * ================================
-//  */
-// export const submitLeave = (payload) => {
-//   return apiPost('/leaves', payload);
-// };
-
-// /**
-//  * ================================
-//  * Get my leaves (Employee)
-//  * ================================
-//  * params:
-//  * - page
-//  * - limit
-//  * - status (optional)
-//  */
-// export const getMyLeaves = ({
-//   page = 1,
-//   limit = 10,
-//   status
-// }) => {
-//   const params = new URLSearchParams({
-//     page,
-//     limit
-//   });
-
-//   if (status) params.append('status', status);
-
-//   return apiGet(`/leaves/my?${params.toString()}`);
-// };
-
-// /**
-//  * ================================
-//  * Get all leaves (Admin)
-//  * ================================
-//  * params:
-//  * - page
-//  * - limit
-//  * - status
-//  * - userId
-//  */
-// export const getAllLeaves = ({
-//   page = 1,
-//   limit = 10,
-//   status,
-//   userId
-// }) => {
-//   const params = new URLSearchParams({
-//     page,
-//     limit
-//   });
-
-//   if (status) params.append('status', status);
-//   if (userId) params.append('userId', userId);
-
-//   return apiGet(`/leaves/all?${params.toString()}`);
-// };
-
-// /**
-//  * ================================
-//  * Get leave details
-//  * ================================
-//  */
-// export const getLeaveById = (leaveId) => {
-//   return apiGet(`/leaves/${leaveId}`);
-// };
-//  //get leave summary (Admin / Owner)
-// export const getLeaveSummary = (leaveId) => {
-//   return apiGet(`/leaves/${leaveId}/summary`);
-// };
-
-// /**
-//  * ================================
-//  * Get leave breakdown (Admin / Owner)
-//  * ================================
-//  */
-// export const getLeaveBreakdown = (leaveId) => {
-//   return apiGet(`/leaves/${leaveId}/breakdown`);
-// };
-
-
-
-// /**
-//  * ================================
-//  * Admin actions
-//  * ================================
-//  */
 
 
 import { apiGet, apiPost, apiPut } from '../../helpers/api';
@@ -170,19 +79,7 @@ export const cancelLeave = (leaveId, payload = {}) => {
 /**
  * Get all leaves
  */
-// export const getAllLeaves = ({
-//   page = 1,
-//   limit = 10,
-//   year,
-//   status,
-//   userId
-// }) => {
-//   const params = new URLSearchParams({ page, limit });
-//   if (status) params.append('status', status);
-//   if (userId) params.append('userId', userId);
 
-//   return apiGet(`/leaves/all?${params.toString()}`);
-// };
 export const getAllLeaves = ({
   page = 1,
   limit = 10,

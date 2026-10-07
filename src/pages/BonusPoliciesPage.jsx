@@ -102,16 +102,7 @@ useEffect(() => {
     { label: t('bonusPolicy.globalPolicies'),  value: stats?.globalPolicies || 0, icon: 'fa-globe', color: 'info', filterKey: 'global' }
   ];
 
-  /* =========================
-     Filter
-  ========================= */
-  // const filteredPolicies = (() => {
-  //   if (!activeFilter)               return policies;
-  //   if (activeFilter === 'active')   return policies.filter(p => p.isActive);
-  //   if (activeFilter === 'inactive') return policies.filter(p => !p.isActive);
-  //   if (activeFilter === 'global')   return policies.filter(p => p.scope === 'global');
-  //   return policies;
-  // })();
+
 const showToast = (toastData) => {
 
   setToast(null);

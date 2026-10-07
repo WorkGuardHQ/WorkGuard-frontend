@@ -97,21 +97,7 @@ export default function ReportsPage() {
   const fetchReport = useCallback(async (reportType,params, userId = null) => {
     setLoading(true);
     try {
-      // let res;
-      // if (activeTab === 'companyMonth') {
-      //   res = await getCompanyMonthReport(params);
-      // } else if (activeTab === 'companyYear') {
-      //   res = await getCompanyYearReport(params);
-      // } else {
-      //   res = await getUserMonthReport(userId, {
-      //     year:                  params.year,
-      //     month:                 params.month,
-      //     requireApprovedPayroll:params.requireApprovedPayroll,
-      //     includeLeaves:         true,
-      //     includeOvertime:       true,
-      //     includeLeaveBalance:   true,
-      //   });
-      // }
+    
       let res;
 
 if (reportType === 'companyMonth') {

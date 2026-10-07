@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { getTokenPayload,isGlobalAdmin  } from '../../helpers/auth';
 
 import {
-  getLeaveById,
+  // getLeaveById,
   getLeaveBreakdown,
   approveLeave,
   rejectLeave,
@@ -42,7 +42,7 @@ function DetailsLeavePage() {
   const { id }     = useParams();
   const navigate   = useNavigate();
  const { t } = useTranslation('leave');
-const { t: tCommon } = useTranslation('translation');
+// const { t: tCommon } = useTranslation('translation');
 
 // const isAdmin    = true;
 
@@ -186,55 +186,6 @@ const handleCancel = async () => {
   }
 };
 
-//  const handleApprove = async () => {
-//   try {
-//     const res = await approveLeave(id);
-    
-//     // ✅ لو محتاج confirmation
-//     if (res.data?.requiresConfirmation) {
-//       const { lockedDays, message } = res.data;
-      
-//       setToast({
-//         show: true,
-//         type: 'warning',
-//         message: (
-//           `⚠️ ${message}\n\nLocked days:\n${lockedDays.join(', ')}\n\nThese days will NOT be recalculated.`
-//         ),
-//         onConfirm: async () => {
-//           try {
-//             await approveLeave(id, { forceApprove: true }); // ✅ بعت force
-//             showToast(t('leave.toastApproved'));
-//             await loadData();
-//           } catch (err) {
-//             showToast(err?.response?.data?.message, 'error');
-//           }
-//         }
-//       });
-//       return;
-//     }
-
-//     showToast(t('leave.toastApproved'));
-//     await loadData();
-
-//   } catch (err) {
-//     showToast(err?.response?.data?.message, 'error');
-//   }
-// };
-
-
-
-  // const handleReject = async () => {
-  //   const reason = prompt(t('leave.rejectReason'));
-  //   if (!reason) return;
-  //   try {
-  //     await rejectLeave(id, reason);
-  //     showToast(t('leave.toastRejected'));
-  //     await loadData();
-  //   } catch (err) {
-  //     showToast(err?.response?.data?.message, 'error');
-  //   }
-  // };
-
 
 const handleReject = async () => {
   if (acting) return;
@@ -252,47 +203,12 @@ const handleReject = async () => {
   }
 };
 
-//  const handleCancel = async (force = false) => {
-//   try {
-//     const res = await cancelLeave(id, force ? { forceCancel: true } : {});
 
-//     // ✅ لو محتاج confirmation
-//     if (res.data?.requiresConfirmation) {
-//       const { lockedDays, message } = res.data;
-//       setToast({
-//         show: true,
-//         type: 'warning',
-//         message: `⚠️ ${message}\n\nLocked days: ${lockedDays.join(', ')}\n\nThese days will NOT be recalculated.`,
-//         onConfirm: async () => {
-//           try {
-//             await cancelLeave(id, { forceCancel: true });
-//             showToast(t('leave.toastCancelled'));
-//             await loadData();
-//           } catch (err) {
-//             showToast(err?.response?.data?.message, 'error');
-//           }
-//         }
-//       });
-//       return;
-//     }
-
-//     showToast(t('leave.toastCancelled'));
-//     await loadData();
-
-//   } catch (err) {
-//     showToast(err?.response?.data?.message, 'error');
-//   }
-// };
 
   if (loading) return <div className="text-center py-5">{t('loading')}...</div>;
   if (!leave)  return null;
 
-//     const tz = leave.timezone || 'UTC';
 
-//     const todayStr = getTodayString(tz);
-// const hasFutureLeaveDay = breakdown.some(d => d.isLeaveDay && d.date >= todayStr);
-// const canAdminCancel    = isAdmin && leave.status === 'approved' && hasFutureLeaveDay;
-// const canEmployeeCancel = !isAdmin && leave.status === 'pending';
 
 const tz       = leave.timezone || 'UTC';
 const todayStr = getTodayString(tz);
@@ -390,14 +306,12 @@ const canWithdraw    = isOwn && leave.status === 'pending';
   {formatCalendarDate(leave.endDate)}
 </div>
 
-{/* ✅ جديد: تفاصيل الكنسل الجزئي */}
+{/*  تفاصيل الكنسل الجزئي */}
 {leave.metadata?.partialCancel && (
   <div className="alert alert-warning p-2 small mt-2 mb-2">
     <div>
       <strong>{t('leave.originalPeriod')}:</strong>{' '}
-      {/* {formatDisplayDate(leave.startDate, tz)} → {formatDisplayDate(leave.metadata.originalEndDate, tz)} */}
-
-      {/* {formatDisplayDate(leave.startDate, tz)} → {formatCalendarDate(leave.metadata.originalEndDate)} */}
+    
 
 
 {formatCalendarDate(leave.startDate)} → {formatCalendarDate(leave.metadata.originalEndDate)}
@@ -417,12 +331,7 @@ const canWithdraw    = isOwn && leave.status === 'pending';
 )}
 
 
-{/* <div className="text-muted small">
-  {formatDisplayTime(leave.startDate, tz)}
-</div> */}
 
-                {/* <div><strong>{t('leave.from')}:</strong> {leave.startDate}</div>
-                <div><strong>{t('leave.to')}:</strong> {leave.endDate}</div> */}
                 <div><strong>{t('leave.year')}:</strong> {leave.leaveYear}
                 
                 </div>
@@ -578,23 +487,7 @@ const canWithdraw    = isOwn && leave.status === 'pending';
       </div>
 
       {/* ===== Actions ===== */}
-      {/* {isAdmin && leave.status === 'pending' && (
-        <div className="d-flex gap-2 mb-3">
-          <button className="btn btn-success" onClick={handleApprove}>
-            ✅ {t('leave.approve')}
-          </button>
-          <button className="btn btn-danger" onClick={handleReject}>
-            ❌ {t('leave.reject')}
-          </button>
-        </div>
-      )}
-
-      {(canAdminCancel || canEmployeeCancel) && (
-        <button className="btn btn-outline-danger mb-3" 
-         onClick={() => handleCancel()}>
-          🚫 {t('leave.cancel')}
-        </button>
-      )} */}
+    
 
 
 {(canApprove || canReject) && (

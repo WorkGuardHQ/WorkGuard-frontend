@@ -23,7 +23,7 @@ import { adjustLeaveBalance } from '../../services/Leave-services/adminLeaveApi'
 function EmployeeLeaveProfile() {
   const { userId } = useParams();
  const { t } = useTranslation('leave');
-const { t: tCommon } = useTranslation('translation');
+// const { t: tCommon } = useTranslation('translation');
 
 // const isAdmin = true;
 const payload = getTokenPayload();
@@ -40,7 +40,7 @@ const isAdmin = payload?.role === 'admin';
     loading,
     error,
     summary,
-    leaveYear,
+    // leaveYear,
     adjustmentHistory, 
     historyPage,   
     historyPages, 

@@ -1,29 +1,7 @@
 // src/services/user.api.js
 import { apiGet, apiPost, apiPut, apiPatch, apiDelete } from '../helpers/api';
 
-/* ======================================================
-   Auth / Activation
-====================================================== */
 
-// /**
-//  * ✅ Activate account
-//  */
-// export const activateAccount = (data) => {
-//   return apiPost('/users/activate', data);
-// };
-
-// /**
-//  * 🔑 Validate token
-//  */
-// export const validateToken = (data) => {
-//   return apiPost('/users/validate-token', data);
-// };
-
-/**
- * 📧 Resend activation email  
- */
-// export const resendActivation = (userId) =>
-//   apiPost('/users/resend-activation', { userId });
 
 /* ======================================================
    User Lookup & Search
@@ -32,11 +10,7 @@ import { apiGet, apiPost, apiPut, apiPatch, apiDelete } from '../helpers/api';
 /**
  * 🔍 Search users (lightweight for selects)
  */
-// export const searchUsers = (query) => {
-//   return apiGet('/users/lookup', {
-//     params: { q: query }
-//   });
-// };
+
 export const searchUsers = (
   query,
   branch = '',
@@ -179,84 +153,6 @@ export const resetUserBiometrics = (userId) =>
   apiPost(`/users/${userId}/biometrics/reset`);
 
 
-/* ======================================================
-   Devices
-====================================================== */
-
-/**
- * 📱 Register device
- */
-// export const registerDevice = (data) => {
-//   return apiPost('/users/register-device', data);
-// };
-
-// /**
-//  * 📋 Get pending devices
-//  */
-// export const getPendingDevices = (params = {}) => {
-//   const queryParams = new URLSearchParams(params);
-//   return apiGet(`/users/pending-devices?${queryParams.toString()}`);
-// };
-
-// /**
-//  * 📱 Get user devices
-//  */
-// export const getUserDevices = (userId) => {
-//   return apiGet(`/users/${userId}/devices`);
-// };
-
-// /**
-//  * ✅ Approve device
-//  */
-// export const approveUserDevice = (userId, deviceId, data) => {
-//   return apiPatch(`/users/${userId}/devices/${deviceId}/approve`, data);
-// };
-
-// /**
-//  * 🔄 Toggle device status (enable/disable)
-//  */
-// export const toggleDeviceStatus = (userId, deviceId, data) => {
-//   return apiPut(`/users/${userId}/devices/${deviceId}`, data);
-// };
-
-// /**
-//  * ❌ Remove device
-//  */
-// export const removeUserDevice = (userId, deviceId) => {
-//   return apiDelete(`/users/${userId}/devices/${deviceId}`);
-// };
-
-// /* ======================================================
-//    Feedback
-// ====================================================== */
-
-// /**
-//  * ➕ Add feedback
-//  */
-// export const addFeedback = (userId, data) => {
-//   return apiPost(`/feedback/${userId}/feedback`, data);
-// };
-
-// /**
-//  * 📋 Get user feedbacks
-//  */
-// export const getUserFeedbacks = (userId) => {
-//   return apiGet(`/feedback/${userId}/feedback`);
-// };
-
-// /**
-//  * ✏️ Update feedback
-//  */
-// export const updateFeedback = (userId, feedbackId, data) => {
-//   return apiPut(`/feedback/${userId}/feedback/${feedbackId}`, data);
-// };
-
-// /**
-//  * ❌ Delete feedback
-//  */
-// export const deleteFeedback = (userId, feedbackId) => {
-//   return apiDelete(`/feedback/${userId}/feedback/${feedbackId}`);
-// };
 
 /* ======================================================
    Reports

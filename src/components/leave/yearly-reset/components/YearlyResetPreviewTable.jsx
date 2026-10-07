@@ -1,181 +1,3 @@
-
-
-// import React from "react";
-// import { useTranslation } from "react-i18next";
-
-// export default function YearlyResetPreviewTable({
-//   data = [],
-//   loading = false,
-//   pagination,
-//   onRun
-// }) {
-//   const { t } = useTranslation();
-
-//   if (!loading && data.length === 0) {
-//     return (
-//       <div className="alert alert-info mt-4">
-//         <i className="fas fa-info-circle me-2"></i>
-//         {t("leaveReset.noPreview")}
-//       </div>
-//     );
-//   }
-
-//   return (
-//     <div className="yearly-reset-preview mt-4">
-//       <div className="card">
-
-//         {/* Header */}
-//         <div className="card-header d-flex justify-content-between align-items-center">
-//           <h5 className="mb-0">
-//             <i className="fas fa-eye me-2"></i>
-//             {t("leaveReset.previewTitle")}
-//           </h5>
-
-//           {pagination && (
-//             <span className="text-muted small">
-//               {t("common.total")}: {pagination.total}
-//             </span>
-//           )}
-//         </div>
-
-//         {/* Table */}
-//         <div className="table-responsive">
-//           <table className="table table-hover align-middle mb-0">
-//             <thead className="table-light">
-//               <tr>
-//                 <th>{t("leaveReset.employee")}</th>
-//                 <th className="text-center">{t("leaveReset.annual")}</th>
-//                 <th className="text-center">{t("leaveReset.sick")}</th>
-//                 <th className="text-center">{t("leaveReset.status")}</th>
-//               </tr>
-//             </thead>
-
-//             <tbody>
-//               {loading && (
-//                 <tr>
-//                   <td colSpan="4" className="text-center py-5">
-//                     <div className="spinner-border text-primary" />
-//                   </td>
-//                 </tr>
-//               )}
-
-//               {!loading && data.map((row) => (
-//                 <tr key={row.userId}>
-
-//                   {/* Employee */}
-//                   <td>
-//                     <div className="fw-semibold">{row.name}</div>
-//                     <div className="text-muted small">{row.email}</div>
-//                   </td>
-
-//                   {/* Annual */}
-//                   <td className="text-center">
-//                     {row.annual ? (
-//                       <div className="annual-preview">
-//                         <div>
-//                           <small className="text-muted">
-//                             {t("leaveReset.current")}
-//                           </small>
-//                           <div>{row.annual.currentTotal}</div>
-//                         </div>
-
-//                         <div>
-//                           <small className="text-muted">
-//                             {t("leaveReset.base")}
-//                           </small>
-//                           <div>{row.annual.base}</div>
-//                         </div>
-
-//                         <div>
-//                           <small className="text-muted">
-//                             {t("leaveReset.carried")}
-//                           </small>
-//                           <div>{row.annual.carriedOver}</div>
-//                         </div>
-
-//                         <div className="fw-bold text-primary">
-//                           {row.annual.newTotal}
-//                         </div>
-//                       </div>
-//                     ) : (
-//                       <span className="text-muted">—</span>
-//                     )}
-//                   </td>
-
-//                   {/* Sick */}
-//                   <td className="text-center">
-//                     {row.sick ? (
-//                       <div>
-//                         <small className="text-muted">
-//                           {t("leaveReset.current")}
-//                         </small>
-//                         <div>{row.sick.currentTotal}</div>
-
-//                         <small className="text-muted mt-1 d-block">
-//                           {t("leaveReset.new")}
-//                         </small>
-//                         <div className="fw-semibold">
-//                           {row.sick.newTotal}
-//                         </div>
-//                       </div>
-//                     ) : (
-//                       <span className="text-muted">—</span>
-//                     )}
-//                   </td>
-
-//                   {/* Status */}
-//                   <td className="text-center">
-//                     {row.status === "SKIPPED" ? (
-//                       <>
-//                         <span className="badge bg-warning">
-//                           {t("leaveReset.skipped")}
-//                         </span>
-//                         <div className="small text-muted mt-1">
-//                           {t("leaveReset.skipReasons.payroll")}
-//                         </div>
-//                       </>
-//                     ) : (
-//                       <span className="badge bg-success">
-//                         {t("leaveReset.ready")}
-//                       </span>
-//                     )}
-//                   </td>
-
-//                 </tr>
-//               ))}
-//             </tbody>
-//           </table>
-//         </div>
-
-//         {/* Footer */}
-//         <div className="card-footer">
-//           <div className="alert alert-warning mb-3">
-//             <i className="fas fa-exclamation-triangle me-2"></i>
-//             {t("leaveReset.warning")}
-//           </div>
-
-//           <div className="d-flex justify-content-between align-items-center">
-//             <div className="text-muted small">
-//               {t("leaveReset.affectedUsers", { count: data.length })}
-//             </div>
-
-//             <button
-//               className="btn btn-danger"
-//               onClick={onRun}
-//               disabled={loading}
-//               title={t("leaveReset.runTooltip")}
-//             >
-//               <i className="fas fa-play me-2"></i>
-//               {t("leaveReset.run")}
-//             </button>
-//           </div>
-//         </div>
-
-//       </div>
-//     </div>
-//   );
-// }
-
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 // import {
@@ -203,26 +25,7 @@ export default function YearlyResetPreviewTable({
   // const [branches, setBranches] = useState([]);
 
   const [branchId, setBranchId] = useState("");
-// useEffect(() => {
-//   loadBranches();
-// }, []);
-// const loadBranches = async () => {
-//   try {
 
-//     const res =
-//       await getBranchLookup();
-
-//     setBranches(
-//       res.data?.data || []
-//     );
-
-//   } catch (err) {
-//     console.error(
-//       'Failed to load branches',
-//       err
-//     );
-//   }
-// };
 
   const applyFilters = () => {
     if (!onFilterChange) return;
@@ -231,7 +34,7 @@ export default function YearlyResetPreviewTable({
       search,
       status,
       branchId,
-      // page: 1
+     
     });
   };
 
@@ -271,21 +74,7 @@ const getPolicyLabel = (row) => {
 
 
 
-//   if (!loading && data.length === 0) {
-//     return (
-//    <div className="alert alert-info mt-4">
-//   <i className="fas fa-info-circle me-2"></i>
 
-//   <div className="small mt-2">
-//     {t("leaveReset.howItWorks.multiBranch")}
-//   </div>
-
-//   <div className="mt-2">
-//     {t("leaveReset.noPreview")}
-//   </div>
-// </div>
-//     );
-//   }
 
   return (
     <div className="yearly-reset-preview mt-4">
@@ -510,17 +299,7 @@ const getPolicyLabel = (row) => {
                     </td>
 
                     {/* Status */}
-                    {/* <td className="text-center">
-                      {row.status === "SKIPPED" ? (
-                        <span className="badge bg-warning text-dark">
-                          {t("leaveReset.skipped")}
-                        </span>
-                      ) : (
-                        <span className="badge bg-success">
-                          {t("leaveReset.ready")}
-                        </span>
-                      )}
-                    </td> */}
+                   
 
                     <td className="text-center">
   {row.status === "SKIPPED" ? (

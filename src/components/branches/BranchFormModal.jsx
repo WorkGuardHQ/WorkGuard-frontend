@@ -1,36 +1,4 @@
-// import React from 'react';
 
-// const BranchFormModal = ({ show, title, onClose, children }) => {
-//   if (!show) return null;
-
-//   return (
-//     <div className="modal-backdrop-modern">
-//       <div className="modal-container-modern">
-//         <div className="modal-content-modern" style={{ maxWidth: 900 }}>
-          
-//           {/* Header */}
-//           <div className="modal-header-modern">
-//             <h4 className="modal-title-modern">
-//               <i className="fas fa-building"></i>
-//               {title}
-//             </h4>
-//             <button className="modal-close-btn" onClick={onClose}>
-//               ×
-//             </button>
-//           </div>
-
-//           {/* Body */}
-//           <div className="modal-body-modern">
-//             {children}
-//           </div>
-
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default BranchFormModal;
 
 import React, { useRef, useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, Circle, useMapEvents, useMap } from 'react-leaflet';

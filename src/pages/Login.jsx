@@ -27,21 +27,7 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
 const { showToast } = useToast();
-//   useEffect(() => {
-//     // if (window.bootstrap && window.bootstrap.Toast && (error || success)) {
-//     if (error || success) {
-//       const toastElList = [].slice.call(document.querySelectorAll('.toast'));
-//       toastElList.forEach((toastEl) => {
-//         // new window.bootstrap.Toast(toastEl, { autohide: true, delay: 5000 }).show();
-//         new BsToast(toastEl, {
-//   autohide: true,
-//   delay: 5000
-// }).show();
-//       });
-//     }
-//   }, [error, success]);
 
-// console.log(window.location.origin);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -116,84 +102,9 @@ useEffect(() => {
           </div>
           <h2 className="card-title">{t('login')}</h2>
         </div>
-        {/* {error && (
-          <div className="toast-container position-fixed top-0 end-0 p-3">
-            <div className="toast show toast-error" role="alert" aria-live="assertive" aria-atomic="true">
-              <div className="toast-header toast-error text-white">
-                <i className="fas fa-exclamation-triangle me-2"></i>
-                <strong className="me-auto">{t('error')}</strong>
-                <button
-                  type="button"
-                  className="btn-close btn-close-white"
-                  onClick={() => setError('')}
-                ></button>
-              </div>
-              <div className="toast-body">{error}</div>
-            </div>
-          </div>
-        )}
-        {success && (
-          <div className="toast-container position-fixed top-0 end-0 p-3">
-            <div className="toast show toast-success" role="alert" aria-live="assertive" aria-atomic="true">
-              <div className="toast-header toast-success text-white">
-                <i className="fas fa-check-circle me-2"></i>
-                <strong className="me-auto">{t('success')}</strong>
-                <button
-                  type="button"
-                  className="btn-close btn-close-white"
-                  onClick={() => setSuccess('')}
-                ></button>
-              </div>
-              <div className="toast-body">{success}</div>
-            </div>
-          </div>
-        )} */}
+      
         <form onSubmit={handleSubmit}>
-          {/* <div className="mb-3">
-            <label className="form-label">{t('email')}</label>
-            <div className="input-group">
-              <span className="input-group-text">
-                <i className="fas fa-envelope"></i>
-              </span>
-              <input
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleInputChange}
-                className="form-control glow-input"
-                required
-              />
-            </div>
-          </div>
-          <div className="mb-3">
-            <label className="form-label">{t('password')}</label>
-            <div className="input-group">
-              <span className="input-group-text">
-                <i className="fas fa-lock"></i>
-              </span>
-             <input
-  type={showPassword ? 'text' : 'password'}
-  name="password"
-  value={formData.password}
-  onChange={handleInputChange}
-  className="form-control glow-input"
-  required
-/>
-              <button
-  type="button"
-  className="input-group-text"
-  onClick={() => setShowPassword(!showPassword)}
-  style={{ cursor: 'pointer' }}
->
-  <i
-    className={`fas ${
-      showPassword ? 'fa-eye-slash' : 'fa-eye'
-    }`}
-  ></i>
-</button>
-            </div>
-          </div> */}
-
+         
           <div className="login-fields-row">
 
   <div className="mb-3 login-field">

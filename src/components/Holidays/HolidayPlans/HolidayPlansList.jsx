@@ -164,17 +164,6 @@ const selectedPlan = React.useMemo(
  ) || null,
  [plans, selectedPlanId]
 );
-  /* =========================
-     Render
-  ========================= */
-  // if (loading) {
-  //   return (
-  //     <div className="hm-empty">
-  //       <div className="hm-spinner"></div>
-  //       <p>{t('holidays.loadingPlans')}</p>
-  //     </div>
-  //   );
-  // }
 
   return (
     <>

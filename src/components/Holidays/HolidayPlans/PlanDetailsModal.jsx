@@ -129,20 +129,7 @@ const [editingHoliday, setEditingHoliday] = useState(null);
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        {/* <div className="hm-modal-header">
-          <div>
-            <h2>{plan.name}</h2>
-            <span className="hm-modal-subtitle">
-              <i className="fas fa-calendar"></i>
-              {plan.year} • {holidays.length} {t('holidays.holidays')}
-            </span>
-          </div>
-
-          
-          <button onClick={onClose} className="hm-modal-close">
-            <i className="fas fa-times" />
-          </button>
-        </div> */}
+       
 <div className="hm-modal-header">
   <div>
     <h2>{plan.name}</h2>

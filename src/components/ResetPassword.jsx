@@ -2,12 +2,10 @@ import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { apiPost, apiGet } from '../helpers/api';
-// import 'bootstrap/dist/css/bootstrap.min.css';
-// import '@fortawesome/fontawesome-free/css/all.min.css';
+
 import { useToast } from '../context/ToastContext';
 
 import logo from '../assets/loginlogo.png';
-// import BsToast from 'bootstrap/js/dist/toast';
 
 import '../style/Login.css';
 
@@ -65,19 +63,7 @@ useEffect(() => {
     }
   }, [token, navigate, t]);
 
-//   useEffect(() => {
-//     // if (window.bootstrap && window.bootstrap.Toast && (error || success)) {
-//     if (error || success) {
-//       const toastElList = [].slice.call(document.querySelectorAll('.toast'));
-//       toastElList.forEach((toastEl) => {
-//         // new window.bootstrap.Toast(toastEl, { autohide: true, delay: 5000 }).show();
-//         new BsToast(toastEl, {
-//   autohide: true,
-//   delay: 5000
-// }).show();
-//       });
-//     }
-//   }, [error, success]);
+
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
@@ -198,46 +184,8 @@ if (formData.password.length < 6) {
           )}
         </div>
 
-        {/* Toast للأخطاء */}
-        {/* {error && (
-          <div className="toast-container position-fixed top-0 end-0 p-3">
-            <div className="toast show toast-error" role="alert" aria-live="assertive" aria-atomic="true">
-              <div className="toast-header toast-error text-white">
-                <i className="fas fa-exclamation-triangle me-2"></i>
-                <strong className="me-auto">{t('error')}</strong>
-                <button
-                  type="button"
-                  className="btn-close btn-close-white"
-                  onClick={() => setError('')}
-                ></button>
-              </div>
-              <div className="toast-body">{error}</div>
-            </div>
-          </div>
-        )} */}
-
-        {/* Toast للنجاح */}
-        {/* {success && (
-          <div className="toast-container position-fixed top-0 end-0 p-3">
-            <div className="toast show toast-success" role="alert" aria-live="assertive" aria-atomic="true">
-              <div className="toast-header toast-success text-white">
-                <i className="fas fa-check-circle me-2"></i>
-                <strong className="me-auto">{t('success')}</strong>
-                <button
-                  type="button"
-                  className="btn-close btn-close-white"
-                  onClick={() => setSuccess('')}
-                ></button>
-              </div>
-              <div className="toast-body">
-                {success}
-                <div className="mt-2">
-                  <small>{t('redirectingToLogin')}</small>
-                </div>
-              </div>
-            </div>
-          </div>
-        )} */}
+      
+     
 
         <form onSubmit={handleSubmit}>
           <div className="mb-3">

@@ -6,49 +6,7 @@
 
 // // أزرار (Activate – Cancel – Delete)
 
-// import React from 'react';
-// import { useTranslation } from 'react-i18next';
 
-// const HolidayPlanCard = ({ plan, onActivate, onCancel, onDelete, onView }) => {
-//   return (
-//     <div className="hm-card">
-//       <div className="hm-info">
-//         <h3>{plan.name}</h3>
-//         <div className="hm-meta">
-//           <span className="hm-badge">{plan.year}</span>
-//           <span className={`hm-badge hm-badge-${plan.status}`}>
-//             {plan.status}
-//           </span>
-//         </div>
-//       </div>
-
-//       <div className="hm-actions">
-//         {plan.status === 'draft' && (
-//           <button onClick={() => onActivate(plan._id)}>
-//             <i className="fas fa-play" />
-//           </button>
-//         )}
-
-//         {plan.status === 'active' && (
-//           <button onClick={() => onCancel(plan._id)}>
-//             <i className="fas fa-ban" />
-//           </button>
-//         )}
-
-//         {plan.status === 'draft' && (
-//           <button onClick={() => onDelete(plan._id)}>
-//             <i className="fas fa-trash" />
-//           </button>
-//         )}
-
-//         <button onClick={() => onView(plan)}>
-//           <i className="fas fa-eye" />
-//         </button>
-//       </div>
-//     </div>
-//   );
-// };
-// export default HolidayPlanCard;
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';

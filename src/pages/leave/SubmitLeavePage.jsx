@@ -3,7 +3,7 @@ import { useState, useMemo, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getTodayString } from '../../helpers/dateHelpers';
-// import { calculateDays } from '../../helpers/dateHelpers';
+
 
 import { calendarDaysBetween } from '../../helpers/dateHelpers';
 
@@ -114,15 +114,7 @@ const crossYear = form.startDate && form.endDate &&
   /* ======================
      Estimated days (UI only)
   ====================== */
-  // const estimatedDays = useMemo(() => {
-  //   if (!form.startDate || !form.endDate) return null;
 
-
-//   const estimatedDays = useMemo(() => {
-//   if (!form.startDate || !form.endDate) return null;
-
-//   return calculateDays(form.startDate, form.endDate, branchTZ);
-// }, [form.startDate, form.endDate, branchTZ]);
 
 
 const estimatedDays = useMemo(() => {
@@ -131,16 +123,7 @@ const estimatedDays = useMemo(() => {
   return n > 0 ? n : null;
 }, [form.startDate, form.endDate]);
 
-  //   const start = new Date(form.startDate);
-  //   const end = new Date(form.endDate);
-
-  //   if (isNaN(start) || isNaN(end)) return null;
-  //   if (end < start) return null;
-
-  //   const msPerDay = 24 * 60 * 60 * 1000;
-  //   return Math.floor((end - start) / msPerDay) + 1;
-  // }, [form.startDate, form.endDate]);
-
+ 
   /* ======================
      Disable submit (UX only)
   ====================== */

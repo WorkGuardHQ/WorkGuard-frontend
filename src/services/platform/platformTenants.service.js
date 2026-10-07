@@ -1,13 +1,4 @@
-// // src/services/platform/platformTenants.service.js
-// import platformApi from '../../helpers/platformApi';
 
-// export const getTenants          = (params)     => platformApi.get   ('/tenants',              { params });
-// export const getTenant           = (id)         => platformApi.get   (`/tenants/${id}`);
-// export const createTenant        = (data)       => platformApi.post  ('/tenants',               data);
-// export const updateTenantStatus  = (id, data)   => platformApi.patch (`/tenants/${id}/status`,  data);
-
-
-// src/services/platform/platformTenants.service.js
 // src/services/platform/platformTenants.service.js
 import { platformGet, platformPost, platformPatch } from '../../helpers/platformApi';
 import platformApi from '../../helpers/platformApi';

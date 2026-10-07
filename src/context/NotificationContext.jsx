@@ -123,20 +123,7 @@ return connectNotificationSocket();
 
 
 // Socket event handlers
-// const onNew = useCallback((notification) => {
-//   console.log("🔔 SOCKET RECEIVED", notification);
-// let added = false;
 
-//   setNotifications((prev) => {
-//     if (prev.some((n) => n._id === notification._id)) {
-//       return prev;
-//     }
-
-//     setUnreadCount((c) => c + 1);
-
-//     return [notification, ...prev];
-//   });
-// }, []);
 
 const onNew = useCallback((notification) => {
   let added = false;
@@ -228,38 +215,7 @@ import('../socket/notificationSocket')
   };
 }, [initialize, onNew, onUpdated, reset]);
 
-// useEffect(() => {
-//   let socket = null;
 
-// const setup = async () => {
-//   socket = await initialize();
-
-//   if (!socket) return;
-
-//   socket.off("notification:new", onNew);
-//   socket.off("notification:updated", onUpdated);
-
-//   socket.on("notification:new", onNew);
-//   socket.on("notification:updated", onUpdated);
-// };
-
-//   // سجل الـ listener أولاً
-//   window.addEventListener("auth-changed", setup);
-
-//   // ثم حاول تعمل setup
-//   setup();
-
-//   return () => {
-//     window.removeEventListener("auth-changed", setup);
-
-//     if (socket) {
-//       socket.off("notification:new", onNew);
-//       socket.off("notification:updated", onUpdated);
-//     }
-
-//     disconnectNotificationSocket();
-//   };
-// }, [initialize, onNew, onUpdated]);
 // Public API exposed to the rest of the application.
   const value = {
     notifications,

@@ -11,7 +11,7 @@ import {
 } from '../../helpers/dateHelpers';
 
 /* ==============================================
-   🎁 AddExceptionalModal
+    AddExceptionalModal
    Props:
    - show:      Boolean
    - onClose:   () => void
