@@ -16,7 +16,8 @@ export default function YearlyLeaveResetModal({ show, onClose }) {
      Local State
   ========================= */
   //const [year, setYear] = useState(nextYear);
-  const [year, setYear] = useState(null);
+ 
+  const [year, setYear] = useState(new Date().getFullYear() + 1);
   const [types, setTypes] = useState(["annual", "sick"]);
   const [hasRun, setHasRun] = useState(false);
 const [branches, setBranches] =
@@ -37,6 +38,7 @@ const [filters, setFilters] = useState({
     pagination,
     stats,
     yearResetStatus,
+    clearPreview,
     
     fetchPreview,
     runReset
@@ -51,19 +53,29 @@ useEffect(() => {
       status: "",
       branchId: ""
     });
+     clearPreview(); 
   }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+
 }, [show]);
 
- useEffect(() => {
-  if (
-    yearResetStatus?.tenantCurrentYear &&
-    year === null
-  ) {
-    setYear(
-      yearResetStatus.tenantCurrentYear + 1
-    );
-  }
-}, [yearResetStatus, year]);
+//  useEffect(() => {
+//   if (
+//     yearResetStatus?.tenantCurrentYear &&
+//     year === null
+//   ) {
+//     setYear(
+//       yearResetStatus.tenantCurrentYear + 1
+//     );
+//   }
+// }, [yearResetStatus, year]);
+
+useEffect(() => {
+  setHasRun(false);
+  clearPreview();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+}, [year, types]);
+
   /* =========================
      Toast
   ========================= */
@@ -131,88 +143,130 @@ useEffect(() => {
 
 
 
-const handleRun = async () => {
+// const handleRun = async () => {
 
-try {
+// try {
 
-await runReset({
-  year,
-  types
-});
+// await runReset({
+//   year,
+//   types
+// });
 
-setToast({
-  show: true,
-  type: "success",
-  message: t("leaveReset.success")
-});
+// setToast({
+//   show: true,
+//   type: "success",
+//   message: t("leaveReset.success")
+// });
 
-setHasRun(true);
+// setHasRun(true);
 
-await loadPreview({
-  page: pagination?.page || 1
-});
+// await loadPreview({
+//   page: pagination?.page || 1
+// });
 
-} catch (err) {
+// } catch (err) {
 
-const code =
-  err.response?.data?.code;
+// const code =
+//   err.response?.data?.code;
 
-if (code === "YEAR_ALREADY_RESET") {
+// if (code === "YEAR_ALREADY_RESET") {
 
-  const confirm =
-    window.confirm(
-      t("leaveReset.confirmForce")
-    );
+//   const confirm =
+//     window.confirm(
+//       t("leaveReset.confirmForce")
+//     );
 
-  if (confirm) {
+//   if (confirm) {
 
-    try {
+//     try {
 
-      await runReset({
-        year,
-        types,
-        force: true
-      });
+//       await runReset({
+//         year,
+//         types,
+//         force: true
+//       });
 
-      setToast({
-        show: true,
-        type: "warning",
-        message: t("leaveReset.forceSuccess")
-      });
+//       setToast({
+//         show: true,
+//         type: "warning",
+//         message: t("leaveReset.forceSuccess")
+//       });
 
-      setHasRun(true);
+//       setHasRun(true);
 
-      await loadPreview({
-        page: pagination?.page || 1
-      });
+//       await loadPreview({
+//         page: pagination?.page || 1
+//       });
 
-    } catch (forceErr) {
+//     } catch (forceErr) {
 
-      setToast({
-        show: true,
-        type: "danger",
-        message:
-          forceErr.response?.data?.message ||
-          t("common.somethingWentWrong")
-      });
-    }
-  }
+//       setToast({
+//         show: true,
+//         type: "danger",
+//         message:
+//           forceErr.response?.data?.message ||
+//           t("common.somethingWentWrong")
+//       });
+//     }
+//   }
 
-  return;
-}
+//   return;
+// }
 
-setToast({
-  show: true,
-  type: "danger",
-  message:
-    err.response?.data?.message ||
-    t("common.somethingWentWrong")
-});
+// setToast({
+//   show: true,
+//   type: "danger",
+//   message:
+//     err.response?.data?.message ||
+//     t("common.somethingWentWrong")
+// });
 
-}
+// }
+// };
+
+const showSummary = (result, forced = false) => {
+  const s = result?.summary || {};
+  setToast({
+    show: true,
+    type: (s.skippedUsers || 0) > 0 || forced ? "warning" : "success",
+    message: t("leaveReset.summary", {
+      created: s.createdUsers ?? 0,
+      updated: s.updatedUsers ?? 0,
+      skipped: s.skippedUsers ?? 0,
+    }),
+  });
 };
 
-
+const handleRun = async () => {
+  try {
+    const result = await runReset({ year, types });
+    showSummary(result);
+    setHasRun(true);
+    await loadPreview({ page: pagination?.page || 1 });
+  } catch (err) {
+    if (err.response?.data?.code === "YEAR_ALREADY_RESET") {
+      if (!window.confirm(t("leaveReset.confirmForce"))) return;
+      try {
+        const result = await runReset({ year, types, force: true });
+        showSummary(result, true);
+        setHasRun(true);
+        await loadPreview({ page: pagination?.page || 1 });
+      } catch (forceErr) {
+        setToast({
+          show: true,
+          type: "danger",
+          message: forceErr.response?.data?.message || t("common.somethingWentWrong"),
+        });
+      }
+      return;
+    }
+    setToast({
+      show: true,
+      type: "danger",
+      message: err.response?.data?.message || t("common.somethingWentWrong"),
+    });
+  }
+};
 
   const handleFilterChange = async (newFilters) => {
     const merged = { ...filters, ...newFilters };
@@ -225,6 +279,8 @@ setToast({
     await loadPreview({ page });
   };
   if (!show) return null;
+
+  const currentYear = yearResetStatus?.tenantCurrentYear ?? new Date().getFullYear();
 
   /* =========================
      Render
@@ -261,18 +317,27 @@ setToast({
                   </label>
                   <input
                     type="number"
+                     min="2000"
+                     max="2100"
                     className="form-control"
                     value={year || ""}
+                    disabled={loading}
                     onChange={(e) =>
                       setYear(Number(e.target.value))
                     }
                   />
+                  {year > currentYear && (
+  <div className="alert alert-warning py-2 mt-2 small mb-0">
+    {t("leaveReset.futureYearWarning")}
+  </div>
+)}
                 </div>
 
                 <div className="col-md-8 d-flex align-items-end gap-4">
                   <div className="form-check">
                     <input
                       type="checkbox"
+                      disabled={loading}
                       checked={types.includes("annual")}
                       onChange={() => toggleType("annual")}
                     />
@@ -284,6 +349,7 @@ setToast({
                   <div className="form-check">
                     <input
                       type="checkbox"
+                      disabled={loading}
                       checked={types.includes("sick")}
                       onChange={() => toggleType("sick")}
                     />
@@ -294,11 +360,8 @@ setToast({
 
                   <button
                     className="btn btn-primary"
-                   disabled={
-  !types.length ||
-  loading ||
-  !year
-}
+                     disabled={!types.length || loading || !Number.isInteger(year) || year < 2000 || year > 2100}
+
                     onClick={handlePreview}
                   >
                     <i className="fas fa-eye me-2"></i>
@@ -327,12 +390,20 @@ setToast({
   yearResetStatus={yearResetStatus}
 />
               {/* Preview Table */}
+
+              {!!preview?.length && (
+  <div className="alert alert-secondary py-2 small mt-3 mb-0">
+    {t("leaveReset.runScopeNote")}
+  </div>
+)}
+
               <YearlyResetPreviewTable
-              canRun={
-  !!preview?.length &&
-  !!year &&
-  !loading
-}
+//               canRun={
+//   !!preview?.length &&
+//   !!year &&
+//   !loading && (stats?.ready ?? 0) > 0
+// }
+canRun={!!preview?.length && !loading && Number.isInteger(year) && year >= 2000 && year <= 2100}
  branches={branches}
                 data={preview}
                 loading={loading}

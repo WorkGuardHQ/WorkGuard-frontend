@@ -1,5 +1,5 @@
 //src/components/leave/yearly-reset/hooks/useYearlyLeaveReset.js
-import { useState } from "react";
+import { useState, useRef  } from "react";
 import {
   previewYearlyLeaveResetUnified,
   runYearlyLeaveResetUnified
@@ -12,7 +12,11 @@ export default function useYearlyLeaveReset() {
   const [stats, setStats] = useState(null);
   const [yearResetStatus, setYearResetStatus] = useState(null);
 
+const reqRef = useRef(0);
+
  const fetchPreview = async (params) => {
+    const id = ++reqRef.current;
+
   setLoading(true);
   try {
     const res = await previewYearlyLeaveResetUnified({
@@ -24,7 +28,7 @@ export default function useYearlyLeaveReset() {
       status: params.status || "",
       branchId: params.branchId || ""
     });
-
+ if (id !== reqRef.current) return null; 
     setPreview(res.data.data || []);
     setPagination(res.data.pagination || null);
     setStats(res.data.stats || null);
@@ -32,7 +36,8 @@ export default function useYearlyLeaveReset() {
 
     return res.data;
   } finally {
-    setLoading(false);
+       if (id === reqRef.current) setLoading(false);
+
   }
 };
 
@@ -51,6 +56,14 @@ const runReset = async ({ year, types, force = false }) => {
   }
 };
 
+const clearPreview = () => {
+    reqRef.current++;  
+    setLoading(false);
+  setPreview([]);
+  setStats(null);
+  setPagination(null);
+   setYearResetStatus(null);
+};
 
   return {
     loading,
@@ -59,6 +72,7 @@ const runReset = async ({ year, types, force = false }) => {
     stats,
     yearResetStatus,
     fetchPreview,
-    runReset
+    runReset,
+    clearPreview
   };
 }

@@ -21,7 +21,7 @@ export default function YearlyResetPreviewTable({
      Local Filters State
   ========================= */
   const [search, setSearch] = useState("");
-  const [status, setStatus] = useState("");
+  // const [status, setStatus] = useState("");
   // const [branches, setBranches] = useState([]);
 
   const [branchId, setBranchId] = useState("");
@@ -32,7 +32,7 @@ export default function YearlyResetPreviewTable({
 
     onFilterChange({
       search,
-      status,
+      // status,
       branchId,
      
     });
@@ -98,20 +98,22 @@ const getPolicyLabel = (row) => {
           </div>
 
           {/* Reset Warning */}
-          {yearResetStatus?.isReset && (
-            <div className="alert alert-warning py-2 mb-3">
-              <i className="fas fa-exclamation-triangle me-2"></i>
-              {t("leaveReset.alreadyReset", {
-                date: new Date(yearResetStatus.resetAt).toLocaleDateString()
-              })}
-            </div>
-          )}
+      {yearResetStatus?.hasPreviousReset && (
+  <div className="alert alert-warning py-2 mb-3">
+    <i className="fas fa-exclamation-triangle me-2"></i>
+    {t("leaveReset.alreadyReset", {
+     date: yearResetStatus.lastReset?.date
+  ? new Date(yearResetStatus.lastReset.date).toLocaleDateString()
+  : "—"
+    })}
+  </div>
+)}
 
           {/* ================= Filters ================= */}
           <div className="row g-2 align-items-end">
 
             {/* Search */}
-            <div className="col-md-4">
+            <div className="col-md-5">
               <label className="form-label small">
                 {t("common.search")}
               </label>
@@ -125,7 +127,7 @@ const getPolicyLabel = (row) => {
             </div>
 
             {/* Branch */}
-            <div className="col-md-3">
+            <div className="col-md-4">
               <label className="form-label small">
                 {t("common.branch")}
               </label>
@@ -151,7 +153,7 @@ const getPolicyLabel = (row) => {
             </div>
 
             {/* Status */}
-            <div className="col-md-3">
+            {/* <div className="col-md-3">
               <label className="form-label small">
                 {t("leaveReset.status")}
               </label>
@@ -164,10 +166,10 @@ const getPolicyLabel = (row) => {
                 <option value="READY">{t("leaveReset.ready")}</option>
                 <option value="SKIPPED">{t("leaveReset.skipped")}</option>
               </select>
-            </div>
+            </div> */}
 
             {/* Apply */}
-            <div className="col-md-2">
+            <div className="col-md-3">
               <button
                 className="btn btn-outline-primary w-100"
                 onClick={applyFilters}
@@ -183,10 +185,10 @@ const getPolicyLabel = (row) => {
           {stats && (
             <div className="d-flex gap-2 mt-3">
               <span className="badge bg-success">
-                {t("leaveReset.ready")}: {stats.ready}
+               {t("leaveReset.ready")}: {stats.ready} ({t("leaveReset.thisPage")})
               </span>
               <span className="badge bg-warning text-dark">
-                {t("leaveReset.skipped")}: {stats.skipped}
+               {t("leaveReset.skipped")}: {stats.skipped} ({t("leaveReset.thisPage")})
               </span>
             </div>
           )}
@@ -241,11 +243,15 @@ const getPolicyLabel = (row) => {
               {!loading &&
                 data.map(row => (
                   // <tr key={row.userId}>
-                    <tr key={`${row.userId}-${row.status}`}>
+                    // <tr key={`${row.userId}-${row.status}`}>
+                      <tr key={row.userId}>
                     <td>
-                      <div className="fw-semibold">{row.name}</div>
-                      <div className="text-muted small">{row.email}</div>
-                    </td>
+  <div className="fw-semibold">{row.name}</div>
+  <div className="text-muted small">{row.email}</div>
+  <span className={`badge ${row.action === "UPDATE" ? "bg-info" : "bg-secondary"}`}>
+    {row.action === "UPDATE" ? t("leaveReset.update") : t("leaveReset.create")}
+  </span>
+</td>
 <td className="text-center">
   {/* <div className="small fw-semibold">
     {row.policy?.scope
@@ -309,9 +315,10 @@ const getPolicyLabel = (row) => {
       </span>
 
       <div className="small text-muted mt-1">
-        {row.skipReason === "PAYROLL_LOCKED"
-          ? t("leaveReset.payrollLocked")
-          : row.skipReason || "—"}
+        {{
+  NO_POLICY: t("leaveReset.noPolicy"),
+  USED_EXCEEDS_NEW_TOTAL: t("leaveReset.usedExceedsTotal"),
+}[row.skipReason] || row.skipReason || "—"}
       </div>
     </>
   ) : (

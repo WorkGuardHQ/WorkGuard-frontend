@@ -523,6 +523,17 @@
 
   },
  "leaveReset": {
+   "alreadyReset":"This leave reset has already been performed for this year.",
+ "futureYearWarning": "This year has not started yet. Carryover is calculated from the current balance of the previous year and may change until the year ends. Run again after it ends to update the carryover.",
+"runScopeNote": "The operation includes all employees regardless of the displayed filters.",
+    
+  "confirmForce":"This leave reset has already been performed for this year. Continuing will overwrite the balances, and any manual adjustments to the total will be lost. Do you want to continue?",
+     "noPolicy":"No policy",
+    "usedExceedsTotal":"Used days exceed new total",
+    "thisPage":"This page",
+    "update":"Update",
+    "create":"Create",
+    "summary":"Created {{created}}, updated {{updated}}, skipped {{skipped}}",
   "policy":"Policy",
   "searchPlaceholder":"Search name or email",
   "noResults":"No results found",
