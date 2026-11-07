@@ -1,5 +1,5 @@
 // src/pages/Dashboard/DashboardPage.jsx
-
+import { useRef, useState, useEffect, useCallback } from 'react';
 import { useNavigate }     from 'react-router-dom';
 import { useTranslation }  from 'react-i18next';
 import '../../style/dashboard.css';
@@ -18,24 +18,39 @@ const QUICK_ACTIONS = [
   { id: 'reports',          icon: 'fa-chart-line',      color: '#8b5cf6', path: '/admin/reports'         },
 ];
 
+// const ADMIN_MODULES = [
+//   { id: 'payroll',          icon: 'fa-money-bill-wave', color: '#10b981', path: '/payroll'                      },
+//   { id: 'overtimePolicies', icon: 'fa-business-time',           color: '#8b5cf6', path: '/admin/overtime-policies'      },
+//   { id: 'bonusPolicies',    icon: 'fa-gift',            color: '#ec4899', path: '/admin/bonus-policies'         },
+//   { id: 'overtimeEntries',  icon: 'fa-tasks',           color: '#f59e0b', path: '/admin/overtime-entries'       },
+//   { id: 'holidays',         icon: 'fa-calendar-alt',    color: '#f59e0b', path: '/admin/holidays'               },
+//   { id: 'attendance',       icon: 'fa-user-clock',      color: '#f59e0b', path: '/admin/attendance-policies'    },
+//   { id: 'leaves',           icon: 'fa-umbrella-beach',  color: '#f2f20d', path: '/admin/leaves'                 },
+//   { id: 'devices',          icon: 'fa-desktop',         color: '#38bdf8', path: '/admin/devices'                },
+//   { id: 'branches',         icon: 'fa-building',        color: '#f97316', path: '/adminbranches'                },
+//   { id: 'departments',      icon: 'fa-sitemap',         color: '#8b5cf6', path: '/admin/departments'            },
+//   { id: 'remotePermission', icon: 'fa-map-marker-alt',  color: '#0d4f7a', path: '/admin/RemotePermission'       },
+//   {
+//   id: 'jobScheduling',
+//   icon: 'fa-clock',
+//   color: '#6366f1',
+//   path: '/admin/job-scheduling',
+// },
+// ];
+
 const ADMIN_MODULES = [
-  { id: 'payroll',          icon: 'fa-money-bill-wave', color: '#10b981', path: '/payroll'                      },
-  { id: 'overtimePolicies', icon: 'fa-clock',           color: '#8b5cf6', path: '/admin/overtime-policies'      },
-  { id: 'bonusPolicies',    icon: 'fa-gift',            color: '#ec4899', path: '/admin/bonus-policies'         },
-  { id: 'overtimeEntries',  icon: 'fa-clock',           color: '#f59e0b', path: '/admin/overtime-entries'       },
-  { id: 'holidays',         icon: 'fa-calendar-alt',    color: '#667eea', path: '/admin/holidays'               },
-  { id: 'attendance',       icon: 'fa-user-clock',      color: '#f59e0b', path: '/admin/attendance-policies'    },
-  { id: 'leaves',           icon: 'fa-umbrella-beach',  color: '#f2f20d', path: '/admin/leaves'                 },
-  { id: 'devices',          icon: 'fa-desktop',         color: '#38bdf8', path: '/admin/devices'                },
-  { id: 'branches',         icon: 'fa-building',        color: '#f97316', path: '/adminbranches'                },
-  { id: 'departments',      icon: 'fa-sitemap',         color: '#8b5cf6', path: '/admin/departments'            },
-  { id: 'remotePermission', icon: 'fa-map-marker-alt',  color: '#0d4f7a', path: '/admin/RemotePermission'       },
-  {
-  id: 'jobScheduling',
-  icon: 'fa-clock',
-  color: '#6366f1',
-  path: '/admin/job-scheduling',
-},
+  { id: 'payroll',          icon: 'fa-money-bill-wave', color: '#10B981', path: '/payroll' },
+  { id: 'overtimePolicies', icon: 'fa-business-time',   color: '#8B5CF6', path: '/admin/overtime-policies' },
+  { id: 'bonusPolicies',    icon: 'fa-gift',            color: '#F43F5E', path: '/admin/bonus-policies' },
+  { id: 'overtimeEntries',  icon: 'fa-tasks',           color: '#F59E0B', path: '/admin/overtime-entries' },
+  { id: 'holidays',         icon: 'fa-calendar-alt',    color: '#6366F1', path: '/admin/holidays' },
+  { id: 'attendance',       icon: 'fa-user-clock',      color: '#0EA5E9', path: '/admin/attendance-policies' },
+  { id: 'leaves',           icon: 'fa-umbrella-beach',  color: '#14B8A6', path: '/admin/leaves' },
+  { id: 'devices',          icon: 'fa-desktop',          color: '#38BDF8', path: '/admin/devices' },
+  { id: 'branches',         icon: 'fa-building',         color: '#F97316', path: '/adminbranches' },
+  { id: 'departments',      icon: 'fa-sitemap',          color: '#A855F7', path: '/admin/departments' },
+  { id: 'remotePermission', icon: 'fa-map-marker-alt',   color: '#64748B', path: '/admin/RemotePermission' },
+  { id: 'jobScheduling',    icon: 'fa-clock',            color: '#3B82F6', path: '/admin/job-scheduling' },
 ];
 
 /* ══════════════════════════════════════════════════════════════════════════════
@@ -44,18 +59,51 @@ const ADMIN_MODULES = [
 export default function DashboardPage() {
   const { t }    = useTranslation('Dashboard');
   const navigate = useNavigate();
+const trackRef = useRef(null);
+const [canPrev, setCanPrev] = useState(false);
+const [canNext, setCanNext] = useState(false);
 
+const updateArrows = useCallback(() => {
+  const el = trackRef.current;
+  if (!el) return;
+  const max = el.scrollWidth - el.clientWidth;
+  // scrollLeft بيبقى سالب في RTL، فبنستخدم abs
+  const pos = Math.abs(el.scrollLeft);
+  setCanPrev(pos > 4);
+  setCanNext(pos < max - 4);
+}, []);
+
+useEffect(() => {
+  updateArrows();
+  const el = trackRef.current;
+  if (!el) return;
+  el.addEventListener('scroll', updateArrows, { passive: true });
+  window.addEventListener('resize', updateArrows);
+  return () => {
+    el.removeEventListener('scroll', updateArrows);
+    window.removeEventListener('resize', updateArrows);
+  };
+}, [updateArrows]);
+
+// dir = 1 للتالي، -1 للسابق (بنراعي اتجاه الـ RTL تلقائياً)
+const scrollByDir = (dir) => {
+  const el = trackRef.current;
+  if (!el) return;
+  const isRtl = getComputedStyle(el).direction === 'rtl';
+  const step = el.clientWidth * 0.8;
+  el.scrollBy({ left: dir * step * (isRtl ? -1 : 1), behavior: 'smooth' });
+};
   return (
     <div className="dashboard-page">
       <div className="dashboard-container">
 
         {/* ── Logo ── */}
-        <div className="dashboard-header-simple">
+        {/* <div className="dashboard-header-simple">
           <img src={logo} alt="WorkGuard" className="dashboard-logo-simple" />
-        </div>
+        </div> */}
 
         {/* ── Quick Actions ── */}
-        <div className="section">
+        {/* <div className="section">
           <div className="section-header">
             <h2>
               <i className="fas fa-bolt" />
@@ -83,8 +131,56 @@ export default function DashboardPage() {
               </div>
             ))}
           </div>
-        </div>
+        </div> */}
+{/* ── Quick Actions ── */}
+<div className="section">
+   <div className="section-header">
+            <h2>
+              <i className="fas fa-bolt" />
+              {t('sections.quickActions')}
+            </h2>
+          </div>
+  <div className="quick-actions-wrap">
+    <button
+      type="button"
+      className="qa-arrow qa-arrow-prev"
+      onClick={() => scrollByDir(-1)}
+      disabled={!canPrev}
+      aria-label="Previous"
+    >
+      <i className="fas fa-chevron-left" />
+    </button>
 
+    <div className="quick-actions-grid" ref={trackRef}>
+      {QUICK_ACTIONS.map(action => (
+        <button
+          key={action.id}
+          type="button"
+          className="quick-action-btn"
+          onClick={() => navigate(action.path)}
+          style={{ '--action-color': action.color }}
+        >
+          <span className="quick-action-icon">
+            <i className={`fas ${action.icon}`} />
+          </span>
+          <span className="quick-action-title">
+            {t(`quickActions.${action.id}.title`)}
+          </span>
+        </button>
+      ))}
+    </div>
+
+    <button
+      type="button"
+      className="qa-arrow qa-arrow-next"
+      onClick={() => scrollByDir(1)}
+      disabled={!canNext}
+      aria-label="Next"
+    >
+      <i className="fas fa-chevron-right" />
+    </button>
+  </div>
+</div>
         {/* ── Admin Modules ── */}
         <div className="section">
           <div className="section-header">

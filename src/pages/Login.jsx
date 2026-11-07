@@ -225,15 +225,28 @@ useEffect(() => {
         
       </div>
                 
+   
       <div className="mokamu-brand">
-  
-  <span className="powered-by-text">Powered by</span>
-  <img
-    src={mokamuLogo}
-    alt="Mokamu - Technology That Moves Business"
-    className="mokamu-brand__logo"
-  />
-</div>
+        <span className="powered-by-text">Powered by</span>
+
+        <img
+          src={mokamuLogo}
+          alt="Mokamu - Technology That Moves Business"
+          className="mokamu-brand__logo"
+        />
+
+        <a
+          href="https://mokamu.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mokamu-brand__link"
+          aria-label="Explore Mokamu website"
+        >
+          Explore Mokamu
+          <i className="fas fa-arrow-up-right-from-square ms-1"></i>
+        </a>
+      </div>
+
 
     </div>
   );
