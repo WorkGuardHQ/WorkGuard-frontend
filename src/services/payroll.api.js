@@ -1,5 +1,3 @@
-
-
 // src/services/payroll.api.js
 import { apiGet, apiPost,apiPatch } from '../helpers/api';
 
@@ -57,3 +55,29 @@ export const updateManualAdjustment = async (payrollRunId, payload) => {
   const { data } = await apiPatch(`/payroll/${payrollRunId}/adjustment`, payload);
   return data;
 };
+
+
+
+
+
+
+
+export const getMyPayrollRuns =async (params = {}) => {
+   const { data } = await apiGet('/payroll/my', { params });
+  return data;
+
+}
+
+   export const getMyPayrollRunById =async (id) => {
+   const { data } = await apiGet(`/payroll/my/${id}`);
+  return data;
+
+}
+
+
+ 
+      export const getMyPayrollDaily =async (id) => {
+   const { data } = await apiGet(`/payroll/my/${id}/daily`);
+  return data;
+
+}

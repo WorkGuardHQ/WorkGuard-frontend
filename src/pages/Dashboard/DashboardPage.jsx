@@ -134,7 +134,7 @@ const scrollByDir = (dir) => {
         </div> */}
 {/* ── Quick Actions ── */}
 <div className="section">
-   <div className="section-header">
+   <div className="section-header section-header-quickActions">
             <h2>
               <i className="fas fa-bolt" />
               {t('sections.quickActions')}

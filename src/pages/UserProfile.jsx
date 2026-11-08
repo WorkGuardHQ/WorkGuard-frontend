@@ -216,14 +216,7 @@ useRegisterOverlay(!!detailsDate, closeDetails);
  />
       </div>
 
-      {/* <div className="up-quick-actions">
-        <QuickBtn icon="fa-solid fa-calendar-xmark" 
-        
-      label={t("LeaveAbsence")} variant="warning" onClick={() => navigate(`/admin/employees/${user._id}/leave-profile`)} />
-        {isAdmin && <QuickBtn icon="fas fa-calculator"
-        
-    label={t("PayrollPreview")} variant="success" onClick={() => navigate(`/employees/${user._id}/payroll/preview?year=${year}&month=${month}`)} />}
-      </div> */}
+ 
 
 {!isViewControlOwnProfile && (
   <div className="up-quick-actions">
@@ -273,14 +266,39 @@ useRegisterOverlay(!!detailsDate, closeDetails);
             {!isViewControlOwnProfile && (
             <Section icon="fas fa-file-invoice-dollar"
              title={t("PayrollHistory")} accent="#10b981">
-              {/* <EmployeePayrollHistory userId={user._id} /> */}
+            
               <Suspense fallback={<div>Loading...</div>}>
-  <EmployeePayrollHistory userId={user._id} />
+  {/* <EmployeePayrollHistory userId={user._id} /> */}
+
+  <EmployeePayrollHistory
+  userId={user._id}
+  employmentStartDate={
+    user.employmentStartDate ||
+    user.employmentHistory?.[0]?.startDate
+  }
+  originalEmploymentStartDate={user.originalEmploymentStartDate}
+/>
+
 </Suspense>
 
             </Section>)}
            </div>
         )}
+
+   {!isAdmin && isOwnProfile && !viewControlOnly && (
+     <Section icon="fas fa-file-invoice-dollar" title={t("PayrollHistory")} accent="#10b981">
+       <Suspense fallback={<div>Loading...</div>}>
+        <EmployeePayrollHistory
+  self
+  employmentStartDate={
+    user.employmentStartDate ||
+    user.employmentHistory?.[0]?.startDate
+  }
+  originalEmploymentStartDate={user.originalEmploymentStartDate}
+/>
+       </Suspense>
+     </Section>
+   )}
 
         <Section icon="fas fa-comments" title={t("FeedbackWarnings")} accent="#ef4444">
           <UserFeedbackSection userId={user._id} isAdmin={isAdmin}
