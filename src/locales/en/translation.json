@@ -2,6 +2,7 @@
 
 
   "EmployeeDirectory": {
+    "allAccountStatuses": "All accounts",
     "title": "Employee Directory",
     "subtitle": "View and manage employee profiles",
     "employee": "employees",

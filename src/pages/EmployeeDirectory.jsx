@@ -1,6 +1,6 @@
 
 // src/pages/EmployeeDirectory.jsx
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef,Fragment  } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getAllUsers, deleteUser } from '../services/user.api';
@@ -53,8 +53,9 @@ export default function EmployeeDirectory() {
 
   // ── filters ────────────────────────────────────────────────────────────────
   const [filters, setFilters] = useState({
-    name: '', branch: '', department: '', role: '', status: '', page: 1, limit: 10,
-  });
+  name: '', branch: '', department: '', role: '',
+  status: '', accountStatus: '', page: 1, limit: 10,
+});
   const [debouncedName, setDebouncedName] = useState('');
   const nameTimer = useRef(null);
 
@@ -105,6 +106,12 @@ export default function EmployeeDirectory() {
     nameTimer.current = setTimeout(() => setDebouncedName(val), 400);
   };
 
+
+  // ── helpers 
+  const showToast = (type, message, opts = {}) => {
+    setToast({ show: true, type, message, ...opts });
+  };
+
   // ── fetch users — الباك يفلتر ويـ paginate ────────────────────────────────
   const fetchUsers = useCallback(async () => {
     setLoading(true);
@@ -115,6 +122,8 @@ export default function EmployeeDirectory() {
       if (filters.department) params.department = filters.department;
       if (filters.role)       params.role       = filters.role;
       if (filters.status)     params.status     = filters.status;
+if (filters.accountStatus) params.accountStatus = filters.accountStatus;
+
 
       const res = await getAllUsers(params);
       setUsers(res.data?.users      || []);
@@ -128,15 +137,13 @@ export default function EmployeeDirectory() {
   }, [
     filters.page, filters.limit, filters.branch,
     filters.department, filters.role, filters.status,
-    debouncedName
+    filters.accountStatus, debouncedName,t
   ]);
 
   useEffect(() => { fetchUsers(); }, [fetchUsers]);
 
   // ── helpers ────────────────────────────────────────────────────────────────
-  const showToast = (type, message, opts = {}) => {
-    setToast({ show: true, type, message, ...opts });
-  };
+  
 
   const closeToast = () =>
     setToast(p => ({ ...p, show: false, onConfirm: null }));
@@ -199,8 +206,14 @@ export default function EmployeeDirectory() {
     { value: 'terminated', label: t('EmployeeDirectory.statusTerminated') },
     { value: 'suspended',  label: t('EmployeeDirectory.statusSuspended') },
     { value: 'former',     label: t('EmployeeDirectory.statusFormer') },
-    { value: 'pending',    label: t('EmployeeDirectory.accountPending') },
+   
   ];
+
+  const accountStatusOptions = [
+  { value: '',          label: t('EmployeeDirectory.allAccountStatuses') },
+  { value: 'activated', label: t('EmployeeDirectory.accountActivated') },
+  { value: 'pending',   label: t('EmployeeDirectory.accountPending') },
+];
 
   const roleOptions = [
     { value: '',      label: t('EmployeeDirectory.allRoles') },
@@ -321,6 +334,17 @@ export default function EmployeeDirectory() {
               {statusOptions.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
             </select>
           </div>
+
+{/* Account Status */}
+<div className="col-6 col-md-2">
+  <div className="filter-label">
+    <i className="fas fa-user-check me-1" />{t('EmployeeDirectory.accountStatus')}
+  </div>
+  <select className="form-select" value={filters.accountStatus}
+    onChange={e => setFilter('accountStatus', e.target.value)}>
+    {accountStatusOptions.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+  </select>
+</div>
 
           {/* Per page */}
           <div className="col-6 col-md-1">
@@ -501,7 +525,7 @@ export default function EmployeeDirectory() {
                 </li>
 
                 {getPageNums().map((p, i, arr) => (
-                  <span key={p}>
+                  <Fragment key={p}>
                     {i > 0 && arr[i] - arr[i-1] > 1 && (
                       <li className="page-item disabled">
                         <span className="page-link">…</span>
@@ -513,7 +537,7 @@ export default function EmployeeDirectory() {
                         {p}
                       </button>
                     </li>
-                  </span>
+                  </Fragment>
                 ))}
 
                 <li className={`page-item ${filters.page === totalPages ? 'disabled' : ''}`}>

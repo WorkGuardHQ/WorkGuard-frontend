@@ -1,5 +1,6 @@
 { 
   "EmployeeDirectory": {
+    "allAccountStatuses": "كل الحسابات",
     "title": "دليل الموظفين",
     "subtitle": "عرض وإدارة ملفات الموظفين",
     "employee": "موظف",
