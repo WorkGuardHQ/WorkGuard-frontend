@@ -1,0 +1,595 @@
+/* ═══════════════════════════════════════════════════════════
+   payroll-mobile.css  (v2)
+   Scope: PayrollPreviewPage + PayrollRunDetailsPage
+   ───────────────────────────────────────────────────────────
+   ✅ كله متحصّر جوه .payroll-page (مش هيأثر على أي صفحة تانية)
+   ✅ Logical Properties => RTL / LTR تلقائي
+   ✅ الجداول على الموبايل (≤ 767.98px) بقت كروت بدل السكرول:
+        .pr-ot      → كارت لكل Overtime
+        .pr-bonus   → كارت لكل Bonus
+        .pr-daily   → كارت لكل يوم
+        .pr-policy  → كروت Timeline للسياسات (مرقّمة ومتوصّلة بخط)
+   ✅ الديسكتوب (≥ 768px) زي ما هو بالظبط
+═══════════════════════════════════════════════════════════ */
+
+.payroll-page {
+  --pr-gutter: .75rem;
+  --pr-border: #e2e8f0;
+  --pr-soft:   #f8fafc;
+  --pr-muted:  #64748b;
+  --pr-radius: 14px;
+  --pr-shadow: 0 2px 10px rgba(15, 23, 42, .06);
+}
+
+/* ───────────────────────────────────────────────
+   1) كل الشاشات
+─────────────────────────────────────────────── */
+.payroll-page .table td,
+.payroll-page .table th {
+  font-variant-numeric: tabular-nums;
+}
+.payroll-page .table .badge {
+  white-space: nowrap;
+}
+.payroll-page .btn,
+.payroll-page .form-control,
+.payroll-page .form-select {
+  -webkit-tap-highlight-color: transparent;
+}
+.payroll-page .btn:focus-visible,
+.payroll-page .form-control:focus-visible,
+.payroll-page .form-select:focus-visible {
+  outline: 2px solid #0d6efd;
+  outline-offset: 2px;
+}
+
+/* ───────────────────────────────────────────────
+   2) تابلت وموبايل (≤ 767.98px)
+─────────────────────────────────────────────── */
+@media (max-width: 767.98px) {
+
+  .payroll-page.container-fluid {
+    padding-inline: var(--pr-gutter);
+    padding-block-end: calc(1rem + env(safe-area-inset-bottom, 0px));
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* ── Header ── */
+  .payroll-page > .d-flex:first-child {
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin-bottom: 1rem !important;
+  }
+  .payroll-page > .d-flex:first-child > h3 {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    font-size: 1.2rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .payroll-page > .d-flex:first-child > .d-flex {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .payroll-page > .d-flex:first-child > .d-flex > .form-select,
+  .payroll-page > .d-flex:first-child > .d-flex > .form-control {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .payroll-page > .d-flex:first-child .badge.fs-6 {
+    font-size: .82rem !important;
+  }
+
+  /* ── Forms / Buttons ── */
+  .payroll-page .form-control,
+  .payroll-page .form-select {
+    font-size: 16px;            /* منع زووم iOS */
+    min-height: 44px;
+  }
+  .payroll-page .btn            { min-height: 44px; }
+  .payroll-page .btn.btn-sm     { min-height: 38px; }
+
+  /* ── Cards ── */
+  .payroll-page .card {
+    border-radius: var(--pr-radius);
+    box-shadow: var(--pr-shadow);
+    overflow: hidden;
+  }
+  .payroll-page .card.mb-4      { margin-bottom: 1rem !important; }
+  .payroll-page .card-body      { padding: 1rem; }
+  .payroll-page .card-header    { padding: .8rem 1rem; }
+  .payroll-page .card-header.d-flex {
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+  .payroll-page .card h5 {
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+  .payroll-page .card-header .badge.fs-6 { font-size: .85rem !important; }
+  .payroll-page .fs-5                    { font-size: 1.05rem !important; }
+
+  .payroll-page .text-muted.small,
+  .payroll-page .small {
+    overflow-wrap: anywhere;
+  }
+
+  /* ── Alerts / المعادلات ── */
+  .payroll-page .alert {
+    padding: .75rem .9rem;
+    font-size: .82rem;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+  }
+  .payroll-page .alert.d-flex {
+    flex-wrap: wrap;
+    gap: .35rem;
+  }
+
+  .payroll-page .card h5.fw-bold { overflow-wrap: anywhere; }
+
+  /* ── كارت التعديل اليدوي ── */
+  .payroll-page .col-md-3.d-flex.align-items-end.gap-2 {
+    flex-wrap: wrap;
+  }
+  .payroll-page .col-md-3.d-flex.align-items-end.gap-2 .btn {
+    flex: 1 1 auto;
+  }
+
+  /* ── الجداول البسيطة (الخصومات – عمودين): تفضل جدول ── */
+  .payroll-page .table-responsive {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .payroll-page .table-responsive > .table:not(.pr-cards) {
+    font-size: .88rem;
+  }
+  .payroll-page .table-responsive > .table:not(.pr-cards):not(:has(> thead)) td:last-child {
+    white-space: nowrap;
+    text-align: end;
+  }
+
+  /* ── شريط الأكشن (Generate / Approve) ── */
+  .payroll-page > .d-flex.justify-content-end {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    margin: 0 calc(-1 * var(--pr-gutter)) !important;
+    padding: .75rem var(--pr-gutter);
+    padding-block-end: calc(.75rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, .96);
+    border-top: 1px solid var(--pr-border);
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, .08);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .payroll-page > .d-flex.justify-content-end .btn {
+    flex: 1 1 auto;
+    min-height: 48px;
+    font-weight: 600;
+  }
+
+  /* ═══════════════════════════════════════════
+     الجداول → كروت  (.pr-cards)
+  ═══════════════════════════════════════════ */
+
+  .payroll-page .table-responsive:has(> .pr-cards) {
+    overflow: visible;
+  }
+
+  .payroll-page .pr-cards,
+  .payroll-page .pr-cards > tbody,
+  .payroll-page .pr-cards > tfoot {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+  }
+
+  /* الهيدر مخفي بصريًا (محفوظ للـ screen readers) */
+  .payroll-page .pr-cards > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  /* الكارت (يحافظ على ألوان صفوف Bootstrap: table-danger / table-warning ...) */
+  .payroll-page .pr-cards > tbody > tr {
+    display: block;
+    margin-bottom: .75rem;
+    border: 1px solid var(--pr-border);
+    border-radius: 12px;
+    box-shadow: var(--pr-shadow);
+    overflow: hidden;
+    background:
+      linear-gradient(var(--bs-table-bg, transparent), var(--bs-table-bg, transparent)),
+      #fff;
+  }
+  .payroll-page .pr-cards > tbody > tr:last-child {
+    margin-bottom: 0;
+  }
+
+  /* الخلايا: Label ←→ Value */
+  .payroll-page .pr-cards > tbody > tr > td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    padding: .55rem .9rem;
+    border: 0;
+    border-bottom: 1px solid rgba(148, 163, 184, .22);
+    background: transparent;
+    box-shadow: none;
+    text-align: end;
+    font-size: .84rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .payroll-page .pr-cards > tbody > tr > td:last-child {
+    border-bottom: 0;
+  }
+  .payroll-page .pr-cards > tbody > tr > td::before {
+    content: attr(data-label);
+    flex: 0 0 36%;
+    max-width: 40%;
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--pr-muted);
+    text-align: start;
+  }
+  .payroll-page .pr-cards > tbody > tr > td:not([data-label])::before {
+    display: none;
+  }
+
+  /* أول خلية = هيدر الكارت */
+  .payroll-page .pr-cards > tbody > tr > td:first-child {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: .4rem .6rem;
+    padding: .7rem .9rem;
+    background: rgba(15, 23, 42, .04);
+    border-bottom: 1px solid var(--pr-border);
+    text-align: start;
+    font-weight: 600;
+  }
+  .payroll-page .pr-cards > tbody > tr > td:first-child::before {
+    display: none;
+  }
+
+  /* خلية فيها صفوف متداخلة (خصومات Late / Early / Transit ...) */
+  .payroll-page .pr-cards > tbody > tr > td:has(.d-flex.flex-column) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .35rem;
+    text-align: start;
+  }
+  .payroll-page .pr-cards > tbody > tr > td:has(.d-flex.flex-column)::before {
+    flex: none;
+    max-width: 100%;
+  }
+  .payroll-page .pr-cards td .d-flex.flex-column {
+    min-width: 0;
+  }
+  .payroll-page .pr-cards td .d-flex.justify-content-between {
+    gap: .75rem;
+  }
+
+  /* ── Overtime / Bonus: المبلغ بارز ── */
+  .payroll-page .pr-ot    > tbody > tr > td:last-child,
+  .payroll-page .pr-bonus > tbody > tr > td:last-child {
+    background: rgba(15, 23, 42, .035);
+    border-top: 1px solid rgba(148, 163, 184, .3);
+    font-size: .95rem;
+    font-weight: 700;
+  }
+
+  /* ── Daily: إجمالي اليوم بارز ── */
+  .payroll-page .pr-daily > tbody > tr > td:last-child {
+    background: rgba(15, 23, 42, .045);
+    border-top: 1px solid rgba(148, 163, 184, .3);
+    font-size: .95rem;
+    font-weight: 700;
+  }
+
+  /* ── Footer الإجماليات: Overtime / Bonus (سطر واحد) ── */
+  .payroll-page .pr-tfoot-row {
+    display: block;
+    margin-top: .75rem;
+  }
+  .payroll-page .pr-tfoot-row > tr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    border: 1px solid var(--pr-border);
+    border-radius: 12px;
+    background:
+      linear-gradient(var(--bs-table-bg, transparent), var(--bs-table-bg, transparent)),
+      var(--pr-soft);
+  }
+  .payroll-page .pr-tfoot-row > tr > td {
+    display: block;
+    width: auto;
+    padding: .75rem .9rem;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    font-size: .9rem;
+  }
+
+  /* ── Footer الإجماليات: Daily (كارت كامل) ── */
+  .payroll-page .pr-tfoot-card {
+    display: block;
+    margin-top: .75rem;
+  }
+  .payroll-page .pr-tfoot-card > tr {
+    display: block;
+    border: 1.5px solid #94a3b8;
+    border-radius: 12px;
+    overflow: hidden;
+    background:
+      linear-gradient(var(--bs-table-bg, transparent), var(--bs-table-bg, transparent)),
+      #f1f5f9;
+  }
+  .payroll-page .pr-tfoot-card > tr > td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    padding: .55rem .9rem;
+    border: 0;
+    border-bottom: 1px solid rgba(148, 163, 184, .3);
+    background: transparent;
+    box-shadow: none;
+    text-align: end;
+    font-size: .88rem;
+  }
+  .payroll-page .pr-tfoot-card > tr > td:last-child {
+    border-bottom: 0;
+  }
+  .payroll-page .pr-tfoot-card > tr > td::before {
+    content: attr(data-label);
+    flex: 0 0 36%;
+    max-width: 40%;
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--pr-muted);
+    text-align: start;
+  }
+  .payroll-page .pr-tfoot-card > tr > td:not([data-label])::before {
+    display: none;
+  }
+  .payroll-page .pr-tfoot-card > tr > td:first-child {
+    justify-content: flex-start;
+    background: rgba(15, 23, 42, .06);
+    border-bottom: 1px solid #94a3b8;
+    text-align: start;
+    font-size: .92rem;
+  }
+  .payroll-page .pr-tfoot-card > tr > td:has(.d-flex.flex-column) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .35rem;
+    text-align: start;
+  }
+  .payroll-page .pr-tfoot-card > tr > td:has(.d-flex.flex-column)::before {
+    flex: none;
+    max-width: 100%;
+  }
+  .payroll-page .pr-tfoot-card td .d-flex.justify-content-between {
+    gap: .75rem;
+  }
+
+  /* ═══════════════════════════════════════════
+     Policy Timeline — كروت مرقّمة ومتوصّلة
+     (بتحل مشكلة إن السياستين "داخلين في بعض")
+  ═══════════════════════════════════════════ */
+
+  .payroll-page .pr-policy > tbody {
+    position: relative;
+    counter-reset: pol;
+  }
+
+  /* خط الـ Timeline: بيظهر بس لما يبقى فيه أكتر من سياسة */
+  .payroll-page .pr-policy > tbody:has(> tr:nth-child(2)) {
+    padding-inline-start: 1.7rem;
+  }
+  .payroll-page .pr-policy > tbody:has(> tr:nth-child(2))::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 9px;
+    top: 14px;
+    bottom: 14px;
+    width: 2px;
+    border-radius: 2px;
+    background: #bfd4ff;
+  }
+
+  /* كارت السياسة: Grid من 6 أعمدة (Tiles) */
+  .payroll-page .pr-policy > tbody > tr {
+    counter-increment: pol;
+    position: relative;
+    overflow: visible;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: .5rem;
+    padding: .75rem;
+    margin-bottom: .9rem;
+  }
+  .payroll-page .pr-policy > tbody > tr:last-child {
+    margin-bottom: 0;
+  }
+
+  /* النقطة المرقّمة */
+  .payroll-page .pr-policy > tbody:has(> tr:nth-child(2)) > tr::before {
+    content: counter(pol);
+    position: absolute;
+    inset-inline-start: -1.7rem;
+    top: .7rem;
+    width: 20px;
+    height: 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #0d6efd;
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 700;
+    line-height: 1;
+    box-shadow: 0 0 0 3px #fff;
+  }
+
+  /* كل خلية = Tile */
+  .payroll-page .pr-policy > tbody > tr > td {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: .2rem;
+    padding: .55rem .65rem;
+    background: var(--pr-soft);
+    border: 1px solid #eef2f7;
+    border-radius: 10px;
+    text-align: start;
+    font-size: .9rem;
+    font-weight: 600;
+  }
+  .payroll-page .pr-policy > tbody > tr > td::before {
+    flex: none;
+    max-width: 100%;
+    font-size: .68rem;
+    font-weight: 700;
+    color: var(--pr-muted);
+  }
+
+  /* الأول = Scope (Badge) بعرض الكارت */
+  .payroll-page .pr-policy > tbody > tr > td:first-child {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 0 .5rem;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--pr-border);
+    border-radius: 0;
+  }
+
+  /* من / إلى جنب بعض */
+  .payroll-page .pr-policy > tbody > tr > td:nth-child(2),
+  .payroll-page .pr-policy > tbody > tr > td:nth-child(3) {
+    grid-column: span 3;
+  }
+
+  /* جدول الأسعار: القيم 2×2 + الغياب بعرض كامل */
+  .payroll-page .pr-policy-rates > tbody > tr > td:nth-child(n+4) {
+    grid-column: span 3;
+  }
+  .payroll-page .pr-policy-rates > tbody > tr > td:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ───────────────────────────────────────────────
+   3) موبايل صغير (≤ 380px)
+─────────────────────────────────────────────── */
+@media (max-width: 380px) {
+  .payroll-page { --pr-gutter: .6rem; }
+  .payroll-page .card-body { padding: .85rem; }
+  .payroll-page > .d-flex:first-child > h3 { font-size: 1.1rem; }
+
+  .payroll-page .pr-cards > tbody > tr > td,
+  .payroll-page .pr-tfoot-card > tr > td {
+    padding-inline: .75rem;
+  }
+  .payroll-page .pr-policy > tbody > tr { padding: .6rem; }
+  .payroll-page .pr-policy > tbody > tr > td { padding: .5rem .55rem; }
+}
+
+/* ───────────────────────────────────────────────
+   4) تفضيلات الحركة
+─────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .payroll-page * {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   5) GUARD — تحييد قواعد index.css العامة جوه صفحات الرواتب فقط
+   ───────────────────────────────────────────────────────────
+   index.css فيه قواعد عامة (.card-header gradient, .card margin/padding,
+   .table min-width ...) كانت بتبوّظ الصفحتين. هنا بنعزلهم بس جوه
+   .payroll-page من غير ما نلمس باقي السيستم.
+═══════════════════════════════════════════════════════════ */
+
+/* (أ) .card-header: الـ gradient البنفسجي + الـ ::before المتحرك
+       كانوا بيغطّوا ألوان bg-success / bg-info / bg-warning / bg-white */
+.payroll-page .card-header {
+  background-image: none;
+  background-color: var(--bs-card-cap-bg, rgba(0, 0, 0, .03));  /* الـ bg-* utilities لسه بتكسب (!important) */
+  color: inherit;
+  border-radius: var(--bs-card-inner-border-radius, 0) var(--bs-card-inner-border-radius, 0) 0 0;
+  overflow: visible;
+}
+.payroll-page .card-header::before {
+  display: none;
+  animation: none;
+}
+
+/* (ب) على اللمس: ما نعملش "lift" للكارت عند الـ hover/tap */
+@media (hover: none) {
+  .payroll-page .card:not(.modern-card):hover {
+    transform: none;
+    box-shadow: var(--pr-shadow);
+  }
+}
+
+@media (max-width: 768px) {
+
+  /* (ج) .card margin/padding العامة (كانت بتتحط على الكارت نفسه
+         + padding الـ card-body = مسافات مضاعفة وعرض أقل) */
+  .payroll-page .card:not(.modern-card) {
+    margin: 0;
+    padding: 0;
+  }
+  .payroll-page .card-header:not(.modern-card-header) {
+    padding: .8rem 1rem !important;
+  }
+
+  /* (د) .table { min-width: 550/600px } العامة:
+         كانت بتخلّي كروت الجداول أعرض من الشاشة، وbody فيه overflow-x:hidden
+         فالجزء الزايد كان بيتقصّ ومبيظهرش */
+  .payroll-page .table.pr-cards {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  /* جدول الخصومات (عمودين) ما يحتاجش سكرول أفقي */
+  .payroll-page .table-responsive > .table:not(.pr-cards):not(:has(> thead)) {
+    min-width: 0 !important;
+    width: 100%;
+  }
+
+  /* (هـ) حقول الإدخال: نكسب على .form-control:not(.form-control-modern) العامة */
+  .payroll-page.container-fluid .form-control,
+  .payroll-page.container-fluid .form-select {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  /* (و) .btn العامة بتمنع .btn-sm من إنه يبقى صغير فعلًا */
+  .payroll-page .btn.btn-sm {
+    padding: .4rem .8rem;
+    font-size: .8rem;
+  }
+}

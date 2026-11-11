@@ -5,6 +5,10 @@
   },
 
   "quickActions": {
+     "empattendance": {
+      "title":       "سجلات حضور الموظفين اليومية",
+      "description": "سجلات حضور الموظفين اليومية"
+    },
     "addEmployee": {
       "title":       "إضافة موظف جديد",
       "description": "تسجيل موظف جديد في النظام"

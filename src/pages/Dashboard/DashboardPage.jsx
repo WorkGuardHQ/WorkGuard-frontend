@@ -7,6 +7,14 @@ import logo from '../../assets/loginlogo.png';
 
 
 const QUICK_ACTIONS = [
+ {
+  id: 'empattendance',
+  icon: 'fa-solid fa-clipboard-check',
+  color: '#f59e0b',
+  path: '/employee-attendance',
+  mobileOnly: true,
+},
+  
   { id: 'addEmployee',      icon: 'fa-user-plus',      color: '#10b981', path: '/add-employee'          },
   {
     id: 'bulkImportEmployees',
@@ -156,7 +164,9 @@ const scrollByDir = (dir) => {
         <button
           key={action.id}
           type="button"
-          className="quick-action-btn"
+          className={`quick-action-btn ${
+      action.mobileOnly ? 'mobile-only-action' : ''
+    }`}
           onClick={() => navigate(action.path)}
           style={{ '--action-color': action.color }}
         >

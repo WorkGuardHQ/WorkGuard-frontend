@@ -503,9 +503,9 @@ checkOutTime: createForm.checkOutTime
                       const isEditing = editingId === rec._id;
                       return (
                         <tr key={rec._id} className={rec.invalidated ? 'att-rec-invalid' : ''}>
-                          <td><strong>{rec.branch?.name || '—'}</strong></td>
+                          <td data-label={t('branch')}><strong>{rec.branch?.name || '—'}</strong></td>
 
-                          <td>
+                          <td data-label={t('checkIn')}>
                             {isEditing ? (
                               <input type="datetime-local" className="form-control form-control-sm" style={{ minWidth: 170 }} value={form.checkInTime} onChange={e => setForm({ ...form, checkInTime: e.target.value })} />
                             ) : (
@@ -522,7 +522,7 @@ checkOutTime: createForm.checkOutTime
                             )}
                           </td>
 
-                          <td>
+                          <td data-label={t('checkOut')}>
                             {isEditing ? (
                               <input type="datetime-local" className="form-control form-control-sm" style={{ minWidth: 170 }} value={form.checkOutTime} onChange={e => setForm({ ...form, checkOutTime: e.target.value })} />
                             ) : (
@@ -534,10 +534,10 @@ checkOutTime: createForm.checkOutTime
                             )}
                           </td>
 
-                          <td>{rec.lateMinutes > 0 ? <span className="att-min-badge warn">{rec.lateMinutes} {t('min')}</span> : '—'}</td>
-                          <td>{rec.earlyLeaveMinutes > 0 ? <span className="att-min-badge dang">{rec.earlyLeaveMinutes} {t('min')}</span> : '—'}</td>
+                          <td data-label={t('late')}>{rec.lateMinutes > 0 ? <span className="att-min-badge warn">{rec.lateMinutes} {t('min')}</span> : '—'}</td>
+                          <td data-label={t('earlyLeave')}>{rec.earlyLeaveMinutes > 0 ? <span className="att-min-badge dang">{rec.earlyLeaveMinutes} {t('min')}</span> : '—'}</td>
 
-                          <td style={{ maxWidth: 220 }}>
+                          <td data-label={t('notes')} style={{ maxWidth: 220 }}>
                             {isEditing ? (
                               <textarea className="form-control" rows="3" value={form.notes} onChange={e => setForm({ ...form, notes: e.target.value })} placeholder={t('notes')} style={{ width: '100%', minWidth: 220, minHeight: 70, fontSize: '.8rem', resize: 'vertical' }} />
                             ) : (
@@ -548,7 +548,7 @@ checkOutTime: createForm.checkOutTime
 
                             
                           </td>
-<td className="text-center">
+<td className="text-center" data-label={t('invalidated')}>
  {isEditing ? (
    <label
     style={{
@@ -633,11 +633,11 @@ checkOutTime: createForm.checkOutTime
                     <tbody>
                       {transits.map((tr, idx) => (
                         <tr key={idx}>
-                          <td>{tr.fromBranchName || '—'}</td>
-                          <td>{tr.toBranchName || '—'}</td>
-                          <td><strong>{tr.gapMinutes}</strong> {t('min')}</td>
-                          <td>{tr.threshold || 0} {t('min')}</td>
-                          <td className={tr.deductionMinutes > 0 ? 'att-transit-deduction' : ''}>
+                          <td data-label={t('from')}>{tr.fromBranchName || '—'}</td>
+                          <td data-label={t('to')}>{tr.toBranchName || '—'}</td>
+                          <td data-label={t('gapMinutes')}><strong>{tr.gapMinutes}</strong> {t('min')}</td>
+                          <td data-label={t('threshold')}>{tr.threshold || 0} {t('min')}</td>
+                          <td data-label={t('deductionMinutes')} className={tr.deductionMinutes > 0 ? 'att-transit-deduction' : ''}>
                             {tr.deductionMinutes > 0 ? `−${tr.deductionMinutes} ${t('min')}` : '0'}
                           </td>
                         </tr>
@@ -678,13 +678,13 @@ checkOutTime: createForm.checkOutTime
           return (
             <tr key={idx}>
 
-              <td>
+              <td data-label={t('breakDuration')}>
                 <strong>
                   {gap.gapMinutes || 0}
                 </strong> {t('min')}
               </td>
 
-              <td>
+              <td data-label={t('allowedMinutes')}>
                 {allowed > 0
                   ? `${allowed} ${t('min')}`
                   : `0 ${t('min')}`
@@ -692,6 +692,7 @@ checkOutTime: createForm.checkOutTime
               </td>
 
               <td
+                data-label={t('deductionMinutes')}
                 className={
                   gap.deductionMinutes > 0
                     ? 'att-transit-deduction'

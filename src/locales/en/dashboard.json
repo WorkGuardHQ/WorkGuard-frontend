@@ -5,6 +5,10 @@
   },
 
   "quickActions": {
+    "empattendance": {
+      "title":       " Employee Attendance",
+      "description": "Record employee attendance for the day"
+    },
     "addEmployee": {
       "title":       "Add New Employee",
       "description": "Register a new employee in the system"

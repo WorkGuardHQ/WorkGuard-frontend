@@ -1541,12 +1541,13 @@ html[dir="rtl"] .notification-dropdown {
     display: flex;
     align-items: center;
     flex-wrap: nowrap;
-    min-height: 64px;
+    min-height: 54px;
   }
 
   /* Logo */
   .modern-navbar .navbar-logo-wrapper {
     flex: 0 0 auto;
+   
   }
 
   .modern-navbar .navbar-logo {

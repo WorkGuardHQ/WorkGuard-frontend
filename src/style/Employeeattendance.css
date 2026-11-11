@@ -876,3 +876,647 @@
   .att-filters-grid { grid-template-columns: 1fr; }
   .att-create-grid  { grid-template-columns: 1fr; }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   EmployeeAttendance — POLISH LAYER (CSS only)
+   ───────────────────────────────────────────────────────────
+   ✅ الصقي الملف ده في آخر Employeeattendance.css (لازم يبقى آخر حاجة)
+   ✅ مفيش أي تغيير في الـ JSX أو المحتوى أو اللوجيك
+   ✅ كله Logical Properties => شغال RTL و LTR تلقائيًا
+═══════════════════════════════════════════════════════════ */
+
+/* ───────────────────────────────────────────────
+   1) تحسينات عامة (كل الشاشات)
+─────────────────────────────────────────────── */
+.att-page {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.att-table tbody tr,
+.att-btn,
+.att-btn-details,
+.att-btn-policy,
+.att-pagination-btn,
+.att-modal-close {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* سكرول أفقي ناعم داخل كارت الجدول (الـ wrapper عليه inline style) */
+.att-table-card > div {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* Focus واضح للكيبورد بدون ما يظهر عند اللمس */
+.att-btn:focus-visible,
+.att-btn-details:focus-visible,
+.att-btn-policy:focus-visible,
+.att-pagination-btn:focus-visible,
+.att-modal-close:focus-visible,
+.att-table tbody tr:focus-visible {
+  outline: 2px solid var(--att-amber);
+  outline-offset: 2px;
+}
+
+/* fallback للمتغير المعلّق في الملف الأصلي */
+.att-btn-ghost:hover:not(:disabled) {
+  background: var(--att-bg, #f4f6fb);
+}
+
+.att-modal-dialog {
+  max-height: 90vh;
+  max-height: 90dvh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .att-spinner { animation-duration: 1.8s; }
+  .att-modal-overlay,
+  .att-modal-dialog,
+  .att-create-card { animation: none; }
+  .att-table tbody tr,
+  .att-records-table tbody tr,
+  .att-transit-table tbody tr { transition: none; }
+}
+
+/* ───────────────────────────────────────────────
+   2) تابلت وموبايل (≤ 768px)
+─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+  /* منع زووم iOS التلقائي عند الضغط على الحقول */
+  .att-filter-group .form-control,
+  .att-filter-group .form-select,
+  .att-create-field .form-control,
+  .att-create-field .form-select {
+    font-size: 16px;
+    min-height: 44px;
+  }
+
+  /* Header */
+  .att-page-header {
+    gap: .85rem;
+    border-radius: 14px;
+  }
+  .att-page-title {
+    font-size: 1.15rem;
+    line-height: 1.35;
+  }
+  .att-page-header-right {
+    width: 100%;
+    gap: .5rem;
+  }
+  .att-btn-policy {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  /* Filters */
+  .att-filters-card {
+    padding: 1.1rem 1rem;
+    border-radius: 14px;
+  }
+  .att-filter-footer {
+    gap: .75rem 1rem;
+  }
+  .att-filter-check {
+    min-height: 44px;
+  }
+  .att-filter-check input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+  }
+  .att-result-count {
+    margin-inline-start: 0;
+    width: 100%;
+  }
+
+  /* Pagination: أزرار كبيرة وسهلة اللمس */
+  .att-pagination {
+    gap: .6rem;
+  }
+  .att-pagination-info {
+    order: -1;
+    width: 100%;
+    text-align: center;
+    padding: 0;
+  }
+  .att-pagination-btn {
+    flex: 1 1 40%;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  /* Modal */
+  .att-modal-footer .att-btn,
+  .att-create-actions .att-btn {
+    justify-content: center;
+    min-height: 44px;
+  }
+  .att-modal-footer .att-btn { width: 100%; }
+  .att-create-actions .att-btn { flex: 1; }
+
+  .att-day-summary-strip {
+    padding: .75rem .85rem;
+    gap: .5rem;
+  }
+
+  /* أزرار صغيرة بحجم لمس مريح */
+  .att-btn-sm {
+    min-height: 36px;
+    padding: .3rem .8rem;
+  }
+}
+
+/* ───────────────────────────────────────────────
+   3) الجدول الرئيسي → كروت (≤ 640px)
+   CSS فقط — نفس الـ DOM ونفس الـ onClick
+─────────────────────────────────────────────── */
+@media (max-width: 640px) {
+
+  /* الكارت الخارجي شفاف عشان الكروت هي اللي تظهر
+     (حالات loading / empty تفضل بالكارت الأبيض لأن مفيش جدول فيها) */
+  .att-table-card:has(.att-table) {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .att-table-card:has(.att-table) > div {
+    overflow: visible !important; /* بيلغي inline overflowX */
+  }
+
+  .att-table-card .att-table,
+  .att-table-card .att-table tbody {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+
+  /* إخفاء الهيدر بشكل يحافظ على الـ accessibility */
+  .att-table-card .att-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  /* الكارت */
+  .att-table-card .att-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    margin-bottom: .85rem;
+    background: var(--att-white);
+    border: 1px solid var(--att-border);
+    border-inline-start-width: 1px;
+    border-radius: 14px;
+    box-shadow: var(--att-shadow-sm);
+    overflow: hidden;
+    transition: background var(--att-t), box-shadow var(--att-t);
+  }
+  .att-table-card .att-table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+  .att-table-card .att-table tbody tr:hover {
+    background: var(--att-white);
+  }
+  .att-table-card .att-table tbody tr:active {
+    background: #f4f7ff;
+    box-shadow: 0 1px 4px rgba(15, 31, 61, .12);
+  }
+  .att-table-card .att-table tbody tr.att-row-invalid {
+    background: #fff5f5;
+    border-color: #fecaca;
+    border-inline-start: 4px solid var(--att-danger);
+  }
+
+  /* الخلايا */
+  .att-table-card .att-table tbody td {
+    order: 3;
+    grid-column: 1 / -1;
+    padding: .7rem 1rem;
+    border: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .att-table-card .att-table tbody td:empty {
+    display: none;
+  }
+
+  /* ترتيب العرض: موظف → تاريخ + حالة → فروع → ملخص → زر */
+  .att-table-card .att-table tbody td:has(.att-emp-name) {
+    order: 0;
+    padding: .85rem 1rem;
+    background: #f8faff;
+    border-bottom: 1px solid var(--att-border);
+  }
+  .att-table-card .att-table tbody td:has(.att-date-main) {
+    order: 1;
+    grid-column: 1;
+    padding-bottom: .35rem;
+  }
+  .att-table-card .att-table tbody td:has(.att-badge) {
+    order: 2;
+    grid-column: 2;
+    align-self: center;
+    justify-self: end;
+    padding-bottom: .35rem;
+  }
+  /* الفروع (أو "—") = أي خلية ملهاش تعريف تاني، فبناخد order الافتراضي 3 */
+  .att-table-card .att-table tbody td:nth-child(n+2):not(:last-child):not(:has(.att-emp-name, .att-date-main, .att-badge, .att-sumrow, .att-no-penalty)) {
+    order: 3;
+    padding-top: .35rem;
+    padding-bottom: .5rem;
+  }
+  .att-table-card .att-table tbody td:has(.att-sumrow),
+  .att-table-card .att-table tbody td:has(.att-no-penalty) {
+    order: 4;
+    margin-inline: 1rem;
+    padding: .7rem 0;
+    border-top: 1px dashed var(--att-border);
+  }
+  .att-table-card .att-table tbody td:last-child {
+    order: 5;
+    padding: .5rem 1rem 1rem;
+  }
+
+  /* محتوى الخلايا */
+  .att-emp-name  { font-size: .95rem; }
+  .att-emp-email { font-size: .76rem; overflow-wrap: anywhere; }
+  .att-date-main { font-size: .92rem; }
+  .att-date-day  { font-size: .74rem; }
+  .att-branch-item { font-size: .82rem; margin-bottom: 4px; }
+  .att-sumrow {
+    font-size: .8rem;
+    margin-bottom: 5px;
+    flex-wrap: wrap;
+  }
+  .att-sumrow i { font-size: .75rem; }
+  .att-badge {
+    font-size: .72rem;
+    padding: .3rem .75rem;
+  }
+
+  /* زر التفاصيل بعرض الكارت */
+  .att-table-card .att-table tbody td:last-child .att-btn-details {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+    font-size: .85rem;
+    font-weight: 600;
+  }
+  .att-table-card .att-table tbody td:last-child .att-btn-details:active {
+    background: var(--att-navy);
+    color: #fff;
+  }
+
+  /* Loading / Empty أنضف على الموبايل */
+  .att-loading,
+  .att-empty {
+    padding: 3rem 1.25rem;
+  }
+}
+
+/* ───────────────────────────────────────────────
+   4) الموبايل (≤ 576px) — المودال كـ Bottom Sheet
+─────────────────────────────────────────────── */
+@media (max-width: 576px) {
+
+  .att-page {
+    padding: .85rem .75rem;
+  }
+
+  .att-modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .att-modal-dialog {
+    max-width: 100%;
+    max-height: 92vh;
+    max-height: 92dvh;
+    border-radius: 18px 18px 0 0;
+    animation: att-sheet-up .26s cubic-bezier(.2, .8, .2, 1);
+  }
+
+  .att-modal-header {
+    padding: 1rem 1.1rem;
+    gap: .7rem;
+  }
+  .att-modal-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.05rem;
+    border-radius: 10px;
+  }
+  .att-modal-user-name { font-size: 1rem; }
+  .att-modal-date      { font-size: .76rem; flex-wrap: wrap; }
+  .att-modal-close {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+  }
+
+  .att-modal-body {
+    padding: 1rem;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .att-modal-footer {
+    padding: .85rem 1rem;
+    padding-bottom: calc(.85rem + env(safe-area-inset-bottom, 0px));
+    gap: .6rem;
+  }
+
+  .att-create-card {
+    padding: 1rem;
+  }
+  .att-create-actions {
+    flex-direction: column-reverse;
+  }
+  .att-create-actions .att-btn {
+    width: 100%;
+    flex: none;
+  }
+
+  .att-day-chip {
+    font-size: .72rem;
+  }
+
+  /* Transit rows */
+  .att-transit-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .5rem;
+    padding: .8rem 1rem;
+  }
+  .att-transit-route { flex-wrap: wrap; }
+
+  /* سكرول الجداول داخل المودال: scrollbar أنحف */
+  .att-table-scroll::-webkit-scrollbar { height: 5px; }
+}
+
+@keyframes att-sheet-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+/* ───────────────────────────────────────────────
+   5) شاشات صغيرة جدًا (≤ 380px)
+─────────────────────────────────────────────── */
+@media (max-width: 380px) {
+  .att-page-title { font-size: 1.05rem; }
+  .att-total-badge { font-size: .75rem; padding: .25rem .7rem; }
+
+  .att-table-card .att-table tbody td:has(.att-emp-name),
+  .att-table-card .att-table tbody td:last-child {
+    padding-inline: .85rem;
+  }
+  .att-table-card .att-table tbody td:has(.att-date-main),
+  .att-table-card .att-table tbody td:has(.att-branch-item) {
+    padding-inline: .85rem;
+  }
+  .att-table-card .att-table tbody td:has(.att-sumrow),
+  .att-table-card .att-table tbody td:has(.att-no-penalty) {
+    margin-inline: .85rem;
+  }
+  .att-badge { font-size: .68rem; padding: .28rem .6rem; }
+}
+
+/* ───────────────────────────────────────────────
+   6) موبايل Landscape (ارتفاع قليل)
+─────────────────────────────────────────────── */
+@media (max-height: 480px) and (orientation: landscape) {
+  .att-modal-overlay { align-items: center; padding: .5rem; }
+  .att-modal-dialog {
+    max-height: 96vh;
+    max-height: 96dvh;
+    border-radius: var(--att-radius);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   MODAL TABLES → CARDS  (Records + Transit + Break)
+   ───────────────────────────────────────────────────────────
+   ✅ الصقيه في آخر Employeeattendance.css (بعد كل البلوكات اللي قبله)
+   ✅ محتاج الـ JSX المحدّث (data-label على الـ td) — مفيش أي لوجيك اتغيّر
+   ✅ بيشتغل على الموبايل (≤ 640px) بس؛ الديسكتوب زي ما هو
+═══════════════════════════════════════════════════════════ */
+
+@media (max-width: 640px) {
+
+  /* ── الحاويات: نلغي السكرول الأفقي والإطار والظل ── */
+  .att-table-scroll:has(> .att-records-table),
+  .att-transit-card .att-table-scroll {
+    overflow: visible;
+    background: none;
+    border: 0;
+    border-radius: 0;
+  }
+  .att-transit-card .att-table-scroll {
+    padding: .75rem;
+  }
+
+  /* ── الجدول نفسه ── */
+  .att-table-scroll .att-records-table,
+  .att-table-scroll .att-transit-table,
+  .att-table-scroll .att-records-table tbody,
+  .att-table-scroll .att-transit-table tbody {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    background: transparent;
+  }
+
+  /* الهيدر مخفي بصريًا (محفوظ للـ screen readers) */
+  .att-table-scroll .att-records-table thead,
+  .att-table-scroll .att-transit-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  /* ── الكارت ── */
+  .att-table-scroll .att-records-table tbody tr,
+  .att-table-scroll .att-transit-table tbody tr {
+    display: block;
+    margin-bottom: .75rem;
+    background: var(--att-white);
+    border: 1px solid var(--att-border);
+    border-radius: 14px;
+    box-shadow: var(--att-shadow-sm);
+    overflow: hidden;
+  }
+  .att-table-scroll .att-records-table tbody tr:last-child,
+  .att-table-scroll .att-transit-table tbody tr:last-child {
+    margin-bottom: 0;
+    border-bottom: 1px solid var(--att-border);
+  }
+  .att-table-scroll .att-records-table tbody tr.att-rec-invalid {
+    background: #fff5f5;
+    border-color: #fecaca;
+    border-inline-start: 4px solid var(--att-danger);
+  }
+
+  /* ── الخلايا: Label ←→ Value ── */
+  .att-table-scroll .att-records-table tbody td,
+  .att-table-scroll .att-transit-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: .75rem;
+    max-width: none !important;     /* بيلغي inline maxWidth على الملاحظات */
+    padding: .65rem 1rem;
+    border: 0;
+    border-bottom: 1px solid #eef2fb;
+    background: transparent;
+    text-align: end;
+    font-size: .85rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .att-table-scroll .att-records-table tbody td:last-child,
+  .att-table-scroll .att-transit-table tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .att-table-scroll .att-records-table tbody td::before,
+  .att-table-scroll .att-transit-table tbody td::before {
+    content: attr(data-label);
+    flex: 0 0 38%;
+    max-width: 38%;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--att-muted);
+    text-align: start;
+  }
+  .att-table-scroll .att-records-table tbody td:not([data-label])::before,
+  .att-table-scroll .att-transit-table tbody td:not([data-label])::before {
+    display: none;
+  }
+
+  /* ── كارت السجلات ── */
+
+  /* اسم الفرع = هيدر الكارت (بيلغي الـ sticky بتاع الجولة اللي فاتت) */
+  .att-table-scroll .att-records-table tbody td:first-child {
+    position: static;
+    justify-content: flex-start;
+    padding: .8rem 1rem;
+    background: #f8faff;
+    border-bottom: 1px solid var(--att-border);
+    border-inline-end: 0;
+    font-size: .92rem;
+    text-align: start;
+  }
+  .att-table-scroll .att-records-table tbody td:first-child::before {
+    display: none;
+  }
+
+  /* الملاحظات: Label فوق والنص تحته */
+  .att-table-scroll .att-records-table tbody td:nth-child(6) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .3rem;
+    text-align: start;
+  }
+  .att-table-scroll .att-records-table tbody td:nth-child(6)::before {
+    flex: none;
+    max-width: 100%;
+  }
+
+  /* وضع التعديل: الـ inputs بعرض الكارت (وبتلغي inline min-width) */
+  .att-table-scroll .att-records-table tbody td:has(input:not([type="checkbox"]), textarea) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .4rem;
+    text-align: start;
+  }
+  .att-table-scroll .att-records-table tbody td:has(input:not([type="checkbox"]), textarea)::before {
+    flex: none;
+    max-width: 100%;
+  }
+  .att-table-scroll .att-records-table td input.form-control,
+  .att-table-scroll .att-records-table td textarea.form-control {
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 16px !important;     /* منع زووم iOS */
+  }
+  .att-table-scroll .att-records-table td input.form-control {
+    min-height: 44px;
+  }
+  .att-table-scroll .att-records-table td textarea.form-control {
+    min-height: 90px !important;
+  }
+
+  /* خلية الأزرار (من غير data-label) */
+  .att-table-scroll .att-records-table tbody td:not([data-label]) {
+    display: block;
+    padding: .75rem 1rem 1rem;
+    background: #fafbff;
+    border-top: 1px solid var(--att-border);
+    border-bottom: 0;
+    text-align: center;
+  }
+  .att-table-scroll .att-records-table tbody td:not([data-label]) > div {
+    width: 100%;
+    gap: .5rem !important;
+  }
+  .att-table-scroll .att-records-table tbody td:not([data-label]) .att-btn {
+    flex: 1;
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+    font-size: .85rem;
+  }
+
+  /* ── كروت المواصلات والاستراحة ── */
+  .att-table-scroll .att-transit-table tbody td {
+    font-weight: 500;
+    color: var(--att-navy);
+  }
+  .att-table-scroll .att-transit-table tbody td.att-transit-deduction {
+    color: var(--att-danger);
+    font-weight: 700;
+  }
+  /* أول خلية = هيدر الكارت */
+  .att-table-scroll .att-transit-table tbody td:first-child {
+    background: #f8faff;
+    border-bottom: 1px solid var(--att-border);
+    font-weight: 600;
+  }
+
+  /* hover مش مطلوب في الكروت */
+  .att-table-scroll .att-records-table tbody tr:hover,
+  .att-table-scroll .att-transit-table tbody tr:hover {
+    background: var(--att-white);
+  }
+  .att-table-scroll .att-records-table tbody tr.att-rec-invalid:hover {
+    background: #fff5f5;
+  }
+}
+
+@media (max-width: 380px) {
+  .att-table-scroll .att-records-table tbody td,
+  .att-table-scroll .att-transit-table tbody td {
+    padding-inline: .85rem;
+  }
+  .att-transit-card .att-table-scroll {
+    padding: .6rem;
+  }
+}

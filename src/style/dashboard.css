@@ -1062,6 +1062,11 @@
   gap: 1.5rem;
   margin-bottom: 2rem;
 }
+/* Hidden by default on desktop */
+.mobile-only-action {
+  display: none !important;
+}
+
 
 .action-card-simple {
   background: rgb(252, 252, 253);
@@ -1464,6 +1469,9 @@ text-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
 .qa-arrow { display: none; }
 
 @media (max-width: 768px) {
+    .mobile-only-action {
+    display: flex !important;
+  }
   .quick-actions-grid {
     display: flex;
     grid-template-columns: none;
@@ -1519,3 +1527,4 @@ text-shadow: 0 1px 2px rgba(15, 23, 42, 0.25);
 @media (max-width: 480px) {
   .quick-action-btn { flex-basis: 78%; }
 }
+
