@@ -1381,8 +1381,8 @@
   "monthlyReport": "تقرير شهري",
   "workingDays": "أيام العمل",
   "absences": "الغيابات",
-  "totalLateMinutes": "إجمالي دقائق التأخير",
-  "totalEarlyLeaveMinutes": "إجمالي دقائق المغادرة المبكرة",
+  
+ 
   "netSalary": "الراتب الصافي",
   "deductions": "الخصومات",
   "absence": "الغياب",
@@ -1480,18 +1480,26 @@
   "logoutConfirm": "هل ترغب في تسجيل الخروج من النظام؟"
 
 ,
-"devices":{
-   "toastApproved": "تم اعتماد الجهاز بنجاح",
-    "toastDeleted": "تم حذف الجهاز بنجاح",
-    "toastEnabled": "تم تفعيل الجهاز بنجاح",
-    "toastDisabled": "تم تعطيل الجهاز بنجاح",
-    "confirmDelete": "هل أنت متأكد من حذف هذا الجهاز؟",
- "actions":{
-"reEnable":"إعادة تفعيل",
-"delete":"حذف",
-"disable":"تعطيل",
-"approve":"موافقة"
-  }}
+"devices": {
+  "title": "الأجهزة",
+  "approved": "معتمد",
+  "pending": "بانتظار الموافقة",
+  "disabled": "معطّل",
+  "registeredAt": "تاريخ التسجيل",
+  "lastUsed": "آخر استخدام",
+  "noDevices": "لا توجد أجهزة مسجّلة",
+  "toastApproved": "تم اعتماد الجهاز بنجاح",
+  "toastDeleted": "تم حذف الجهاز بنجاح",
+  "toastEnabled": "تم تفعيل الجهاز بنجاح",
+  "toastDisabled": "تم تعطيل الجهاز بنجاح",
+  "confirmDelete": "هل أنت متأكد من حذف هذا الجهاز؟",
+  "actions": {
+    "reEnable": "إعادة التفعيل",
+    "delete": "حذف",
+    "disable": "تعطيل",
+    "approve": "اعتماد"
+  }
+}
 
   ,
   "workforce": {
@@ -1501,7 +1509,22 @@
 "globalAdmin":"مدير عام",
 "branchAdmin":"مدير الفرع",
 "department":"القسم",
-"FullyRemote":"يعمل عن بُعد"
+"FullyRemote":"يعمل عن بُعد",
+
+
+  "monthlyOverview": "الملخص الشهري",
+  
+  "absentDays": "أيام الغياب",
+  "paidLeaveDays": "أيام الإجازات المدفوعة",
+  "unpaidLeaveDays": "أيام الإجازات غير المدفوعة",
+  "totalLateMinutes": "إجمالي دقائق التأخير",
+  "totalEarlyLeaveMinutes": "إجمالي دقائق الانصراف المبكر",
+  "transitDeduction": "خصم الانتقالات",
+  "invalidDays": "الأيام غير المحتسبة",
+ 
+  "selectMonthToViewStats": "يرجى اختيار شهر لعرض الإحصائيات",
+  "monthlyStatsPreviewNote": "هذه الإحصائيات أولية وسيتم اعتمادها نهائيًا في نهاية الشهر."
+
 }
 
 
