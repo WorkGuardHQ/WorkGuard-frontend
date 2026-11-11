@@ -40,8 +40,9 @@
       "description": "Manage and configure bonus policies"
     },
     "overtimeEntries": {
-      "title":       "Overtime Entries",
-      "description": "Manage and review overtime entries"
+      "title":       "Overtime & Exceptional Entries",
+      "description": "Manage and review overtime records and exceptional bonuses"
+
     },
     "holidays": {
       "title":       "Holidays & Events Management",
