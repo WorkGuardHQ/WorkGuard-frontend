@@ -1,3 +1,4 @@
+
 /* ============================================================
    src/components/payroll/EmployeePayrollHistory.jsx 
    - prop جديدة: self  → الموظف بيشوف نفسه (من غير userId ومن غير navigation)
@@ -7,6 +8,7 @@ import { useNavigate }         from 'react-router-dom';
 import { useTranslation }      from 'react-i18next';
 import { getPayrollRuns, getMyPayrollRuns } from '../../services/payroll.api';
        import MyPayrollDailyModal from './MyPayrollDailyModal';
+import '../../style/employee-payroll-history.css';
 const fmt = (n) =>
   n == null ? '—' : Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -79,23 +81,23 @@ const openRun = (run) => {
   const maxNet   = approved.length ? Math.max(...approved.map(r => r.netSalary || 0)) : 0;
 
   return (
-    <div className="card border-0 shadow-sm mt-4">
+    <div className="card border-0 shadow-sm mt-4 eph">
 
       {/* ── Header ── */}
-      <div className=" bg-white border-0 pt-4 pb-0 px-4">
-        <div className="d-flex align-items-center justify-content-between flex-wrap gap-2">
+      <div className=" bg-white border-0 pt-4 pb-0 px-4 eph-header">
+        <div className="d-flex align-items-center justify-content-between flex-wrap gap-2 eph-head-row">
           <h6 className="mb-0 fw-bold">
             <i className="fas fa-history me-2 text-primary" />
             {t('payroll.historyTitle')}
           </h6>
-          <select className="form-select form-select-sm w-auto"
+          <select className="form-select form-select-sm w-auto eph-year"
             value={year} onChange={e => setYear(+e.target.value)}>
             {years.map(y => <option key={y} value={y}>{y}</option>)}
           </select>
         </div>
 
         {!loading && approved.length > 0 && (
-          <div className="row g-2 mt-2 mb-3">
+          <div className="row g-2 mt-2 mb-3 eph-stats">
             {[
               { label: t('payroll.totalNet'),   value: fmt(totalNet), color: 'success', icon: 'fa-coins'        },
               { label: t('payroll.averageNet'), value: fmt(avgNet),   color: 'primary', icon: 'fa-chart-bar'    },
@@ -103,10 +105,10 @@ const openRun = (run) => {
               { label: t('payroll.approvedCount'), value: `${approved.length} / ${runs.length}`, color: 'info', icon: 'fa-check-circle' },
             ].map(({ label, value, color, icon }) => (
               <div className="col-6 col-sm-3" key={label}>
-                <div className={`rounded-3 p-2 text-center bg-${color} bg-opacity-10 border border-${color} border-opacity-25`}>
-                  <i className={`fas ${icon} text-${color} mb-1`} style={{ fontSize: 14 }} />
-                  <div className={`fw-bold text-${color}`} style={{ fontSize: 13 }}>{value}</div>
-                  <div className="text-muted" style={{ fontSize: 10 }}>{label}</div>
+                <div className={`rounded-3 p-2 text-center bg-${color} bg-opacity-10 border border-${color} border-opacity-25 eph-stat`}>
+                  <i className={`fas ${icon} text-${color} mb-1 eph-stat-icon`} style={{ fontSize: 14 }} />
+                  <div className={`fw-bold text-${color} eph-stat-value`} style={{ fontSize: 13 }}>{value}</div>
+                  <div className="text-muted eph-stat-label" style={{ fontSize: 10 }}>{label}</div>
                 </div>
               </div>
             ))}
@@ -115,7 +117,7 @@ const openRun = (run) => {
       </div>
 
       {/* ── Body ── */}
-      <div className="card-body px-4 pb-4 pt-2">
+      <div className="card-body px-4 pb-4 pt-2 eph-body">
         {loading ? (
           <div className="text-center py-4">
             <span className="spinner-border spinner-border-sm text-primary me-2" />
@@ -128,7 +130,7 @@ const openRun = (run) => {
           </div>
         ) : (
           <>
-            <div className="row g-2">
+            <div className="row g-2 eph-grid">
               {runs.map((run) => {
                 const isApproved = run.status === 'approved';
                 const monthColor = MONTH_COLORS[(run.period.month - 1) % 12];
@@ -140,7 +142,7 @@ const openRun = (run) => {
                 return (
                   <div className="col-6 col-md-4 col-lg-3" key={run._id}>
                     <div
-                      className="rounded-3 border h-100 overflow-hidden"
+                      className="rounded-3 border h-100 overflow-hidden eph-month"
                      style={{ cursor: 'pointer', transition: 'box-shadow .15s' }}
                       onClick={() => openRun(run)}
                       onMouseEnter={e => e.currentTarget.style.boxShadow = '0 4px 16px rgba(0,0,0,.12)'}
@@ -151,21 +153,21 @@ const openRun = (run) => {
                       <div className="p-3">
                         <div className="d-flex justify-content-between align-items-start mb-2">
                           <div>
-                            <div className="fw-bold" style={{ fontSize: 15, color: monthColor }}>{monthName}</div>
-                            <div className="text-muted" style={{ fontSize: 11 }}>{run.period.year}</div>
+                            <div className="fw-bold eph-month-name" style={{ fontSize: 15, color: monthColor }}>{monthName}</div>
+                            <div className="text-muted eph-month-year" style={{ fontSize: 11 }}>{run.period.year}</div>
                           </div>
-                          <span className={`badge ${isApproved ? 'bg-success' : 'bg-warning text-dark'}`}
+                          <span className={`badge ${isApproved ? 'bg-success' : 'bg-warning text-dark'} eph-badge`}
                             style={{ fontSize: 10 }}>
                             {isApproved ? '✓' : '⏳'} {t(`common.${run.status}`)}
                           </span>
                         </div>
 
-                        <div className="fw-bold text-success mb-2" style={{ fontSize: 16 }}>
+                        <div className="fw-bold text-success mb-2 eph-net" style={{ fontSize: 16 }}>
                           {fmt(run.netSalary)}
-                          <span className="text-muted fw-normal ms-1" style={{ fontSize: 10 }}>{t('common.currency')}</span>
+                          <span className="text-muted fw-normal ms-1 eph-cur" style={{ fontSize: 10 }}>{t('common.currency')}</span>
                         </div>
 
-                        <div style={{ fontSize: 11 }} className="d-flex flex-column gap-1">
+                        <div style={{ fontSize: 11 }} className="d-flex flex-column gap-1 eph-lines">
                           {deduction > 0 && (
                             <div className="d-flex justify-content-between text-danger">
                               <span><i className="fas fa-minus-circle me-1" />{t('payroll.deductions')}</span>
@@ -193,11 +195,11 @@ const openRun = (run) => {
             </div>
 
             {approved.length > 1 && (
-              <div className="mt-3 pt-3 border-top">
+              <div className="mt-3 pt-3 border-top eph-trend">
                 <div className="text-muted small mb-2">
                   <i className="fas fa-chart-line me-1" />{t('payroll.salaryTrend')}
                 </div>
-                <div className="d-flex align-items-end gap-1" style={{ height: 48 }}>
+                <div className="d-flex align-items-end gap-1 eph-trend-bars" style={{ height: 48 }}>
                   {runs.map((run) => {
                     const pct        = maxNet > 0 ? ((run.netSalary || 0) / maxNet) * 100 : 0;
                     const isApproved = run.status === 'approved';
@@ -205,7 +207,7 @@ const openRun = (run) => {
                     const label      = new Date(2000, run.period.month - 1).toLocaleString('en', { month: 'short' });
                     return (
                       <div key={run._id}
-                        className="flex-grow-1 rounded-top position-relative"
+                        className="flex-grow-1 rounded-top position-relative eph-bar"
                         style={{
                           height: `${Math.max(pct, 8)}%`,
                           background: isApproved ? monthColor : '#e2e8f0',
@@ -215,7 +217,7 @@ const openRun = (run) => {
                         }}
                         title={`${label} — ${fmt(run.netSalary)}`}
                         onClick={() => openRun(run)}>
-                        <div className="position-absolute w-100 text-center"
+                        <div className="position-absolute w-100 text-center eph-bar-label"
                           style={{ bottom: '100%', fontSize: 9, color: '#64748b', whiteSpace: 'nowrap' }}>
                           {label}
                         </div>

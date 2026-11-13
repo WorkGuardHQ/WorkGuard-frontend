@@ -1,5 +1,3 @@
-
-
 import { useEffect, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -206,7 +204,7 @@ const showToast = (toastData) => {
         </div>
 
         {/* ── Stats (بالنوع) ── */}
-        <div className="row g-3 mb-4">
+        <div className="row g-3 mb-4 ot-stats">
           {stats.map((stat, i) => {
             const isActive = activeType === stat.typeKey;
             return (
@@ -247,7 +245,7 @@ const showToast = (toastData) => {
 
         {/* ── Pagination ── */}
         {pagination.pages > 1 && (
-          <div className="d-flex justify-content-center mt-4 gap-2 flex-wrap">
+          <div className="d-flex justify-content-center mt-4 gap-2 flex-wrap ot-pagination">
             <button className="btn btn-sm btn-outline-secondary"
               disabled={pagination.page <= 1}
               onClick={() => loadEntries(pagination.page - 1)}>

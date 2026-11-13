@@ -6,6 +6,7 @@ import {
 
 import { deleteOvertimeEntry } from '../../services/Overtime & Bonus/overtimeEntry.api';
 import { TypeBadge, StatusBadge, SourceBadge } from './OvertimeEntryBadges';
+import '../../style/OvertimeEntryTable.css';
 
 /* ==============================================
     OvertimeEntryTable
@@ -85,10 +86,10 @@ const getEntryTimezone = (entry) => {
   ========================= */
   if (loading) {
     return (
-      <div className="card shadow-sm">
+      <div className="card shadow-sm oet">
         <div className="card-body p-0">
           <div className="table-responsive">
-            <table className="table table-hover mb-0">
+            <table className="table table-hover mb-0 oet-skel">
               <thead className="table-light">
                 <tr>{[...Array(8)].map((_, i) => (
                   <th key={i}><div className="placeholder-glow"><span className="placeholder col-8" /></div></th>
@@ -113,7 +114,7 @@ const getEntryTimezone = (entry) => {
   ========================= */
   if (!entries.length) {
     return (
-      <div className="card shadow-sm">
+      <div className="card shadow-sm oet">
         <div className="card-body text-center py-5">
           <i className="fas fa-clock fa-3x text-muted mb-3 d-block" />
           <h6 className="text-muted">{t('common.noData',{ ns: "translation" })}</h6>
@@ -126,10 +127,10 @@ const getEntryTimezone = (entry) => {
      Table
   ========================= */
   return (
-    <div className="card shadow-sm">
+    <div className="card shadow-sm oet">
       <div className="card-body p-0">
         <div className="table-responsive">
-          <table className="table table-hover align-middle mb-0">
+          <table className="table table-hover align-middle mb-0 oet-table">
             <thead className="table-light">
               <tr>
                 <th>{t('overtimeEntry.table.employee')}</th>
@@ -163,7 +164,7 @@ const getEntryTimezone = (entry) => {
                   </td>
 
                  {/* Date */}
-<td>
+<td data-label={t('overtimeEntry.table.date')}>
 
   <div className="small">
 
@@ -205,7 +206,7 @@ const getEntryTimezone = (entry) => {
 
 
                   {/* Type */}
-               <td>
+               <td data-label={t('overtimeEntry.table.type')}>
 
   <TypeBadge type={entry.type} />
 
@@ -235,10 +236,10 @@ const getEntryTimezone = (entry) => {
 </td>
 
                   {/* Source */}
-                  <td><SourceBadge source={entry.source} /></td>
+                  <td data-label={t('overtimeEntry.table.source')}><SourceBadge source={entry.source} /></td>
 
                   {/* Minutes */}
-                  <td className="text-center">
+                  <td className="text-center" data-label={t('overtimeEntry.table.minutes')}>
                     {entry.type === 'EXCEPTIONAL' ? (
                       <span className="badge bg-warning-subtle text-warning border">
   {t('exceptional')}
@@ -249,7 +250,7 @@ const getEntryTimezone = (entry) => {
                   </td>
 
                   {/* Multiplier */}
-                  <td className="text-center">
+                  <td className="text-center" data-label={t('overtimeEntry.table.multiplier')}>
                     {entry.type === 'EXCEPTIONAL' ? (
                       <span className="badge bg-warning-subtle text-warning border">
   {t('exceptional')}
@@ -262,14 +263,14 @@ const getEntryTimezone = (entry) => {
                   </td>
 
                   {/* Amount */}
-                  <td className="text-end">
+                  <td className="text-end" data-label={t('overtimeEntry.table.amount')}>
                     <span className="fw-semibold text-success">
                       {Number(entry.amount|| 0).toFixed(2)} {t('common.currency',{ ns: "translation" })}
                     </span>
                   </td>
 
                   {/* Notes (للـ EXCEPTIONAL) */}
-                  <td className="text-center">
+                  <td className="text-center" data-label={t('overtimeEntry.table.notes')}>
                     {entry.notes ? (
                       <span className="text-muted small" title={entry.notes}>
                         <i className="fas fa-comment-alt me-1" />

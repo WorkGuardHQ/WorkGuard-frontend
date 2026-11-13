@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { isGlobalAdmin } from '../../helpers/auth';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
@@ -73,7 +72,7 @@ const BranchTable = ({ branches, attendanceData, onEdit, onDelete, onToggleEmerg
 
         {/* Table */}
            <div className="table-responsive">
-          <table className="table-modern">
+          <table className="table-modern branches-table">
             <thead>
               <tr>
                 <th>{t('adminBranches.branchName')}</th>
@@ -97,15 +96,15 @@ const BranchTable = ({ branches, attendanceData, onEdit, onDelete, onToggleEmerg
                   <React.Fragment key={branch._id}>
                     {/* Main Branch Row */}
                     <tr>
-                      <td>
+                      <td data-label={t('adminBranches.branchName')}>
                         <strong>{branch.name}</strong>
                       </td>
-                      <td>{branch.location.lat}</td>
-                      <td>{branch.location.lng}</td>
-                      <td>
+                      <td data-label={t('adminBranches.latitude')}>{branch.location.lat}</td>
+                      <td data-label={t('adminBranches.longitude')}>{branch.location.lng}</td>
+                      <td data-label={t('adminBranches.radius')}>
                         {branch.radius} {t('m')}
                       </td>
-                      <td>
+                      <td data-label={t('adminBranches.allowedIPs')}>
                         {branch.allowedIPs?.length > 0 ? (
                           <span className="badge-modern badge-default">
                             {branch.allowedIPs.length} IPs
@@ -114,7 +113,7 @@ const BranchTable = ({ branches, attendanceData, onEdit, onDelete, onToggleEmerg
                           <span className="text-muted-modern">{t('adminBranches.none')}</span>
                         )}
                       </td>
-                      <td>
+                      <td data-label={t('adminBranches.transitThresholdMinutes') || 'وقت المواصلات'}>
                         {typeof branch.transitThresholdMinutes === 'number' ? (
                           <span className="badge-modern badge-success">
                             {branch.transitThresholdMinutes} {t('adminBranches.minutes') || 'دقيقة'}
@@ -164,7 +163,7 @@ const BranchTable = ({ branches, attendanceData, onEdit, onDelete, onToggleEmerg
                               }`}
                               
                             ></i> */}
-                            <i class="fas fa-wifi"></i>
+                            <i className="fas fa-wifi"></i>
 
                           </button>
                         </div>

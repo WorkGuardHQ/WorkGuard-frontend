@@ -1,3 +1,5 @@
+
+
 /* ============================================================
    src/components/payroll/MyPayrollDailyModal.jsx
    Employee Daily Payroll Breakdown
@@ -6,6 +8,7 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getMyPayrollDaily } from '../../services/payroll.api';
+import '../../style/my-payroll-daily-modal.css';
 
 const amount = (value) => {
   const number = Number(value);
@@ -178,7 +181,7 @@ export default function MyPayrollDailyModal({
 
   return (
     <div
-      className="modal d-block"
+      className="modal d-block mpd"
       style={{ background: 'rgba(15,23,42,.55)' }}
       role="dialog"
       aria-modal="true"
@@ -231,7 +234,7 @@ export default function MyPayrollDailyModal({
                 ) : (
                   <div className="table-responsive">
                     <table
-                      className="table table-sm table-hover align-middle mb-0"
+                      className="table table-sm table-hover align-middle mb-0 mpd-table"
                       style={{ fontSize: 13, minWidth: 1050 }}
                     >
                       <thead className="table-light">
@@ -287,11 +290,11 @@ export default function MyPayrollDailyModal({
 
                           return (
                             <tr key={day.date}>
-                              <td className="fw-semibold text-nowrap">
+                              <td className="fw-semibold text-nowrap" data-label={t('payroll.date', 'Date')}>
                                 {fmtDate(day.date)}
                               </td>
 
-                              <td className="text-nowrap">
+                              <td className="text-nowrap" data-label={t('payroll.status', 'Status')}>
                                 {day.status ? (
                                   <span
                                     className={`badge bg-${STATUS_STYLE[day.status] || 'secondary'}`}
@@ -301,14 +304,14 @@ export default function MyPayrollDailyModal({
                                 ) : '—'}
                               </td>
 
-                              <td>
+                              <td data-label={t('payroll.absence', 'Absence')}>
                                 {amount(day.absenceDeduction)
                                   ? money(day.absenceDeduction)
                                   : '—'}
                               </td>
 
                               {/* Late */}
-<td>
+<td data-label={t('payroll.late', 'Late')}>
   {amount(day.lateDeduction)
     ? money(day.lateDeduction)
     : '—'}
@@ -321,7 +324,7 @@ export default function MyPayrollDailyModal({
 </td>
 
 {/* Early leave */}
-<td>
+<td data-label={t('payroll.earlyLeave', 'Early leave')}>
   {amount(day.earlyLeaveDeduction)
     ? money(day.earlyLeaveDeduction)
     : '—'}
@@ -334,7 +337,7 @@ export default function MyPayrollDailyModal({
 </td>
 
 {/* Transit */}
-<td>
+<td data-label={t('payroll.transit', 'Transit')}>
   {amount(day.transitDeduction)
     ? money(day.transitDeduction)
     : '—'}
@@ -347,7 +350,7 @@ export default function MyPayrollDailyModal({
 </td>
 
 {/* Gap / Break */}
-<td>
+<td data-label={t('payroll.gap', 'Gap')}>
   {amount(day.gapDeduction)
     ? money(day.gapDeduction)
     : '—'}
@@ -359,19 +362,19 @@ export default function MyPayrollDailyModal({
   )}
 </td>
 
-                              <td>
+                              <td data-label={t('payroll.notEmployed', 'Not employed')}>
                                 {amount(day.notEmployedDeduction)
                                   ? money(day.notEmployedDeduction)
                                   : '—'}
                               </td>
 
-                              <td className="text-danger fw-semibold">
+                              <td className="text-danger fw-semibold" data-label={t('payroll.deductions', 'Total deductions')}>
                                 {amount(day.totalDeduction)
                                   ? `-${money(day.totalDeduction)}`
                                   : '—'}
                               </td>
 
-                              <td className="text-success">
+                              <td className="text-success" data-label={t('payroll.overtimePay', 'Overtime pay')}>
                                 {amount(day.overtimeAmount) ? (
                                   <>
                                     <div className="fw-semibold">
@@ -406,18 +409,18 @@ export default function MyPayrollDailyModal({
                             {t('payroll.total', 'Total')}
                           </td>
 
-                          <td>{money(totals.absenceDeduction)}</td>
-                          <td>{money(totals.lateDeduction)}</td>
-                          <td>{money(totals.earlyLeaveDeduction)}</td>
-                          <td>{money(totals.transitDeduction)}</td>
-                          <td>{money(totals.gapDeduction)}</td>
-                          <td>{money(totals.notEmployedDeduction)}</td>
+                          <td data-label={t('payroll.absence', 'Absence')}>{money(totals.absenceDeduction)}</td>
+                          <td data-label={t('payroll.late', 'Late')}>{money(totals.lateDeduction)}</td>
+                          <td data-label={t('payroll.earlyLeave', 'Early leave')}>{money(totals.earlyLeaveDeduction)}</td>
+                          <td data-label={t('payroll.transit', 'Transit')}>{money(totals.transitDeduction)}</td>
+                          <td data-label={t('payroll.gap', 'Gap')}>{money(totals.gapDeduction)}</td>
+                          <td data-label={t('payroll.notEmployed', 'Not employed')}>{money(totals.notEmployedDeduction)}</td>
 
-                          <td className="text-danger">
+                          <td className="text-danger" data-label={t('payroll.deductions', 'Total deductions')}>
                             -{money(totals.deduction)}
                           </td>
 
-                          <td className="text-success">
+                          <td className="text-success" data-label={t('payroll.overtimePay', 'Overtime pay')}>
                             +{money(totals.overtime)}
                           </td>
                         </tr>

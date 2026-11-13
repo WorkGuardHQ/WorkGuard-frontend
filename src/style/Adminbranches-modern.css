@@ -1,47 +1,51 @@
 /* ===================================
-   ADMIN BRANCHES - MODERN PROFESSIONAL UI
+   ADMIN BRANCHES - MODERN PROFESSIONAL UI  (v2)
+   ───────────────────────────────────
+   ✅ الجدول + الخرائط: أصغر وأنضف على اللابتوب
+   ✅ الموبايل: كارت لكل فرع (بيانات + خريطة مصغّرة)
+   ✅ الـ utilities (.gap-1 ...) اتحصرت جوه الصفحة بدل ما تأثر على السيستم كله
+   ✅ Logical Properties => RTL / LTR تلقائي
    =================================== */
 
 /* === Main Container === */
 .admin-branches-container {
-  max-width: 100%;
+  max-width: 1320px;            /* كان 100% → عريض جدًا على الشاشات الكبيرة */
   margin: 0 auto;
-  padding: 1rem;
-  animation: fadeIn 0.5s ease-in;
+  padding: 1rem 1.25rem;
+  animation: ab-fade-in 0.4s ease-in;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+@keyframes ab-fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-/* === Page Header === */
-/* .page-header {
-  margin-bottom: 2rem;
-  padding-bottom: 1.5rem;
+/* === Page Header with Button === */
+.page-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
   border-bottom: 2px solid rgba(102, 126, 234, 0.2);
-} */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
 
-/* .page-header h2 {
+.page-header h2 {
   color: #1e293b;
   font-weight: 700;
-  font-size: 2rem;
+  font-size: 1.75rem;
   display: flex;
   align-items: center;
   gap: 0.75rem;
   margin: 0;
-} */
+}
 
-/* .page-header h2 i {
+.page-header h2 i {
   color: #667eea;
-  font-size: 1.8rem;
-} */
+  font-size: 1.6rem;
+}
 
 /* === Modern Cards === */
 .modern-card {
@@ -50,19 +54,19 @@
   border: none;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   overflow: hidden;
-  margin-bottom: 2rem;
-  transition: all 0.3s ease;
+  margin-bottom: 1.5rem;
+  transition: box-shadow 0.3s ease;
 }
 
+/* كان بيعمل translateY(-4px) على الكارت كله (فيه خرائط تفاعلية) → اهتزاز */
 .modern-card:hover {
-  transform: translateY(-4px);
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
 }
 
 .modern-card-header {
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
-  padding: 1.5rem 2rem;
+  padding: 1.1rem 1.5rem;
   border-bottom: none;
   display: flex;
   align-items: center;
@@ -72,19 +76,20 @@
 .modern-card-header h5 {
   margin: 0;
   font-weight: 600;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
 .modern-card-header i {
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
 }
 
 .modern-card-body {
-  padding: 2rem;
+  padding: 1.5rem;
   background: white;
 }
 
@@ -156,6 +161,7 @@
 
 .search-input {
   flex: 1;
+  min-width: 0;
   padding: 0.875rem 1rem;
   border: 2px solid #cbd5e1;
   border-radius: 10px;
@@ -266,7 +272,7 @@
   flex-wrap: wrap;
 }
 
-/* === Table Styling === */
+/* === Table Styling (أصغر وأنضف) === */
 .table-container-modern {
   background: white;
   border-radius: 12px;
@@ -287,17 +293,18 @@
 }
 
 .table-modern thead th {
-  padding: 1.25rem 1rem;
+  padding: 0.85rem 0.9rem;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  text-align: left;
+  letter-spacing: 0.4px;
+  text-align: start;
+  white-space: nowrap;
   border-bottom: 2px solid #475569;
 }
 
 .table-modern tbody tr {
-  transition: all 0.2s ease;
+  transition: background 0.2s ease;
   border-bottom: 1px solid #e2e8f0;
 }
 
@@ -306,8 +313,8 @@
 }
 
 .table-modern tbody td {
-  padding: 1rem;
-  font-size: 0.9rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.88rem;
   color: #334155;
   vertical-align: middle;
 }
@@ -316,7 +323,7 @@
   border-bottom: none;
 }
 
-/* === Branch Map Row === */
+/* === Branch Map Row (خريطة مصغّرة جنب العنوان بدل ما تاخد العرض كله) === */
 .branch-map-row td {
   background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
   border-top: 2px solid #e2e8f0 !important;
@@ -324,28 +331,37 @@
 }
 
 .mini-map-wrapper {
-  padding: 1.5rem;
+  padding: 1rem 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
 }
 
 .mini-map-header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 2px solid #e2e8f0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
 .mini-map-title {
   font-weight: 600;
   color: #1e293b;
+  font-size: 0.9rem;
+  line-height: 1.5;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.5rem;
+  overflow-wrap: anywhere;
 }
 
 .mini-map-title i {
   color: #667eea;
+  margin-top: 0.2rem;
 }
 
 .mini-map-badge {
@@ -353,8 +369,9 @@
   color: white;
   padding: 0.35rem 0.75rem;
   border-radius: 20px;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
+  line-height: 1.4;
 }
 
 /* === Map Styling === */
@@ -367,13 +384,18 @@
 .map-container-modern {
   border-radius: 12px;
   overflow: hidden;
-  margin-top: 1rem;
+  margin-top: 0;
+}
+
+/* الخريطة المصغّرة: ارتفاع ثابت صغير (inline 250px + قاعدة index.css 400px + margin-bottom) */
+.mini-map-wrapper .leaflet-container {
+  height: 210px !important;
+  margin-bottom: 0;
 }
 
 /* === Toast Notifications === */
 .toast-modern {
   position: fixed;
-  
   top: 2rem;
   right: 2rem;
   min-width: 350px;
@@ -386,14 +408,8 @@
 }
 
 @keyframes slideInRight {
-  from {
-    transform: translateX(400px);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
+  from { transform: translateX(400px); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
 }
 
 .toast-header-modern {
@@ -451,7 +467,7 @@
   line-height: 1.5;
 }
 
-/* === Modal Styling === */
+/* === Confirm Modal === */
 .modal-backdrop-modern {
   position: fixed;
   top: 0;
@@ -461,7 +477,7 @@
   background: rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(4px);
   z-index: 9998;
-  animation: fadeIn 0.3s ease-out;
+  animation: ab-fade-in 0.3s ease-out;
 }
 
 .modal-container-modern {
@@ -487,17 +503,6 @@
   animation: modalSlideIn 0.3s ease-out;
 }
 
-/* @keyframes modalSlideIn {
-  from {
-    transform: scale(0.9) translateY(-20px);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1) translateY(0);
-    opacity: 1;
-  }
-} */
-
 .modal-header-modern {
   padding: 1.5rem 2rem;
   background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
@@ -522,12 +527,13 @@
   font-size: 1.3rem;
 }
 
+/* زرار الإغلاق (للهيدر الفاتح: Confirm Modal) */
 .modal-close-btn {
   background: none;
   border: none;
   color: #64748b;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   border-radius: 8px;
   cursor: pointer;
   display: flex;
@@ -535,6 +541,7 @@
   justify-content: center;
   transition: all 0.2s;
   font-size: 1.25rem;
+  flex-shrink: 0;
 }
 
 .modal-close-btn:hover {
@@ -579,13 +586,11 @@
   border: 4px solid #e2e8f0;
   border-top-color: #667eea;
   border-radius: 50%;
-  animation: spin 0.8s linear infinite;
+  animation: ab-spin 0.8s linear infinite;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
+@keyframes ab-spin {
+  to { transform: rotate(360deg); }
 }
 
 .loading-text {
@@ -619,116 +624,25 @@
   color: white;
 }
 
-/* === Responsive Design === */
-@media (max-width: 768px) {
-  .admin-branches-container {
-    padding: 1rem;
-  }
-
-  .page-header h2 {
-    font-size: 1.5rem;
-  }
-
-  .modern-card-body {
-    padding: 1.25rem;
-  }
-
-  .btn-group-modern {
-    flex-direction: column;
-  }
-
-  .btn-modern {
-    width: 100%;
-  }
-
-  .table-modern {
-    font-size: 0.85rem;
-  }
-
-  .table-modern thead th,
-  .table-modern tbody td {
-    padding: 0.75rem 0.5rem;
-  }
-
-  .toast-modern {
-    min-width: auto;
-    right: 1rem;
-    left: 1rem;
-  }
-
-  .mini-map-wrapper {
-    padding: 1rem;
-  }
-}
-
-@media (max-width: 576px) {
-  .page-header h2 {
-    font-size: 1.25rem;
-  }
-
-  .modern-card-header {
-    padding: 1rem 1.25rem;
-  }
-
-  .modal-content-modern {
-    margin: 1rem;
-  }
-
-  .btn-sm-modern {
-    font-size: 0.8rem;
-    padding: 0.4rem 0.75rem;
-  }
-}
-
 /* === Utility Classes === */
-.text-muted-modern {
-  color: #64748b;
-}
+.text-muted-modern   { color: #64748b; }
+.text-primary-modern { color: #667eea; }
+.text-success-modern { color: #10b981; }
+.text-danger-modern  { color: #ef4444; }
 
-.text-primary-modern {
-  color: #667eea;
-}
+.mb-modern { margin-bottom: 1.5rem; }
+.mt-modern { margin-top: 1.5rem; }
 
-.text-success-modern {
-  color: #10b981;
-}
+/* كانت global (.gap-1 = .5rem ...) وبتغيّر قيم Bootstrap في كل السيستم
+   → اتحصرت جوه صفحة الفروع بس */
+.admin-branches-container .d-flex            { display: flex; }
+.admin-branches-container .align-items-center { align-items: center; }
+.admin-branches-container .justify-content-between { justify-content: space-between; }
+.admin-branches-container .gap-1 { gap: 0.5rem; }
+.admin-branches-container .gap-2 { gap: 0.75rem; }
+.admin-branches-container .gap-3 { gap: 1rem; }
 
-.text-danger-modern {
-  color: #ef4444;
-}
-
-.mb-modern {
-  margin-bottom: 1.5rem;
-}
-
-.mt-modern {
-  margin-top: 1.5rem;
-}
-
-.d-flex {
-  display: flex;
-}
-
-.align-items-center {
-  align-items: center;
-}
-
-.justify-content-between {
-  justify-content: space-between;
-}
-
-.gap-1 {
-  gap: 0.5rem;
-}
-
-.gap-2 {
-  gap: 0.75rem;
-}
-
-.gap-3 {
-  gap: 1rem;
-}
-
+/* === Attendance Modal (CurrentAttendanceModal) === */
 .attendance-modal-overlay {
   position: fixed;
   inset: 0;
@@ -759,7 +673,7 @@
 .attendance-modal-footer {
   border-top: 1px solid #eee;
   border-bottom: none;
-  text-align: right;
+  text-align: end;
 }
 
 .attendance-modal-body {
@@ -774,40 +688,9 @@
   cursor: pointer;
 }
 
-
 /* ===================================
-   BRANCH FORM MODAL - ADDITIONAL STYLES
-   Add this to adminbranches-modern.css
+   BRANCH FORM MODAL
    =================================== */
-
-/* === Page Header with Button === */
-.page-header {
-  margin-bottom: 2rem;
-  padding-bottom: 1.5rem;
-  border-bottom: 2px solid rgba(102, 126, 234, 0.2);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.page-header h2 {
-  color: #1e293b;
-  font-weight: 700;
-  font-size: 2rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin: 0;
-}
-
-.page-header h2 i {
-  color: #667eea;
-  font-size: 1.8rem;
-}
-
-/* === Form Modal Container === */
 .modal-container-form {
   position: fixed;
   top: 0;
@@ -825,29 +708,30 @@
 .modal-content-form {
   background: white;
   border-radius: 16px;
-  max-width: 900px;
+  max-width: 760px;               /* كان 900px */
   width: 100%;
   max-height: 90vh;
+  max-height: 90dvh;
   display: flex;
   flex-direction: column;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   animation: modalSlideIn 0.3s ease-out;
 }
 
-/* === Form Modal Header === */
 .modal-header-form {
-  padding: 1.5rem 2rem;
+  padding: 1.25rem 1.75rem;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   border-radius: 16px 16px 0 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
   flex-shrink: 0;
 }
 
 .modal-title-form {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -856,38 +740,27 @@
 }
 
 .modal-title-form i {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
 }
 
-.modal-close-btn {
+/* زرار الإغلاق على الهيدر الملوّن (كان بيكتب فوق الأول فبيختفي في Confirm Modal) */
+.modal-header-form .modal-close-btn {
   background: rgba(255, 255, 255, 0.2);
-  border: none;
   color: white;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.2s;
-  font-size: 1.25rem;
 }
 
-.modal-close-btn:hover {
+.modal-header-form .modal-close-btn:hover {
   background: rgba(255, 255, 255, 0.3);
   transform: rotate(90deg);
 }
 
-/* === Form Modal Body === */
 .modal-body-form {
-  padding: 2rem;
+  padding: 1.5rem 1.75rem;
   overflow-y: auto;
   flex: 1;
 }
 
-/* Custom scrollbar for modal body */
 .modal-body-form::-webkit-scrollbar {
   width: 8px;
 }
@@ -906,9 +779,8 @@
   background: #94a3b8;
 }
 
-/* === Form Modal Footer === */
 .modal-footer-form {
-  padding: 1.25rem 2rem;
+  padding: 1rem 1.75rem;
   background: #f8fafc;
   border-top: 2px solid #e2e8f0;
   border-radius: 0 0 16px 16px;
@@ -916,6 +788,24 @@
   gap: 0.75rem;
   justify-content: flex-end;
   flex-shrink: 0;
+}
+
+/* خريطة اختيار الموقع: أصغر (inline 300px) */
+.modal-body-form .map-container-modern {
+  max-height: 260px;
+}
+
+.modal-body-form .leaflet-container {
+  height: 260px !important;
+  margin-bottom: 0;
+}
+
+.modal-body-form .form-group-modern {
+  margin-bottom: 1.25rem;
+}
+
+.modal-body-form .search-wrapper {
+  margin-bottom: 1.25rem;
 }
 
 /* === Clickable Badge === */
@@ -929,99 +819,370 @@
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
 }
 
-/* === Responsive Adjustments === */
-@media (max-width: 768px) {
-  .page-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
+/* === Animation === */
+@keyframes modalSlideIn {
+  from { transform: scale(0.9) translateY(-20px); opacity: 0; }
+  to   { transform: scale(1) translateY(0);       opacity: 1; }
+}
 
-  .page-header h2 {
-    font-size: 1.5rem;
-  }
+/* ===================================
+   RESPONSIVE
+   =================================== */
 
-  .page-header .btn-modern {
-    width: 100%;
-  }
-
-  .modal-content-form {
+/* === Laptop صغير / تابلت أفقي (≤ 1199px) === */
+@media (max-width: 1199.98px) {
+  .admin-branches-container {
     max-width: 100%;
-    max-height: 100vh;
-    border-radius: 0;
-  }
-
-  .modal-header-form {
-    padding: 1rem 1.5rem;
-    border-radius: 0;
-  }
-
-  .modal-title-form {
-    font-size: 1.25rem;
-  }
-
-  .modal-body-form {
-    padding: 1.5rem;
-  }
-
-  .modal-footer-form {
-    padding: 1rem 1.5rem;
-    flex-direction: column-reverse;
-    border-radius: 0;
-  }
-
-  .modal-footer-form .btn-modern {
-    width: 100%;
   }
 }
 
-@media (max-width: 576px) {
-  .modal-container-form {
-    padding: 0;
+/* === تابلت (≤ 991.98px): الخريطة تحت العنوان بدل جنبه === */
+@media (max-width: 991.98px) {
+  .mini-map-wrapper {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .mini-map-header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mini-map-wrapper .leaflet-container {
+    height: 200px !important;
+  }
+}
+
+/* === على اللمس: ما نعملش hover-lift/scale === */
+@media (hover: none) {
+  .btn-modern:hover,
+  .mini-map-badge.clickable:hover {
+    transform: none;
+  }
+}
+
+/* === تابلت وموبايل (≤ 767.98px) === */
+@media (max-width: 767.98px) {
+
+  .admin-branches-container {
+    padding: 0.75rem;
   }
 
+  /* ── Page header ── */
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+  }
   .page-header h2 {
     font-size: 1.25rem;
+    line-height: 1.4;
+  }
+  .page-header .btn-modern {
+    width: 100%;
+    min-height: 48px;
   }
 
-  .modal-header-form {
-    padding: 0.75rem 1rem;
+  /* ── Cards ── */
+  .modern-card {
+    border-radius: 14px;
+    margin-bottom: 1rem;
   }
-
-  .modal-title-form {
-    font-size: 1.1rem;
+  .modern-card-header {
+    padding: 0.9rem 1rem;
   }
-
-  .modal-body-form {
+  .modern-card-header h5 {
+    font-size: 1rem;
+  }
+  .modern-card-body {
     padding: 1rem;
   }
 
+  /* ── Forms ── */
+  .form-control-modern,
+  .search-input {
+    font-size: 16px;               /* منع زووم iOS */
+    min-height: 44px;
+  }
+  .search-input-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search-input-group .btn-modern {
+    width: 100%;
+    min-height: 44px;
+  }
+  .btn-group-modern {
+    flex-direction: column;
+  }
+
+  /* ── Toast ── */
+  .toast-modern {
+    min-width: auto;
+    top: 1rem;
+    right: 1rem;
+    left: 1rem;
+  }
+
+  /* ═══════════════════════════════════════════
+     جدول الفروع → كارت لكل فرع (بيانات + خريطة)
+  ═══════════════════════════════════════════ */
+  .admin-branches-container .table-responsive {
+    overflow: visible;
+  }
+
+  .branches-table {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;
+    font-size: inherit;
+  }
+  .branches-table > tbody {
+    display: block;
+  }
+
+  /* الهيدر مخفي بصريًا (محفوظ للـ screen readers) */
+  .branches-table > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  /* الجزء العلوي من الكارت: بيانات الفرع */
+  .branches-table > tbody > tr:not(.branch-map-row) {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.8rem;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-bottom: 0;
+    border-radius: 14px 14px 0 0;
+  }
+  .branches-table > tbody > tr:not(.branch-map-row):hover {
+    background: #fff;
+  }
+
+  .branches-table > tbody > tr:not(.branch-map-row) > td {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+    padding: 0.5rem 0.6rem;
+    background: #f8fafc;
+    border: 1px solid #eef2f7;
+    border-radius: 10px;
+    text-align: start;
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+  }
+  .branches-table > tbody > tr:not(.branch-map-row) > td::before {
+    content: attr(data-label);
+    font-size: 0.64rem;
+    font-weight: 700;
+    color: #64748b;
+  }
+  .branches-table > tbody > tr:not(.branch-map-row) > td:not([data-label])::before {
+    display: none;
+  }
+
+  /* 1) اسم الفرع = عنوان الكارت */
+  .branches-table > tbody > tr:not(.branch-map-row) > td:nth-child(1) {
+    grid-column: 1 / -1;
+    padding: 0 0 0.35rem;
+    background: transparent;
+    border: 0;
+    font-size: 1.02rem;
+  }
+  .branches-table > tbody > tr:not(.branch-map-row) > td:nth-child(1)::before {
+    display: none;
+  }
+
+  /* 2) خط العرض + 3) خط الطول: جنب بعض */
+  .branches-table > tbody > tr:not(.branch-map-row) > td:nth-child(2),
+  .branches-table > tbody > tr:not(.branch-map-row) > td:nth-child(3) {
+    grid-column: span 3;
+  }
+
+  /* 7) الأزرار: شريط تحت الكارت بعرض كامل وأزرار كبيرة */
+  .branches-table > tbody > tr:not(.branch-map-row) > td:last-child {
+    grid-column: 1 / -1;
+    padding: 0.6rem 0 0;
+    margin-top: 0.15rem;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid #eef2f7;
+    border-radius: 0;
+  }
+  .branches-table > tbody > tr:not(.branch-map-row) > td:last-child::before {
+    display: none;
+  }
+  .branches-table > tbody > tr:not(.branch-map-row) > td:last-child > .d-flex {
+    width: 100%;
+    gap: 0.5rem;
+  }
+  .branches-table > tbody > tr:not(.branch-map-row) > td:last-child .btn-modern {
+    flex: 1;
+    width: auto;                    /* بيلغي .btn-modern { width:100% } القديمة */
+    min-height: 44px;
+  }
+
+  /* الجزء السفلي من الكارت: الخريطة */
+  .branches-table > tbody > tr.branch-map-row {
+    display: block;
+    margin-bottom: 0.9rem;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-top: 1px dashed #cbd5e1;
+    border-radius: 0 0 14px 14px;
+    overflow: hidden;
+  }
+  .branches-table > tbody > tr.branch-map-row:hover {
+    background: #f8fafc;
+  }
+  .branches-table > tbody > tr.branch-map-row > td {
+    display: block;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent;
+  }
+
+  .mini-map-wrapper {
+    padding: 0.75rem;
+  }
+  .mini-map-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+  .mini-map-title {
+    font-size: 0.85rem;
+  }
+  .mini-map-badge {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border-radius: 10px;
+    text-align: center;
+    white-space: normal;
+  }
+  .mini-map-wrapper .leaflet-container {
+    height: 190px !important;
+  }
+
+  /* ═══════════════════════════════════════════
+     Form Modal: Full Screen على الموبايل
+  ═══════════════════════════════════════════ */
+  .modal-container-form {
+    padding: 0;
+    align-items: stretch;
+  }
+  .modal-content-form {
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+  }
+  .modal-header-form {
+    padding: 0.9rem 1rem;
+    border-radius: 0;
+  }
+  .modal-title-form {
+    font-size: 1.1rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .modal-header-form .modal-close-btn {
+    width: 40px;
+    height: 40px;
+  }
+  .modal-body-form {
+    padding: 1rem;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
   .modal-footer-form {
     padding: 0.75rem 1rem;
+    padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    flex-direction: column-reverse;
+    border-radius: 0;
+  }
+  .modal-footer-form .btn-modern {
+    width: 100%;
+    min-height: 46px;
+  }
+  .modal-body-form .leaflet-container {
+    height: 230px !important;
+  }
+
+  /* ── Confirm Modal ── */
+  .modal-body-modern {
+    padding: 1.25rem;
+  }
+  .modal-header-modern {
+    padding: 1rem 1.25rem;
+  }
+  .modal-footer-modern {
+    padding: 1rem 1.25rem;
+    flex-direction: column-reverse;
+  }
+  .modal-footer-modern .btn-modern {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  /* ── Attendance Modal ── */
+  .attendance-modal {
+    max-height: 85vh;
+    max-height: 85dvh;
   }
 }
 
-/* === Animation === */
-@keyframes modalSlideIn {
-  from {
-    transform: scale(0.9) translateY(-20px);
-    opacity: 0;
+/* === موبايل (≤ 576px) === */
+@media (max-width: 576px) {
+  .modern-card-header {
+    padding: 0.8rem 1rem;
   }
-  to {
-    transform: scale(1) translateY(0);
-    opacity: 1;
+
+  /* كان margin:1rem + width:100% → المودال بيعدّي عرض الشاشة */
+  .modal-content-modern {
+    margin: 0;
+  }
+
+  .btn-sm-modern {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.75rem;
   }
 }
 
-/* === Fix Map Height in Modal === */
-.modal-body-form .map-container-modern {
-  max-height: 300px;
+/* === موبايل صغير (≤ 380px) === */
+@media (max-width: 380px) {
+  .admin-branches-container {
+    padding: 0.6rem;
+  }
+  .branches-table > tbody > tr:not(.branch-map-row) {
+    padding: 0.65rem;
+    gap: 0.4rem;
+  }
+  .mini-map-wrapper .leaflet-container {
+    height: 170px !important;
+  }
 }
 
-/* === Improve Form Spacing in Modal === */
-.modal-body-form .form-group-modern {
-  margin-bottom: 1.25rem;
-}
-
-.modal-body-form .search-wrapper {
-  margin-bottom: 1.25rem;
+@media (prefers-reduced-motion: reduce) {
+  .admin-branches-container,
+  .modal-content-form,
+  .modal-content-modern,
+  .toast-modern,
+  .spinner-modern {
+    animation-duration: 0.01ms;
+  }
 }

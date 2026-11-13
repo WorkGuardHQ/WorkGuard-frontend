@@ -351,3 +351,316 @@
     font-size: 0.875rem;
   }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   📋 REMOTE PERMISSIONS LIST  (.rp-page)
+   الفلاتر + الجدول + الـ Pagination
+   ───────────────────────────────────────────────────────────
+   ✅ CSS فقط — مفيش تغيير في المحتوى أو اللوجيك
+   ✅ بيحل: المسافات الكبيرة يمين وشمال + الجدول العريض على الموبايل
+   ✅ بيتعامل مع قواعد index.css العامة:
+        .container padding / .card margin+padding / .card-header gradient /
+        .table min-width / .btn padding
+═══════════════════════════════════════════════════════════ */
+
+.rp-page {
+  --rp-border: #e2e8f0;
+  --rp-soft:   #f8fafc;
+  --rp-muted:  #64748b;
+  --rp-shadow: 0 2px 10px rgba(15, 23, 42, .06);
+
+  /* كان .container (عرض ثابت + هوامش كبيرة) → دلوقتي بيملا العرض بحد أقصى معقول */
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+/* ── كل الشاشات: الكروت ── */
+
+/* index.css: .card:hover بيرفع الكارت (transform) → الجدول بيهتز تحت الماوس */
+.rp-page .card:not(.modern-card):hover {
+  transform: none;
+}
+
+/* index.css: .card-header بيتلوّن Gradient بنفسجي + ::before متحرك
+   → كان بيغطي لون bg-light بتاع هيدر الفلاتر */
+.rp-page .card-header {
+  background-image: none;
+  background-color: var(--bs-card-cap-bg, rgba(0, 0, 0, .03));
+  color: inherit;
+  padding: .75rem 1rem;
+  border-radius: var(--bs-card-inner-border-radius, 0) var(--bs-card-inner-border-radius, 0) 0 0;
+  overflow: visible;
+}
+.rp-page .card-header::before {
+  display: none;
+  animation: none;
+}
+
+/* ── تابلت وموبايل ── */
+@media (max-width: 768px) {
+
+  /* index.css: .card { margin:1rem; padding:1rem } → مسافات مضاعفة وعرض أضيق */
+  .rp-page .card:not(.modern-card) {
+    margin: 0;
+    padding: 0;
+  }
+  .rp-page .card-header:not(.modern-card-header) {
+    padding: .7rem 1rem !important;
+  }
+}
+
+@media (max-width: 767.98px) {
+
+  .rp-page {
+    padding-inline: .75rem;
+  }
+  .rp-page.py-4 {
+    padding-block: .75rem !important;
+  }
+  .rp-page .card {
+    border-radius: 14px;
+  }
+
+  /* ───────────────────────────────────────────
+     الفلاتر
+  ─────────────────────────────────────────── */
+  .rp-filters {
+    margin-bottom: 1rem !important;
+  }
+  .rp-filters .card-body {
+    padding: .9rem 1rem;
+  }
+  .rp-filters .card-body > .row {
+    --bs-gutter-x: .6rem;
+    --bs-gutter-y: .75rem;
+  }
+
+  /* index.css: .form-control:not(.form-control-modern) { padding/font-size } */
+  .rp-page .rp-filters .form-control,
+  .rp-page .rp-filters .form-select {
+    font-size: 16px;               /* منع زووم iOS */
+    min-height: 44px;
+    padding-block: .5rem;
+  }
+  .rp-filters .form-label {
+    margin-bottom: .3rem;
+  }
+
+  /* من / إلى جنب بعض (الفرع والبحث والحالة بعرض كامل) */
+  .rp-filters .card-body > .row > :nth-child(4),
+  .rp-filters .card-body > .row > :nth-child(5) {
+    width: 50%;
+  }
+
+  /* زرار Reset بعرض كامل */
+  .rp-filters .card-body > .row > :last-child {
+    text-align: start !important;
+  }
+  .rp-filters .card-body > .row > :last-child .btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  /* ───────────────────────────────────────────
+     الجدول → كروت
+  ─────────────────────────────────────────── */
+
+  /* الكارت الخارجي شفاف عشان الكروت هي اللي تظهر */
+  .rp-card {
+    background: transparent;
+    border: 0;
+    box-shadow: none !important;      /* .shadow-sm */
+    overflow: visible;
+  }
+  .rp-card .table-responsive {
+    overflow: visible;
+  }
+
+  .rp-table {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;          /* index.css: .table { min-width: 550/600px } */
+    font-size: inherit !important;
+    border: 0;
+    background: transparent;
+  }
+  .rp-table > tbody {
+    display: block;
+  }
+
+  /* الهيدر مخفي بصريًا (محفوظ للـ screen readers) */
+  .rp-table > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  /* الكارت: Grid من 6 أعمدة */
+  .rp-table > tbody > tr {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: .5rem;
+    padding: .8rem;
+    margin-bottom: .75rem;
+    background: #fff;
+    border: 1px solid var(--rp-border);
+    border-radius: 14px;
+    box-shadow: var(--rp-shadow);
+  }
+  .rp-table > tbody > tr:last-child {
+    margin-bottom: 0;
+  }
+  .rp-table.table-hover > tbody > tr:hover {
+    background: #fff;
+  }
+
+  /* كل خلية = Tile (Label فوق / Value تحت) */
+  .rp-table > tbody > tr > td {
+    grid-column: span 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .2rem;
+    padding: .55rem .65rem;
+    background: var(--rp-soft);
+    border: 1px solid #eef2f7;
+    border-radius: 10px;
+    text-align: start !important;      /* بيلغي text-end */
+    font-size: .88rem;
+    overflow-wrap: anywhere;
+  }
+  .rp-table > tbody > tr > td::before {
+    content: attr(data-label);
+    font-size: .66rem;
+    font-weight: 700;
+    color: var(--rp-muted);
+  }
+  .rp-table > tbody > tr > td:not([data-label])::before {
+    display: none;
+  }
+
+  /* 1) المستخدم = عنوان الكارت (يمين: الحالة) */
+  .rp-table > tbody > tr > td:nth-child(1) {
+    grid-row: 1;
+    grid-column: 1 / span 4;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    font-size: 1rem;
+  }
+  .rp-table > tbody > tr > td:nth-child(1)::before {
+    display: none;
+  }
+
+  /* 5) الحالة (Badge) في ركن الهيدر */
+  .rp-table > tbody > tr > td:nth-child(5) {
+    grid-row: 1;
+    grid-column: 5 / span 2;
+    justify-self: end;
+    align-self: start;
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+  .rp-table > tbody > tr > td:nth-child(5)::before {
+    display: none;
+  }
+
+  /* 4) تاريخ المنح: بعرض كامل */
+  .rp-table > tbody > tr > td:nth-child(4) {
+    grid-column: 1 / -1;
+  }
+
+  /* 6) الإجراء: شريط تحت الكارت */
+  .rp-table > tbody > tr > td:nth-child(6) {
+    grid-column: 1 / -1;
+    align-items: stretch;
+    padding: .6rem 0 0;
+    margin-top: .15rem;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid #eef2f7;
+    border-radius: 0;
+    text-align: center !important;
+  }
+  .rp-table > tbody > tr > td:nth-child(6)::before {
+    display: none;
+  }
+  .rp-table > tbody > tr > td:nth-child(6) .text-end {
+    text-align: center !important;
+  }
+  /* index.css: .btn { padding كبير } → زرار Revoke بعرض الكارت */
+  .rp-table > tbody > tr > td:nth-child(6) .btn {
+    width: 100%;
+    min-height: 44px;
+    padding: .5rem 1rem;
+  }
+
+  /* ───────────────────────────────────────────
+     Pagination
+  ─────────────────────────────────────────── */
+  .rp-card > .card-footer {
+    margin-top: .75rem;
+    padding: .75rem !important;
+    background: #fff !important;       /* .bg-light */
+    border: 1px solid var(--rp-border);
+    border-radius: 14px;
+  }
+  .rp-pager {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: .6rem;
+  }
+  .rp-pager-info {
+    text-align: center;
+  }
+  .rp-pager-btns {
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: .4rem !important;
+    padding-block: .15rem;
+  }
+  .rp-pager-btns::-webkit-scrollbar {
+    display: none;
+  }
+  /* index.css: .btn { padding كبير } */
+  .rp-pager-btns .btn {
+    flex: 0 0 auto;
+    min-width: 40px;
+    min-height: 40px;
+    padding: .35rem .7rem;
+  }
+
+  /* حالات التحميل / الفراغ */
+  .rp-page > .text-center.py-5 {
+    padding-block: 2.5rem !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .rp-page { padding-inline: .6rem; }
+  .rp-table > tbody > tr {
+    padding: .65rem;
+    gap: .4rem;
+  }
+  .rp-table > tbody > tr > td {
+    padding: .5rem .55rem;
+    font-size: .84rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-page * {
+    transition: none !important;
+  }
+}

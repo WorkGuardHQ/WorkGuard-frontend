@@ -1,0 +1,220 @@
+/* ═══════════════════════════════════════════════════════════
+   OvertimeEntryTable.css
+   Scope: OvertimeEntryTable (.oet)
+   ────────────────────────────────────
+═══════════════════════════════════════════════════════════ */
+
+.oet {
+  --oet-border: #e2e8f0;
+  --oet-soft:   #f8fafc;
+  --oet-muted:  #64748b;
+  --oet-shadow: 0 2px 10px rgba(15, 23, 42, .06);
+}
+
+/* على اللمس: ما نعملش lift للكارت (قاعدة .card:hover العامة) */
+@media (hover: none) {
+  .oet.card:not(.modern-card):hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+
+  /* ── الحاوية: نلغي margin/padding العامة بتاعة .card ── */
+  .oet.card:not(.modern-card) {
+    margin: 0;
+    padding: 0;
+    border-radius: 14px;
+  }
+  .oet.card > .card-body {
+    padding: .75rem !important;       /* كان p-0 عشان الجدول */
+  }
+  .oet .table-responsive {
+    overflow: visible;
+  }
+
+  /* ───────────────────────────────────────────
+     الجدول → كروت
+  ─────────────────────────────────────────── */
+  .oet .oet-table {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;          /* index.css: .table { min-width: 550/600px } */
+    font-size: inherit !important;
+    border: 0;
+    background: transparent;
+  }
+  .oet .oet-table > tbody {
+    display: block;
+  }
+
+  /* الهيدر مخفي بصريًا (محفوظ للـ screen readers) */
+  .oet .oet-table > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  /* الكارت: Grid من 6 أعمدة */
+  .oet .oet-table > tbody > tr {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: .5rem;
+    padding: .8rem;
+    margin-bottom: .75rem;
+    background: #fff;
+    border: 1px solid var(--oet-border);
+    border-radius: 14px;
+    box-shadow: var(--oet-shadow);
+  }
+  .oet .oet-table > tbody > tr:last-child {
+    margin-bottom: 0;
+  }
+  .oet .oet-table.table-hover > tbody > tr:hover {
+    background: #fff;                 /* index.css: .table-hover tbody tr:hover */
+  }
+
+  /* كل خلية = Tile (Label فوق / Value تحت) */
+  .oet .oet-table > tbody > tr > td {
+    grid-column: span 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: .2rem;
+    padding: .55rem .65rem;
+    background: var(--oet-soft);
+    border: 1px solid #eef2f7;
+    border-radius: 10px;
+    box-shadow: none;
+    text-align: start !important;     /* بيلغي text-center / text-end */
+    font-size: .88rem;
+    overflow-wrap: anywhere;
+  }
+  .oet .oet-table > tbody > tr > td::before {
+    content: attr(data-label);
+    font-size: .66rem;
+    font-weight: 700;
+    color: var(--oet-muted);
+  }
+  .oet .oet-table > tbody > tr > td:not([data-label])::before {
+    display: none;
+  }
+
+  /* ── ترتيب الكارت ──
+     1 موظف | 9 حذف  → الهيدر
+     2 تاريخ + 4 مصدر → صف واحد
+     3 النوع          → عرض كامل
+     5 دقايق + 6 مضاعف → صف واحد
+     7 المبلغ         → بارز
+     8 ملاحظات        → عرض كامل                         */
+  .oet .oet-table > tbody > tr > td:nth-child(1) {
+    order: 0;
+    grid-row: 1;
+    grid-column: 1 / 6;
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+  .oet .oet-table > tbody > tr > td:nth-child(2) { order: 1; }
+  .oet .oet-table > tbody > tr > td:nth-child(4) { order: 2; }
+  .oet .oet-table > tbody > tr > td:nth-child(3) { order: 3; grid-column: 1 / -1; }
+  .oet .oet-table > tbody > tr > td:nth-child(5) { order: 4; }
+  .oet .oet-table > tbody > tr > td:nth-child(6) { order: 5; }
+  .oet .oet-table > tbody > tr > td:nth-child(7) {
+    order: 6;
+    grid-column: 1 / -1;
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    font-size: 1rem;
+  }
+  .oet .oet-table > tbody > tr > td:nth-child(8) { order: 7; grid-column: 1 / -1; }
+
+  /* الموظف: بدون label */
+  .oet .oet-table > tbody > tr > td:nth-child(1)::before {
+    display: none;
+  }
+
+  /* الحذف: في خانة الهيدر (لو فيه زرار فعلًا) وإلا يتخفى */
+  .oet .oet-table > tbody > tr > td:nth-child(9) {
+    order: 0;
+    grid-row: 1;
+    grid-column: 6;
+    justify-self: end;
+    align-self: start;
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+  .oet .oet-table > tbody > tr > td:nth-child(9)::before {
+    display: none;
+  }
+  .oet .oet-table > tbody > tr > td:nth-child(9):not(:has(button)) {
+    display: none;
+  }
+  /* لو مفيش زرار حذف، الموظف ياخد عرض الكارت كله */
+  .oet .oet-table > tbody > tr:not(:has(> td:nth-child(9) button)) > td:nth-child(1) {
+    grid-column: 1 / -1;
+  }
+
+  /* زرار الحذف: index.css بيحط على .btn padding كبير */
+  .oet .btn.btn-sm {
+    min-width: 40px;
+    min-height: 40px;
+    padding: .35rem .65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── Skeleton (حالة التحميل) ── */
+  .oet .oet-skel {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;
+  }
+  .oet .oet-skel > thead {
+    display: none;
+  }
+  .oet .oet-skel > tbody {
+    display: block;
+  }
+  .oet .oet-skel > tbody > tr {
+    display: block;
+    padding: .75rem;
+    margin-bottom: .6rem;
+    background: #fff;
+    border: 1px solid var(--oet-border);
+    border-radius: 12px;
+  }
+  .oet .oet-skel > tbody > tr > td {
+    display: block;
+    padding: .35rem 0;
+    border: 0;
+  }
+  .oet .oet-skel > tbody > tr > td:nth-child(n+4) {
+    display: none;
+  }
+
+  /* ── Empty state ── */
+  .oet .card-body.text-center.py-5 {
+    padding-block: 2.5rem !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .oet.card > .card-body { padding: .6rem !important; }
+  .oet .oet-table > tbody > tr {
+    padding: .65rem;
+    gap: .4rem;
+  }
+  .oet .oet-table > tbody > tr > td {
+    padding: .5rem .55rem;
+    font-size: .84rem;
+  }
+}
