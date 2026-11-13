@@ -287,12 +287,15 @@ useEffect(() => {
               {/* Language Switcher */}
               <div className="lang-switcher-pro" ref={langMenuRef}>
                 <button
-                  className="lang-trigger"
-                  onClick={() => setShowLangMenu(!showLangMenu)}
-                  aria-label="Change language"
-                >
-                  <i className="fas fa-globe"></i>
-                </button>
+  className="lang-trigger"
+  onClick={() => setShowLangMenu(!showLangMenu)}
+  aria-label="Change language"
+>
+  <span className="lang-trigger-text">
+    {lang === "ar" ? "ع" : "EN"}
+  </span>
+</button>
+                 
 
                 {showLangMenu && (
                   <div className="lang-menu">
