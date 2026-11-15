@@ -29,6 +29,8 @@ const viewControlOnly = isViewControlOnly();
 
   const [showLogoutToast, setShowLogoutToast] = useState(false);
 
+
+  
   // ✅ ref على الـ <nav> نفسها عشان نقدر نقيس ارتفاعها الحقيقي
   const navRef = useRef(null);
 

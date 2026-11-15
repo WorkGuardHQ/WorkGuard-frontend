@@ -1734,3 +1734,393 @@ border-radius: 18px !important;
 }
 
 
+/* ==========================================================================
+   WORKGUARD NAVBAR — SAFE THEME + RTL PATCH
+   Add this stylesheet AFTER navbar-modern.css.
+   It deliberately does NOT rebuild the navbar layout, Bootstrap collapse,
+   mobile ordering, dropdown positioning, or notification rendering.
+   It only refines the visual theme and fixes physical left/right assumptions.
+   ========================================================================== */
+
+:root {
+  --wg-navy: #0b1b34;
+  --wg-navy-deep: #08162b;
+  --wg-navy-raised: #142844;
+  --wg-navy-hover: #1b3453;
+
+  --wg-gold: #c8a76a;
+  --wg-gold-light: #e0c58e;
+  --wg-gold-soft: rgba(200, 167, 106, 0.12);
+  --wg-gold-line: rgba(200, 167, 106, 0.28);
+
+  --wg-nav-text: #e8edf4;
+  --wg-nav-muted: #c0cad7;
+  --wg-ink: #17283e;
+
+  --wg-paper: #fbfaf7;
+  --wg-paper-hover: #f3efe6;
+  --wg-border: #e5e9ef;
+}
+
+/* Main bar: quiet navy, no purple gradient or glass effect. */
+.modern-navbar {
+  background: var(--wg-navy) !important;
+  border-bottom: 1px solid var(--wg-gold-line) !important;
+  box-shadow: 0 5px 18px rgba(3, 13, 29, 0.22) !important;
+}
+
+.modern-navbar.scrolled {
+  background: var(--wg-navy-deep) !important;
+  border-bottom-color: rgba(200, 167, 106, 0.32) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: 0 6px 20px rgba(3, 13, 29, 0.27) !important;
+}
+
+/* Keep original logo dimensions and placement. */
+.modern-navbar .navbar-logo {
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.28));
+}
+
+/* Navigation: subtle text, gold reserved for the active destination. */
+.modern-navbar .nav-link-modern {
+  color: var(--wg-nav-muted) !important;
+  text-align: start;
+  transition: color 180ms ease, background 180ms ease,
+              border-color 180ms ease;
+}
+
+.modern-navbar .nav-link-modern:hover {
+  color: #fff !important;
+  background: rgba(255, 255, 255, 0.065) !important;
+  transform: none !important;
+}
+
+.modern-navbar .nav-link-modern.active {
+  color: var(--wg-gold-light) !important;
+  background: rgba(200, 167, 106, 0.10) !important;
+  border-bottom: 1px solid var(--wg-gold) !important;
+  box-shadow: none !important;
+  font-weight: 650;
+}
+
+.modern-navbar .nav-link-modern.active i {
+  color: var(--wg-gold-light);
+}
+
+/* Right-side action controls: consistent outline and restrained contrast. */
+.modern-navbar .navbar-actions .nav-link-icon-btn,
+.modern-navbar .navbar-actions .lang-trigger,
+.modern-navbar .navbar-actions .notification-bell__button {
+  border: 1px solid rgba(220, 230, 241, 0.14) !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.055) !important;
+  color: var(--wg-nav-text) !important;
+  box-shadow: none !important;
+}
+
+.modern-navbar .navbar-actions .nav-link-icon-btn:hover,
+.modern-navbar .navbar-actions .nav-link-icon-btn.active,
+.modern-navbar .navbar-actions .lang-trigger:hover,
+.modern-navbar .navbar-actions .notification-bell__button:hover {
+  border-color: rgba(200, 167, 106, 0.45) !important;
+  background: var(--wg-gold-soft) !important;
+  color: var(--wg-gold-light) !important;
+  transform: none !important;
+}
+
+.modern-navbar .lang-trigger-text {
+  color: currentColor;
+  font-weight: 700;
+}
+
+/* Logout remains neutral until hover; red is used only as a warning cue. */
+.modern-navbar .navbar-actions .logout-btn,
+.modern-navbar .logout-btn {
+  border: 1px solid rgba(220, 230, 241, 0.22) !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: var(--wg-nav-text) !important;
+  box-shadow: none !important;
+}
+
+.modern-navbar .navbar-actions .logout-btn:hover,
+.modern-navbar .logout-btn:hover {
+  border-color: rgba(227, 75, 85, 0.55) !important;
+  background: rgba(227, 75, 85, 0.13) !important;
+  color: #ffdadd !important;
+  transform: none !important;
+}
+
+/* Hamburger: preserve its original position and dimensions. */
+.modern-navbar .modern-navbar-toggler {
+  border: 1px solid rgba(220, 230, 241, 0.22);
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.modern-navbar .modern-navbar-toggler:hover {
+  border-color: rgba(200, 167, 106, 0.45);
+  background: rgba(255, 255, 255, 0.10);
+}
+
+/* Language dropdown: preserve its existing positioning behavior. */
+.modern-navbar .lang-menu,
+.modern-navbar .dropdown-menu-modern {
+  border: 1px solid var(--wg-border);
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 14px 36px rgba(5, 18, 38, 0.20);
+}
+
+.modern-navbar .lang-item {
+  color: #334155;
+  text-align: start;
+}
+
+.modern-navbar .lang-item:hover {
+  background: #f2f4f7;
+  color: var(--wg-ink);
+}
+
+.modern-navbar .lang-item.active {
+  background: #f5f0e5;
+  color: #765b2d;
+}
+
+.modern-navbar .lang-item.active i {
+  color: #9b783d;
+}
+
+.modern-navbar .dropdown-item-modern:hover {
+  background: var(--wg-paper-hover);
+  color: #71572f;
+}
+
+/* Notification panel: clean white panel with a navy header, no violet. */
+.modern-navbar .notification-dropdown {
+  border: 1px solid var(--wg-border);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 18px 42px rgba(5, 18, 38, 0.22);
+}
+
+.modern-navbar .notification-dropdown__header {
+  border-bottom: 1px solid rgba(200, 167, 106, 0.25);
+  background: var(--wg-navy) !important;
+  color: #fff;
+}
+
+.modern-navbar .notification-dropdown__mark-all {
+  border: 1px solid rgba(224, 197, 142, 0.45);
+  background: rgba(200, 167, 106, 0.12);
+  color: var(--wg-gold-light);
+}
+
+.modern-navbar .notification-dropdown__mark-all:hover {
+  background: rgba(200, 167, 106, 0.22);
+}
+
+.modern-navbar .notification-dropdown__list {
+  background: #fff;
+}
+
+.modern-navbar .notification-item {
+  text-align: start;
+}
+
+.modern-navbar .notification-item:hover {
+  border-color: #e5e9ef;
+  background: #f7f9fb;
+  transform: none;
+}
+
+.modern-navbar .notification-item__title {
+  color: #1c2b40;
+}
+
+.modern-navbar .notification-item__message {
+  color: #647286;
+}
+
+.modern-navbar .notification-item--unread {
+  border-color: rgba(200, 167, 106, 0.25);
+  background: rgba(200, 167, 106, 0.09);
+}
+
+.modern-navbar .notification-item--unread::before {
+  background: var(--wg-gold) !important;
+}
+
+.modern-navbar .notification-dropdown__view-all {
+  border-top: 1px solid #e9edf2;
+  background: #f8f9fb;
+  color: #765b2d;
+}
+
+.modern-navbar .notification-dropdown__view-all:hover {
+  background: #f2eee5;
+  color: #4f4027;
+}
+
+/* The unread count remains red and readable; only its border matches the bar. */
+.modern-navbar .notification-bell__badge,
+.modern-navbar .navbar-actions .notification-bell__badge {
+  border-color: var(--wg-navy) !important;
+}
+
+/* Fixed navbar spacing is owned by Navbar.jsx / ResizeObserver. Do not
+   override body padding, navbar height, collapse display, or flex ordering. */
+
+/* ------------------------------ RTL fixes ------------------------------ */
+/* Use logical properties so the same rules mirror naturally in Arabic. */
+
+html[dir="rtl"] .modern-navbar {
+  direction: rtl;
+}
+
+html[dir="rtl"] .modern-navbar .navbar-container,
+html[dir="rtl"] .modern-navbar .navbar-nav-modern,
+html[dir="rtl"] .modern-navbar .navbar-actions {
+  direction: rtl;
+}
+
+html[dir="rtl"] .modern-navbar .nav-link-modern,
+html[dir="rtl"] .modern-navbar .dropdown-item-modern,
+html[dir="rtl"] .modern-navbar .lang-item,
+html[dir="rtl"] .modern-navbar .notification-item {
+  text-align: right;
+}
+
+html[dir="rtl"] .modern-navbar .navbar-actions {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-inline-start: auto;
+}
+
+html[dir="rtl"] .modern-navbar .navbar-actions .logout-btn {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  margin-inline-start: 12px;
+}
+
+html[dir="rtl"] .modern-navbar .navbar-actions .logout-btn::before {
+  left: auto !important;
+  right: auto !important;
+  inset-inline-start: -10px;
+}
+
+html[dir="rtl"] .modern-navbar .lang-menu,
+html[dir="rtl"] .modern-navbar .notification-dropdown {
+  right: auto;
+  left: 0;
+}
+
+html[dir="rtl"] .modern-navbar .notification-bell__badge {
+  right: auto !important;
+  left: 0 !important;
+}
+
+html[dir="rtl"] .modern-navbar .notification-item--unread::before {
+  left: auto !important;
+  right: 0 !important;
+}
+
+html[dir="rtl"] .modern-navbar .notification-item--unread .notification-item__title::after {
+  margin-left: 0;
+  margin-right: 6px;
+}
+
+html[dir="rtl"] .modern-navbar .modern-navbar-toggler {
+  margin-left: 0;
+  margin-right: 8px;
+}
+
+/* ----------------------- Open mobile navigation ----------------------- */
+/* Keep the original Bootstrap/mobile collapse mechanics. Only recolor the
+   open panel and its controls; no changes to display, order, or positioning. */
+
+@media (max-width: 991px) {
+  .modern-navbar .navbar-collapse-modern.show {
+    border: 1px solid rgba(200, 167, 106, 0.30) !important;
+    background: var(--wg-paper) !important;
+    box-shadow: 0 14px 34px rgba(5, 18, 38, 0.20) !important;
+  }
+
+  .modern-navbar .navbar-collapse-modern.show .nav-link-modern {
+    color: var(--wg-ink) !important;
+    text-align: start;
+  }
+
+  .modern-navbar .navbar-collapse-modern.show .nav-link-modern:hover {
+    background: var(--wg-paper-hover) !important;
+    color: var(--wg-navy) !important;
+  }
+
+  .modern-navbar .navbar-collapse-modern.show .nav-link-modern.active {
+    border: 1px solid rgba(200, 167, 106, 0.28) !important;
+    background: var(--wg-navy) !important;
+    color: var(--wg-gold-light) !important;
+    box-shadow: none !important;
+  }
+
+  .modern-navbar .navbar-collapse-modern.show .nav-link-modern.active i {
+    color: var(--wg-gold-light);
+  }
+
+  .modern-navbar .navbar-collapse-modern.show .navbar-actions {
+    border-top: 1px solid rgba(200, 167, 106, 0.30) !important;
+  }
+
+  .modern-navbar .navbar-collapse-modern.show .navbar-actions .nav-link-icon-btn,
+  .modern-navbar .navbar-collapse-modern.show .navbar-actions .lang-trigger,
+  .modern-navbar .navbar-collapse-modern.show .navbar-actions .notification-bell__button {
+    border: 1px solid rgba(200, 167, 106, 0.30) !important;
+    background: #f1ece0 !important;
+    color: var(--wg-navy) !important;
+  }
+
+  .modern-navbar .navbar-collapse-modern.show .navbar-actions .nav-link-icon-btn:hover,
+  .modern-navbar .navbar-collapse-modern.show .navbar-actions .nav-link-icon-btn.active,
+  .modern-navbar .navbar-collapse-modern.show .navbar-actions .lang-trigger:hover,
+  .modern-navbar .navbar-collapse-modern.show .navbar-actions .notification-bell__button:hover {
+    background: rgba(200, 167, 106, 0.25) !important;
+    color: var(--wg-navy) !important;
+  }
+
+  .modern-navbar .navbar-collapse-modern.show .logout-btn {
+    border: 1px solid rgba(185, 28, 28, 0.32) !important;
+    background: transparent !important;
+    color: #a52d35 !important;
+  }
+
+  .modern-navbar .navbar-collapse-modern.show .logout-btn:hover {
+    background: #feecee !important;
+    color: #8f1f28 !important;
+  }
+
+  .modern-navbar .navbar-collapse-modern.show .logout-btn i {
+    color: currentColor !important;
+  }
+
+  /* Keep compact-state bell aligned with the established bar treatment. */
+  .modern-navbar .navbar-collapse-modern:not(.show) .notification-bell__button {
+    border-color: rgba(200, 167, 106, 0.22) !important;
+    background: rgba(200, 167, 106, 0.09) !important;
+    color: var(--wg-gold-light) !important;
+  }
+
+  .modern-navbar .notification-dropdown::before,
+  .modern-navbar .lang-menu::before {
+    background: rgba(5, 14, 30, 0.62) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modern-navbar *,
+  .modern-navbar *::before,
+  .modern-navbar *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
