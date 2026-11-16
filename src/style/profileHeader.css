@@ -1,0 +1,359 @@
+
+/* =========================================
+   WORKGUARD — ENTERPRISE PROFILE CARD
+========================================= */
+
+.ph-card {
+  position: relative;
+  background: var(--att-surface, #fff);
+  border: 1px solid var(--att-border, #e7ebf2);
+  border-radius: 16px;
+  margin-bottom: 1.1rem;
+  overflow: hidden;
+  box-shadow: 0 3px 14px rgba(15, 35, 70, .045);
+}
+
+/* Subtle brand accent */
+.ph-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: #3568d4;
+}
+
+.ph-body {
+  padding: 22px 22px 12px;
+}
+
+/* Identity */
+
+.ph-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  margin-bottom: 4px;
+}
+
+.ph-avatar {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #172e55;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #edf2ff;
+  box-shadow: 0 0 0 1px #dce5f8;
+}
+
+.ph-head__text {
+  min-width: 0;
+}
+
+.ph-name {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--att-ink, #17243c);
+  overflow-wrap: anywhere;
+}
+
+.ph-subtitle {
+  margin-top: 3px;
+  font-size: .79rem;
+  color: #77849b;
+  line-height: 1.5;
+}
+
+/* Status badges */
+
+.ph-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0 17px;
+}
+
+.ph-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: .72rem;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 5px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.ph-badge i {
+  font-size: .65rem;
+}
+
+.ph-badge--success {
+  background: #edf8f1;
+  color: #21804c;
+  border-color: #d7eddf;
+}
+
+.ph-badge--danger {
+  background: #fff0f0;
+  color: #b83d43;
+  border-color: #f5dada;
+}
+
+.ph-badge--warning {
+  background: #fff7e9;
+  color: #a66b13;
+  border-color: #f4e4c4;
+}
+
+.ph-badge--info {
+  background: #edf4ff;
+  color: #3568bd;
+  border-color: #dce8fc;
+}
+
+.ph-badge--purple {
+  background: #f4f0ff;
+  color: #7256ae;
+  border-color: #e8e0fa;
+}
+
+.ph-badge--gray {
+  background: #f3f5f8;
+  color: #68758b;
+  border-color: #e8ebf0;
+}
+
+/* Quick facts */
+
+.ph-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: #f5f7fb;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.ph-fact {
+  padding: 13px 14px;
+  min-width: 0;
+}
+
+.ph-fact + .ph-fact {
+  border-inline-start: 1px solid #e5eaf2;
+}
+
+.ph-fact__label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: .7rem;
+  font-weight: 600;
+  color: #8491a8;
+  margin-bottom: 6px;
+}
+
+.ph-fact__label i {
+  font-size: .68rem;
+  color: #657cba;
+}
+
+.ph-fact__value {
+  font-size: .84rem;
+  font-weight: 650;
+  line-height: 1.5;
+  color: #24334e;
+  overflow-wrap: anywhere;
+}
+
+.ph-nowrap {
+  white-space: nowrap;
+}
+
+.ph-tz {
+  display: block;
+  font-size: .66rem;
+  font-weight: 400;
+  color: #8b98ad;
+  margin-top: 3px;
+}
+
+/* Details */
+
+.ph-list {
+  width: 100%;
+}
+
+.ph-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 12px 2px;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.ph-row:last-child {
+  border-bottom: 0;
+}
+
+.ph-row__label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .76rem;
+  font-weight: 500;
+  color: #8793a8;
+  min-width: 0;
+}
+
+.ph-row__label i {
+  width: 14px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: .72rem;
+  color: #8b9ab6;
+}
+
+.ph-row__value {
+  min-width: 0;
+  font-size: .83rem;
+  font-weight: 500;
+  color: #28364d;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.ph-row__value a {
+  color: inherit;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.ph-row__value a:hover {
+  color: #3568d4;
+}
+
+/* Working days */
+
+.ph-days {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 2px 12px;
+  border-top: 1px solid #edf0f5;
+}
+
+.ph-days__label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: .76rem;
+  font-weight: 500;
+  color: #8793a8;
+}
+
+.ph-days__label i {
+  width: 14px;
+  flex-shrink: 0;
+  text-align: center;
+  font-size: .72rem;
+  color: #8b9ab6;
+}
+
+.ph-days__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ph-chip {
+  font-size: .7rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: #f1f4f9;
+  color: #52627d;
+  border: 1px solid #e8edf5;
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .ph-body {
+    padding: 18px 14px 10px;
+  }
+
+  .ph-head {
+    gap: 12px;
+  }
+
+  .ph-avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .ph-row,
+  .ph-days {
+    grid-template-columns: 94px minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  .ph-row {
+    padding: 11px 0;
+  }
+
+  .ph-row__label,
+  .ph-days__label {
+    font-size: .72rem;
+  }
+
+  .ph-row__value {
+    font-size: .79rem;
+  }
+
+  .ph-fact {
+    padding: 11px 9px;
+  }
+
+  .ph-fact__value {
+    font-size: .78rem;
+  }
+
+  .ph-badges {
+    gap: 6px;
+  }
+}
+
+/* Desktop */
+
+@media (min-width: 769px) {
+  .ph-body {
+    padding: 24px 26px 14px;
+  }
+
+  .ph-row {
+    padding: 13px 4px;
+  }
+
+  .ph-row__label {
+    font-size: .79rem;
+  }
+
+  .ph-row__value {
+    font-size: .86rem;
+  }
+}

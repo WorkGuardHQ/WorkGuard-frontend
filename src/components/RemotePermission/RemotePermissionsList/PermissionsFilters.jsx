@@ -172,7 +172,7 @@ function PermissionsFilters({ filters, setFilters, branches = [] }) {
 
   return (
     <div className="card shadow-sm mb-4 rp-filters">
-      <div className="card-header bg-light">
+      <div className="card-header">
         <h6 className="mb-0">
           <i className="fas fa-filter me-2 text-primary"></i>
           {t('REMOTE_PERMISSION.FILTERS')}

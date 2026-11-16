@@ -492,8 +492,8 @@ const canWithdraw    = isOwn && leave.status === 'pending';
 
 {(canApprove || canReject) && (
   <div className="d-flex gap-2 mb-3">
-    {canApprove && <button className="btn btn-success" disabled={acting} onClick={handleApprove}>✅ {t('leave.approve')}</button>}
-    {canReject  && <button className="btn btn-danger"  disabled={acting} onClick={handleReject}>❌ {t('leave.reject')}</button>}
+    {canApprove && <button className="btn btn-success" disabled={acting} onClick={handleApprove}> {t('leave.approve')}</button>}
+    {canReject  && <button className="btn btn-danger"  disabled={acting} onClick={handleReject}> {t('leave.reject')}</button>}
   </div>
 )}
 

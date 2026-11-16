@@ -14,7 +14,7 @@ export default function BonusPolicyNotes() {
 
   return (
     <div className="card shadow-sm mt-4">
-      <div className="card-header bg-light">
+      <div className="card-header">
         <h6 className="mb-0 fw-semibold">
           <i className="fas fa-info-circle me-2 text-success" />
           {t('bonusPolicy.notes.title')}

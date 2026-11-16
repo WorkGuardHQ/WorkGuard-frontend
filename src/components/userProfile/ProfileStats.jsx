@@ -1,7 +1,7 @@
 
 
 import { useTranslation } from 'react-i18next';
-import "/src/style/attendanceProfile.css";
+import "../../style/attendanceProfile.css";
 
 /* ===============================
    StatCard
