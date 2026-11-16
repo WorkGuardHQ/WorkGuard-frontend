@@ -403,7 +403,7 @@ function Attendance() {
             {/* Branch Selection */}
             <div className="attendance-form-group">
               <label className="attendance-form-label">
-                <span>🏢</span>
+                {/* <span>🏢</span> */}
                 <span>{t('selectBranch')}</span>
               </label>
               <select

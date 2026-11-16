@@ -60,8 +60,8 @@
 
   "adminScope": {
     "label":          "نوع الصلاحية",
-    "globalLabel":    "🌍 Super Admin — صلاحية على جميع الفروع",
-    "branchLabel":    "🏢 Branch Admin — فروع محددة فقط",
+    "globalLabel":    "Super Admin — صلاحية على جميع الفروع",
+    "branchLabel":    "Branch Admin — فروع محددة فقط",
     "selectBranches": "الفروع المسموح بها *"
   },
 

@@ -2,6 +2,7 @@
 import { useRef, useState, useEffect } from 'react';
 import { useTranslation } from "react-i18next";
 import useNotifications from '../../hooks/useNotifications';
+import useBackToClose from '../../hooks/useBackToClose';
 import NotificationDropdown from './NotificationDropdown';
 
 export default function NotificationBell() {
@@ -17,6 +18,10 @@ export default function NotificationBell() {
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  const isPhone = window.matchMedia("(max-width: 767px)").matches;
+useBackToClose(open, () => setOpen(false), isPhone);
+
 // console.log("NotificationBell Render");
   return (
     

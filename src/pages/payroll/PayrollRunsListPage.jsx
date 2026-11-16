@@ -407,7 +407,7 @@ This action cannot be undone.`;
  </li>
  <li>{t('payroll.autoGenerateNote3')}
  </li>
- <li><strong>🔐 {t('payroll.autoGenerateNote4')}</strong> 
+ <li><strong> {t('payroll.autoGenerateNote4')}</strong> 
           </li>
          
           </ul>

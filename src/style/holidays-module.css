@@ -39,7 +39,9 @@
   width: 56px;
   height: 56px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+    background: linear-gradient(135deg, #08316b 0%, #334155 100%);
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -155,7 +157,9 @@
 }
 
 .holidays-module .hm-date {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+    background: linear-gradient(135deg, #08316b 0%, #334155 100%);
+
   color: white;
   border-radius: 8px;
   padding: 0.75rem;
@@ -423,7 +427,9 @@ max-width: 100%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+    background: linear-gradient(135deg, #08316b 0%, #334155 100%);
+
   color: white;
   border-radius: 12px 12px 0 0;
 }
@@ -488,7 +494,9 @@ max-width: 100%;
 }
 
 .holidays-module .hm-btn-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+    background: linear-gradient(135deg, #08316b 0%, #334155 100%);
+
   color: white;
 }
 
@@ -711,7 +719,9 @@ max-width: 100%;
   width: 56px;
   height: 56px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+    background: linear-gradient(135deg, #08316b 0%, #334155 100%);
+
   display: flex;
   align-items: center;
   justify-content: center;
@@ -773,7 +783,9 @@ max-width: 100%;
 }
 
 .holidays-module .hm-tab-active {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+    background: linear-gradient(135deg, #08316b 0%, #334155 100%);
+
   color: white;
   box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
 }
@@ -887,7 +899,9 @@ max-width: 100%;
 }
 
 .holidays-module .hm-date {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+    background: linear-gradient(135deg, #08316b 0%, #334155 100%);
+
   color: white;
   border-radius: 8px;
   padding: 0.75rem;
@@ -1202,7 +1216,9 @@ position: relative;
   width: 40px;
   height: 40px;
   border-radius: 8px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+    background: linear-gradient(135deg, #08316b 0%, #334155 100%);
+
   color: white;
   display: flex;
   align-items: center;
@@ -1389,7 +1405,9 @@ margin-top: 16px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+    background: linear-gradient(135deg, #08316b 0%, #334155 100%);
+
   color: white;
   border-radius: 12px 12px 0 0;
 }
@@ -1454,7 +1472,9 @@ margin-top: 16px;
 }
 
 .holidays-module .hm-btn-primary {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+    background: linear-gradient(135deg, #08316b 0%, #334155 100%);
+
   color: white;
 }
 

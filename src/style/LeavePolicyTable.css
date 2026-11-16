@@ -28,7 +28,7 @@
 /* Table Header */
 .table-header {
   padding: 1rem 1.25rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #08316b 0%, #334155 100%);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -174,7 +174,7 @@
 }
 
 .days-annual {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #08316b 0%, #334155 100%);
   color: white;
 }
 

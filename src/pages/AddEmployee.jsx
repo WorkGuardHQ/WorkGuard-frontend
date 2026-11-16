@@ -516,8 +516,8 @@ if (
         {/* ══ Admin Scope ═════════════════════════════════════════════════ */}
         {isGlobal && form.role === 'admin' && (
           <div className="card mb-3 border-warning">
-            <div className="card-header fw-semibold bg-warning bg-opacity-10">
-              🔐 {t('addEmployee.sections.adminScope')}
+            <div className="card-header bg-warning ">
+               {t('addEmployee.sections.adminScope')}
             </div>
             <div className="card-body">
               <label className="form-label">{t('addEmployee.adminScope.label')}</label>
@@ -596,7 +596,7 @@ if (
             )}
             {policy && !policyLoading && (
               <div className="alert alert-info py-2 small mt-2 mb-0">
-                ✅ {t('addEmployee.policy.applied')}:{' '}
+                {t('addEmployee.policy.applied')}:{' '}
                 <strong>
                   {policy.scopeName ? `${policy.scope} - ${policy.scopeName}` : policy.scope}
                 </strong>

@@ -8,12 +8,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
- background: linear-gradient(
+ /* background: linear-gradient(
   135deg,
   #667eea 0%,
   #764ba2 100%
-);
-  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+); */
+  
   padding: 15px;
   position: relative;
   /* overflow: hidden; */
@@ -76,7 +76,8 @@
 
 /* === Header === */
 .attendance-card-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+  background:#102743;
   padding: 30px 24px;
   text-align: center;
   position: relative;
@@ -90,18 +91,18 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 65%);
-  animation: headerRotate 25s linear infinite;
+  /* background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 65%); */
+  /* animation: headerRotate 25s linear infinite; */
 }
 
-@keyframes headerRotate {
+/* @keyframes headerRotate {
   0% {
     transform: rotate(0deg);
   }
   100% {
     transform: rotate(360deg);
   }
-}
+} */
 
 .attendance-logo {
   width: 300px;
@@ -424,7 +425,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #08316b 0%, #334155 100%);
   position: relative;
   overflow: hidden;
 }

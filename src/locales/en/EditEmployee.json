@@ -56,8 +56,8 @@
 
   "adminScope": {
     "label":          "Permission Type",
-    "globalLabel":    "🌍 Super Admin — access to all branches",
-    "branchLabel":    "🏢 Branch Admin — selected branches only",
+    "globalLabel":    "Super Admin — access to all branches",
+    "branchLabel":    "Branch Admin — selected branches only",
     "selectBranches": "Select Allowed Branches *"
   },
 

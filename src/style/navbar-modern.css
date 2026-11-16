@@ -1733,88 +1733,85 @@ border-radius: 18px !important;
   }
 }
 
-
 /* ==========================================================================
-   WORKGUARD NAVBAR — SAFE THEME + RTL PATCH
-   Add this stylesheet AFTER navbar-modern.css.
-   It deliberately does NOT rebuild the navbar layout, Bootstrap collapse,
-   mobile ordering, dropdown positioning, or notification rendering.
-   It only refines the visual theme and fixes physical left/right assumptions.
+   WORKGUARD NAVBAR — BRAND BLUE PATCH
+   --------------------------------------------------------------------------
+   بيستبدل بلوك "SAFE THEME + RTL PATCH" القديم في آخر navbar-modern.css.
+   الألوان مأخوذة من اللوجو: أزرق ملكي غامق للبار + سماوي #22b0e6 (لون Guard).
    ========================================================================== */
 
 :root {
-  --wg-navy: #0b1b34;
-  --wg-navy-deep: #08162b;
-  --wg-navy-raised: #142844;
-  --wg-navy-hover: #1b3453;
+  --wg-navy:        #0a2048;
+  --wg-navy-deep:   #071a3a;
+  --wg-navy-raised: #12306a;
 
-  --wg-gold: #c8a76a;
-  --wg-gold-light: #e0c58e;
-  --wg-gold-soft: rgba(200, 167, 106, 0.12);
-  --wg-gold-line: rgba(200, 167, 106, 0.28);
+  --wg-accent:        #22b0e6;
+  --wg-accent-light:  #7fd3f5;
+  --wg-accent-soft:   rgba(34, 176, 230, 0.13);
+  --wg-accent-line:   rgba(34, 176, 230, 0.32);
+  --wg-accent-text:   #0b6fa8;   /* سماوي غامق للنصوص على خلفية فاتحة */
 
-  --wg-nav-text: #e8edf4;
-  --wg-nav-muted: #c0cad7;
-  --wg-ink: #17283e;
+  --wg-nav-text:   #e8f0f8;
+  --wg-nav-muted:  #bccbdc;
+  --wg-ink:        #14233b;
 
-  --wg-paper: #fbfaf7;
-  --wg-paper-hover: #f3efe6;
-  --wg-border: #e5e9ef;
+  --wg-paper:        #f7fafd;
+  --wg-paper-hover:  #eaf2fb;
+  --wg-paper-tint:   #e3f1fb;
+  --wg-border:       #e1e8f0;
 }
 
-/* Main bar: quiet navy, no purple gradient or glass effect. */
+/* Main bar */
 .modern-navbar {
   background: var(--wg-navy) !important;
-  border-bottom: 1px solid var(--wg-gold-line) !important;
-  box-shadow: 0 5px 18px rgba(3, 13, 29, 0.22) !important;
+  border-bottom: 1px solid var(--wg-accent-line) !important;
+  box-shadow: 0 5px 18px rgba(3, 13, 29, 0.25) !important;
 }
 
 .modern-navbar.scrolled {
   background: var(--wg-navy-deep) !important;
-  border-bottom-color: rgba(200, 167, 106, 0.32) !important;
+  border-bottom-color: rgba(34, 176, 230, 0.36) !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  box-shadow: 0 6px 20px rgba(3, 13, 29, 0.27) !important;
+  box-shadow: 0 6px 20px rgba(3, 13, 29, 0.3) !important;
 }
 
-/* Keep original logo dimensions and placement. */
 .modern-navbar .navbar-logo {
   filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.28));
 }
 
-/* Navigation: subtle text, gold reserved for the active destination. */
+/* Links: الأزرق السماوي للصفحة النشطة بس */
 .modern-navbar .nav-link-modern {
   color: var(--wg-nav-muted) !important;
   text-align: start;
-  transition: color 180ms ease, background 180ms ease,
-              border-color 180ms ease;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
 }
 
 .modern-navbar .nav-link-modern:hover {
   color: #fff !important;
-  background: rgba(255, 255, 255, 0.065) !important;
+  background: rgba(255, 255, 255, 0.07) !important;
   transform: none !important;
 }
 
 .modern-navbar .nav-link-modern.active {
-  color: var(--wg-gold-light) !important;
-  background: rgba(200, 167, 106, 0.10) !important;
-  border-bottom: 1px solid var(--wg-gold) !important;
+  color: var(--wg-accent-light) !important;
+  background: var(--wg-accent-soft) !important;
+  border-bottom: 1px solid var(--wg-accent) !important;
   box-shadow: none !important;
   font-weight: 650;
 }
 
 .modern-navbar .nav-link-modern.active i {
-  color: var(--wg-gold-light);
+  color: var(--wg-accent-light);
 }
 
-/* Right-side action controls: consistent outline and restrained contrast. */
+/* Action icons */
 .modern-navbar .navbar-actions .nav-link-icon-btn,
 .modern-navbar .navbar-actions .lang-trigger,
 .modern-navbar .navbar-actions .notification-bell__button {
-  border: 1px solid rgba(220, 230, 241, 0.14) !important;
+  border: 1px solid rgba(220, 235, 250, 0.16) !important;
   border-radius: 10px !important;
-  background: rgba(255, 255, 255, 0.055) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
   color: var(--wg-nav-text) !important;
   box-shadow: none !important;
 }
@@ -1823,9 +1820,9 @@ border-radius: 18px !important;
 .modern-navbar .navbar-actions .nav-link-icon-btn.active,
 .modern-navbar .navbar-actions .lang-trigger:hover,
 .modern-navbar .navbar-actions .notification-bell__button:hover {
-  border-color: rgba(200, 167, 106, 0.45) !important;
-  background: var(--wg-gold-soft) !important;
-  color: var(--wg-gold-light) !important;
+  border-color: rgba(34, 176, 230, 0.5) !important;
+  background: var(--wg-accent-soft) !important;
+  color: var(--wg-accent-light) !important;
   transform: none !important;
 }
 
@@ -1834,10 +1831,10 @@ border-radius: 18px !important;
   font-weight: 700;
 }
 
-/* Logout remains neutral until hover; red is used only as a warning cue. */
+/* Logout: محايد، والأحمر تحذير عند الـ hover بس */
 .modern-navbar .navbar-actions .logout-btn,
 .modern-navbar .logout-btn {
-  border: 1px solid rgba(220, 230, 241, 0.22) !important;
+  border: 1px solid rgba(220, 235, 250, 0.24) !important;
   border-radius: 10px !important;
   background: transparent !important;
   color: var(--wg-nav-text) !important;
@@ -1852,24 +1849,24 @@ border-radius: 18px !important;
   transform: none !important;
 }
 
-/* Hamburger: preserve its original position and dimensions. */
+/* Hamburger */
 .modern-navbar .modern-navbar-toggler {
-  border: 1px solid rgba(220, 230, 241, 0.22);
-  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(220, 235, 250, 0.24);
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .modern-navbar .modern-navbar-toggler:hover {
-  border-color: rgba(200, 167, 106, 0.45);
-  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(34, 176, 230, 0.5);
+  background: rgba(255, 255, 255, 0.1);
 }
 
-/* Language dropdown: preserve its existing positioning behavior. */
+/* Language / generic dropdown */
 .modern-navbar .lang-menu,
 .modern-navbar .dropdown-menu-modern {
   border: 1px solid var(--wg-border);
   border-radius: 11px;
   background: #fff;
-  box-shadow: 0 14px 36px rgba(5, 18, 38, 0.20);
+  box-shadow: 0 14px 36px rgba(5, 18, 38, 0.2);
 }
 
 .modern-navbar .lang-item {
@@ -1878,25 +1875,25 @@ border-radius: 18px !important;
 }
 
 .modern-navbar .lang-item:hover {
-  background: #f2f4f7;
+  background: #f1f5f9;
   color: var(--wg-ink);
 }
 
 .modern-navbar .lang-item.active {
-  background: #f5f0e5;
-  color: #765b2d;
+  background: var(--wg-paper-tint);
+  color: var(--wg-accent-text);
 }
 
 .modern-navbar .lang-item.active i {
-  color: #9b783d;
+  color: var(--wg-accent-text);
 }
 
 .modern-navbar .dropdown-item-modern:hover {
   background: var(--wg-paper-hover);
-  color: #71572f;
+  color: var(--wg-accent-text);
 }
 
-/* Notification panel: clean white panel with a navy header, no violet. */
+/* Notification panel */
 .modern-navbar .notification-dropdown {
   border: 1px solid var(--wg-border);
   border-radius: 13px;
@@ -1905,19 +1902,19 @@ border-radius: 18px !important;
 }
 
 .modern-navbar .notification-dropdown__header {
-  border-bottom: 1px solid rgba(200, 167, 106, 0.25);
+  border-bottom: 1px solid var(--wg-accent-line);
   background: var(--wg-navy) !important;
   color: #fff;
 }
 
 .modern-navbar .notification-dropdown__mark-all {
-  border: 1px solid rgba(224, 197, 142, 0.45);
-  background: rgba(200, 167, 106, 0.12);
-  color: var(--wg-gold-light);
+  border: 1px solid rgba(127, 211, 245, 0.45);
+  background: var(--wg-accent-soft);
+  color: var(--wg-accent-light);
 }
 
 .modern-navbar .notification-dropdown__mark-all:hover {
-  background: rgba(200, 167, 106, 0.22);
+  background: rgba(34, 176, 230, 0.24);
 }
 
 .modern-navbar .notification-dropdown__list {
@@ -1929,7 +1926,7 @@ border-radius: 18px !important;
 }
 
 .modern-navbar .notification-item:hover {
-  border-color: #e5e9ef;
+  border-color: var(--wg-border);
   background: #f7f9fb;
   transform: none;
 }
@@ -1943,37 +1940,32 @@ border-radius: 18px !important;
 }
 
 .modern-navbar .notification-item--unread {
-  border-color: rgba(200, 167, 106, 0.25);
-  background: rgba(200, 167, 106, 0.09);
+  border-color: rgba(34, 176, 230, 0.28);
+  background: rgba(34, 176, 230, 0.08);
 }
 
 .modern-navbar .notification-item--unread::before {
-  background: var(--wg-gold) !important;
+  background: var(--wg-accent) !important;
 }
 
 .modern-navbar .notification-dropdown__view-all {
   border-top: 1px solid #e9edf2;
   background: #f8f9fb;
-  color: #765b2d;
+  color: var(--wg-accent-text);
 }
 
 .modern-navbar .notification-dropdown__view-all:hover {
-  background: #f2eee5;
-  color: #4f4027;
+  background: var(--wg-paper-tint);
+  color: #084f78;
 }
 
-/* The unread count remains red and readable; only its border matches the bar. */
+/* Badge: الأحمر يفضل أحمر (تنبيه)، بس الإطار بلون البار */
 .modern-navbar .notification-bell__badge,
 .modern-navbar .navbar-actions .notification-bell__badge {
   border-color: var(--wg-navy) !important;
 }
 
-/* Fixed navbar spacing is owned by Navbar.jsx / ResizeObserver. Do not
-   override body padding, navbar height, collapse display, or flex ordering. */
-
-/* ------------------------------ RTL fixes ------------------------------ */
-/* Use logical properties so the same rules mirror naturally in Arabic. */
-
+/* ------------------------------ RTL ------------------------------ */
 html[dir="rtl"] .modern-navbar {
   direction: rtl;
 }
@@ -2035,15 +2027,12 @@ html[dir="rtl"] .modern-navbar .modern-navbar-toggler {
   margin-right: 8px;
 }
 
-/* ----------------------- Open mobile navigation ----------------------- */
-/* Keep the original Bootstrap/mobile collapse mechanics. Only recolor the
-   open panel and its controls; no changes to display, order, or positioning. */
-
+/* ------------------------ Open mobile drawer ------------------------ */
 @media (max-width: 991px) {
   .modern-navbar .navbar-collapse-modern.show {
-    border: 1px solid rgba(200, 167, 106, 0.30) !important;
+    border: 1px solid var(--wg-accent-line) !important;
     background: var(--wg-paper) !important;
-    box-shadow: 0 14px 34px rgba(5, 18, 38, 0.20) !important;
+    box-shadow: 0 14px 34px rgba(5, 18, 38, 0.22) !important;
   }
 
   .modern-navbar .navbar-collapse-modern.show .nav-link-modern {
@@ -2057,25 +2046,25 @@ html[dir="rtl"] .modern-navbar .modern-navbar-toggler {
   }
 
   .modern-navbar .navbar-collapse-modern.show .nav-link-modern.active {
-    border: 1px solid rgba(200, 167, 106, 0.28) !important;
+    border: 1px solid var(--wg-accent-line) !important;
     background: var(--wg-navy) !important;
-    color: var(--wg-gold-light) !important;
+    color: var(--wg-accent-light) !important;
     box-shadow: none !important;
   }
 
   .modern-navbar .navbar-collapse-modern.show .nav-link-modern.active i {
-    color: var(--wg-gold-light);
+    color: var(--wg-accent-light);
   }
 
   .modern-navbar .navbar-collapse-modern.show .navbar-actions {
-    border-top: 1px solid rgba(200, 167, 106, 0.30) !important;
+    border-top: 1px solid var(--wg-accent-line) !important;
   }
 
   .modern-navbar .navbar-collapse-modern.show .navbar-actions .nav-link-icon-btn,
   .modern-navbar .navbar-collapse-modern.show .navbar-actions .lang-trigger,
   .modern-navbar .navbar-collapse-modern.show .navbar-actions .notification-bell__button {
-    border: 1px solid rgba(200, 167, 106, 0.30) !important;
-    background: #f1ece0 !important;
+    border: 1px solid rgba(34, 176, 230, 0.3) !important;
+    background: var(--wg-paper-tint) !important;
     color: var(--wg-navy) !important;
   }
 
@@ -2083,7 +2072,7 @@ html[dir="rtl"] .modern-navbar .modern-navbar-toggler {
   .modern-navbar .navbar-collapse-modern.show .navbar-actions .nav-link-icon-btn.active,
   .modern-navbar .navbar-collapse-modern.show .navbar-actions .lang-trigger:hover,
   .modern-navbar .navbar-collapse-modern.show .navbar-actions .notification-bell__button:hover {
-    background: rgba(200, 167, 106, 0.25) !important;
+    background: rgba(34, 176, 230, 0.22) !important;
     color: var(--wg-navy) !important;
   }
 
@@ -2102,16 +2091,93 @@ html[dir="rtl"] .modern-navbar .modern-navbar-toggler {
     color: currentColor !important;
   }
 
-  /* Keep compact-state bell aligned with the established bar treatment. */
-  .modern-navbar .navbar-collapse-modern:not(.show) .notification-bell__button {
-    border-color: rgba(200, 167, 106, 0.22) !important;
-    background: rgba(200, 167, 106, 0.09) !important;
-    color: var(--wg-gold-light) !important;
+  /* الجرس برا الدرج (الشريط المقفول): أبيض، حتى بعد اللمس (hover بيفضل عالق على الموبايل) */
+  .modern-navbar .navbar-collapse-modern:not(.show) .notification-bell__button,
+  .modern-navbar .navbar-collapse-modern:not(.show) .notification-bell__button:hover {
+    border-color: rgba(220, 235, 250, 0.22) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #fff !important;
+  }
+
+  /* الجرس وهو مفتوح: خلفية أفتح شوية عشان يبان إنه الزرار اللي بيقفل */
+  .modern-navbar .navbar-collapse-modern:not(.show) .notification-bell:has(.notification-dropdown) .notification-bell__button {
+    background: rgba(255, 255, 255, 0.2) !important;
+    border-color: rgba(255, 255, 255, 0.4) !important;
   }
 
   .modern-navbar .notification-dropdown::before,
   .modern-navbar .lang-menu::before {
-    background: rgba(5, 14, 30, 0.62) !important;
+    background: rgba(4, 12, 28, 0.62) !important;
+  }
+}
+
+/* ==========================================================================
+   لوحة الإشعارات على الموبايل: شاشة كاملة (تحت الناف بار)
+   الناف بار بيفضل ظاهر فوق، والجرس فيه هو زرار القفل.
+   ========================================================================== */
+@keyframes wgNotifIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (max-width: 767px) {
+  .modern-navbar .notification-dropdown {
+    position: fixed !important;
+    top: var(--app-navbar-height, 64px) !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    transform: none !important;
+    display: flex;
+    flex-direction: column;
+    animation: wgNotifIn 180ms ease-out;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* مفيش داعي للخلفية المعتمة، اللوحة واخدة الشاشة */
+  .modern-navbar .notification-dropdown::before {
+    display: none !important;
+  }
+
+  .modern-navbar .notification-dropdown__header {
+    flex: 0 0 auto;
+    min-height: 56px;
+    padding: 14px 16px;
+    font-size: 16px;
+  }
+
+  .modern-navbar .notification-dropdown__list {
+    flex: 1 1 auto;
+    max-height: none !important;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 8px;
+  }
+
+  .modern-navbar .notification-item {
+    padding: 14px 14px 14px 16px;
+  }
+
+  .modern-navbar .notification-item__title {
+    font-size: 14.5px;
+  }
+
+  .modern-navbar .notification-item__message {
+    font-size: 13px;
+  }
+
+  .modern-navbar .notification-dropdown__view-all {
+    flex: 0 0 auto;
+    padding: 16px;
+    font-size: 14px;
   }
 }
 
@@ -2124,3 +2190,4 @@ html[dir="rtl"] .modern-navbar .modern-navbar-toggler {
     transition-duration: 0.01ms !important;
   }
 }
+

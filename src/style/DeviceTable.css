@@ -23,7 +23,9 @@
   width: 80px;
   height: 80px;
   margin: 0 auto 1.5rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+    background: linear-gradient(135deg, #08316b 0%, #334155 100%);
+
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -75,7 +77,9 @@
 }
 
 .device-table thead {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+    background: linear-gradient(135deg, #08316b 0%, #334155 100%);
+
 }
 
 .device-table thead tr th {
@@ -138,7 +142,9 @@
 .user-avatar {
   width: 40px;
   height: 40px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+    background: linear-gradient(135deg, #08316b 0%, #334155 100%);
+
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -428,7 +434,9 @@
   .user-avatar-mobile {
     width: 48px;
     height: 48px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    /* background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); */
+      background: linear-gradient(135deg, #08316b 0%, #334155 100%);
+
     border-radius: 50%;
     display: flex;
     align-items: center;

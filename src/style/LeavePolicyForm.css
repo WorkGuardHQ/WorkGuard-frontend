@@ -17,7 +17,7 @@
 
 /* Form Header */
 .form-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #08316b 0%, #334155 100%);
   padding: 1.25rem;
   color: white;
 }
@@ -149,7 +149,7 @@ textarea.form-control-modern {
 }
 
 .custom-switch input[type="checkbox"]:checked + .switch-slider {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #08316b 0%, #334155 100%);
 }
 
 .custom-switch input[type="checkbox"]:checked + .switch-slider::after {
@@ -275,7 +275,7 @@ textarea.form-control-modern {
 }
 
 .btn-save {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #08316b 0%, #334155 100%);
   color: white;
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
 }

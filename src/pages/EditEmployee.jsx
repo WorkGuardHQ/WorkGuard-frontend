@@ -575,7 +575,7 @@ allowedTransitMinutes: isViewControlSelected
             <span className={`badge ms-2 ${
               targetUser?.adminScope?.type === 'GLOBAL' ? 'bg-danger' : 'bg-warning text-dark'
             }`}>
-              {targetUser?.adminScope?.type === 'GLOBAL' ? '🌍 Global Admin' : '🏢 Branch Admin'}
+              {targetUser?.adminScope?.type === 'GLOBAL' ? ' Global Admin' : ' Branch Admin'}
             </span>
           )}
         </h2>
@@ -714,8 +714,8 @@ allowedTransitMinutes: isViewControlSelected
         {/* ══ Admin Scope ═════════════════════════════════════════════════ */}
         {showAdminScope && (
           <div className="card mb-3 border-warning">
-            <div className="card-header fw-semibold bg-warning bg-opacity-10">
-              🔐 {t('sections.adminScope')}
+            <div className="card-header fw-semibold bg-warning ">
+               {t('sections.adminScope')}
             </div>
             <div className="card-body">
               <label className="form-label">{t('adminScope.label')}</label>
@@ -792,7 +792,7 @@ allowedTransitMinutes: isViewControlSelected
             )}
             {policy && !policyLoading && (
               <div className="alert alert-info py-2 small mt-2 mb-0">
-                ✅ {t('policy.applied')}:{' '}
+                 {t('policy.applied')}:{' '}
                 <strong>
                   {policy.scopeName ? `${policy.scope} - ${policy.scopeName}` : policy.scope}
                 </strong>

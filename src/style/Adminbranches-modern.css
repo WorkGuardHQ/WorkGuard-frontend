@@ -33,7 +33,7 @@
 }
 
 .page-header h2 {
-  color: #1e293b;
+  color: #08316b;
   font-weight: 700;
   font-size: 1.75rem;
   display: flex;
@@ -64,7 +64,7 @@
 }
 
 .modern-card-header {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: #08316b;
   color: white;
   padding: 1.1rem 1.5rem;
   border-bottom: none;
@@ -222,7 +222,7 @@
 }
 
 .btn-primary-modern {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background:#08316b;
   color: white;
   box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
 }
@@ -288,7 +288,7 @@
 }
 
 .table-modern thead {
-  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  background: linear-gradient(135deg, #08316b 0%, #334155 100%);
   color: white;
 }
 
@@ -350,7 +350,7 @@
 
 .mini-map-title {
   font-weight: 600;
-  color: #1e293b;
+  color: #08316b;
   font-size: 0.9rem;
   line-height: 1.5;
   display: flex;
@@ -365,7 +365,7 @@
 }
 
 .mini-map-badge {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background:#08316b;
   color: white;
   padding: 0.35rem 0.75rem;
   border-radius: 20px;
@@ -515,7 +515,7 @@
 .modal-title-modern {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #1e293b;
+  color: #08316b;
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -546,7 +546,7 @@
 
 .modal-close-btn:hover {
   background: #e2e8f0;
-  color: #1e293b;
+  color: #08316b;
 }
 
 .modal-body-modern {
@@ -720,7 +720,7 @@
 
 .modal-header-form {
   padding: 1.25rem 1.75rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background:#08316b;
   color: white;
   border-radius: 16px 16px 0 0;
   display: flex;

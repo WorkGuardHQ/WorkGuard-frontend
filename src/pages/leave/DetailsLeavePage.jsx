@@ -257,7 +257,7 @@ const canWithdraw    = isOwn && leave.status === 'pending';
         <div className="col-md-4">
           <div className="card h-100 shadow-sm">
             <div className="card-body">
-              <h6 className="text-muted mb-3">👤 {t('leave.employee')}</h6>
+              <h6 className="text-muted mb-3"> {t('leave.employee')}</h6>
               <div className="fw-semibold fs-6">{user?.name}</div>
               <div className="text-muted small">{user?.email}</div>
               <hr />
@@ -281,7 +281,7 @@ const canWithdraw    = isOwn && leave.status === 'pending';
         <div className="col-md-4">
           <div className="card h-100 shadow-sm">
             <div className="card-body">
-              <h6 className="text-muted mb-3">📋 {t('leave.details.title')}</h6>
+              <h6 className="text-muted mb-3"> {t('leave.details.title')}</h6>
               <div className="mb-2">
                 <span className={`badge bg-${typeColor} me-2`}>
                   {t(`leave.types.${leave.leaveType}`)}
@@ -360,7 +360,7 @@ const canWithdraw    = isOwn && leave.status === 'pending';
         <div className="col-md-4">
           <div className="card h-100 shadow-sm">
             <div className="card-body">
-              <h6 className="text-muted mb-3">⚖️ {t('leave.decision')}</h6>
+              <h6 className="text-muted mb-3"> {t('leave.decision')}</h6>
               <div className="small">
                 <div>
                   <strong>{t('leave.paidDays')}:</strong>{' '}
