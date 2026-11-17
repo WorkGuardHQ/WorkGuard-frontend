@@ -21,17 +21,17 @@ import { getTodayString } from '../../helpers/dateHelpers';
 import Toast from '../../components/ui/Toast';
 
 function DayStatusBadge({ appliedStatus, isWeeklyOff, holiday }) {
-  if (holiday)     return <span className="badge bg-info text-dark">🎉 {holiday.name}</span>;
-  if (isWeeklyOff) return <span className="badge bg-secondary">📅 Day Off</span>;
+  if (holiday)     return <span className="badge bg-info text-dark"> {holiday.name}</span>;
+  if (isWeeklyOff) return <span className="badge bg-secondary"> Day Off</span>;
 
   const map = {
-    'leave_paid':           { cls: 'bg-success',           label: '✅ Leave (Paid)'   },
-    'leave_unpaid':         { cls: 'bg-warning text-dark',  label: '⚠️ Leave (Unpaid)' },
-    'pending_candidate':    { cls: 'bg-warning text-dark',  label: '⏳ Pending'        },
-    'HOLIDAY':              { cls: 'bg-info text-dark',     label: '🎉 Holiday'        },
-    'WEEKLY_OFF':           { cls: 'bg-secondary',          label: '📅 Day Off'        },
+    'leave_paid':           { cls: 'bg-success',           label: ' Leave (Paid)'   },
+    'leave_unpaid':         { cls: 'bg-warning text-dark',  label: ' Leave (Unpaid)' },
+    'pending_candidate':    { cls: 'bg-warning text-dark',  label: ' Pending'        },
+    'HOLIDAY':              { cls: 'bg-info text-dark',     label: ' Holiday'        },
+    'WEEKLY_OFF':           { cls: 'bg-secondary',          label: ' Day Off'        },
     'candidate_unassigned': { cls: 'bg-light text-dark',    label: '—'                },
-    'worked':               { cls: 'bg-primary',            label: '💼 Worked'         },
+    'worked':               { cls: 'bg-primary',            label: ' Worked'         },
   };
 
   const s = map[appliedStatus] || { cls: 'bg-light text-dark', label: appliedStatus || '—' };
@@ -421,7 +421,7 @@ const canWithdraw    = isOwn && leave.status === 'pending';
       <div className="card shadow-sm mb-4">
         <div className="card-header fw-semibold d-flex justify-content-between">
           <div className="d-flex justify-content-between align-items-center mb-2">
-          <span className="mb-0">📅 {t('leave.breakdown')}</span>
+          <span className="mb-0"> {t('leave.breakdown')}</span>
  <div className="text-muted small">
     🌍 {tz.replace('_', ' ')}
   </div></div>

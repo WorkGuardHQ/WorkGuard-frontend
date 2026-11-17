@@ -180,3 +180,11 @@ export const getJobScheduling = () => {
 export const updateJobScheduling = (data) => {
   return apiPatch('/admin/job-scheduling', data);
 };
+
+// ======================================================
+// Dashboard Stats
+// ======================================================
+export const getDashboardStats = (params = {}) => {
+  const queryParams = new URLSearchParams(params);
+  return apiGet(`/admin/dashboard-stats?${queryParams.toString()}`);
+};

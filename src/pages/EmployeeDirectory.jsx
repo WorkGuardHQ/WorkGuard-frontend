@@ -54,7 +54,7 @@ export default function EmployeeDirectory() {
   // ── filters ────────────────────────────────────────────────────────────────
   const [filters, setFilters] = useState({
   name: '', branch: '', department: '', role: '',
-  status: '', accountStatus: '', page: 1, limit: 10,
+  status: '', accountStatus: '',workforceParticipation: '', page: 1, limit: 10,
 });
   const [debouncedName, setDebouncedName] = useState('');
   const nameTimer = useRef(null);
@@ -121,6 +121,8 @@ export default function EmployeeDirectory() {
       if (filters.branch)     params.branch     = filters.branch;
       if (filters.department) params.department = filters.department;
       if (filters.role)       params.role       = filters.role;
+      if (filters.workforceParticipation) params.workforceParticipation = filters.workforceParticipation;
+      
       if (filters.status)     params.status     = filters.status;
 if (filters.accountStatus) params.accountStatus = filters.accountStatus;
 
@@ -136,8 +138,10 @@ if (filters.accountStatus) params.accountStatus = filters.accountStatus;
     }
   }, [
     filters.page, filters.limit, filters.branch,
-    filters.department, filters.role, filters.status,
-    filters.accountStatus, debouncedName,t
+    filters.department, filters.role, 
+
+    filters.status,
+    filters.accountStatus, filters.workforceParticipation, debouncedName,t
   ]);
 
   useEffect(() => { fetchUsers(); }, [fetchUsers]);
@@ -221,6 +225,11 @@ if (filters.accountStatus) params.accountStatus = filters.accountStatus;
     { value: 'admin', label: t('EmployeeDirectory.roleAdmin') },
   ];
 
+const workforceOptions = [
+  { value: '',             label: t('EmployeeDirectory.allWorkforce') },
+  { value: 'included',     label: t('EmployeeDirectory.workforceIncluded') },
+  { value: 'view_control', label: t('EmployeeDirectory.workforceViewControl') },
+];
   // ── render ─────────────────────────────────────────────────────────────────
   return (
     <div className="employee-directory" dir={isRTL ? 'rtl' : 'ltr'}>
@@ -346,6 +355,17 @@ if (filters.accountStatus) params.accountStatus = filters.accountStatus;
   </select>
 </div>
 
+{/* Workforce Participation */}
+<div className="col-6 col-md-2">
+  <div className="filter-label">
+    <i className="fas fa-eye me-1" />{t('EmployeeDirectory.workforceStatus')}
+  </div>
+  <select className="form-select" value={filters.workforceParticipation}
+    onChange={e => setFilter('workforceParticipation', e.target.value)}>
+    {workforceOptions.map(o => <option key={o.value} value={o.value}>{o.label}</option>)}
+  </select>
+</div>
+
           {/* Per page */}
           <div className="col-6 col-md-1">
             <div className="filter-label">{t('EmployeeDirectory.perPage')}</div>
@@ -410,7 +430,17 @@ if (filters.accountStatus) params.accountStatus = filters.accountStatus;
                             {user.name?.charAt(0)?.toUpperCase() || '?'}
                           </div>
                           <div>
-                            <div className="user-name">{user.name}</div>
+                            <div className="user-name">{user.name}
+
+                              {user.workforceParticipation === 'VIEW_CONTROL' && (
+    <span className="badge bg-dark" style={{ fontSize: 10 }}
+      title={t('EmployeeDirectory.workforceViewControlHint')}>
+      <i className="fas fa-eye me-1" />
+      {t('EmployeeDirectory.badgeViewControl')}
+    </span>
+  )}
+  
+                            </div>
                             {scopeMeta && (
                               <span className={`badge bg-${scopeMeta.bg}`} style={{ fontSize: 10 }}>
                                 {t(scopeMeta.labelKey)}

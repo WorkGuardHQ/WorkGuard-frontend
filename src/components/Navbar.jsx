@@ -6,6 +6,8 @@ import { Link, useNavigate, useLocation } from "react-router-dom";
 import { isAdmin,isGlobalAdmin ,isViewControlOnly, } from '../helpers/auth';
 import Toast from "./ui/Toast";
 import { updateUserLanguage } from "../services/user.api";
+import { getDashboardStats } from "../services/admin.api";
+
 import { openDocumentation } from "../services/docsService";
 import logo from "../assets/logolgoin - nav.png";
 import NotificationBell from './notifications/NotificationBell';
@@ -25,6 +27,10 @@ const viewControlOnly = isViewControlOnly();
   const navigate = useNavigate();
   const location = useLocation();
   const [showLangMenu, setShowLangMenu] = useState(false);
+
+  const [attendanceCount, setAttendanceCount] = useState(null);
+
+  
   const langMenuRef = useRef(null);
 
   const [showLogoutToast, setShowLogoutToast] = useState(false);
@@ -115,7 +121,32 @@ useEffect(() => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+useEffect(() => {
+  if (!admin) return;
 
+  let cancelled = false;
+
+  const loadStats = () => {
+    getDashboardStats()
+      .then(res => {
+        if (!cancelled) {
+          setAttendanceCount(res.data?.checkedInNow ?? 0);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setAttendanceCount(null);
+      });
+  };
+
+  loadStats();
+
+  const intervalId = setInterval(loadStats, 60000);
+
+  return () => {
+    cancelled = true;
+    clearInterval(intervalId);
+  };
+}, [admin]);
   // ===========================================================
   // ✅ FIX: النافبار بتغطي بداية الصفحة على الموبايل
   // -----------------------------------------------------------
@@ -233,15 +264,27 @@ useEffect(() => {
                     </Link>
                   </li>
 
-                  <li className="nav-item nav-item-modern">
-                    <Link
-                      className={`nav-link nav-link-modern ${isActiveLink('/employee-attendance') ? 'active' : ''}`}
-                      to="/employee-attendance"
-                    >
-                      <i className="fa-solid fa-clipboard-check"></i>
-                      {t("emp.attendance")}
-                    </Link>
-                  </li>
+                <li className="nav-item nav-item-modern">
+  <Link
+    className={`nav-link nav-link-modern ${isActiveLink('/employee-attendance') ? 'active' : ''}`}
+    to="/employee-attendance"
+  >
+    <i className="fa-solid fa-clipboard-check"></i>
+    {t("emp.attendance")}
+
+   {attendanceCount > 0 && (
+  <span
+    className="navbar-attendance-badge has-tooltip"
+    data-tooltip={t("emp.checkedInNowTooltip", { num: attendanceCount })}
+    title={t("emp.checkedInNowTooltip", { num: attendanceCount })}
+    aria-label={t("emp.checkedInNowTooltip", { num: attendanceCount })}
+  >
+    {attendanceCount}
+  </span>
+)}
+     
+  </Link>
+</li>
                 </>
               )}
 

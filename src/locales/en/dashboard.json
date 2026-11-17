@@ -3,8 +3,13 @@
     "quickActions": "Quick Actions",
     "modules":      "Management Modules"
   },
-
+"stats": {
+  "checkedInNow": "{{num}} employee(s) currently checked in",
+  "activeEmployees": "{{num}} active employee(s)",
+  "pendingLeaves": "{{num}} leave request(s) pending approval"
+},
   "quickActions": {
+    "activeEmployees": "Active employees" ,
     "empattendance": {
       "title":       " Employee Attendance",
       "description": "Record employee attendance for the day"

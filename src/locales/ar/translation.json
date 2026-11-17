@@ -1,6 +1,14 @@
 { 
   "EmployeeDirectory": {
-    "allAccountStatuses": "كل الحسابات",
+    "allWorkforce":"كل الأنواع",
+    "workforceIncluded":"مشمولين فقط (إخفاء View & Control)"
+,
+"workforceViewControl":"View & Control فقط",
+
+"workforceStatus":"حالة القوة العاملة",
+"badgeViewControl":"View & Control",
+"workforceViewControlHint":"غير مشمول في حسابات الحضور والرواتب",
+"allAccountStatuses": "كل الحسابات",
     "title": "دليل الموظفين",
     "subtitle": "عرض وإدارة ملفات الموظفين",
     "employee": "موظف",
@@ -944,7 +952,7 @@
 }
 ,
 "deviceManagement": "إدارة الأجهزة"
-,"emp.attendance" : "حضور الموظفين"
+,"emp.attendance" :"سجلات حضور الموظفين اليومية "
 ,
 "employment": {
 "changedBy": "تم التغيير بواسطة",
@@ -1525,7 +1533,12 @@
  
   "selectMonthToViewStats": "يرجى اختيار شهر لعرض الإحصائيات",
   "monthlyStatsPreviewNote": "هذه الإحصائيات أولية وسيتم اعتمادها نهائيًا في نهاية الشهر."
+,
+"emp": {
+  "checkedInNowTooltip": "{{num}} موظف حاضر الآن"
+},
 
+"attendanceBadgeTooltip": "عدد الموظفين الموجودين حاليًا في العمل"
 }
 
 

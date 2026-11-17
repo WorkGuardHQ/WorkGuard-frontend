@@ -2,6 +2,16 @@
 
 
   "EmployeeDirectory": {
+
+    "allWorkforce":"All workforce types",
+    "workforceIncluded":"Included only (hide View & Control)"
+,
+"workforceViewControl":"View & Control only",
+
+"workforceStatus":"Workforce Status",
+"badgeViewControl":"View & Control",
+"workforceViewControlHint":"Not included in attendance/payroll calculations",
+
     "allAccountStatuses": "All accounts",
     "title": "Employee Directory",
     "subtitle": "View and manage employee profiles",
@@ -1073,7 +1083,9 @@
   "toastDeleteError": "Failed to delete device"
 }
 ,"deviceManagement":"Device Management",
-"emp.attendance": "Attendance Management",
+"emp.attendance": "Employee Attendance",
+"imp.attendanceBadgeTooltip": "Employees currently checked in",
+
 "devices": {
 
   "title": "Devices",
@@ -1612,5 +1624,9 @@
 "globalAdmin":"Global Admin",
 "branchAdmin":"Branch Admin",
 "department":"Department",
-"FullyRemote":"Fully Remote"
+"FullyRemote":"Fully Remote",
+"emp": {
+  "checkedInNowTooltip": "{{num}} employee(s) currently checked in"
+}
+
 }

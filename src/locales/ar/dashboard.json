@@ -3,8 +3,13 @@
     "quickActions": "الإجراءات السريعة",
     "modules":      "وحدات الإدارة"
   },
-
+"stats": {
+  "checkedInNow": "{{num}} موظف حاضر الآن",
+  "activeEmployees": "{{num}} موظف نشط",
+  "pendingLeaves": "{{num}} طلب إجازة بانتظار الموافقة"
+},
   "quickActions": {
+     "activeEmployees": "الموظفين على رأس العمل",
      "empattendance": {
       "title":       "سجلات حضور الموظفين اليومية",
       "description": "سجلات حضور الموظفين اليومية"

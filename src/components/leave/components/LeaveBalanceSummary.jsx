@@ -18,7 +18,7 @@ const { t } = useTranslation('leave');
   return (
     <div className="card shadow-sm mb-4">
       <div className="card-header fw-semibold">
-        📊 {t('leave.balance.title', { year })}
+         {t('leave.balance.title', { year })}
       </div>
 
       <div className="card-body row g-4">
