@@ -146,10 +146,10 @@ setTimeout(() => {
   ========================= */
   if (loading) {
     return (
-      <div className="card shadow-sm">
+      <div className="card shadow-sm bpp-card">
         <div className="card-body p-0">
           <div className="table-responsive">
-            <table className="table table-hover mb-0">
+            <table className="table table-hover mb-0 bpp-skel">
               <thead className="table-light">
                 <tr>{[...Array(7)].map((_, i) => (
                   <th key={i}><div className="placeholder-glow"><span className="placeholder col-8" /></div></th>
@@ -188,10 +188,10 @@ setTimeout(() => {
      Table
   ========================= */
   return (
-    <div className="card shadow-sm">
+    <div className="card shadow-sm bpp-card">
       <div className="card-body p-0">
         <div className="table-responsive">
-          <table className="table table-hover align-middle mb-0">
+          <table className="table table-hover align-middle mb-0 bpp-table">
             <thead className="table-light">
               <tr>
                 <th>{t('bonusPolicy.table.name')}</th>
@@ -214,10 +214,10 @@ setTimeout(() => {
                   <tr key={policy._id}>
 
                     {/* Name */}
-                    <td><div className="fw-semibold">{policy.name}</div></td>
+                    <td data-label={t('bonusPolicy.table.name')}><div className="fw-semibold">{policy.name}</div></td>
 
                     {/* Scope */}
-                    <td>
+                    <td data-label={t('bonusPolicy.table.scope')}>
                       <span className={`badge bg-${scopeColor} bg-opacity-10 text-${scopeColor} border border-${scopeColor} border-opacity-25`}>
                         <i className={`fas ${SCOPE_ICONS[policy.scope]} me-1`} />
                         {/* {t(`bonusPolicy.scopes.${policy.scope}`)} */}
@@ -233,9 +233,9 @@ setTimeout(() => {
                     </td>
 
               {/* Attendance Bonus */}
-<td>
+<td data-label={t('bonusPolicy.table.attendanceBonus')}>
   {ab?.enabled ? (
-    <div className="text-muted mt-1" style={{ fontSize: 11 }}>
+    <div className="text-muted mt-1 bpp-detail" style={{ fontSize: 11 }}>
 
       <div  className="badge  bg-opacity-10 text-success border border-success border-opacity-25">
         
@@ -296,7 +296,7 @@ setTimeout(() => {
 </td>
 
                     {/* Fixed Bonus */}
-                    <td>
+                    <td data-label={t('bonusPolicy.table.fixedBonus')}>
                       {fb?.enabled ? (
                         <div>
                           <span className="badge bg-info bg-opacity-10 text-info border border-info border-opacity-25">
@@ -313,7 +313,7 @@ setTimeout(() => {
                     </td>
 
                     {/* Status */}
-                    <td className="text-center">
+                    <td className="text-center" data-label={t('bonusPolicy.table.status')}>
                       {policy.isActive ? (
                         <span className="badge  bg-opacity-10 text-success border border-success border-opacity-25">
                           <i className="fas fa-check-circle me-1" />{t('common.active', { ns: "translation" })}
@@ -326,7 +326,7 @@ setTimeout(() => {
                     </td>
 
                     {/* Version */}
-                    <td className="text-center">
+                    <td className="text-center" data-label={t('bonusPolicy.table.version')}>
                       <span className="badge bg-light text-dark border">v{policy.version || 1}</span>
                     </td>
 
@@ -387,7 +387,7 @@ setTimeout(() => {
             </tbody>
           </table>
           {pagination && pagination.pages > 1 && (
-  <div className="d-flex justify-content-between align-items-center p-3 border-top">
+  <div className="d-flex justify-content-between align-items-center p-3 border-top bpp-pager">
 
     <button
       className="btn btn-sm btn-outline-secondary"

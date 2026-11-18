@@ -1,5 +1,3 @@
-
-
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -129,10 +127,10 @@ export default function OvertimePolicyTable({
   ========================= */
   if (loading) {
     return (
-      <div className="card shadow-sm">
+      <div className="card shadow-sm opp-card">
         <div className="card-body p-0">
           <div className="table-responsive">
-            <table className="table table-hover mb-0">
+            <table className="table table-hover mb-0 opp-skel">
               <thead className="table-light">
                 <tr>
                   {[...Array(8)].map((_, i) => (
@@ -183,10 +181,10 @@ export default function OvertimePolicyTable({
      Table
   ========================= */
   return (
-    <div className="card shadow-sm">
+    <div className="card shadow-sm opp-card">
       <div className="card-body p-0">
         <div className="table-responsive">
-          <table className="table table-hover align-middle mb-0">
+          <table className="table table-hover align-middle mb-0 opp-table">
             <thead className="table-light">
               <tr>
                 <th>{t('overtimePolicy.table.name')}</th>
@@ -215,12 +213,12 @@ export default function OvertimePolicyTable({
                   <tr key={policy._id}>
 
                     {/* Name */}
-                    <td>
+                    <td data-label={t('overtimePolicy.table.name')}>
                       <div className="fw-semibold">{policy.name}</div>
                     </td>
 
                     {/* Scope */}
-                    <td>
+                    <td data-label={t('overtimePolicy.table.scope')}>
                       <span className={`badge ${scopeClass}
                       
                       `}>
@@ -242,7 +240,7 @@ export default function OvertimePolicyTable({
                     </td>
 
                     {/* Night Shift */}
-                    <td>
+                    <td data-label={t('overtimePolicy.table.nightShift')}>
                       {policy.nightShift?.startTime ? (
                         <span className="text-secondary small">
                           <i className="fas fa-moon me-1 text-primary" />
@@ -254,7 +252,7 @@ export default function OvertimePolicyTable({
                     </td>
 
                     {/* timezone */}
-<td>
+<td data-label={t('overtimePolicy.table.timezone')}>
   <div className="small">
     <i className="fas fa-globe me-1 text-info" />
     {policy.timezoneSnapshot?.timezone }
@@ -265,7 +263,7 @@ export default function OvertimePolicyTable({
   </div>
 </td>
                     {/* Monthly Cap */}
-                    <td>
+                    <td data-label={t('overtimePolicy.table.monthlyCap')}>
                       {policy.monthlyCap?.enabled ? (
                         <span className="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25">
                           <i className="fas fa-hourglass-half me-1" />
@@ -277,7 +275,7 @@ export default function OvertimePolicyTable({
                     </td>
 
                     {/* Status */}
-                    <td className="text-center">
+                    <td className="text-center" data-label={t('overtimePolicy.table.status')}>
                       {policy.isActive ? (
                         <span className="badge  bg-opacity-10 text-success border border-success border-opacity-25">
                           <i className="fas fa-check-circle me-1" />
@@ -292,7 +290,7 @@ export default function OvertimePolicyTable({
                     </td>
 
                     {/* Version */}
-                    <td className="text-center">
+                    <td className="text-center" data-label={t('overtimePolicy.table.version')}>
                       <span className="badge bg-light text-dark border">
                         v{policy.version || 1}
                       </span>
@@ -361,7 +359,7 @@ export default function OvertimePolicyTable({
               })}
             </tbody>
           </table>
-          <div className="d-flex justify-content-between align-items-center mt-3">
+          <div className="d-flex justify-content-between align-items-center mt-3 opp-pager">
 
   <div className="small text-muted">
     Total: {pagination?.total || 0}

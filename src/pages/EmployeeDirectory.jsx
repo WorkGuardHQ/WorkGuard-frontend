@@ -1,4 +1,3 @@
-
 // src/pages/EmployeeDirectory.jsx
 import { useState, useEffect, useCallback, useRef,Fragment  } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -259,7 +258,7 @@ const workforceOptions = [
             )}
           </p>
         </div>
-        <div className="d-flex gap-2 flex-wrap">
+        <div className="d-flex gap-2 flex-wrap directory-actions">
 
   <button
     className="btn btn-primary"
@@ -420,11 +419,11 @@ const workforceOptions = [
                   return (
                     <tr key={user._id} className={isFormer ? 'row-former' : ''}>
 
-                      <td className="text-muted small">
+                      <td className="text-muted small" data-label="#">
                         {(filters.page - 1) * filters.limit + idx + 1}
                       </td>
 
-                      <td>
+                      <td data-label={t('name')}>
                         <div className="d-flex align-items-center gap-2">
                           {/* <div className={`user-avatar ${user.role}`}>
                             {user.name?.charAt(0)?.toUpperCase() || '?'}
@@ -453,9 +452,9 @@ const workforceOptions = [
                         </div>
                       </td>
 
-                      <td className="text-muted small">{user.email}</td>
+                      <td className="text-muted small" data-label={t('email')}>{user.email}</td>
 
-                      <td>
+                      <td data-label={t('branch')}>
                         <div className="d-flex flex-wrap gap-1">
                           {user.branches?.length
                             ? user.branches.map(b => (
@@ -472,7 +471,7 @@ const workforceOptions = [
                           {t(roleMeta.labelKey)}
                         </span>
                       </td> */}
-<td>
+<td data-label={t('EmployeeDirectory.department')}>
   <div className="d-flex flex-wrap gap-1">
     {user.departments?.length
       ? user.departments.map(d => (
@@ -483,9 +482,9 @@ const workforceOptions = [
       : <span className="text-muted">—</span>}
   </div>
 </td>
-                      <td>{getAccountBadge(user, t)}</td>
+                      <td data-label={t('EmployeeDirectory.accountStatus')}>{getAccountBadge(user, t)}</td>
 
-                      <td>
+                      <td data-label={t('EmployeeDirectory.employmentStatus')}>
                         <span className={`badge bg-${empMeta.bg}`} style={{ fontSize: 11 }}>
                           {t(empMeta.labelKey)}
                         </span>
@@ -547,7 +546,7 @@ const workforceOptions = [
               {t('EmployeeDirectory.showingPage')} {filters.page} {t('of')} {totalPages}
               {' · '}{total} {t('EmployeeDirectory.total')}
             </span>
-            <nav>
+            <nav className="directory-pager">
               <ul className="pagination pagination-sm mb-0">
 
                 <li className={`page-item ${filters.page === 1 ? 'disabled' : ''}`}>

@@ -1,14 +1,23 @@
 /* ==============================================
    📄 OvertimePolicyPage.css
+   ✅ كل القواعد اتحصرت جوه .overtime-policies-page
+      (قبل كده .card و .stat-card و .page-title كانت global وبتأثر على باقي الصفحات)
 ============================================== */
 
 /* ── Page ── */
 .overtime-policies-page {
-  padding: 1.5rem;
+  padding: 1rem 1.25rem;       /* كان 1.5rem + padding الـ container-fluid = مسافات جانبية كبيرة */
+}
+
+/* الـ container-fluid جوه الصفحة: بدون padding تاني، وبحد أقصى معقول */
+.overtime-policies-page > .container-fluid {
+  padding-inline: 0;
+  max-width: 1500px;
+  margin-inline: auto;
 }
 
 /* ── Stat Cards ── */
-.stat-card {
+.overtime-policies-page .stat-card {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -23,28 +32,28 @@
   user-select: none;
 }
 
-.stat-card:hover {
+.overtime-policies-page .stat-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
-.stat-card-active {
+.overtime-policies-page .stat-card-active {
   border-width: 2px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
 
 /* Colors */
-.stat-card-primary  { border-color: #0d6efd33; }
-.stat-card-success  { border-color: #19875433; }
-.stat-card-warning  { border-color: #ffc10733; }
-.stat-card-info     { border-color: #0dcaf033; }
+.overtime-policies-page .stat-card-primary  { border-color: #0d6efd33; }
+.overtime-policies-page .stat-card-success  { border-color: #19875433; }
+.overtime-policies-page .stat-card-warning  { border-color: #ffc10733; }
+.overtime-policies-page .stat-card-info     { border-color: #0dcaf033; }
 
-.stat-card-primary.stat-card-active  { border-color: #0d6efd; background: #f0f5ff; }
-.stat-card-success.stat-card-active  { border-color: #198754; background: #f0fff7; }
-.stat-card-warning.stat-card-active  { border-color: #ffc107; background: #fffdf0; }
-.stat-card-info.stat-card-active     { border-color: #0dcaf0; background: #f0fdff; }
+.overtime-policies-page .stat-card-primary.stat-card-active  { border-color: #0d6efd; background: #f0f5ff; }
+.overtime-policies-page .stat-card-success.stat-card-active  { border-color: #198754; background: #f0fff7; }
+.overtime-policies-page .stat-card-warning.stat-card-active  { border-color: #ffc107; background: #fffdf0; }
+.overtime-policies-page .stat-card-info.stat-card-active     { border-color: #0dcaf0; background: #f0fdff; }
 
-.stat-icon {
+.overtime-policies-page .stat-icon {
   width: 44px;
   height: 44px;
   border-radius: 10px;
@@ -55,35 +64,35 @@
   flex-shrink: 0;
 }
 
-.stat-card-primary .stat-icon  { background: #e8f0fe; color: #0d6efd; }
-.stat-card-success .stat-icon  { background: #e6f4ea; color: #198754; }
-.stat-card-warning .stat-icon  { background: #fff8e1; color: #f59e0b; }
-.stat-card-info    .stat-icon  { background: #e0f7fa; color: #0dcaf0; }
+.overtime-policies-page .stat-card-primary .stat-icon  { background: #e8f0fe; color: #0d6efd; }
+.overtime-policies-page .stat-card-success .stat-icon  { background: #e6f4ea; color: #198754; }
+.overtime-policies-page .stat-card-warning .stat-icon  { background: #fff8e1; color: #f59e0b; }
+.overtime-policies-page .stat-card-info    .stat-icon  { background: #e0f7fa; color: #0dcaf0; }
 
-.stat-value {
+.overtime-policies-page .stat-value {
   font-size: 1.5rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
-.stat-label {
+.overtime-policies-page .stat-label {
   font-size: 0.78rem;
   color: #6c757d;
 }
 
 /* ── Page Header ── */
-.page-title {
+.overtime-policies-page .page-title {
   font-size: 1.4rem;
   font-weight: 700;
   color: #1a1a2e;
 }
 
-.page-subtitle {
+.overtime-policies-page .page-subtitle {
   font-size: 0.875rem;
   color: #6c757d;
 }
 
-.btn-create {
+.overtime-policies-page .btn-create {
   padding: 0.5rem 1.25rem;
   border-radius: 8px;
   font-weight: 500;
@@ -104,7 +113,7 @@
 }
 
 /* ── Table ── */
-.card {
+.overtime-policies-page .card {
   border-radius: 12px;
   border: 1px solid #e9ecef;
 }
@@ -115,11 +124,306 @@
     padding: 1rem;
   }
 
-  .stat-value {
+  .overtime-policies-page .stat-value {
     font-size: 1.25rem;
   }
 
-  .page-title {
+  .overtime-policies-page .page-title {
     font-size: 1.15rem;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   📱 MOBILE POLISH  (CSS only — بدون أي تغيير في المحتوى/اللوجيك)
+   ✅ كارت لكل Policy بدل جدول الـ 8 أعمدة
+   ✅ بيتعامل مع index.css العامة:
+        .card { margin / padding } / .table { min-width } / .btn { padding }
+═══════════════════════════════════════════════════════════ */
+
+/* على اللمس: ما نعملش lift للـ stat cards */
+@media (hover: none) {
+  .overtime-policies-page .stat-card:hover {
+    transform: none;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  }
+  .overtime-policies-page .stat-card-active:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  }
+}
+
+/* index.css: .card { margin:1rem; padding:1rem } على ≤768 → مسافات مضاعفة وعرض أضيق */
+@media (max-width: 768px) {
+  .overtime-policies-page .card:not(.modern-card) {
+    margin: 0 0 1rem;
+    padding: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+
+  .overtime-policies-page {
+    padding: .75rem;
+    padding-block-end: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* ── Header ── */
+  .overtime-policies-page .page-header {
+    margin-bottom: 1rem !important;
+  }
+  .overtime-policies-page .page-header > .d-flex {
+    gap: .75rem !important;
+  }
+  .overtime-policies-page .page-header > .d-flex > div:first-child {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .overtime-policies-page .page-title {
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .overtime-policies-page .page-subtitle {
+    line-height: 1.5;
+  }
+  .overtime-policies-page .btn-create {
+    flex: 1 1 100%;
+    width: 100%;
+    min-height: 48px;
+    font-weight: 600;
+  }
+
+  /* ── Stat cards (2 × 2) ── */
+  .overtime-policies-page .opp-stats {
+    --bs-gutter-x: .6rem;
+    --bs-gutter-y: .6rem;
+    margin-bottom: 1rem !important;
+  }
+  .overtime-policies-page .stat-card {
+    gap: .75rem;
+    padding: .8rem .9rem;
+    border-radius: 14px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .overtime-policies-page .stat-card:active {
+    background: #f8fafc;
+  }
+  .overtime-policies-page .stat-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+  .overtime-policies-page .stat-label {
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  /* ═══════════════════════════════════════════
+     الجدول → كروت
+  ═══════════════════════════════════════════ */
+  .overtime-policies-page .opp-card {
+    background: transparent;
+    border: 0;
+    box-shadow: none !important;       /* .shadow-sm */
+    overflow: visible;
+  }
+  .overtime-policies-page .opp-card > .card-body {
+    padding: 0 !important;
+  }
+  .overtime-policies-page .opp-card .table-responsive {
+    overflow: visible;
+  }
+
+  .overtime-policies-page .opp-table {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;           /* index.css: .table { min-width: 550/600px } */
+    font-size: inherit !important;
+    border: 0;
+    background: transparent;
+  }
+  .overtime-policies-page .opp-table > tbody {
+    display: block;
+  }
+
+  /* الهيدر مخفي بصريًا (محفوظ للـ screen readers) */
+  .overtime-policies-page .opp-table > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  /* الكارت: Grid من 6 أعمدة */
+  .overtime-policies-page .opp-table > tbody > tr {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: .5rem;
+    padding: .8rem;
+    margin-bottom: .75rem;
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, .06);
+  }
+  .overtime-policies-page .opp-table > tbody > tr:last-child {
+    margin-bottom: 0;
+  }
+  .overtime-policies-page .opp-table.table-hover > tbody > tr:hover {
+    background: #fff;
+  }
+
+  /* كل خلية = Tile (Label فوق / Value تحت) */
+  .overtime-policies-page .opp-table > tbody > tr > td {
+    grid-column: span 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .25rem;
+    padding: .55rem .65rem;
+    background: #f8f9fa;
+    border: 1px solid #eef0f3;
+    border-radius: 10px;
+    text-align: start !important;      /* بيلغي text-center */
+    font-size: .88rem;
+    overflow-wrap: anywhere;
+  }
+  .overtime-policies-page .opp-table > tbody > tr > td::before {
+    content: attr(data-label);
+    font-size: .66rem;
+    font-weight: 700;
+    color: #6c757d;
+  }
+  .overtime-policies-page .opp-table > tbody > tr > td:not([data-label])::before {
+    display: none;
+  }
+
+  /* ترتيب الكارت:
+     1 الاسم + 6 الحالة → الهيدر
+     2 النطاق + 7 النسخة → صف واحد
+     3 الوردية الليلية + 5 الحد الشهري → صف واحد
+     4 المنطقة الزمنية → عرض كامل
+     8 الأزرار → شريط تحت الكارت                         */
+  .overtime-policies-page .opp-table > tbody > tr > td:nth-child(1) {
+    grid-row: 1;
+    grid-column: 1 / span 4;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    font-size: 1rem;
+  }
+  .overtime-policies-page .opp-table > tbody > tr > td:nth-child(1)::before {
+    display: none;
+  }
+
+  .overtime-policies-page .opp-table > tbody > tr > td:nth-child(6) {
+    grid-row: 1;
+    grid-column: 5 / span 2;
+    justify-self: end;
+    align-self: start;
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+  .overtime-policies-page .opp-table > tbody > tr > td:nth-child(6)::before {
+    display: none;
+  }
+
+  .overtime-policies-page .opp-table > tbody > tr > td:nth-child(2) { order: 1; }
+  .overtime-policies-page .opp-table > tbody > tr > td:nth-child(7) { order: 2; }
+  .overtime-policies-page .opp-table > tbody > tr > td:nth-child(3) { order: 3; }
+  .overtime-policies-page .opp-table > tbody > tr > td:nth-child(5) { order: 4; }
+  .overtime-policies-page .opp-table > tbody > tr > td:nth-child(4) { order: 5; grid-column: 1 / -1; }
+
+  /* 8) الأزرار */
+  .overtime-policies-page .opp-table > tbody > tr > td:last-child {
+    order: 6;
+    grid-column: 1 / -1;
+    align-items: stretch;
+    padding: .6rem 0 0;
+    margin-top: .15rem;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid #eef0f3;
+    border-radius: 0;
+  }
+  .overtime-policies-page .opp-table > tbody > tr > td:last-child::before {
+    display: none;
+  }
+  .overtime-policies-page .opp-table > tbody > tr > td:last-child > .d-flex {
+    width: 100%;
+    gap: .5rem !important;
+  }
+  /* index.css: .btn { padding كبير } */
+  .overtime-policies-page .opp-table > tbody > tr > td:last-child .btn {
+    flex: 1;
+    min-height: 44px;
+    padding: .35rem .75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── Pagination (Total + Prev/Next) ── */
+  .overtime-policies-page .opp-pager {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: .6rem;
+    margin-top: .75rem !important;
+    padding: .75rem;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 14px;
+  }
+  .overtime-policies-page .opp-pager .btn-group {
+    width: 100%;
+    gap: .5rem;
+  }
+  .overtime-policies-page .opp-pager .btn {
+    flex: 1;
+    min-height: 44px;
+    padding: .35rem .75rem;
+    border-radius: 10px !important;
+  }
+
+  /* ── Skeleton (حالة التحميل) ── */
+  .overtime-policies-page .opp-skel {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;
+  }
+  .overtime-policies-page .opp-skel > thead {
+    display: none;
+  }
+  .overtime-policies-page .opp-skel > tbody {
+    display: block;
+  }
+  .overtime-policies-page .opp-skel > tbody > tr {
+    display: block;
+    padding: .75rem;
+    margin-bottom: .6rem;
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 12px;
+  }
+  .overtime-policies-page .opp-skel > tbody > tr > td {
+    display: block;
+    padding: .35rem 0;
+    border: 0;
+  }
+  .overtime-policies-page .opp-skel > tbody > tr > td:nth-child(n+4) {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .overtime-policies-page { padding: .6rem; }
+  .overtime-policies-page .stat-card { padding: .7rem .75rem; }
+  .overtime-policies-page .opp-table > tbody > tr {
+    padding: .65rem;
+    gap: .4rem;
   }
 }

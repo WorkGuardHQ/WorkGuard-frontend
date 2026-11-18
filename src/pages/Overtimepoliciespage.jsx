@@ -1,6 +1,3 @@
-
-
-
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -165,7 +162,7 @@ const statsCards = [    {
         </div>
 
         {/* ── Stats ── */}
-        <div className="row g-3 mb-4">
+        <div className="row g-3 mb-4 opp-stats">
           {statsCards.map((stat, i) => {
            const isActive =
   (

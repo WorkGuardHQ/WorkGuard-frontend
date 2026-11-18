@@ -136,7 +136,7 @@ const showToast = (toastData) => {
         </div>
 
         {/* ── Stats ── */}
-        <div className="row g-3 mb-4">
+        <div className="row g-3 mb-4 bpp-stats">
           {statsCards.map((stat, i) => {
             const isActive =
   (stat.filterKey === 'active' && statusFilter === 'true') ||
