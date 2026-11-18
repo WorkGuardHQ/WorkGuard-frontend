@@ -1,0 +1,64 @@
+.ph-avatar-wrap { position: relative; flex-shrink: 0; }
+
+.au-actions {
+  position: absolute;
+  bottom: -4px;
+  inset-inline-end: -6px;
+  display: flex;
+  gap: 4px;
+}
+
+.au-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  background: #6366f1;
+  color: #fff;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.15s;
+}
+.au-btn:hover:not(:disabled) { transform: scale(1.08); }
+.au-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.au-btn--danger { background: #ef4444; }
+
+.au-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.6);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.au-modal {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.au-title { margin: 0 0 12px; font-weight: 600; }
+
+.au-stage {
+  position: relative;
+  height: 300px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #111;
+}
+
+.au-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}

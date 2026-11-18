@@ -10,7 +10,7 @@ import { getDepartments } from '../services/department.api';
 import { isGlobalAdmin, getTokenPayload } from '../helpers/auth';
 import Toast from '../components/ui/Toast';
 import '../style/Employeedirectory.css';
-
+import ProfileAvatar from '../components/common/ProfileAvatar';
 // ─── display maps ─────────────────────────────────────────────────────────────
 const ROLE_META = {
   staff: { labelKey: 'EmployeeDirectory.roleStaff', bg: 'info text-dark' },
@@ -426,9 +426,12 @@ const workforceOptions = [
 
                       <td>
                         <div className="d-flex align-items-center gap-2">
-                          <div className={`user-avatar ${user.role}`}>
+                          {/* <div className={`user-avatar ${user.role}`}>
                             {user.name?.charAt(0)?.toUpperCase() || '?'}
-                          </div>
+                          </div> */}
+
+                          <ProfileAvatar name={user.name} src={user.avatar?.sm} size={48} />
+
                           <div>
                             <div className="user-name">{user.name}
 
@@ -439,7 +442,7 @@ const workforceOptions = [
       {t('EmployeeDirectory.badgeViewControl')}
     </span>
   )}
-  
+
                             </div>
                             {scopeMeta && (
                               <span className={`badge bg-${scopeMeta.bg}`} style={{ fontSize: 10 }}>

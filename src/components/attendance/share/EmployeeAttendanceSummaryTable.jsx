@@ -2,6 +2,9 @@
 // Fixed version for Employee Profile + Admin
 import { useTranslation } from 'react-i18next';
 import { formatDisplayTime, formatDisplayDate } from '../../../helpers/timezone';
+
+import ProfileAvatar from '../../common/ProfileAvatar';
+
 import '../../../style/Employeeattendance.css';
 
 // ── Decision Badge ────────────────────────────────────────────────
@@ -190,15 +193,16 @@ const EmployeeAttendanceSummaryTable = ({
                   style={{ cursor: 'pointer' }}
                 >
                   {showEmployeeColumn && (
-                    <td>
-                      <div className="att-emp-name">
-                        {row.user?.name || t('deletedUser')}
-                      </div>
-                      <div className="att-emp-email">
-                        {row.user?.email}
-                      </div>
-                    </td>
-                  )}
+  <td>
+    <div className="d-flex align-items-center gap-2">
+      <ProfileAvatar name={row.user?.name} src={row.user?.avatar?.sm} size={48} />
+      <div>
+        <div className="att-emp-name">{row.user?.name || t('deletedUser')}</div>
+        <div className="att-emp-email">{row.user?.email}</div>
+      </div>
+    </div>
+  </td>
+)}
 
                   <td>
                     <div className="att-date-main">

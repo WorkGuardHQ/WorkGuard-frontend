@@ -1222,6 +1222,7 @@
     "phone": "الهاتف",
     "address": "العنوان",
     "salary": "الراتب",
+    "Email":"بريد إلكتروني",
     "requiredWorkingDays": "أيام العمل المطلوبة",
     "workingDaysNames": "أسماء أيام العمل",
     "workingHoursPerDay": "ساعات العمل في اليوم",
@@ -1538,7 +1539,20 @@
   "checkedInNowTooltip": "{{num}} موظف حاضر الآن"
 },
 
-"attendanceBadgeTooltip": "عدد الموظفين الموجودين حاليًا في العمل"
+"attendanceBadgeTooltip": "عدد الموظفين الموجودين حاليًا في العمل",
+"avatar": {
+  "change": "تغيير الصورة",
+  "remove": "حذف الصورة",
+  "adjust": "اضبطي صورتك",
+  "zoom": "تكبير",
+  "save": "حفظ",
+  "updated": "تم تحديث الصورة الشخصية",
+  "removed": "تم حذف الصورة الشخصية",
+  "confirmRemove": "هل تريد حذف صورتك الشخصية؟",
+  "invalidType": "يُسمح فقط بصور JPEG أو PNG أو WebP",
+  "tooLarge": "يجب ألا يتجاوز حجم الصورة 2 ميجابايت"
+},
+"originalHireDate":"تاريخ التوظيف الأصلي"
 }
 
 

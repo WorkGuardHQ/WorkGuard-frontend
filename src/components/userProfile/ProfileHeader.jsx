@@ -251,9 +251,14 @@
 //   );
 // }
 
+
+// src/components/userProfile/
 import { useTranslation } from 'react-i18next';
 import { employmentStatusMap } from '../../helpers/userHelpers';
 import { formatDisplayDate } from '../../helpers/timezone';
+import ProfileAvatar from '../common/ProfileAvatar';
+import AvatarUploader from './AvatarUploader';
+
 import '../../style/profileHeader.css';
 
 function formatShiftTime(time) {
@@ -301,7 +306,7 @@ function Fact({ icon, label, children }) {
   );
 }
 
-export default function UserHeader({ user, isAdmin, isViewControlOwnProfile = false }) {
+export default function UserHeader({ user, isAdmin, isViewControlOwnProfile = false ,  canEditAvatar = false, onAvatarChange,}) {
   const { t } = useTranslation();
   if (!user) return null;
 
@@ -355,8 +360,11 @@ export default function UserHeader({ user, isAdmin, isViewControlOwnProfile = fa
               
 {/* Identity */}
 <div className="ph-head">
-  <div className="ph-avatar">
-    {user.name?.charAt(0)?.toUpperCase() || '?'}
+  <div className="ph-avatar-wrap">
+    <ProfileAvatar name={user.name} src={user.avatar?.lg} size={88} priority />
+    {canEditAvatar && (
+      <AvatarUploader hasAvatar={!!user.avatar} onChange={onAvatarChange} />
+    )}
   </div>
 
   <div className="ph-head__text">
@@ -407,7 +415,7 @@ export default function UserHeader({ user, isAdmin, isViewControlOwnProfile = fa
 
         {/* Details list */}
         <div className="ph-list">
-          <Row icon="fa-envelope" label="Email" ltr>
+          <Row icon="fa-envelope" label={t('Email')} ltr>
             <a href={`mailto:${user.email}`}>{user.email}</a>
           </Row>
           {user.phone && (

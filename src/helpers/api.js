@@ -86,4 +86,16 @@ export const apiPostFile = (url, formData, config = {}) => {
   });
 };
 
+
+
+export const apiPutFile = (url, formData, config = {}) => {
+  return api.put(url, formData, {
+    ...config,
+    headers: {
+      ...config.headers,
+      'Content-Type': undefined, // ✅ المتصفح يحدد multipart + boundary تلقائياً
+    },
+  });
+};
+
 export default api;

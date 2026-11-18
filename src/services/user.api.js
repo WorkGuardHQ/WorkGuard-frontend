@@ -1,5 +1,5 @@
 // src/services/user.api.js
-import { apiGet, apiPost, apiPut, apiPatch, apiDelete } from '../helpers/api';
+import { apiGet, apiPost, apiPut, apiPatch, apiDelete ,apiPutFile} from '../helpers/api';
 
 
 
@@ -196,3 +196,18 @@ export const getDepartmentUsers = async ({
 
   return response.data;
 };
+
+
+/* ======================================================
+   Profile Picture
+====================================================== */
+
+/** ⬆️ Upload / replace my avatar (blob already cropped) */
+export const uploadMyAvatar = (blob) => {
+  const form = new FormData();
+  form.append('avatar', blob, 'avatar.webp');
+  return apiPutFile('/users/me/avatar', form);
+};
+
+/** 🗑️ Remove my avatar */
+export const removeMyAvatar = () => apiDelete('/users/me/avatar');

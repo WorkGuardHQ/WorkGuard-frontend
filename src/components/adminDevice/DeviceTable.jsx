@@ -12,6 +12,7 @@ import {
   formatDisplayTime
 } from '../../helpers/timezone';
 
+import ProfileAvatar from '../common/ProfileAvatar';
 import '../../style/DeviceTable.css';
 
 function DeviceTable({ devices, loading, onUpdated, onToast, onDelete ,timezone = 'UTC'}) {
@@ -99,11 +100,13 @@ function DeviceTable({ devices, loading, onUpdated, onToast, onDelete ,timezone 
               <tr key={`${d.userId}-${d.deviceId}`} style={{ animationDelay: `${index * 0.05}s` }}>
                 <td>
                   <div className="user-cell">
-                    <div className="user-avatar">
-                      {d.userName?.charAt(0).toUpperCase() || 'U'}
-                    </div>
-                    <span className="user-name">{d.userName}</span>
-                  </div>
+  <ProfileAvatar
+  name={d.userName}
+  src={d.userAvatar?.sm || null}
+  size={48}
+/>
+  <span className="user-name">{d.userName}</span>
+</div>
                 </td>
                 <td><span className="user-email">{d.userEmail}</span></td>
                 <td>
@@ -197,11 +200,13 @@ function DeviceTable({ devices, loading, onUpdated, onToast, onDelete ,timezone 
             style={{ animationDelay: `${index * 0.1}s` }}
           >
             <div className="card-header-mobile">
-              <div className="user-info-mobile">
-                <div className="user-avatar-mobile">
-                  {d.userName?.charAt(0).toUpperCase() || 'U'}
-                </div>
-                <div className="user-details-mobile">
+             <div className="user-info-mobile">
+  <ProfileAvatar
+  name={d.userName}
+  src={d.userAvatar?.sm || null}
+  size={48}
+/>
+  <div className="user-details-mobile">
                   <div className="user-name-mobile">{d.userName}</div>
                   <div className="user-email-mobile">{d.userEmail}</div>
                 </div>

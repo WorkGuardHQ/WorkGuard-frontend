@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getTokenPayload,isGlobalAdmin  } from '../../helpers/auth';
+import ProfileAvatar from '../../components/common/ProfileAvatar';
 
 import {
   // getLeaveById,
@@ -258,8 +259,13 @@ const canWithdraw    = isOwn && leave.status === 'pending';
           <div className="card h-100 shadow-sm">
             <div className="card-body">
               <h6 className="text-muted mb-3"> {t('leave.employee')}</h6>
-              <div className="fw-semibold fs-6">{user?.name}</div>
-              <div className="text-muted small">{user?.email}</div>
+             <div className="d-flex align-items-center gap-3">
+  <ProfileAvatar name={user?.name} src={user?.avatar?.sm} size={50} />
+  <div>
+    <div className="fw-semibold fs-6">{user?.name}</div>
+    <div className="text-muted small">{user?.email}</div>
+  </div>
+</div>
               <hr />
               <div className="small">
                 <strong>{t('leave.branch')}:</strong> {branch?.name || '—'}

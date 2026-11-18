@@ -1359,6 +1359,8 @@
     "phone": "Phone",
     "address": "Address",
     "salary": "Salary",
+    "workingHours":"working Hours",
+    "startDate":"start Date",
     "requiredWorkingDays": "Required Working Days",
     "workingDaysNames": "Working Days Names",
     "workingHoursPerDay": "Working Hours Per Day",
@@ -1628,5 +1630,17 @@
 "emp": {
   "checkedInNowTooltip": "{{num}} employee(s) currently checked in"
 }
-
+,"avatar": {
+  "change": "Change photo",
+  "remove": "Remove photo",
+  "adjust": "Adjust your photo",
+  "zoom": "Zoom",
+  "save": "Save",
+  "updated": "Profile picture updated",
+  "removed": "Profile picture removed",
+  "confirmRemove": "Remove your profile picture?",
+  "invalidType": "Only JPEG, PNG or WebP images are allowed",
+  "tooLarge": "Image must be 2MB or smaller"
+},
+"originalHireDate":"Original Hire Date"
 }

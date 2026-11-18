@@ -3,6 +3,8 @@ import LeaveStatusBadge from './LeaveStatusBadge';
 // import { useNavigate } from 'react-router-dom';
 import { formatDisplayDate, formatCalendarDate } from '../../../helpers/timezone';
 import { getTodayString } from '../../../helpers/dateHelpers';
+import ProfileAvatar from '../../common/ProfileAvatar';
+
 function LeaveCard({
   leave,
   isAdmin,
@@ -110,11 +112,11 @@ const displayEnd = effectiveDates.length
             </h6>
 
             {isAdmin && user && (
-              <div className="text-muted small">
-                <i className="fa-solid fa-user me-1" />
-                {user.name} – {user.email}
-              </div>
-            )}
+  <div className="text-muted small d-flex align-items-center gap-2">
+    <ProfileAvatar name={user.name} src={user.avatar?.sm} size={48} />
+    <span>{user.name} – {user.email}</span>
+  </div>
+)}
           </div>
 
           {/* <LeaveStatusBadge status={status} /> */}

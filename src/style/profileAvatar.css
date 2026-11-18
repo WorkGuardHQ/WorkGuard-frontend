@@ -1,0 +1,27 @@
+.pa {
+  --pa-size: 40px;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--pa-size);
+  height: var(--pa-size);
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--pa-bg, #6366f1);
+  color: #fff;
+  font-weight: 600;
+  font-size: calc(var(--pa-size) * 0.4);
+  line-height: 1;
+  user-select: none;
+}
+
+.pa__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}

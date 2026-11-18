@@ -15,6 +15,8 @@ import { createManualAttendance } from '../../../services/admin.api';
 import { adminUpdateAttendance } from '../../../services/attendance.api';
 import { apiGet } from '../../../helpers/api';
 import { toUTCFromTimezone } from '../../../helpers/dateHelpers';
+import ProfileAvatar from '../../common/ProfileAvatar';
+
 import '../../../style/Employeeattendance.css';
 
 // ─────────────────────────────────────────────────────────────
@@ -345,9 +347,13 @@ checkOutTime: createForm.checkOutTime
 
         {/* Header */}
         <div className="att-modal-header">
-          <div className="att-modal-icon">
-            <i className="fas fa-user-clock" />
-          </div>
+          {user ? (
+  <ProfileAvatar name={user.name} src={user.avatar?.sm} size={50} />
+) : (
+  <div className="att-modal-icon">
+    <i className="fas fa-user-clock" />
+  </div>
+)}
           <div className="att-modal-header-info">
             <div className="att-modal-user-name">{user?.name || t('deletedUser')}</div>
             <div className="att-modal-date">

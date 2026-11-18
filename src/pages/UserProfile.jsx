@@ -95,7 +95,7 @@ const isViewControlOwnProfile = viewControlOnly && isOwnProfile;
   const [detailsDate, setDetailsDate] = useState(null);
   const [dayDetails, setDayDetails] = useState(null);        // ← مهم: نحفظ الـ dayDetails كامل
   const [loadingDetails, setLoadingDetails] = useState(false);
-
+  const [viewerId, setViewerId] = useState(null);
   /* Load User */
   useEffect(() => {
     const load = async () => {
@@ -103,6 +103,7 @@ const isViewControlOwnProfile = viewControlOnly && isOwnProfile;
         setLoadingUser(true);
         const profileRes = await getProfile();
         setIsAdmin(profileRes.data.role === 'admin');
+        setViewerId(String(profileRes.data._id));
 
         if (id === 'me') {
           setUser(profileRes.data);
@@ -204,15 +205,28 @@ useRegisterOverlay(!!detailsDate, closeDetails);
     return Math.ceil(monthlySummary.days.length / PAGE_SIZE);
   }, [monthlySummary]);
 
+   // Avatar Change
+   const handleAvatarChange = useCallback(
+    (avatar) => setUser((u) => ({ ...u, avatar })),
+    []
+  );
+
   if (loadingUser) return <div className="up-loader"><div className="up-loader__spinner" />{t('common.loading')}…</div>;
   if (error) return <div className="alert alert-danger m-4">{error}</div>;
   if (!user) return null;
+
+
+   
+
 
   return (
     <div className="up-root animate-fade-in">
 
       <div className="up-header-wrap">
         <UserHeader user={user} isAdmin={isAdmin}   isViewControlOwnProfile={isViewControlOwnProfile}
+         canEditAvatar={!!viewerId && viewerId === String(user._id)}
+          onAvatarChange={handleAvatarChange}
+
  />
       </div>
 
