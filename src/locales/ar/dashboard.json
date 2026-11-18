@@ -6,7 +6,8 @@
 "stats": {
   "checkedInNow": "{{num}} موظف حاضر الآن",
   "activeEmployees": "{{num}} موظف نشط",
-  "pendingLeaves": "{{num}} طلب إجازة بانتظار الموافقة"
+  "pendingLeaves": "{{num}} طلب إجازة بانتظار الموافقة",
+   "pendingDevices": "{{num}} جهاز بانتظار الموافقة" 
 },
   "quickActions": {
      "activeEmployees": "الموظفين على رأس العمل",

@@ -35,36 +35,19 @@ const QUICK_ACTIONS = [
   { id: 'reports',          icon: 'fa-chart-line',      color: '#8b5cf6', path: '/admin/reports'         },
 ];
 
-// const ADMIN_MODULES = [
-//   { id: 'payroll',          icon: 'fa-money-bill-wave', color: '#10b981', path: '/payroll'                      },
-//   { id: 'overtimePolicies', icon: 'fa-business-time',           color: '#8b5cf6', path: '/admin/overtime-policies'      },
-//   { id: 'bonusPolicies',    icon: 'fa-gift',            color: '#ec4899', path: '/admin/bonus-policies'         },
-//   { id: 'overtimeEntries',  icon: 'fa-tasks',           color: '#f59e0b', path: '/admin/overtime-entries'       },
-//   { id: 'holidays',         icon: 'fa-calendar-alt',    color: '#f59e0b', path: '/admin/holidays'               },
-//   { id: 'attendance',       icon: 'fa-user-clock',      color: '#f59e0b', path: '/admin/attendance-policies'    },
-//   { id: 'leaves',           icon: 'fa-umbrella-beach',  color: '#f2f20d', path: '/admin/leaves'                 },
-//   { id: 'devices',          icon: 'fa-desktop',         color: '#38bdf8', path: '/admin/devices'                },
-//   { id: 'branches',         icon: 'fa-building',        color: '#f97316', path: '/adminbranches'                },
-//   { id: 'departments',      icon: 'fa-sitemap',         color: '#8b5cf6', path: '/admin/departments'            },
-//   { id: 'remotePermission', icon: 'fa-map-marker-alt',  color: '#0d4f7a', path: '/admin/RemotePermission'       },
-//   {
-//   id: 'jobScheduling',
-//   icon: 'fa-clock',
-//   color: '#6366f1',
-//   path: '/admin/job-scheduling',
-// },
-// ];
-
 const ADMIN_MODULES = [
   { id: 'leaves',           icon: 'fa-umbrella-beach',  color: '#14B8A6', path: '/admin/leaves',statKey: 'pendingLeaves' },
+  { id: 'overtimeEntries',  icon: 'fa-tasks',           color: '#F59E0B', path: '/admin/overtime-entries' },
+  { id: 'devices',          icon: 'fa-desktop',          color: '#38BDF8', path: '/admin/devices' , statKey: 'pendingDevices'},
   { id: 'payroll',          icon: 'fa-money-bill-wave', color: '#10B981', path: '/payroll' },
+  
   { id: 'overtimePolicies', icon: 'fa-business-time',   color: '#8B5CF6', path: '/admin/overtime-policies' },
   { id: 'bonusPolicies',    icon: 'fa-gift',            color: '#F43F5E', path: '/admin/bonus-policies' },
-  { id: 'overtimeEntries',  icon: 'fa-tasks',           color: '#F59E0B', path: '/admin/overtime-entries' },
+  
   { id: 'holidays',         icon: 'fa-calendar-alt',    color: '#6366F1', path: '/admin/holidays' },
   { id: 'attendance',       icon: 'fa-user-clock',      color: '#0EA5E9', path: '/admin/attendance-policies' },
   
-  { id: 'devices',          icon: 'fa-desktop',          color: '#38BDF8', path: '/admin/devices' },
+  
   { id: 'branches',         icon: 'fa-building',         color: '#F97316', path: '/adminbranches' },
   { id: 'departments',      icon: 'fa-sitemap',          color: '#A855F7', path: '/admin/departments' },
   { id: 'remotePermission', icon: 'fa-map-marker-alt',   color: '#64748B', path: '/admin/RemotePermission' },
@@ -75,6 +58,7 @@ const STAT_TOOLTIP_KEYS = {
   checkedInNow:    'stats.checkedInNow',
   activeEmployees: 'stats.activeEmployees',
   pendingLeaves:   'stats.pendingLeaves',
+  pendingDevices:  'stats.pendingDevices',
 };
 /* ══════════════════════════════════════════════════════════════════════════════
    Component

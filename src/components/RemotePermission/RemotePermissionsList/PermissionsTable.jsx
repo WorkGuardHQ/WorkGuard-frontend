@@ -260,6 +260,8 @@ import {
  
 } from '../../../helpers/timezone';
 
+import ProfileAvatar from '../../common/ProfileAvatar';
+
 function PermissionsTable({
   data = [],
   loading,
@@ -347,10 +349,21 @@ const canRevoke =
 
               return (
                 <tr key={row.permission._id}>
-                  <td className="fw-semibold" data-label={t('REMOTE_PERMISSION.USER')}>{row.userName} 
+                  <td data-label={t('REMOTE_PERMISSION.USER')}>
+  <div className="d-flex align-items-center gap-2">
+    <ProfileAvatar
+      name={row.userName}
+      src={row.userAvatar?.sm || null}
+      userId={row.userId}
+      size={48}
+    />
 
-                  <div className="text-muted small">{row.userEmail}</div>
-                  </td>
+    <div>
+      <div className="fw-semibold">{row.userName}</div>
+      <div className="text-muted small">{row.userEmail}</div>
+    </div>
+  </div>
+</td>
             <td data-label={t('REMOTE_PERMISSION.BRANCH')}>
  {row.permission.branchName ? (
    row.permission.branchName

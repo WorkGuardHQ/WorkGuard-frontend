@@ -1,4 +1,3 @@
-
 // src/pages/payroll/PayrollRunsListPage.jsx
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -12,7 +11,10 @@ import { getDepartments }   from '../../services/department.api';
 import { searchUsers }      from '../../services/user.api';
 import Toast                from '../../components/ui/Toast';
 import { isGlobalAdmin }    from '../../helpers/auth';
+import ProfileAvatar from '../../components/common/ProfileAvatar';
+
 import '../../style/payroll.css';
+import '../../style/payroll-runs-list.css';
 
 const PAGE_SIZE = 50;
 
@@ -25,7 +27,7 @@ function useDebounce(value, delay = 400) {
 /* ── Stats Bar ── */
 function StatsBar({ stats, loading }) {
   if (loading) return (
-    <div className="row g-3 mb-4">
+    <div className="row g-3 mb-4 prl-stats">
       {[...Array(6)].map((_, i) => (
         <div className="col-6 col-md" key={i}>
           <div className="card h-100" style={{ minHeight: 76 }}>
@@ -47,7 +49,7 @@ function StatsBar({ stats, loading }) {
     { label: 'Approval Rate', value: `${stats.completionRate ?? 0}%`, color: 'success', icon: 'fa-percent' },
   ];
   return (
-    <div className="row g-3 mb-4">
+    <div className="row g-3 mb-4 prl-stats">
       {tiles.map(({ label, value, color, icon }) => (
         <div className="col-6 col-md" key={label}>
           <div className={`card border-${color} border-opacity-50 h-100`}>
@@ -64,12 +66,19 @@ function StatsBar({ stats, loading }) {
 }
 
 /* ── Bulk Result Modal ── */
-function BulkResultModal({ result, onClose }) {
+function BulkResultModal({ result, onClose, onContinue, continuing }) {
   if (!result) return null;
-  const { summary, results = [] } = result;
+  const { summary, results = [], pagination } = result;
   const successKey = summary.generated != null ? 'generated' : 'approved';
+
+  const processed = summary[successKey] ?? 0; // اللي نجح فعلًا
+  const remaining = Math.max(0, (pagination?.total ?? 0) - processed);
+
+  // لو الدفعة كلها فشلت، Continue هيلف في دايرة → نخفيه
+  const canContinue = remaining > 0 && processed > 0 && !!onContinue;
+
   return (
-    <div className="modal show d-block" style={{ background: 'rgba(0,0,0,.45)' }}>
+    <div className="modal show d-block prl-modal" style={{ background: 'rgba(0,0,0,.45)' }}>
       <div className="modal-dialog modal-lg modal-dialog-scrollable">
         <div className="modal-content">
           <div className="modal-header">
@@ -77,12 +86,35 @@ function BulkResultModal({ result, onClose }) {
             <button className="btn-close" onClick={onClose} />
           </div>
           <div className="modal-body">
+
+            {remaining > 0 && (
+              <div className="alert alert-warning py-2 px-3 small d-flex justify-content-between align-items-center gap-2">
+                <span>
+                  <i className="fas fa-exclamation-triangle me-2" />
+                  Each run processes up to 200 employees at a time.
+                  <strong> {remaining} more </strong> remaining.
+                </span>
+                {canContinue && (
+                  <button
+                    className="btn btn-sm btn-warning text-nowrap"
+                    disabled={continuing}
+                    onClick={onContinue}
+                  >
+                    {continuing
+                      ? <span className="spinner-border spinner-border-sm me-1" />
+                      : <i className="fas fa-forward me-1" />}
+                    Continue
+                  </button>
+                )}
+              </div>
+            )}
+
             <div className="row g-2 mb-3">
               {[
-                { label: 'Total',   value: summary.total,             color: 'primary' },
-                { label: 'Success', value: summary[successKey] ?? 0,  color: 'success' },
-                { label: 'Skipped', value: summary.skipped    ?? 0,   color: 'warning' },
-                { label: 'Errors',  value: summary.errors     ?? 0,   color: 'danger'  },
+                { label: 'This batch', value: summary.total,            color: 'primary' },
+                { label: 'Success',    value: summary[successKey] ?? 0, color: 'success' },
+                { label: 'Skipped',    value: summary.skipped ?? 0,     color: 'warning' },
+                { label: 'Errors',     value: summary.errors ?? 0,      color: 'danger'  },
               ].map(({ label, value, color }) => (
                 <div className="col-3" key={label}>
                   <div className={`card border-${color} text-center py-2`}>
@@ -132,13 +164,23 @@ function RunRow({ run, navigate, t, isMultiBranch = false }) {
 
   return (
     <tr className={isMultiBranch ? 'table-warning' : ''}>
-      <td>
-        <div className="fw-semibold">{run.user?.name}</div>
-        <div className="text-muted small">{run.user?.email}</div>
+      <td data-label={t('common.name')}>
+        <div className="d-flex align-items-center gap-2">
+          <ProfileAvatar
+            name={run.user?.name}
+            src={run.user?.avatar?.sm}
+            userId={run.user?._id}
+            size={36}
+          />
+          <div>
+            <div className="fw-semibold">{run.user?.name}</div>
+            <div className="text-muted small">{run.user?.email}</div>
+          </div>
+        </div>
       </td>
-      <td className="small">{branchNames}</td>
-      <td className="small text-muted">{deptNames}</td>
-      <td>
+      <td className="small" data-label={t('common.branch')}>{branchNames}</td>
+      <td className="small text-muted" data-label={t('common.department')}>{deptNames}</td>
+      <td data-label={t('payroll.period')}>
         {String(run.period.month).padStart(2,'0')}/{run.period.year}
         {(run.policyTimeline?.length || 0) > 1 && (
           <span className="badge bg-warning ms-1" style={{ fontSize: 10 }}>Multi-Policy</span>
@@ -154,25 +196,18 @@ function RunRow({ run, navigate, t, isMultiBranch = false }) {
           </span>
         ) : null}
       </td>
-      
-      {/* <td>
-        {String(run.period.month).padStart(2,'0')}/{run.period.year}
-        {(run.policyTimeline?.length || 0) > 1 && (
-          <span className="badge bg-warning ms-1" style={{ fontSize: 10 }}>Multi-Policy</span>
-        )}
-      </td> */}
-      <td className="text-end">{run.baseSalary?.toFixed(2)}</td>
-      <td className="text-end text-danger">
+      <td className="text-end" data-label={t('payroll.baseSalary')}>{run.baseSalary?.toFixed(2)}</td>
+      <td className="text-end text-danger" data-label={t('payroll.totalDeductions')}>
         {(run.deductions?.total || 0) > 0 ? `- ${run.deductions.total.toFixed(2)}` : '—'}
       </td>
-      <td className="text-end text-success">
+      <td className="text-end text-success" data-label={t('payroll.overtime')}>
         {(run.overtime?.total || 0) > 0 ? <strong>+ {run.overtime.total.toFixed(2)}</strong> : <span className="text-muted">—</span>}
       </td>
-      <td className="text-end text-info">
+      <td className="text-end text-info" data-label={t('payroll.bonus')}>
         {(run.bonus?.total || 0) > 0 ? <strong>+ {run.bonus.total.toFixed(2)}</strong> : <span className="text-muted">—</span>}
       </td>
-      <td className="text-end fw-bold text-success">{run.netSalary?.toFixed(2)}</td>
-      <td className="text-center">
+      <td className="text-end fw-bold text-success" data-label={t('payroll.netSalary')}>{run.netSalary?.toFixed(2)}</td>
+      <td className="text-center" data-label={t('common.status')}>
         <span className={`badge ${run.status === 'approved' ? 'bg-success' : 'bg-warning text-dark'}`}>
           {run.status === 'approved' ? '✓ Approved' : '⏳ Draft'}
         </span>
@@ -190,7 +225,7 @@ function RunRow({ run, navigate, t, isMultiBranch = false }) {
    Main
 ══════════════════════════════════════════════════ */
 const PayrollRunsListPage = () => {
-  const { t }    = useTranslation("Payroll");;
+  const { t }    = useTranslation("Payroll");
   const navigate = useNavigate();
   const isGlobal = isGlobalAdmin();
   const now      = new Date();
@@ -214,17 +249,16 @@ const PayrollRunsListPage = () => {
   const [page,          setPage]          = useState(1);
   const [toast,         setToast]         = useState(null);
   const [bulkResult,    setBulkResult]    = useState(null);
-  const [confirmAction, setConfirmAction]  = useState(null); // { label, action }
+  const [lastBulk,      setLastBulk]      = useState(null); // 'generate' | 'approve'
+  const [confirmAction, setConfirmAction] = useState(null); // { label, action }
   const prevRef = useRef(null);
 
   /* ── lookups ── */
   useEffect(() => {
-    // branches → r.data.data = [...]
     getBranchLookup().then(r => {
       const d = r?.data?.data ?? [];
       setBranches(Array.isArray(d) ? d : []);
     }).catch(() => {});
-    // departments → r.data.departments = [...]
     getDepartments({ limit: 200 }).then(r => {
       const d = r?.data?.departments ?? [];
       setDepartments(Array.isArray(d) ? d : []);
@@ -288,7 +322,6 @@ const PayrollRunsListPage = () => {
     const filterParts = [
       filters.branchId     && `Branch: ${branches.find(b => b._id === filters.branchId)?.name     || filters.branchId}`,
       filters.departmentId && `Dept: ${departments.find(d => d._id === filters.departmentId)?.name || filters.departmentId}`,
-      // filters.userId       && `Employee: ${userSearch}`
       filters.userId && `Search Filter: ${userSearch}`,
     ].filter(Boolean);
     const label = filterParts.length
@@ -299,24 +332,20 @@ Month: ${String(filters.month).padStart(2,'0')}/${filters.year}
 Filters:
 ${filterParts.join(' | ')}
 
-
 Existing payroll runs will be skipped.`
   : `Generate payroll for ALL employees
 
 Month: ${String(filters.month).padStart(2,'0')}/${filters.year}
 
-,Existing payroll runs will be skipped.`;
+Existing payroll runs will be skipped.`;
 
-    // const label = filterParts.length
-    //   ? `Generate payroll for ${String(filters.month).padStart(2,'0')}/${filters.year}\n📌 Filters: ${filterParts.join(' | ')}\nExisting runs will be skipped.`
-    //   : `Generate payroll for ALL employees\nMonth: ${String(filters.month).padStart(2,'0')}/${filters.year}\nExisting runs will be skipped.`;
     setConfirmAction({
       label,
       action: async () => {
         try {
           setBulkLoading(true);
           const res = await bulkGeneratePayroll(payload());
-          setBulkResult(res); loadRuns(1, filters); loadStats(filters);
+          setBulkResult(res); setLastBulk('generate'); loadRuns(1, filters); loadStats(filters);
         } catch (err) { setToast({ type: 'error', message: err.response?.data?.message || 'Failed' }); }
         finally { setBulkLoading(false); }
       },
@@ -327,7 +356,6 @@ Month: ${String(filters.month).padStart(2,'0')}/${filters.year}
     const filterParts = [
       filters.branchId     && `Branch: ${branches.find(b => b._id === filters.branchId)?.name     || filters.branchId}`,
       filters.departmentId && `Dept: ${departments.find(d => d._id === filters.departmentId)?.name || filters.departmentId}`,
-      // filters.userId       && `Employee: ${userSearch}`,
       filters.userId && `Search Filter: ${userSearch}`,
     ].filter(Boolean);
     const label = filterParts.length
@@ -338,28 +366,39 @@ Month: ${String(filters.month).padStart(2,'0')}/${filters.year}
 Filters:
 ${filterParts.join(' | ')}
 
-
-,This action cannot be undone.`
+This action cannot be undone.`
   : `Approve ALL draft payrolls
 
 Month: ${String(filters.month).padStart(2,'0')}/${filters.year}
 
 This action cannot be undone.`;
 
-    // const label = filterParts.length
-    //   ? `Approve DRAFT payrolls for ${String(filters.month).padStart(2,'0')}/${filters.year}\n📌 Filters: ${filterParts.join(' | ')}\nThis cannot be undone.`
-    //   : `Approve ALL draft payrolls\nMonth: ${String(filters.month).padStart(2,'0')}/${filters.year}\nThis cannot be undone.`;
     setConfirmAction({
       label,
       action: async () => {
         try {
           setBulkLoading(true);
           const res = await bulkApprovePayroll(payload());
-          setBulkResult(res); loadRuns(1, filters); loadStats(filters);
+          setBulkResult(res); setLastBulk('approve'); loadRuns(1, filters); loadStats(filters);
         } catch (err) { setToast({ type: 'error', message: err.response?.data?.message || 'Failed' }); }
         finally { setBulkLoading(false); }
       },
     });
+  };
+
+  // ✅ Continue: نفس العملية الأخيرة بنفس الفلاتر (الباك بيستثني اللي اتعالج)
+  const continueBulk = async () => {
+    const fn = lastBulk === 'generate' ? bulkGeneratePayroll : bulkApprovePayroll;
+    try {
+      setBulkLoading(true);
+      const res = await fn(payload());
+      setBulkResult(res);
+      loadRuns(1, filters); loadStats(filters);
+    } catch (err) {
+      setToast({ type: 'error', message: err.response?.data?.message || 'Failed' });
+    } finally {
+      setBulkLoading(false);
+    }
   };
 
   // ✅ فصل الموظفين العاديين عن multi-branch
@@ -377,7 +416,7 @@ This action cannot be undone.`;
   const totals = calcTotals(singleRuns);
 
   return (
-    <div className="container-fluid">
+    <div className="container-fluid payroll-runs-page">
 
       {/* Header */}
       <div className="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
@@ -390,69 +429,43 @@ This action cannot be undone.`;
       </div>
 
       {/* Auto-generate note */}
-      {/* <div className="alert alert-info d-flex align-items-center gap-2 py-2 px-3 mb-3" style={{ fontSize: 14}}> */}
-<div
-  className="payroll-notes-card mb-3"
->
-
+      <div className="payroll-notes-card mb-3">
         <i className="fas fa-robot" />
-      
-
         <ul className="mb-0" style={{ paddingLeft: 18 }}>
-
-          <li>
-{t('payroll.autoGenerateNote1')}
-</li>
- <li>{t('payroll.autoGenerateNote2')}
- </li>
- <li>{t('payroll.autoGenerateNote3')}
- </li>
- <li><strong> {t('payroll.autoGenerateNote4')}</strong> 
-          </li>
-         
-          </ul>
+          <li>{t('payroll.autoGenerateNote1')}</li>
+          <li>{t('payroll.autoGenerateNote2')}</li>
+          <li>{t('payroll.autoGenerateNote3')}</li>
+          <li><strong>{t('payroll.autoGenerateNote4')}</strong></li>
+        </ul>
       </div>
 
       {/* Stats */}
       <StatsBar stats={stats} loading={statsLoading} />
 
-      <div className="d-flex gap-2 flex-wrap mb-3">
+      <div className="d-flex gap-2 flex-wrap mb-3 prl-actions">
+        <button className="btn btn-light btn-sm payroll-action-btn" disabled={bulkLoading} onClick={handleBulkGenerate}>
+          {bulkLoading ? <span className="spinner-border spinner-border-sm me-1" /> : <i className="fas fa-magic me-1" />}
+          {t('payroll.bulkGenerate')}
+        </button>
+        <button className="btn btn-outline-warning btn-sm payroll-action-btn" disabled={bulkLoading} onClick={handleBulkApprove}>
+          {bulkLoading ? <span className="spinner-border spinner-border-sm me-1" /> : <i className="fas fa-check-double me-1" />}
+          {t('payroll.bulkApprove')}
+        </button>
+      </div>
 
-<button className="btn btn-light btn-sm payroll-action-btn" disabled={bulkLoading} onClick={handleBulkGenerate}>
-            {bulkLoading ? <span className="spinner-border spinner-border-sm me-1" /> : <i className="fas fa-magic me-1" />}
-            {/* Bulk Generate */}
-
-            {t('payroll.bulkGenerate')}
-          </button>
-          <button className="btn btn-outline-warning btn-sm payroll-action-btn" disabled={bulkLoading} onClick={handleBulkApprove}>
-            {bulkLoading ? <span className="spinner-border spinner-border-sm me-1" /> : <i className="fas fa-check-double me-1" />}
-            {/* Bulk Approve */}
-            {t('payroll.bulkApprove')}
-          </button></div>
-
-        
-          <div
- className="payroll-notes-card payroll-notes-card-sm mb-3"
->
-
+      <div className="payroll-notes-card payroll-notes-card-sm mb-3">
         <div className="fw-semibold mb-2 d-flex align-items-center gap-2">
-  <i className="fas fa-robot" />
-{t('payroll.AutoApprovalRules')}</div>
-
+          <i className="fas fa-robot" />
+          {t('payroll.AutoApprovalRules')}
+        </div>
         <ul className="mb-0" style={{ paddingLeft: 18 }}>
-
-      
-          <li>
-            {t('payroll.bulkGenerateNote')}
-          </li>
-            <li>
-            {t('payroll.bulkApproveNote')}
-          </li>
-          </ul>
+          <li>{t('payroll.bulkGenerateNote')}</li>
+          <li>{t('payroll.bulkApproveNote')}</li>
+        </ul>
       </div>
 
       {/* Filters */}
-      <div className="card mb-3 border-0 shadow-sm">
+      <div className="card mb-3 border-0 shadow-sm prl-filters">
         <div className="card-body py-3">
           <div className="row g-2 align-items-end">
 
@@ -541,46 +554,37 @@ This action cannot be undone.`;
                 )}
               </div>
               {filters.userId && (
-  <div className="col-12">
-    <div className="alert alert-info py-2 px-3 mb-0 small">
-      <i className="fas fa-info-circle me-2" />
-      Employee filter affects search results only.
-      Bulk Generate and Bulk Approve remain bulk operations.
-    </div>
-  </div>
-)}
+                <div className="col-12">
+                  <div className="alert alert-info py-2 px-3 mb-0 small">
+                    <i className="fas fa-info-circle me-2" />
+                    Employee filter affects search results only.
+                    Bulk Generate and Bulk Approve remain bulk operations.
+                  </div>
+                </div>
+              )}
             </div>
 
           </div>
         </div>
-          
       </div>
 
       {/* Table */}
-
       <div className="d-flex align-items-center justify-content-between mb-2">
-
-  <div className="small ">
-
-    <i className="fas fa-globe me-1" />
-
-{t('payroll.timezone')}
-    <span className="badge bg-light text-dark border ms-2">
-
-      {Intl.DateTimeFormat().resolvedOptions().timeZone}
-
-    </span>
-
-  </div>
-
-</div>
+        <div className="small">
+          <i className="fas fa-globe me-1" />
+          {t('payroll.timezone')}
+          <span className="badge bg-light text-dark border ms-2">
+            {Intl.DateTimeFormat().resolvedOptions().timeZone}
+          </span>
+        </div>
+      </div>
 
       {loading ? (
         <div className="text-center py-5"><span className="spinner-border text-primary" /></div>
       ) : (
         <>
           <div className="table-responsive">
-            <table className="table table-bordered table-hover align-middle">
+            <table className="table table-bordered table-hover align-middle prl-table">
               <thead className="table-light">
                 <tr>
                   <th>{t('common.name')}</th>
@@ -609,16 +613,16 @@ This action cannot be undone.`;
                 ))}
               </tbody>
               {singleRuns.length > 0 && (
-                <tfoot className="table-light fw-bold">
+                <tfoot className="table-light fw-bold prl-tfoot">
                   <tr>
                     <td colSpan="4" className="text-muted fw-normal small">
-                      Totals — {singleRuns.length} employees
+                      Page totals — {singleRuns.length} employees (Single Branch)
                     </td>
-                    <td className="text-end">{totals.base.toFixed(2)}</td>
-                    <td className="text-end text-danger">- {totals.deductions.toFixed(2)}</td>
-                    <td className="text-end text-success">+ {totals.overtime.toFixed(2)}</td>
-                    <td className="text-end text-info">+ {totals.bonus.toFixed(2)}</td>
-                    <td className="text-end text-success">{totals.net.toFixed(2)}</td>
+                    <td className="text-end" data-label={t('payroll.baseSalary')}>{totals.base.toFixed(2)}</td>
+                    <td className="text-end text-danger" data-label={t('payroll.totalDeductions')}>- {totals.deductions.toFixed(2)}</td>
+                    <td className="text-end text-success" data-label={t('payroll.overtime')}>+ {totals.overtime.toFixed(2)}</td>
+                    <td className="text-end text-info" data-label={t('payroll.bonus')}>+ {totals.bonus.toFixed(2)}</td>
+                    <td className="text-end text-success" data-label={t('payroll.netSalary')}>{totals.net.toFixed(2)}</td>
                     <td colSpan="2" />
                   </tr>
                 </tfoot>
@@ -628,9 +632,9 @@ This action cannot be undone.`;
 
           {/* Pagination */}
           {pagination.pages > 1 && (
-            <div className="d-flex justify-content-between align-items-center mt-3">
+            <div className="d-flex justify-content-between align-items-center mt-3 prl-pager">
               <div className="text-muted small">Page {page} of {pagination.pages} — {pagination.total} records</div>
-              <nav>
+              <nav className="prl-pager-nav">
                 <ul className="pagination pagination-sm mb-0">
                   <li className={`page-item ${page <= 1 ? 'disabled' : ''}`}>
                     <button className="page-link" onClick={() => { const p = page - 1; setPage(p); loadRuns(p, filters); }}>‹</button>
@@ -653,27 +657,21 @@ This action cannot be undone.`;
       {/* ── Multi-Branch Employees Section ── */}
       {multiBranchRuns.length > 0 && (
         <div className="mt-4">
-        <div className="payroll-multi-branch-alert mb-3">
-  <div className="d-flex align-items-start gap-2">
-    
-    <i className="fas fa-exclamation-triangle mt-1" />
-
-    <div>
-      <div className="fw-semibold mb-1">
-        {t('payroll.listpagemultiBranchTitle', {
-          count: multiBranchRuns.length
-        })}
-      </div>
-
-      <div className="small opacity-90">
-        {t('payroll.listpagemultiBranchNote')}
-      </div>
-    </div>
-
-  </div>
-</div>
+          <div className="payroll-multi-branch-alert mb-3">
+            <div className="d-flex align-items-start gap-2">
+              <i className="fas fa-exclamation-triangle mt-1" />
+              <div>
+                <div className="fw-semibold mb-1">
+                  {t('payroll.listpagemultiBranchTitle', { count: multiBranchRuns.length })}
+                </div>
+                <div className="small opacity-90">
+                  {t('payroll.listpagemultiBranchNote')}
+                </div>
+              </div>
+            </div>
+          </div>
           <div className="table-responsive">
-            <table className="table table-bordered table-hover align-middle" style={{ borderColor: '#ffc107' }}>
+            <table className="table table-bordered table-hover align-middle prl-table" style={{ borderColor: '#ffc107' }}>
               <thead style={{ background: '#fff3cd' }}>
                 <tr>
                   <th>{t('common.name')}</th>
@@ -694,17 +692,17 @@ This action cannot be undone.`;
                   <RunRow key={run._id} run={run} navigate={navigate} t={t} isMultiBranch />
                 ))}
               </tbody>
-              <tfoot style={{ background: '#fff3cd' }} className="fw-bold">
+              <tfoot style={{ background: '#fff3cd' }} className="fw-bold prl-tfoot">
                 <tr>
                   <td colSpan="4" className="text-muted fw-normal small">
-                    Multi-branch totals (not included above)
+                    Multi-branch totals
                   </td>
                   {(() => { const mt = calcTotals(multiBranchRuns); return (<>
-                    <td className="text-end">{mt.base.toFixed(2)}</td>
-                    <td className="text-end text-danger">- {mt.deductions.toFixed(2)}</td>
-                    <td className="text-end text-success">+ {mt.overtime.toFixed(2)}</td>
-                    <td className="text-end text-info">+ {mt.bonus.toFixed(2)}</td>
-                    <td className="text-end text-success">{mt.net.toFixed(2)}</td>
+                    <td className="text-end" data-label={t('payroll.baseSalary')}>{mt.base.toFixed(2)}</td>
+                    <td className="text-end text-danger" data-label={t('payroll.totalDeductions')}>- {mt.deductions.toFixed(2)}</td>
+                    <td className="text-end text-success" data-label={t('payroll.overtime')}>+ {mt.overtime.toFixed(2)}</td>
+                    <td className="text-end text-info" data-label={t('payroll.bonus')}>+ {mt.bonus.toFixed(2)}</td>
+                    <td className="text-end text-success" data-label={t('payroll.netSalary')}>{mt.net.toFixed(2)}</td>
                   </>); })()}
                   <td colSpan="2" />
                 </tr>
@@ -714,7 +712,14 @@ This action cannot be undone.`;
         </div>
       )}
 
-      {bulkResult && <BulkResultModal result={bulkResult} onClose={() => setBulkResult(null)} />}
+      {bulkResult && (
+        <BulkResultModal
+          result={bulkResult}
+          onClose={() => setBulkResult(null)}
+          onContinue={continueBulk}
+          continuing={bulkLoading}
+        />
+      )}
 
       {/* Confirm Toast */}
       {confirmAction && (

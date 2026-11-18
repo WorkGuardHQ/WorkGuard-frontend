@@ -1209,6 +1209,7 @@ import { useParams, useNavigate }           from 'react-router-dom';
 import { useTranslation }                   from 'react-i18next';
 import { getPayrollRunById, approvePayroll, updateManualAdjustment } from '../../services/payroll.api';
 import Toast from '../../components/ui/Toast';
+import ProfileAvatar from '../../components/common/ProfileAvatar';
 
 import { formatDisplayDate } from '../../helpers/timezone';
 import '../../style/payroll-mobile.css';
@@ -1239,7 +1240,7 @@ const fmtMin = (m) => m ? `${Math.floor(m/60)}h ${m%60}m` : '—';
 /* ════════════════════════════════════════════════
    Employee Card — from snapshot (frozen at generate time)
 ════════════════════════════════════════════════ */
-function EmployeeCard({ snap, period, t ,tz}) {
+function EmployeeCard({ snap, period, t ,tz,avatarSrc, userId}) {
   if (!snap) return null;
 
   const latestHistory = snap.employmentHistory?.length
@@ -1247,7 +1248,7 @@ function EmployeeCard({ snap, period, t ,tz}) {
     : null;
   const statusCfg = STATUS_COLORS[latestHistory?.status] || { color: 'secondary', label: 'unknown' };
   const startDate  = latestHistory?.startDate || snap.employmentStartDate;
-  const initials   = (snap.name || '?').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+  
   const shiftTime  = snap.workStartTime && snap.workEndTime
     ? `${snap.workStartTime} → ${snap.workEndTime}${snap.isNightShift ? ' 🌙' : ''}`
     : '—';
@@ -1266,10 +1267,7 @@ function EmployeeCard({ snap, period, t ,tz}) {
         <div className="row g-3 align-items-start">
           {/* Avatar + Name */}
           <div className="col-12 col-md-auto d-flex align-items-center gap-3">
-            <div className="rounded-circle bg-primary d-flex align-items-center justify-content-center text-muted fw-bold flex-shrink-0"
-              style={{ width: 60, height: 60, fontSize: 20 }}>
-              {initials}
-            </div>
+            <ProfileAvatar name={snap.name} src={avatarSrc} userId={userId} size={60} />
             <div>
               <div className="d-flex align-items-center gap-2 flex-wrap">
                 <h5 className="mb-0 fw-bold">{snap.name}</h5>
@@ -1819,7 +1817,8 @@ const daily = run?.audit?.daily || [];
 
       {/* Employee Card — from snapshot */}
 
-      <EmployeeCard snap={empData} period={run.period} t={t} tz={tz} />
+      <EmployeeCard snap={empData} period={run.period} t={t} tz={tz}  avatarSrc={run.user?.avatar?.lg}
+  userId={run.user?._id}/>
 
       {/* <EmployeeCard snap={empData} period={run.period} t={t} /> */}
 

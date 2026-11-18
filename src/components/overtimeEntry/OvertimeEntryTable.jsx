@@ -5,6 +5,8 @@ import {
 } from '../../helpers/timezone';
 
 import { deleteOvertimeEntry } from '../../services/Overtime & Bonus/overtimeEntry.api';
+import ProfileAvatar from '../common/ProfileAvatar';
+
 import { TypeBadge, StatusBadge, SourceBadge } from './OvertimeEntryBadges';
 import '../../style/OvertimeEntryTable.css';
 
@@ -152,10 +154,12 @@ const getEntryTimezone = (entry) => {
                   {/* Employee */}
                   <td>
                     <div className="d-flex align-items-center gap-2">
-                      <div className="rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center fw-bold flex-shrink-0"
-                        style={{ width: 32, height: 32, fontSize: 12 }}>
-                        {(entry.user?.name || '?')[0].toUpperCase()}
-                      </div>
+                     <ProfileAvatar
+  name={entry.user?.name}
+  src={entry.user?.avatar?.sm || null}
+  userId={entry.user?._id}
+  size={48}
+/>
                       <div>
                         <div className="fw-semibold small">{entry.user?.name || '—'}</div>
                         <div className="text-muted" style={{ fontSize: 11 }}>{entry.user?.email}</div>

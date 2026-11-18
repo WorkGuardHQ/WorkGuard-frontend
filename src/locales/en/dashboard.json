@@ -6,7 +6,8 @@
 "stats": {
   "checkedInNow": "{{num}} employee(s) currently checked in",
   "activeEmployees": "{{num}} active employee(s)",
-  "pendingLeaves": "{{num}} leave request(s) pending approval"
+  "pendingLeaves": "{{num}} leave request(s) pending approval",
+  "pendingDevices": "{{num}} device(s) awaiting approval" 
 },
   "quickActions": {
     "activeEmployees": "Active employees" ,

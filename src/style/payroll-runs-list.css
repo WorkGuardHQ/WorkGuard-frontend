@@ -1,0 +1,466 @@
+/* ═══════════════════════════════════════════════════════════
+   payroll-runs-list.css
+   Scope: PayrollRunsListPage (.payroll-runs-page)
+   ───────────────────────────────────────────────────────────
+  
+═══════════════════════════════════════════════════════════ */
+
+.payroll-runs-page {
+  --prl-border: #e2e8f0;
+  --prl-soft:   #f8fafc;
+  --prl-muted:  #64748b;
+  --prl-shadow: 0 2px 10px rgba(15, 23, 42, .06);
+}
+
+/* على اللمس: ما نعملش lift للكروت / أزرار الأكشن */
+@media (hover: none) {
+  .payroll-runs-page .card:not(.modern-card):hover { transform: none; }
+  .payroll-runs-page .payroll-action-btn:hover     { transform: none; }
+}
+
+/* ───────────────────────────────────────────────
+   تابلت وموبايل (≤ 768px): قواعد index.css العامة
+─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  /* .card { margin:1rem; padding:1rem } → مسافات مضاعفة وعرض أضيق */
+  .payroll-runs-page .card:not(.modern-card) {
+    margin: 0 0 1rem;
+    padding: 0;
+  }
+  .payroll-runs-page .row > * > .card:not(.modern-card) {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+
+  .payroll-runs-page.container-fluid {
+    padding-inline: .75rem;
+    padding-block-end: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+  .payroll-runs-page h3 {
+    font-size: 1.2rem;
+    line-height: 1.4;
+  }
+
+  /* ── ملاحظات الـ Auto-generate / Rules ── */
+  .payroll-runs-page .payroll-notes-card {
+    padding: .8rem 1rem;
+    border-radius: 14px;
+  }
+  .payroll-runs-page .payroll-notes-card li {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+  /* inline paddingLeft:18 (physical) → RTL كانت بتخلي النقط تطلع بره */
+  .payroll-runs-page .payroll-notes-card ul {
+    padding-left: 0 !important;
+    padding-inline-start: 1.25rem !important;
+  }
+
+  /* ── أزرار Bulk ── */
+  .payroll-runs-page .prl-actions {
+    flex-direction: column;
+    gap: .5rem !important;
+  }
+  .payroll-runs-page .prl-actions .btn {
+    width: 100%;
+    margin: 0;                         /* .payroll-action-btn { margin:12px } */
+    min-height: 46px;
+    padding: .5rem 1rem;               /* index.css: .btn / .btn-sm */
+    font-size: .9rem;
+  }
+
+  /* ── Stats (2 × 3) ── */
+  .payroll-runs-page .prl-stats {
+    --bs-gutter-x: .6rem;
+    --bs-gutter-y: .6rem;
+    margin-bottom: 1rem !important;
+  }
+  .payroll-runs-page .prl-stats .card-body {
+    padding: .65rem .5rem !important;
+  }
+  .payroll-runs-page .prl-stats .fs-5 {
+    font-size: 1.05rem !important;
+  }
+
+  /* ── Filters ── */
+  .payroll-runs-page .prl-filters {
+    border-radius: 14px;
+  }
+  .payroll-runs-page .prl-filters .card-body {
+    padding: .85rem 1rem;
+  }
+  .payroll-runs-page .prl-filters .row {
+    --bs-gutter-x: .6rem;
+    --bs-gutter-y: .7rem;
+  }
+  /* index.css: .form-control:not(.form-control-modern) { padding / font-size } */
+  .payroll-runs-page.container-fluid .prl-filters .form-control,
+  .payroll-runs-page.container-fluid .prl-filters .form-select {
+    font-size: 16px;                   /* منع زووم iOS */
+    min-height: 44px;
+    padding-block: .5rem;
+  }
+
+  /* ───────────────────────────────────────────
+     الجداول → كروت (singleRuns + multiBranchRuns)
+  ─────────────────────────────────────────── */
+  .payroll-runs-page .table-responsive {
+    overflow: visible;
+  }
+
+  .payroll-runs-page .prl-table {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;           /* index.css: .table { min-width: 550/600px } */
+    font-size: inherit !important;
+    border: 0 !important;
+    background: transparent;
+  }
+  .payroll-runs-page .prl-table > tbody,
+  .payroll-runs-page .prl-table > tfoot {
+    display: block;
+  }
+
+  /* الهيدر مخفي بصريًا (محفوظ للـ screen readers) */
+  .payroll-runs-page .prl-table > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  /* الكارت (بيحافظ على لون table-warning للـ multi-branch) */
+  .payroll-runs-page .prl-table > tbody > tr {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: .5rem;
+    padding: .8rem;
+    margin-bottom: .75rem;
+    border: 1px solid var(--prl-border);
+    border-radius: 14px;
+    box-shadow: var(--prl-shadow);
+    background:
+      linear-gradient(var(--bs-table-bg, transparent), var(--bs-table-bg, transparent)),
+      #fff;
+  }
+  .payroll-runs-page .prl-table > tbody > tr:last-child {
+    margin-bottom: 0;
+  }
+  .payroll-runs-page .prl-table.table-hover > tbody > tr:hover {
+    background:
+      linear-gradient(var(--bs-table-bg, transparent), var(--bs-table-bg, transparent)),
+      #fff;
+  }
+
+  /* كل خلية = Tile */
+  .payroll-runs-page .prl-table > tbody > tr > td {
+    grid-column: span 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .25rem;
+    padding: .55rem .65rem;
+    background: rgba(15, 23, 42, .035);
+    border: 1px solid rgba(148, 163, 184, .25);
+    border-radius: 10px;
+    box-shadow: none;
+    text-align: start !important;      /* بيلغي text-end / text-center */
+    font-size: .88rem;
+    overflow-wrap: anywhere;
+  }
+  .payroll-runs-page .prl-table > tbody > tr > td::before {
+    content: attr(data-label);
+    font-size: .66rem;
+    font-weight: 700;
+    color: var(--prl-muted);
+  }
+  .payroll-runs-page .prl-table > tbody > tr > td:not([data-label])::before {
+    display: none;
+  }
+
+  /* ترتيب الكارت:
+     1 الموظف + 10 الحالة → الهيدر
+     4 الفترة            → عرض كامل
+     2 الفرع + 3 القسم   → صف واحد
+     5 الأساسي + 6 الخصومات / 7 الأوفرتايم + 8 البونص
+     9 الصافي            → بارز
+     11 الأزرار          → شريط تحت الكارت                */
+  .payroll-runs-page .prl-table > tbody > tr > td:nth-child(1) {
+    grid-row: 1;
+    grid-column: 1 / span 4;
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+  .payroll-runs-page .prl-table > tbody > tr > td:nth-child(1)::before {
+    display: none;
+  }
+
+  .payroll-runs-page .prl-table > tbody > tr > td:nth-child(10) {
+    grid-row: 1;
+    grid-column: 5 / span 2;
+    justify-self: end;
+    align-self: start;
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+  .payroll-runs-page .prl-table > tbody > tr > td:nth-child(10)::before {
+    display: none;
+  }
+
+  .payroll-runs-page .prl-table > tbody > tr > td:nth-child(4)  { order: 1; grid-column: 1 / -1; }
+  .payroll-runs-page .prl-table > tbody > tr > td:nth-child(2)  { order: 2; }
+  .payroll-runs-page .prl-table > tbody > tr > td:nth-child(3)  { order: 3; }
+  .payroll-runs-page .prl-table > tbody > tr > td:nth-child(5)  { order: 4; }
+  .payroll-runs-page .prl-table > tbody > tr > td:nth-child(6)  { order: 5; }
+  .payroll-runs-page .prl-table > tbody > tr > td:nth-child(7)  { order: 6; }
+  .payroll-runs-page .prl-table > tbody > tr > td:nth-child(8)  { order: 7; }
+  .payroll-runs-page .prl-table > tbody > tr > td:nth-child(9)  {
+    order: 8;
+    grid-column: 1 / -1;
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    font-size: 1.05rem;
+  }
+
+  .payroll-runs-page .prl-table > tbody > tr > td:nth-child(11) {
+    order: 9;
+    grid-column: 1 / -1;
+    align-items: stretch;
+    padding: .6rem 0 0;
+    margin-top: .15rem;
+    background: transparent;
+    border: 0;
+    border-top: 1px solid rgba(148, 163, 184, .3);
+    border-radius: 0;
+  }
+  .payroll-runs-page .prl-table > tbody > tr > td:nth-child(11)::before {
+    display: none;
+  }
+  /* index.css: .btn { padding كبير } */
+  .payroll-runs-page .prl-table > tbody > tr > td:nth-child(11) .btn {
+    width: 100%;
+    min-height: 44px;
+    padding: .35rem .75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* صف "لا توجد بيانات" (td colSpan) */
+  .payroll-runs-page .prl-table > tbody > tr > td[colspan] {
+    order: 0;
+    grid-row: auto;
+    grid-column: 1 / -1;
+    align-items: center;
+    padding: 2rem 1rem !important;
+    background: transparent;
+    border: 0;
+    text-align: center !important;
+  }
+
+  /* ── إجماليات الجدول (tfoot) ── */
+  .payroll-runs-page .prl-tfoot {
+    margin-top: .75rem;
+  }
+  .payroll-runs-page .prl-tfoot > tr {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: .5rem;
+    padding: .8rem;
+    border: 1.5px solid #94a3b8;
+    border-radius: 14px;
+    background:
+      linear-gradient(var(--bs-table-bg, transparent), var(--bs-table-bg, transparent)),
+      #f1f5f9;
+  }
+  .payroll-runs-page .prl-tfoot > tr > td {
+    grid-column: span 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .25rem;
+    padding: .5rem .6rem;
+    background: rgba(255, 255, 255, .6);
+    border: 1px solid rgba(148, 163, 184, .35);
+    border-radius: 10px;
+    box-shadow: none;
+    text-align: start !important;
+    font-size: .9rem;
+  }
+  .payroll-runs-page .prl-tfoot > tr > td::before {
+    content: attr(data-label);
+    font-size: .66rem;
+    font-weight: 700;
+    color: var(--prl-muted);
+  }
+  .payroll-runs-page .prl-tfoot > tr > td:not([data-label])::before {
+    display: none;
+  }
+  /* "Totals — N employees" = عنوان الكارت */
+  .payroll-runs-page .prl-tfoot > tr > td:first-child {
+    grid-column: 1 / -1;
+    padding: 0 0 .4rem;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid #94a3b8;
+    border-radius: 0;
+    font-size: .88rem;
+  }
+  .payroll-runs-page .prl-tfoot > tr > td:nth-child(6) {   /* الصافي */
+    grid-column: 1 / -1;
+    font-size: 1.05rem;
+  }
+  .payroll-runs-page .prl-tfoot > tr > td:empty {
+    display: none;
+  }
+
+  /* ── Pagination ── */
+  .payroll-runs-page .prl-pager {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: .6rem;
+    text-align: center;
+  }
+  .payroll-runs-page .prl-pager-nav {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .payroll-runs-page .prl-pager-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .payroll-runs-page .prl-pager-nav .pagination {
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    gap: .25rem;
+  }
+  .payroll-runs-page .prl-pager-nav .page-link {
+    min-width: 40px;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px !important;
+  }
+
+  /* ── Multi-branch alert ── */
+  .payroll-runs-page .payroll-multi-branch-alert {
+    padding: .8rem 1rem;
+    border-radius: 14px;
+  }
+}
+
+/* ───────────────────────────────────────────────
+   Bulk Result Modal → Bottom Sheet (≤ 767.98px)
+─────────────────────────────────────────────── */
+@media (max-width: 767.98px) {
+
+  .prl-modal .modal-dialog {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+  }
+  .prl-modal .modal-content {
+    max-height: 92vh;
+    max-height: 92dvh;
+    border-radius: 18px 18px 0 0;
+    animation: prl-sheet-up .26s cubic-bezier(.2, .8, .2, 1);
+  }
+  @keyframes prl-sheet-up {
+    from { transform: translateY(100%); }
+    to   { transform: translateY(0); }
+  }
+
+  .prl-modal .modal-header {
+    position: relative;
+    padding: 1.35rem 1rem .75rem;
+  }
+  .prl-modal .modal-header::before {          /* مقبض الـ Sheet */
+    content: '';
+    position: absolute;
+    top: 7px;
+    inset-inline: 0;
+    margin-inline: auto;
+    width: 40px;
+    height: 4px;
+    border-radius: 4px;
+    background: #cbd5e1;
+  }
+  .prl-modal .modal-title {
+    font-size: 1rem;
+  }
+  .prl-modal .btn-close {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    margin: 0;
+    background-position: center;
+    background-size: .85rem;
+  }
+
+  .prl-modal .modal-body {
+    padding: .85rem 1rem;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+  .prl-modal .modal-footer {
+    padding: .75rem 1rem;
+    padding-bottom: calc(.75rem + env(safe-area-inset-bottom, 0px));
+  }
+  .prl-modal .modal-footer .btn {
+    width: 100%;
+    min-height: 46px;
+    padding: .5rem 1rem;
+  }
+
+  /* ملخص (Total / Success / Skipped / Errors): الـ card العامة بتاخد margin/padding */
+  .prl-modal .card {
+    margin: 0;
+    padding: .25rem 0;
+  }
+  .prl-modal .row.g-2 .fs-4 {
+    font-size: 1.15rem !important;
+  }
+
+  /* جدول النتائج (4 أعمدة): يفضل جدول بس من غير min-width العامة */
+  .prl-modal .table {
+    min-width: 0 !important;
+    font-size: .8rem;
+  }
+
+  /* منع سكرول الصفحة اللي ورا المودال */
+  body:has(.prl-modal) {
+    overflow: hidden;
+  }
+}
+
+@media (max-width: 380px) {
+  .payroll-runs-page.container-fluid { padding-inline: .6rem; }
+  .payroll-runs-page .prl-table > tbody > tr,
+  .payroll-runs-page .prl-tfoot > tr {
+    padding: .65rem;
+    gap: .4rem;
+  }
+  .payroll-runs-page .prl-table > tbody > tr > td {
+    padding: .5rem .55rem;
+    font-size: .84rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prl-modal .modal-content { animation: none; }
+}
