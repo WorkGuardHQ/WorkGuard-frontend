@@ -7,140 +7,22 @@
   <link rel="icon" type="image/png" href="/workguard-icon.png" />
   <title>WorkGuard</title>
 
+
   <style>
     html, body { margin: 0; background: #0d183d; }
-
-    /* ============ Splash Screen ============ */
-    #app-splash {
-      position: fixed; inset: 0; z-index: 99999;
-      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-      padding: env(safe-area-inset-top, 0) 24px calc(env(safe-area-inset-bottom, 0px) + 32px);
-      box-sizing: border-box; overflow: hidden;
-      background: linear-gradient(160deg, #0d183d 0%, #12266b 55%, #1d3fa8 100%);
-      color: #fff;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", sans-serif;
-      transition: opacity .5s ease, visibility .5s ease;
-    }
-    #app-splash.hide { opacity: 0; visibility: hidden; }
-
-    /* أشكال هندسية شفافة  */
-    #app-splash .shape { position: absolute; border-radius: 48px; pointer-events: none; }
-    #app-splash .s1 {
-      width: 130vmax; height: 38vmax; left: -35vmax; top: -8vmax;
-      transform: rotate(-32deg);
-      background: linear-gradient(90deg, rgba(34,211,238,.10), rgba(34,211,238,0));
-    }
-    #app-splash .s2 {
-      width: 120vmax; height: 30vmax; right: -50vmax; top: 18vh;
-      transform: rotate(-32deg);
-      background: linear-gradient(90deg, rgba(124,92,255,.16), rgba(124,92,255,0));
-    }
-    #app-splash .s3 {
-      width: 90vmax; height: 42vmax; left: -34vmax; bottom: -22vmax;
-      transform: rotate(-24deg);
-      background: linear-gradient(135deg, #3b82f6, #22d3ee);
-      opacity: .85;
-    }
-    #app-splash .s4 {
-      width: 80vmax; height: 36vmax; right: -34vmax; bottom: -20vmax;
-      transform: rotate(-24deg);
-      background: linear-gradient(135deg, #6d4aff, #3b2bb8);
-      opacity: .9;
-    }
-
-    /* المحتوى */
-    #app-splash .top { flex: 1 1 0; }
-    #app-splash .center {
-      position: relative; z-index: 2; text-align: center;
-      display: flex; flex-direction: column; align-items: center;
-      animation: spl-rise .8s ease both;
-    }
-    #app-splash .welcome { font-size: 15px; letter-spacing: .5px; opacity: .8; margin-bottom: 18px; }
-
-    #app-splash .logo-wrap {
-      width: 104px; height: 104px; border-radius: 28px;
+    #boot-loader {
+      position: fixed; inset: 0; background: #0d183d;
       display: flex; align-items: center; justify-content: center;
-      background: rgba(255,255,255,.08);
-      border: 1px solid rgba(255,255,255,.18);
-      box-shadow: 0 10px 40px rgba(34,211,238,.25);
-      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      animation: spl-pulse 2.4s ease-in-out infinite;
     }
-    #app-splash .logo-wrap img { width: 68px; height: 68px; object-fit: contain; }
-
-    #app-splash .brand { margin: 20px 0 4px; font-size: 34px; font-weight: 700; letter-spacing: .3px; direction: ltr; }
-    #app-splash .brand span { color: #22d3ee; }
-    #app-splash .tagline { font-size: 11px; letter-spacing: 4px; opacity: .65; text-transform: uppercase; direction: ltr; }
-
-    /* شريط التحميل */
-    #app-splash .bar {
-      margin-top: 30px; width: 120px; height: 3px; border-radius: 3px;
-      background: rgba(255,255,255,.15); overflow: hidden;
-    }
-    #app-splash .bar::after {
-      content: ""; display: block; height: 100%; width: 45%; border-radius: 3px;
-      background: linear-gradient(90deg, #22d3ee, #7c5cff);
-      animation: spl-slide 1.2s ease-in-out infinite;
-    }
-
-    /* Powered by */
-    #app-splash .bottom {
-      position: relative; z-index: 2; flex: 1 1 0;
-      display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px;
-      font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
-    }
-    #app-splash .bottom small { opacity: .85; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
-    #app-splash .pill {
-      background: #fff; border-radius: 14px; padding: 6px 16px;
-      box-shadow: 0 6px 20px rgba(0,0,0,.25);
-    }
-    #app-splash .pill img { height: 40px; display: block; }
-
-    @keyframes spl-rise  { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-    @keyframes spl-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-    @keyframes spl-slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
-
-    @media (prefers-reduced-motion: reduce) {
-      #app-splash * { animation: none !important; }
-    }
+    #boot-loader img { width: 96px; height: 96px; }
   </style>
 </head>
 <body>
-  <!-- Splash: بره الـ root عشان React ميمسحهاش بنفسه -->
-  <div id="app-splash">
-    <span class="shape s1"></span>
-    <span class="shape s2"></span>
-    <span class="shape s3"></span>
-    <span class="shape s4"></span>
-
-    <div class="top"></div>
-
-    <div class="center">
-      <div class="welcome" id="splash-welcome">Welcome to</div>
-      <div class="logo-wrap"><img src="/icons/icon-192.png" alt="" /></div>
-      <div class="brand">Work<span>Guard</span></div>
-      <div class="tagline">Workforce Platform</div>
-      <div class="bar"></div>
-    </div>
-
-    <div class="bottom">
-      <small id="splash-powered">Powered by</small>
-      <div class="pill"><img src="/mokamu-logo.png" alt="Mokamu" /></div>
+  <div id="root">
+    <div id="boot-loader">
+      <img src="/icons/icon-192.png" alt="" />
     </div>
   </div>
-
-  <div id="root"></div>
-
-  <script>
-    // نص الترحيب حسب لغة المستخدم المحفوظة (inline عشان يشتغل فوراً)
-    try {
-      if (localStorage.getItem('lang') === 'ar') {
-        document.getElementById('splash-welcome').textContent = 'أهلاً بك في';
-        document.getElementById('splash-powered').textContent = 'بدعم من';
-      }
-    } catch (e) {}
-  </script>
-
   <script type="module" src="/src/main.jsx"></script>
 </body>
 </html>
