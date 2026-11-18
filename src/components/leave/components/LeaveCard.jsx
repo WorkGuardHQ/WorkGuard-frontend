@@ -113,7 +113,7 @@ const displayEnd = effectiveDates.length
 
             {isAdmin && user && (
   <div className="text-muted small d-flex align-items-center gap-2">
-    <ProfileAvatar name={user.name} src={user.avatar?.sm} size={48} />
+    <ProfileAvatar name={user.name} src={user.avatar?.sm} userId={user._id}  size={48} />
     <span>{user.name} – {user.email}</span>
   </div>
 )}

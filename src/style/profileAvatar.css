@@ -25,3 +25,17 @@
   object-fit: cover;
   display: block;
 }
+
+.pa-link {
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: 50%;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pa-link .pa { transition: box-shadow 0.15s, transform 0.15s; }
+.pa-link:hover .pa {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pa-bg) 35%, transparent);
+  transform: scale(1.04);
+}
+.pa-link:focus-visible { outline: 2px solid #6366f1; outline-offset: 2px; }

@@ -348,7 +348,7 @@ checkOutTime: createForm.checkOutTime
         {/* Header */}
         <div className="att-modal-header">
           {user ? (
-  <ProfileAvatar name={user.name} src={user.avatar?.sm} size={50} />
+  <ProfileAvatar name={user.name} src={user.avatar?.sm} userId={user._id} size={50} />
 ) : (
   <div className="att-modal-icon">
     <i className="fas fa-user-clock" />

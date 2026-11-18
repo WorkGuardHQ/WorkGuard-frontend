@@ -260,7 +260,7 @@ const canWithdraw    = isOwn && leave.status === 'pending';
             <div className="card-body">
               <h6 className="text-muted mb-3"> {t('leave.employee')}</h6>
              <div className="d-flex align-items-center gap-3">
-  <ProfileAvatar name={user?.name} src={user?.avatar?.sm} size={50} />
+  <ProfileAvatar name={user?.name} src={user?.avatar?.sm} userId={user._id} size={50} />
   <div>
     <div className="fw-semibold fs-6">{user?.name}</div>
     <div className="text-muted small">{user?.email}</div>

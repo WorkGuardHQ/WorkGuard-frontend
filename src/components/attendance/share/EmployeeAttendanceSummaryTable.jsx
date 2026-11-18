@@ -195,7 +195,7 @@ const EmployeeAttendanceSummaryTable = ({
                   {showEmployeeColumn && (
   <td>
     <div className="d-flex align-items-center gap-2">
-      <ProfileAvatar name={row.user?.name} src={row.user?.avatar?.sm} size={48} />
+      <ProfileAvatar name={row.user?.name} src={row.user?.avatar?.sm} userId={row.user?._id}  size={48} />
       <div>
         <div className="att-emp-name">{row.user?.name || t('deletedUser')}</div>
         <div className="att-emp-email">{row.user?.email}</div>

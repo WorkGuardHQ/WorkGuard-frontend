@@ -429,7 +429,9 @@ const workforceOptions = [
                             {user.name?.charAt(0)?.toUpperCase() || '?'}
                           </div> */}
 
-                          <ProfileAvatar name={user.name} src={user.avatar?.sm} size={48} />
+                          <ProfileAvatar name={user.name} src={user.avatar?.sm}
+                          userId={user._id}
+                          size={48} />
 
                           <div>
                             <div className="user-name">{user.name}

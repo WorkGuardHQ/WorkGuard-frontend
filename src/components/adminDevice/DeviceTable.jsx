@@ -103,6 +103,7 @@ function DeviceTable({ devices, loading, onUpdated, onToast, onDelete ,timezone 
   <ProfileAvatar
   name={d.userName}
   src={d.userAvatar?.sm || null}
+  userId={d.userId}
   size={48}
 />
   <span className="user-name">{d.userName}</span>
@@ -204,6 +205,7 @@ function DeviceTable({ devices, loading, onUpdated, onToast, onDelete ,timezone 
   <ProfileAvatar
   name={d.userName}
   src={d.userAvatar?.sm || null}
+  userId={d.userId}
   size={48}
 />
   <div className="user-details-mobile">
