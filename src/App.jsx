@@ -18,14 +18,14 @@ import Login from './pages/Login';
 // import NotFound from './pages/NotFound';
 import Navbar from './components/Navbar';
 import AppFooter from './components/AppFooter';
-import ActivateAccount from './components/ActivateAccount';
-import ResetPassword from './components/ResetPassword';
-import ForgotPassword from './components/ForgotPassword';
+// import ActivateAccount from './components/ActivateAccount';
+// import ResetPassword from './components/ResetPassword';
+// import ForgotPassword from './components/ForgotPassword';
 // import SubmitLeavePage from './pages/leave/SubmitLeavePage';
 // import EditLeavePolicyPage from './components/leave/policy/EditLeavePolicyPage';
 // import CreateLeavePolicyPage from './components/leave/policy/CreateLeavePolicyPage';
-import PlatformLogin from './pages/platform/PlatformLogin';
-import ActivateCompanyAccount from './pages/platform/ActivateCompanyAccount';
+// import PlatformLogin from './pages/platform/PlatformLogin';
+// import ActivateCompanyAccount from './pages/platform/ActivateCompanyAccount';
 
 import './index.css';
 import './style/table-responsive.css';
@@ -78,6 +78,11 @@ const TenantEmailSettingsPage = lazy(() => import('./pages/TenantEmailSettingsPa
 const AttendanceRepairPage = lazy(() =>
   import('./pages/AdminEmployeeAttendance/attendance-repair/AttendanceRepairPage')
 );
+const PlatformLogin = lazy(() => import('./pages/platform/PlatformLogin'));
+const ActivateCompanyAccount = lazy(() => import('./pages/platform/ActivateCompanyAccount'));
+const ActivateAccount = lazy(() => import('./components/ActivateAccount'));
+const ResetPassword = lazy(() => import('./components/ResetPassword'));
+const ForgotPassword = lazy(() => import('./components/ForgotPassword'));
 const PlatformDashboard = lazy(() => import('./pages/platform/PlatformDashboard'));
 const PlatformTenants = lazy(() => import('./pages/platform/PlatformTenants'));
 const PlatformPlans = lazy(() => import('./pages/platform/PlatformPlans'));
@@ -244,7 +249,7 @@ function App() {
             paddingBottom: isPlatformRoute ? 0 : undefined,
           }}
         >
-          <Suspense fallback={<div>Loading...</div>}>
+          <Suspense fallback={<div style={{ minHeight: '100vh', background: '#fff' }} />}>
             <Routes>
               {/* ================= صفحات عامة ================= */}
               <Route path="/" element={<RequireGuest><Login /></RequireGuest>} />

@@ -40,7 +40,7 @@ export function RequireStaffOnly({ children }) {
 export function RequireGuest({ children, isActivation = false, isResetPassword = false }) {
   if (isActivation || isResetPassword) return children;
   if (isAuthenticated()) {
-    return <Navigate to="/attendance" replace />;
+    return <Navigate to={isViewControlOnly() ? '/admin/dashboard' : '/attendance'} replace />;
   }
   return children;
 }
