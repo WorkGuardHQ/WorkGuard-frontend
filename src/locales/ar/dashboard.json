@@ -35,6 +35,14 @@
   },
 
   "modules": {
+  "salaryAdvances": {
+  "title": "السلف",
+  "description": "إدارة سلف الموظفين والأقساط والخصومات"
+},
+"advanceSettings": {
+  "title": "إعدادات السلف",
+  "description": "إعداد قواعد السلف والحدود المسموح بها للشركة"
+},
     "payroll": {
       "title":       "إدارة الرواتب",
       "description": "معالجة وإدارة رواتب الموظفين"

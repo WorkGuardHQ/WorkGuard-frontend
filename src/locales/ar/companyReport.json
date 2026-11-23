@@ -44,7 +44,8 @@
     "bonusTotal":       "المكافآت",
     "remoteDays":       "أيام ريموت",
     "onsiteDays":       "أيام حضور",
-    "manualAdjustmentTotal":"إجمالي التعديل اليدوي"
+    "manualAdjustmentTotal":"إجمالي التعديل اليدوي",
+    "advancesTotal": "السلف المخصومة", "advancesOutstanding": "السلف المتبقية"
   },
   "payrollStatus": {
     "approved":      "معتمد",
@@ -117,7 +118,8 @@
     "overtimeyear": "إجمالي الإضافي",
     "bonusyear": "إجمالي المكافآت",
     "netSalaryyear": "صافي الرواتب",
-    "netPercentageyear": "نسبة الصافي"
+    "netPercentageyear": "نسبة الصافي",
+    "advances": "السلف", "advancesyear": "السلف", "advancesOutstanding": "المتبقي من السلف"
   },
   "dayStatus": {
     "WORKING_DAY":          "حضور",

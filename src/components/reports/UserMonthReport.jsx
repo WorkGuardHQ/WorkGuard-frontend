@@ -182,6 +182,7 @@ function SalarySummary({ payrollRun }) {
     { label:'Overtime',           value: p.overtime?.total,         sign:'+', color:'#7c3aed', hide: !p.overtime?.total },
     { label:'Bonus',              value: p.bonus?.total,            sign:'+', color:'#059669', hide: !p.bonus?.total },
     { label:'Deductions',         value: p.deductions?.total,       sign:'−', color:'#dc2626' },
+    { label:'Salary Advances', value: p.advances?.total,   sign:'−', color:'#4f46e5', hide: !p.advances?.total },
   ];
 
   // ✅ الرقم اللي حسبه النظام آليًا قبل أي تعديل يدوي — للـ audit trail
@@ -1128,6 +1129,132 @@ function EmploymentHistorySection({ user, fallbackTimezone = 'UTC' }) {
     </div>
   );
 }
+
+
+const ADVANCE_STATUS = {
+  approved:  'Approved (not disbursed)',
+  disbursed: 'Disbursed',
+  completed: 'Completed',
+  cancelled: 'Cancelled',
+};
+const INSTALLMENT_STATUS = { scheduled: 'Scheduled', deducted: 'Deducted', cancelled: 'Cancelled' };
+const SETTLEMENT = {
+  written_off: 'Written off',
+  repaid_cash: 'Repaid in cash',
+  final_settlement: 'Final settlement',
+};
+
+function AdvancesDetail({ salaryAdvances, payrollRun, timezone = 'UTC' }) {
+  const items       = salaryAdvances?.items || [];
+  const outstanding = salaryAdvances?.outstandingTotal ?? 0;
+
+  return (
+    <div>
+      <div className="umr-salary-grid">
+        <Kpi
+          icon={<i className="fa-solid fa-hand-holding-dollar" />}
+          label="Deducted This Period"
+          value={payrollRun ? fmt(payrollRun.advances?.total ?? 0) : '—'}
+          sub={!payrollRun ? 'No payroll generated' : undefined}
+          color="#4f46e5"
+        />
+        <Kpi
+          icon={<i className="fa-solid fa-scale-balanced" />}
+          label="Outstanding Balance"
+          value={fmt(outstanding)}
+          sub="as of report generation"
+          color="#d97706"
+        />
+      </div>
+
+      <small className="umr-section-note">
+        “Deducted This Period” comes from the stored payroll. “Outstanding Balance” is the remaining
+        scheduled amount of disbursed advances, regardless of the report period.
+      </small>
+
+      {!items.length ? (
+        <p className="umr-empty-note">No salary advances for this employee in this period.</p>
+      ) : items.map(a => (
+        <div key={a.id} className="umr-ot-block umr-advance-block">
+          <div className="umr-ot-block-title">
+            <i className="fa-solid fa-money-check-dollar umr-icon-purple" />
+            Advance {fmt(a.amount)} — {ADVANCE_STATUS[a.status] || a.status}
+            <span className="umr-ot-count">{a.installmentsCount} installments</span>
+          </div>
+
+          <div className="umr-emp-info-grid">
+            <div className="umr-emp-info-item">
+              <span className="umr-emp-info-label">Reason</span>
+              <span className="umr-emp-info-value">{a.reason || '—'}</span>
+            </div>
+            <div className="umr-emp-info-item">
+              <span className="umr-emp-info-label">Approved At</span>
+              <span className="umr-emp-info-value">{a.approvedAt ? fmtDate(a.approvedAt, timezone) : '—'}</span>
+            </div>
+            <div className="umr-emp-info-item">
+              <span className="umr-emp-info-label">Disbursed At</span>
+              <span className="umr-emp-info-value">
+                {a.disbursedAt ? fmtDate(a.disbursedAt, timezone) : '—'}
+                {a.disbursedBy ? ` — ${a.disbursedBy}` : ''}
+              </span>
+            </div>
+            <div className="umr-emp-info-item">
+              <span className="umr-emp-info-label">Deducted So Far</span>
+              <span className="umr-emp-info-value">{fmt(a.deductedAmount)}</span>
+            </div>
+            <div className="umr-emp-info-item">
+              <span className="umr-emp-info-label">Remaining</span>
+              <span className="umr-emp-info-value">{fmt(a.remainingAmount)}</span>
+            </div>
+            {a.thisPeriod && (
+              <div className="umr-emp-info-item">
+                <span className="umr-emp-info-label">This Period</span>
+                <span className="umr-emp-info-value">
+                  Due {fmt(a.thisPeriod.amount)} · Deducted {fmt(a.thisPeriod.deductedAmount)}
+                  {a.thisPeriod.carriedAmount > 0 && ` · Carried ${fmt(a.thisPeriod.carriedAmount)}`}
+                </span>
+              </div>
+            )}
+            {a.cancellation && (
+              <>
+                <div className="umr-emp-info-item umr-emp-info-item--danger">
+                  <span className="umr-emp-info-label">Cancellation Reason</span>
+                  <span className="umr-emp-info-value">{a.cancellation.reason || '—'}</span>
+                </div>
+                <div className="umr-emp-info-item umr-emp-info-item--danger">
+                  <span className="umr-emp-info-label">Settlement</span>
+                  <span className="umr-emp-info-value">
+                    {SETTLEMENT[a.cancellation.settlementMethod] || '—'} — remaining {fmt(a.cancellation.remainingAmount)}
+                  </span>
+                </div>
+              </>
+            )}
+          </div>
+
+          <table className="umr-mini-table">
+            <thead>
+              <tr><th>Period</th><th>Due</th><th>Deducted</th><th>Carried Over</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              {(a.installments || []).map((i, idx) => {
+                const isCurrent = a.thisPeriod && i.year === a.thisPeriod.year && i.month === a.thisPeriod.month;
+                return (
+                  <tr key={idx} className={`umr-inst-row umr-inst-row--${i.status} ${isCurrent ? 'umr-inst-row--current' : ''}`}>
+                    <td>{String(i.month).padStart(2, '0')}/{i.year}</td>
+                    <td>{fmt(i.amount)}</td>
+                    <td>{fmt(i.deductedAmount)}</td>
+                    <td>{fmt(i.carriedAmount)}</td>
+                    <td>{INSTALLMENT_STATUS[i.status] || i.status}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </div>
+  );
+}
 /* ═══════════════════════════════════════════════════════════
    MAIN — UserMonthReport
    report = buildUserReportData() output
@@ -1138,7 +1265,7 @@ export default function UserMonthReport({ report }) {
   const {
     userBasic, period, payrollStatus, payrollRun,
     attendanceStats, days = [],
-    leaves = [], overtime: _ot, leaveBalance,feedback,
+    leaves = [], overtime: _ot, leaveBalance,feedback,salaryAdvances,  
   } = report;
 const TZ = report?.timezone || 'UTC';
   // ✅ Overtime/Bonus come from payrollRun (stored) when available,
@@ -1281,6 +1408,17 @@ const bonusPolicies =
   timezone={TZ}
 />
       </Section>
+
+{/* Salary Advances" */}
+<Section
+  title="Salary Advances"
+  icon={<i className="fa-solid fa-hand-holding-dollar" />}
+  color="#4f46e5"
+  badge={payrollRun?.advances?.total > 0 ? `− ${fmt(payrollRun.advances.total)}` : (salaryAdvances?.items?.length || 0)}
+  defaultOpen={(salaryAdvances?.items?.length || 0) > 0}
+>
+  <AdvancesDetail salaryAdvances={salaryAdvances} payrollRun={payrollRun} timezone={TZ} />
+</Section>
 
       {/* ── Leaves ── */}
       <Section

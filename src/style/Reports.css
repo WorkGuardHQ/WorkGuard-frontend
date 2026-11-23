@@ -1562,3 +1562,13 @@
   color: #dc3545;
   line-height: 1.3;
 }
+
+
+
+.et-val-advance             { color: #4f46e5; font-weight: 600; }
+.et-val-advance-outstanding { color: #d97706; font-weight: 600; }
+.cyr-td-advances            { color: #4f46e5; }
+.umr-advance-block          { margin-top: 14px; }
+.umr-inst-row--deducted     { background: #ecfdf5; }
+.umr-inst-row--cancelled    { background: #fef2f2; }
+.umr-inst-row--current td   { font-weight: 700; }

@@ -731,6 +731,9 @@ import {
   generatePayroll
 } from '../../services/payroll.api';
 
+import AdvancesBreakdownCard from '../../components/payroll/advances/AdvancesBreakdownCard';
+
+
 import Toast from '../../components/ui/Toast';
 import '../../style/payroll-mobile.css';
 
@@ -808,7 +811,9 @@ const PayrollPreviewPage = () => {
     //  setPayroll(res.payroll);
       setPayroll({
   ...res.payroll,
-  timezone: res.meta?.timezone // 🔥
+  timezone: res.meta?.timezone ,
+  locked: !!res.locked,
+  payrollRunId: res.payrollRunId || null,
 });
     } catch (err) {
       setToast({
@@ -884,6 +889,18 @@ const PayrollPreviewPage = () => {
 
   return (
   <>
+
+  {payroll.locked && (
+  <div className="alert alert-success d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <span><i className="fas fa-lock me-2" />
+      {t('payroll.alreadyApproved', { defaultValue: 'This month is already approved. Showing the saved payroll.' })}
+    </span>
+    <button className="btn btn-sm btn-success" onClick={() => navigate(`/payroll/${payroll.payrollRunId}`)}>
+      {t('payroll.openRun', { defaultValue: 'Open payroll' })}
+    </button>
+  </div>
+)}
+
           {/* ── Salary Summary ── */}
           <div className="card mb-4">
             <div className="card-body">
@@ -920,6 +937,9 @@ const PayrollPreviewPage = () => {
                 {payroll.bonus?.total > 0 && (
                   <> + <span className="text-info">{payroll.bonus.total} Bonus</span></>
                 )}
+                {payroll.advances?.total > 0 && (
+  <> − <span className="text-primary">{payroll.advances.total} Advances</span></>
+)}
                 {' = '}<strong className="text-success">{payroll.netSalary}</strong>
               </div>
             </div>
@@ -938,10 +958,7 @@ const PayrollPreviewPage = () => {
                   <tr><td>{t('payroll.late')}</td><td className="text-danger">{payroll.deductions.late}</td></tr>
                   <tr><td>{t('payroll.earlyLeave')}</td><td className="text-danger">{payroll.deductions.earlyLeave}</td></tr>
                   <tr><td>{t('payroll.transit')}</td><td className="text-danger">{payroll.deductions.transit}</td></tr>
-                  <tr>
-  <td>{t('payroll.gap') || 'Gap'}</td>
-  <td className="text-danger">{payroll.deductions.gap}</td>
-</tr>
+              
 <tr>
   <td>{t('payroll.gap') || 'Gap'}</td>
   <td className="text-danger">{payroll.deductions.gap}</td>
@@ -1169,6 +1186,10 @@ const PayrollPreviewPage = () => {
               </div>
             </div>
           )}
+
+
+<AdvancesBreakdownCard advances={payroll.advances} />
+
 
           {/* ── Policy Timeline ── */}
       
@@ -1425,12 +1446,14 @@ const PayrollPreviewPage = () => {
           )}
 
           {/* ── Actions ── */}
+        {!payroll.locked && (
           <div className="d-flex justify-content-end mt-4">
             <button className="btn btn-success" disabled={generating} onClick={handleGenerate}>
               <i className="fas fa-lock me-1" />
               {t('payroll.generate')}
             </button>
           </div>
+          )}
         </>
       );
     })()}

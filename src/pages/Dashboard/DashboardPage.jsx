@@ -41,6 +41,11 @@ const ADMIN_MODULES = [
   { id: 'devices',          icon: 'fa-desktop',          color: '#38BDF8', path: '/admin/devices' , statKey: 'pendingDevices'},
   { id: 'payroll',          icon: 'fa-money-bill-wave', color: '#10B981', path: '/payroll' },
   
+   // Salary Advances
+  { id: 'salaryAdvances', icon: 'fa-hand-holding-usd', color: '#0D9488', path: '/salary-advances' },
+  { id: 'advanceSettings', icon: 'fa-sliders-h', color: '#64748B', path: '/salary-advances/settings', globalOnly: true },
+
+  
   { id: 'overtimePolicies', icon: 'fa-business-time',   color: '#8B5CF6', path: '/admin/overtime-policies' },
   { id: 'bonusPolicies',    icon: 'fa-gift',            color: '#F43F5E', path: '/admin/bonus-policies' },
   

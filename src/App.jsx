@@ -64,6 +64,10 @@ const AttendancePoliciesPage = lazy(() => import('./pages/AttendancePolicies/Att
 const PayrollPreviewPage = lazy(() => import('./pages/payroll/PayrollPreviewPage'));
 const PayrollRunDetailsPage = lazy(() => import('./pages/payroll/PayrollRunDetailsPage'));
 const PayrollRunsListPage = lazy(() => import('./pages/payroll/PayrollRunsListPage'));
+const SalaryAdvancesPage =lazy(()=> import('./pages/payroll/SalaryAdvancesPage'));
+
+const AdvanceSettingsPage =lazy(()=> import('./pages/payroll/AdvanceSettingsPage'));
+
 const EmployeeLeaveProfile = lazy(() => import('./pages/leave/EmployeeLeaveProfile'));
 const HolidaysPage = lazy(() => import('./pages/Holidays/HolidaysPage'));
 const DepartmentsPage = lazy(() => import('./pages/Departments/DepartmentsPage'));
@@ -141,6 +145,8 @@ const KNOWN_ROUTE_PATTERNS = [
   '/employees/:userId/payroll/preview',
   '/payroll/:id',
   '/payroll',
+  '/salary-advances',
+'/salary-advances/settings',
   '/request-leave',
   '/platform/login',
   '/platform/activate/:token',
@@ -404,6 +410,25 @@ function App() {
                 path="/payroll"
                 element={<RequireAdmin><PayrollRunsListPage /></RequireAdmin>}
               />
+
+<Route
+  path="/salary-advances"
+  element={
+    <RequireAdmin>
+      <SalaryAdvancesPage />
+    </RequireAdmin>
+  }
+/>
+
+<Route
+  path="/salary-advances/settings"
+  element={
+    <RequireAdmin>
+      <AdvanceSettingsPage />
+    </RequireAdmin>
+  }
+/>
+
 
               {/* ================= أي يوزر مسجل دخول (أدمن أو موظف) ================= */}
               <Route

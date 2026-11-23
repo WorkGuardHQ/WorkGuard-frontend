@@ -37,6 +37,14 @@
   },
 
   "modules": {
+    "salaryAdvances": {
+  "title": "Salary Advances",
+  "description": "Manage employee salary advances and installment deductions"
+},
+"advanceSettings": {
+  "title": "Advance Settings",
+  "description": "Configure salary advance rules and company limits"
+},
     "payroll": {
       "title":       "Payroll Management",
       "description": "Process and manage employee payrolls"

@@ -147,8 +147,158 @@
     "adjustmentReasonRequired": "السبب مطلوب عند وجود تعديل غير صفري",
     "adjustmentSaved": "تم حفظ التعديل بنجاح",
     "adjustmentCleared": "تمت إزالة التعديل",
-    "adjustmentError": "فشل حفظ التعديل"
+    "adjustmentError": "فشل حفظ التعديل",
+    "overtimePay":"أجر العمل الإضافي",
+    "advances": "السلف",
+     "bulkReason": {
+    "approved": "تم اعتماد المرتب بالفعل",
+    "draft_exists": "يوجد مسير رواتب غير معتمد لهذا الموظف بالفعل",
+    "advances_refreshed": "تم تحديث خصومات السلف بسبب تغيير الأقساط المستحقة. يُرجى مراجعة صافي الراتب بعد التحديث ثم إعادة الاعتماد.",
+    "advances_changed": "طرأ تغيير على خصومات السلف. يُرجى إعادة تحميل مسير الرواتب والمحاولة مرة أخرى.",
+    "advance_apply_failed": "تعذر اعتماد مسير الراتب: فشل تسجيل أحد أقساط السلفة، ولم يتم تطبيق أي تغييرات.",
+    "user_missing": "لم يتم العثور على سجل الموظف",
+    "not_draft": "لم يعد مسير الرواتب في حالة مسودة",
+    "not_found": "لم يتم العثور على مسير الرواتب"
+  }
+
+  ,
+   "advance": {
+      "title": "السلف",
+      "backToPayroll": "الرواتب",
+      "settings": "الإعدادات",
+      "newAdvance": "سلفة جديدة",
+      "disabledNotice": "السلف معطّلة لهذه الشركة. السلف القائمة تستمر في الخصم.",
+      "searchEmployee": "ابحث بالاسم...",
+      "close": "إغلاق",
+      "empty": "لا توجد سلف",
+      "pageOf": "صفحة {{page}} من {{pages}} — {{total}} سجل",
+      "filters": {
+        "status": "الحالة",
+        "all": "الكل",
+        "employee": "الموظف"
+      },
+      "status": {
+        "approved": "في انتظار الصرف",
+        "disbursed": "تم الصرف",
+        "completed": "مكتملة",
+        "cancelled": "ملغاة"
+      },
+      "installmentStatus": {
+        "scheduled": "مجدول",
+        "deducted": "تم خصمه",
+        "cancelled": "ملغي"
+      },
+      "method": {
+        "cash": "نقدًا",
+        "bank_transfer": "تحويل بنكي",
+        "other": "أخرى"
+      },
+      "settlement": {
+        "written_off": "إعفاء (تنازل)",
+        "repaid_cash": "سُدّدت نقدًا",
+        "final_settlement": "تسوية نهائية"
+      },
+      "table": {
+        "employee": "الموظف",
+        "amount": "المبلغ",
+        "installments": "الأقساط",
+        "startPeriod": "أول خصم",
+        "status": "الحالة",
+        "deducted": "المخصوم",
+        "remaining": "المتبقي",
+        "actions": "إجراءات",
+        "period": "الشهر",
+        "due": "المستحق",
+        "deductedCol": "المخصوم",
+        "carried": "المرحَّل"
+      },
+      "actions": {
+        "view": "التفاصيل",
+        "disburse": "تسجيل الصرف",
+        "cancel": "إلغاء"
+      },
+      "form": {
+        "title": "سلفة جديدة",
+        "employee": "الموظف",
+        "amount": "المبلغ",
+        "installments": "عدد الأقساط",
+        "maxInstallments": "حتى {{max}} قسط",
+        "startMonth": "شهر أول خصم",
+        "year": "السنة",
+        "reason": "السبب",
+        "reasonPlaceholder": "لماذا تُمنح هذه السلفة؟",
+        "capHint": "إجمالي خصم السلف الشهري لا يتجاوز {{percent}}% من راتب الموظف. لو صافي الراتب لا يغطي قسطًا، يُرحَّل الباقي للشهر التالي.",
+        "maxMonthly": "أقصى خصم شهري لهذا الموظف: {{amount}}",
+        "schedule": "جدول الخصم",
+        "total": "الإجمالي",
+        "save": "إنشاء السلفة"
+      },
+      "disburse": {
+        "title": "تسجيل الصرف",
+        "hint": "أكّد فقط بعد أن يستلم الموظف المبلغ فعلًا. تبدأ الأقساط بالخصم من الراتب بعد التسجيل.",
+        "method": "طريقة الدفع",
+        "methodNone": "غير محددة",
+        "note": "ملاحظة (اختياري)",
+        "confirm": "تأكيد الصرف"
+      },
+      "cancel": {
+        "title": "إلغاء السلفة",
+        "hintApproved": "لم يُصرف أي مبلغ بعد، فلا يوجد ما يُسوّى.",
+        "hintDisbursed": "هذه السلفة صُرفت بالفعل. الرصيد المتبقي للتسوية: {{amount}}. لا شيء يُحذف — يُسجَّل الإلغاء والتسوية.",
+        "reason": "سبب الإلغاء",
+        "settlementMethod": "كيف يُسوّى الرصيد؟",
+        "settlementNote": "ملاحظة (اختياري)",
+        "confirm": "إلغاء السلفة"
+      },
+      "details": {
+        "title": "تفاصيل السلفة",
+        "reason": "السبب",
+        "approved": "الاعتماد",
+        "disbursed": "الصرف",
+        "method": "طريقة الدفع",
+        "cancellation": "الإلغاء",
+        "settlement": "التسوية",
+        "schedule": "الأقساط"
+      },
+      "breakdown": {
+        "advance": "السلفة",
+        "installment": "القسط",
+        "total": "إجمالي المخصوم",
+        "carriedNote": "صافي راتب هذا الشهر لم يغطِّ القسط كاملًا. سيُضاف {{amount}} لقسط الشهر القادم."
+      },
+      "my": {
+        "title": "سلفي",
+        "firstDeduction": "أول خصم",
+        "schedule": "جدول الأقساط"
+      },
+      "toast": {
+        "created": "تم إنشاء السلفة. سجّل الصرف بعد دفع المبلغ.",
+        "disbursed": "تم تسجيل الصرف.",
+        "cancelled": "تم إلغاء السلفة.",
+        "draftsUpdated": "تم تحديث {{count}} مسودة راتب."
+      },
+      "errors": {
+        "load": "تعذّر تحميل السلف",
+        "create": "تعذّر إنشاء السلفة",
+        "action": "فشل الإجراء. حاول مرة أخرى."
+      },
+      "settingsPage": {
+        "title": "إعدادات السلف",
+        "onlyGlobal": "تعديل هذه الإعدادات متاح للمدير العام فقط.",
+        "enabled": "السماح بسلف جديدة",
+        "enabledHint": "إيقافها يمنع السلف الجديدة فقط. السلف القائمة تستمر في الخصم.",
+        "maxPercent": "أقصى خصم شهري (% من الراتب)",
+        "maxPercentHint": "إجمالي أقساط كل السلف المفتوحة في الشهر لا يتجاوز هذه النسبة من الراتب. المسموح: {{min}}–{{max}}.",
+        "maxInstallments": "أقصى عدد أقساط",
+        "maxInstallmentsHint": "المسموح: {{min}}–{{max}}.",
+        "example": "مثال: بنسبة {{percent}}% موظف راتبه 10,000 يُخصم منه شهريًا {{amount}} كحد أقصى.",
+        "save": "حفظ الإعدادات",
+        "saved": "تم حفظ الإعدادات."
+      }
+    }
+    
   },
+   
   "overtimeEntry": {
     "types": {
       "BEFORE_SHIFT": "قبل الوردية",

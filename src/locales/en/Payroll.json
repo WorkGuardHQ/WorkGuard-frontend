@@ -144,8 +144,23 @@
     "adjustmentReasonRequired": "Reason is required for a non-zero adjustment",
     "adjustmentSaved": "Adjustment saved successfully",
     "adjustmentCleared": "Adjustment removed",
-    "adjustmentError": "Failed to save adjustment"
+    "adjustmentError": "Failed to save adjustment",
+     "advances": "Salary Advances",
+     "overtimePay":"Overtime pay",
+       "bulkReason": {
+    "approved": "Already approved",
+    "draft_exists": "A draft payroll already exists",
+    "advances_refreshed": "Salary advance deductions have changed and were updated. Review the revised net salary before approving again.",
+    "advances_changed": "Salary advance deductions have changed. Reload the payroll and try again.",
+    "advance_apply_failed": "Approval failed: A salary advance installment could not be recorded. No changes were applied.",
+    "user_missing": "Employee record not found",
+    "not_draft": "This payroll is no longer in draft status",
+    "not_found": "Payroll record not found"
+  }
+
+  
   },
+  
   "overtimeEntry": {
     "types": {
       "BEFORE_SHIFT": "Before Shift",

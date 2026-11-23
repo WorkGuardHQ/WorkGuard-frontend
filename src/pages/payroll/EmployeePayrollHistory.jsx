@@ -7,7 +7,10 @@ import { useEffect, useState } from 'react';
 import { useNavigate }         from 'react-router-dom';
 import { useTranslation }      from 'react-i18next';
 import { getPayrollRuns, getMyPayrollRuns } from '../../services/payroll.api';
-       import MyPayrollDailyModal from './MyPayrollDailyModal';
+  import MyPayrollDailyModal from './MyPayrollDailyModal';
+ import MyAdvancesSection from '../../components/payroll/advances/MyAdvancesSection';
+
+
 import '../../style/employee-payroll-history.css';
 const fmt = (n) =>
   n == null ? '—' : Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -186,6 +189,13 @@ const openRun = (run) => {
                               <span>+{fmt(bonus)}</span>
                             </div>
                           )}
+{(run.advances?.total || 0) > 0 && (
+  <div className="d-flex justify-content-between text-primary">
+    <span><i className="fas fa-hand-holding-usd me-1" />{t('payroll.advance.title', { defaultValue: 'Salary Advances' })}</span>
+    <span>-{fmt(run.advances.total)}</span>
+  </div>
+)}
+                          
                         </div>
                       </div>
                     </div>
@@ -230,6 +240,9 @@ const openRun = (run) => {
           </>
         )}
       </div>
+
+      {self && <div className="px-4 pb-4"><MyAdvancesSection /></div>}
+      
           {dailyRun && (
          <MyPayrollDailyModal
            runId={dailyRun.id}

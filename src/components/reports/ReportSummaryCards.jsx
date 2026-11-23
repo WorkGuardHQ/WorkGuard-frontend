@@ -19,7 +19,7 @@ function fmtMin(m) {
  *   totals  — report.totals
  *   empCount — عدد الموظفين
  */
-export function CompanyKpiCards({ totals = {}, empCount = 0 , multiBranch = 0}) {
+export function CompanyKpiCards({ totals = {}, empCount = 0 , multiBranch = 0, advancesSummary = null,}) {
   const { t } = useTranslation('companyReport');
 
 
@@ -39,6 +39,19 @@ export function CompanyKpiCards({ totals = {}, empCount = 0 , multiBranch = 0}) 
     { key: 'totalDeductions', val: fmt(totals.totalDeductions, 2),     color: 'red',    icon: 'fa-minus-circle' },
     { key: 'overtimeTotal',   val: fmt(totals.overtimeTotal, 2),       color: 'purple', icon: 'fa-bolt' },
     { key: 'bonusTotal',      val: fmt(totals.bonusTotal, 2),          color: 'purple', icon: 'fa-star' },
+
+        { key: 'advancesTotal',   val: fmt(totals.advancesTotal, 2),   color: 'blue',   icon: 'fa-hand-holding-dollar' },
+
+ {
+      key: 'advancesOutstanding',
+      val: fmt(advancesSummary?.outstandingTotal, 2),
+      color: 'orange',
+      icon: 'fa-scale-balanced',
+      hint: advancesSummary?.employeesWithOpenAdvances != null
+        ? `${advancesSummary.employeesWithOpenAdvances} ${t('kpi.employeesWithOpenAdvances', { defaultValue: 'employee(s) with open advances' })}`
+        : undefined,
+    },
+
     { key: 'netSalary',       val: fmt(totals.netSalary, 2),           color: 'green',  icon: 'fa-sack-dollar' },
   ];
 
@@ -55,10 +68,10 @@ export function CompanyKpiCards({ totals = {}, empCount = 0 , multiBranch = 0}) 
     });
   }
 
-  return (
+ return (
     <div className="kpi-grid">
       {cards.map(c => (
-        <div key={c.key} className={`kpi-card ${c.color}`}>
+        <div key={c.key} className={`kpi-card ${c.color}`} title={c.hint}>
           <div className="kpi-label">
             <i className={`fa-solid ${c.icon} me-1`} />
             {t(`kpi.${c.key}`)}

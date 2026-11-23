@@ -38,6 +38,8 @@ function MonthlyBreakdown({ months = [], yearTotals = {} }) {
 <th>{t('table.deductionsyear')}</th>
 <th>{t('table.overtimeyear')}</th>
 <th>{t('table.bonusyear')}</th>
+<th>{t('table.advancesyear', { defaultValue: 'Advances' })}</th> 
+
 <th>{t('table.netSalaryyear')}</th>
 <th>{t('table.netPercentageyear')}</th>
           </tr>
@@ -47,7 +49,7 @@ function MonthlyBreakdown({ months = [], yearTotals = {} }) {
             mo.error ? (
               <tr key={mo.month} className="cyr-row-error">
                 <td className="cyr-td-month">{t(`months.${mo.month}`)}</td>
-                <td colSpan={8} className="cyr-td-error">
+                <td colSpan={9} className="cyr-td-error">
                   Error: {mo.error}
                 </td>
               </tr>
@@ -70,6 +72,8 @@ function MonthlyBreakdown({ months = [], yearTotals = {} }) {
 <td className="cyr-td-bonus">
   {fmt(mo.totals?.bonusTotal)}
 </td>
+
+<td className="cyr-td-advances">{fmt(mo.totals?.advancesTotal)}</td>  
 
 <td className="cyr-td-net">
   {fmt(mo.totals?.netSalary)}
@@ -99,7 +103,7 @@ function MonthlyBreakdown({ months = [], yearTotals = {} }) {
 <td>{fmt(yearTotals.overtimeTotal)}</td>
 
 <td>{fmt(yearTotals.bonusTotal)}</td>
-
+<td>{fmt(yearTotals.advancesTotal)}</td>
 <td>{fmt(yearTotals.netSalary)}</td>
 
 <td>
@@ -126,7 +130,7 @@ export default function CompanyYearReport({ report, onPageChange, }) {
 
   if (!report) return null;
 
-  const { totals = {}, months = [], employees = [], meta = {} } = report;
+  const { totals = {}, months = [], employees = [], meta = {}, advancesSummary ={} } = report;
 
   return (
     <div>
@@ -172,6 +176,8 @@ export default function CompanyYearReport({ report, onPageChange, }) {
       {/* KPI */}
       <CompanyKpiCards totals={totals} empCount={meta.totalUsersIncluded}
         multiBranch={meta.multibranchEmployees}
+        advancesSummary={advancesSummary}
+
  />
 
       {/* Monthly breakdown */}

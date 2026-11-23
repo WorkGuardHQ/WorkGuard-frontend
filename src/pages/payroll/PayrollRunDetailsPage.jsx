@@ -1210,6 +1210,8 @@ import { useTranslation }                   from 'react-i18next';
 import { getPayrollRunById, approvePayroll, updateManualAdjustment } from '../../services/payroll.api';
 import Toast from '../../components/ui/Toast';
 import ProfileAvatar from '../../components/common/ProfileAvatar';
+import AdvancesBreakdownCard from '../../components/payroll/advances/AdvancesBreakdownCard';
+
 
 import { formatDisplayDate } from '../../helpers/timezone';
 import '../../style/payroll-mobile.css';
@@ -1726,24 +1728,50 @@ useEffect(() => {
   //   }
   // }, [run]);
 
-  const handleApprove = () => {
-    const hasMultiPolicy = (run?.policyTimeline?.length || 0) > 1;
-    setConfirmAction({
-      message: hasMultiPolicy ? t('payroll.confirmApproveMultiplePolicies') : t('payroll.confirmApprove'),
-      action: async () => {
-        try {
-          setApproving(true);
-          await approvePayroll(run._id);
+const handleApprove = () => {
+  const hasMultiPolicy = (run?.policyTimeline?.length || 0) > 1;
+
+  setConfirmAction({
+    message: hasMultiPolicy
+      ? t('payroll.confirmApproveMultiplePolicies')
+      : t('payroll.confirmApprove'),
+
+    action: async () => {
+      try {
+        setApproving(true);
+
+        await approvePayroll(run._id);
+        await loadRun();
+
+        setToast({
+          type: 'success',
+          message: t('payroll.approved'),
+        });
+
+      } catch (err) {
+        const code = err.response?.data?.code;
+
+        // Refresh payroll data if advances changed during approval
+        if (
+          code === 'ADVANCES_REFRESHED' ||
+          code === 'ADVANCES_CHANGED'
+        ) {
           await loadRun();
-          setToast({ type: 'success', message: t('payroll.approved') });
-        } catch (err) {
-          setToast({ type: 'error', message: err.response?.data?.message || t('payroll.approveError') });
-        } finally {
-          setApproving(false);
         }
-      },
-    });
-  };
+
+        setToast({
+          type: code === 'ADVANCES_REFRESHED' ? 'warning' : 'error',
+          message:
+            err.response?.data?.message ||
+            t('payroll.approveError'),
+        });
+
+      } finally {
+        setApproving(false);
+      }
+    },
+  });
+};
 
 const handleSaveAdjustment = async () => {
     const amount = Number(adjustAmount) || 0;
@@ -1793,6 +1821,9 @@ const daily = run?.audit?.daily || [];
   const overtime    = run.overtime || { total: 0, breakdown: [] };
   const bonus       = run.bonus    || { total: 0, breakdown: [] };
   // ✅ بنستخدم الـ snapshot لو موجود، fallback للـ populate
+  const advances = run.advances || { total: 0, breakdown: [] };
+
+
   const empData     = run.employeeSnapshot || run.user;
 
   return (
@@ -1848,6 +1879,8 @@ const daily = run?.audit?.daily || [];
             {' − '}<span className="text-danger">{fmt(run.deductions?.total)}</span>
             {overtime.total > 0 && <> + <span className="text-success">{fmt(overtime.total)} OT</span></>}
             {bonus.total > 0    && <> + <span className="text-info">{fmt(bonus.total)} Bonus</span></>}
+            {advances.total > 0 && <> − <span className="text-primary">{fmt(advances.total)} Advances</span></>}
+
             {' = '}<strong>{fmt(run.netSalaryBeforeAdjustment ?? run.netSalary)}</strong>
           </div>
 
@@ -2189,6 +2222,7 @@ const daily = run?.audit?.daily || [];
         </div>
       )}
 
+<AdvancesBreakdownCard advances={advances} />
 
 
 {/* Policy Timeline */}

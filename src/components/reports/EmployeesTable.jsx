@@ -253,6 +253,15 @@ else if (sortKey === 'overtimeTotal') {
   av = a.payroll?.overtime?.total ?? 0;
   bv = b.payroll?.overtime?.total ?? 0;
 }
+else if (sortKey === 'advancesTotal') {
+  av = a.payroll?.advances?.total ?? 0;
+  bv = b.payroll?.advances?.total ?? 0;
+}
+else if (sortKey === 'advancesOutstanding') {
+  av = a.advancesOutstanding ?? 0;
+  bv = b.advancesOutstanding ?? 0;
+}
+
 else {
   av = a.payroll?.[sortKey] ?? 0;
   bv = b.payroll?.[sortKey] ?? 0;
@@ -298,6 +307,11 @@ else {
   skey="bonusTotal"
   {...thProps}
 />
+
+<SortTh label={t('table.advances', { defaultValue: 'Advances' })} skey="advancesTotal" {...thProps} />
+<SortTh label={t('table.advancesOutstanding', { defaultValue: 'Outstanding Adv.' })} skey="advancesOutstanding" {...thProps} />
+
+
               <SortTh label={t('table.netSalary')}  skey="netSalary"       {...thProps} />
               {onSelectUser && <th></th>}
             </tr>
@@ -406,6 +420,17 @@ const branchStr =
                   <td className={(p?.bonus?.total ?? 0) > 0 ? 'et-val-bonus' : ''}>
                     {p ? fmt(p.bonus?.total, 2) : '—'}
                   </td>
+
+<td className={(p?.advances?.total ?? 0) > 0 ? 'et-val-advance' : ''}>
+  {p ? fmt(p.advances?.total, 2) : '—'}
+</td>
+
+<td
+  className={(emp.advancesOutstanding ?? 0) > 0 ? 'et-val-advance-outstanding' : ''}
+  title={t('table.advancesOutstandingHint', { defaultValue: 'Remaining scheduled amount as of report generation' })}
+>
+  {fmt(emp.advancesOutstanding ?? 0, 2)}
+</td>
 
                   <td className="et-td-net">
                     {p ? fmt(p.netSalary, 2) : '—'}

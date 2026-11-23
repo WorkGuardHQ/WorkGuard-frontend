@@ -128,7 +128,7 @@ export default function CompanyMonthReport({
   const { t } = useTranslation('companyReport');
   if (!report) return null;
 
-  const { totals={}, employees=[], rankings={}, skipped=[], meta={}, pagination } = report;
+  const { totals={}, employees=[], rankings={}, skipped=[], meta={}, pagination , advancesSummary } = report;
   const { period } = report;
 
   const periodStr = period
@@ -171,9 +171,17 @@ TZ: {meta.timezone}
         </div>
       </div>
 
+<small className="cmr-report-meta d-block mb-2">
+  {t('kpi.scopeNote', {
+    defaultValue: 'Totals cover all {{n}} employees, not just the current page',
+    n: meta.totalUsersIncluded,
+  })}
+</small>
       {/* KPI Cards */}
       <CompanyKpiCards totals={totals} empCount={meta.totalUsersIncluded} 
         multiBranch={meta.multibranchEmployees}
+          advancesSummary={advancesSummary}
+
 />
 
       {/* Rankings */}

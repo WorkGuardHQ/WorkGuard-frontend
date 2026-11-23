@@ -45,7 +45,8 @@
     "bonusTotal":       "Bonus",
     "remoteDays":       "Remote Days",
     "onsiteDays":       "Onsite Days",
-     "manualAdjustmentTotal": "Manual Adjustments"
+     "manualAdjustmentTotal": "Manual Adjustments",
+      "advancesTotal": "Salary Advances", "advancesOutstanding": "Outstanding Advances" 
   },
   "payrollStatus": {
     "approved":      "Approved",
@@ -118,7 +119,8 @@
     "overtimeyear": "Overtime",
     "bonusyear": "Bonus",
     "netSalaryyear": "Net Salary",
-    "netPercentageyear": "Net %"
+    "netPercentageyear": "Net %",
+    "advances": "Advances", "advancesyear": "Advances", "advancesOutstanding": "Outstanding Adv." 
   },
   "dayStatus": {
     "WORKING_DAY":          "Working",
