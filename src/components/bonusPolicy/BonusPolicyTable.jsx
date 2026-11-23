@@ -289,6 +289,11 @@ setTimeout(() => {
           : `${ab.reward?.value || 0}%`}
       </div>
 
+<div>
+  <strong>{t('bonusPolicy.rules.partialMonth.label')}:</strong>{' '}
+  {t(`bonusPolicy.rules.partialMonth.options.${ab.partialMonth || 'prorate'}`)}
+</div>
+
     </div>
   ) : (
     <span className="text-muted small">—</span>
@@ -306,6 +311,11 @@ setTimeout(() => {
                           <div className="text-muted mt-1" style={{ fontSize: 11 }}>
                             {t(`bonusPolicy.rules.fixedBonus.conditions.${fb.condition || 'always'}`)}
                           </div>
+
+                          <div className="text-muted" style={{ fontSize: 11 }}>
+  {t('bonusPolicy.rules.partialMonth.label')}:{' '}
+  {t(`bonusPolicy.rules.partialMonth.options.${fb.partialMonth || 'prorate'}`)}
+</div>
                         </div>
                       ) : (
                         <span className="text-muted small">—</span>

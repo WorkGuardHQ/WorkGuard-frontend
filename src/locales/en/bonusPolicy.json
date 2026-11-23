@@ -44,6 +44,19 @@
   },
 
   "rules": {
+    "partialMonth": {
+  "label": "Partial month (hire / termination)",
+  "options": {
+    "prorate": "Prorated by days employed",
+    "none": "Full-month employees only",
+    "full": "Always full amount"
+  },
+  "desc": {
+    "prorate": "Amount × (days employed ÷ scheduled working days in the month).",
+    "none": "Not paid if the employee was hired or left mid-month.",
+    "full": "Paid in full even if employed for part of the month."
+  }
+},
     "title": "Bonus Rules",
 "atLeastOne" : "At least one bonus type must be enabled",
     "attendanceBonus": {
@@ -90,6 +103,7 @@
     "priorityDesc": "User → Role → Department → Branch → Global",
     "attendance": "Attendance Bonus: employee must meet all conditions (absences, late days, late minutes, unpaid days)",
     "fixed": "Fixed Bonus: paid every month, optionally only if no unpaid leave",
-    "exceptional": "Exceptional Bonus: added manually by admin per employee per day (stored in OvertimeEntry)"
+    "exceptional": "Exceptional Bonus: added manually by admin per employee per day (stored in OvertimeEntry)",
+    "partialMonth": "Employees hired or terminated mid-month receive the bonus according to each rule's Partial month setting."
   }
 }}

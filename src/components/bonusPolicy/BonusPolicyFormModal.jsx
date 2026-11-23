@@ -21,6 +21,7 @@ const defaultForm = () => ({
   rules: {
     attendanceBonus: {
       enabled: false,
+      partialMonth: 'prorate',
       // condition: {
       //   maxAbsences:        0,
       //   maxLateDays:        0,
@@ -41,6 +42,7 @@ condition: {
     },
     fixedBonus: {
       enabled:   false,
+        partialMonth: 'prorate',
       amount:    '',
       condition: 'always'
     }
@@ -81,6 +83,8 @@ export default function BonusPolicyFormModal({
         rules: {
           attendanceBonus: {
             enabled: ab?.enabled || false,
+              partialMonth: ab?.partialMonth || 'prorate',
+
             condition: {
               maxAbsences:         ab?.condition?.maxAbsences         ?? 0,
               // maxLateDays:         ab?.condition?.maxLateDays         ?? 0,
@@ -97,6 +101,8 @@ export default function BonusPolicyFormModal({
           },
           fixedBonus: {
             enabled:   fb?.enabled   || false,
+              partialMonth: fb?.partialMonth || 'prorate',
+
             amount:    fb?.amount    ?? '',
             condition: fb?.condition || 'always'
           }
@@ -193,6 +199,8 @@ export default function BonusPolicyFormModal({
         rules: {
           attendanceBonus: {
             enabled: ab.enabled,
+              partialMonth: ab.partialMonth,
+
             condition: {
               maxAbsences: Number(ab.condition.maxAbsences) || 0,
              maxLateDays:         ab.condition.maxLateDays !== '' ? Number(ab.condition.maxLateDays) : null,
@@ -211,6 +219,8 @@ export default function BonusPolicyFormModal({
           },
           fixedBonus: {
             enabled:   fb.enabled,
+              partialMonth: fb.partialMonth,
+
             amount:    Number(fb.amount) || 0,
             condition: fb.condition
           }
@@ -246,6 +256,29 @@ export default function BonusPolicyFormModal({
 
   const ab = form.rules.attendanceBonus;
   const fb = form.rules.fixedBonus;
+
+
+
+  //helper-renderPartialMonthSelect
+const renderPartialMonthSelect = (path, value) => (
+  <div className="col-12 col-md-4">
+    <label className="form-label small">
+      {t('bonusPolicy.rules.partialMonth.label')}
+    </label>
+    <select className="form-select form-select-sm"
+      value={value}
+      onChange={e => setField(path, e.target.value)}>
+      {['prorate', 'none', 'full'].map(m => (
+        <option key={m} value={m}>
+          {t(`bonusPolicy.rules.partialMonth.options.${m}`)}
+        </option>
+      ))}
+    </select>
+    <div className="form-text" style={{ fontSize: 11 }}>
+      {t(`bonusPolicy.rules.partialMonth.desc.${value}`)}
+    </div>
+  </div>
+);
 
   return (
     <div className="modal fade show d-block" tabIndex="-1"
@@ -395,6 +428,7 @@ export default function BonusPolicyFormModal({
                           </option>
                         </select>
                       </div>
+{renderPartialMonthSelect('rules.attendanceBonus.partialMonth', ab.partialMonth)}
 
                       <div className="col-6 col-md-4">
                         <label className="form-label small">
@@ -410,6 +444,8 @@ export default function BonusPolicyFormModal({
                           <div className="invalid-feedback">{errors.abRewardValue}</div>
                         )}
                       </div>
+
+                      
                     </div>
                   </div>
                 )}
@@ -464,6 +500,9 @@ export default function BonusPolicyFormModal({
                         </option>
                       </select>
                     </div>
+
+
+                   {renderPartialMonthSelect('rules.fixedBonus.partialMonth', fb.partialMonth)}
                   </div>
                 )}
               </div>

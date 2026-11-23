@@ -9,7 +9,8 @@ export default function BonusPolicyNotes() {
     
     { icon: 'fa-user-check',     key: 'attendance',  color: 'success' },
     { icon: 'fa-coins',          key: 'fixed',       color: 'info'    },
-    { icon: 'fa-star',           key: 'exceptional', color: 'warning' }
+    { icon: 'fa-star',           key: 'exceptional', color: 'warning' },
+    { icon: 'fa-calendar-alt', key: 'partialMonth', color: 'info' },
   ];
 
   return (
