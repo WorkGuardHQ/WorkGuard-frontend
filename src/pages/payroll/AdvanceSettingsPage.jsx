@@ -13,6 +13,7 @@ import '../../style/payroll.css';
 
 const toForm = (data) => ({
   enabled: !!data.enabled,
+  allowEmployeeRequests: !!data.allowEmployeeRequests,
   maxInstallmentPercent: String(data.maxInstallmentPercent),
   maxInstallments: String(data.maxInstallments),
 });
@@ -76,6 +77,9 @@ export default function AdvanceSettingsPage() {
   // send only what actually changed (the API supports partial updates)
   const patch = {};
   if (form.enabled !== saved.enabled) patch.enabled = form.enabled;
+  if (form.allowEmployeeRequests !== saved.allowEmployeeRequests)
+  patch.allowEmployeeRequests = form.allowEmployeeRequests;
+
   if (percentValid && percent !== saved.maxInstallmentPercent) patch.maxInstallmentPercent = percent;
   if (countValid && maxCount !== saved.maxInstallments) patch.maxInstallments = maxCount;
 
@@ -126,6 +130,22 @@ export default function AdvanceSettingsPage() {
           <div className="form-text mb-4">
             {tr('settingsPage.enabledHint', 'Turning this off only blocks new advances. Existing ones keep being deducted.')}
           </div>
+
+
+<div className="form-check form-switch mb-1">
+  <input
+    id="advances-employee-requests" type="checkbox" className="form-check-input"
+    checked={form.allowEmployeeRequests}
+    onChange={(e) => setForm((f) => ({ ...f, allowEmployeeRequests: e.target.checked }))}
+  />
+  <label className="form-check-label fw-semibold" htmlFor="advances-employee-requests">
+    {tr('settingsPage.allowRequests', 'Allow employees to request advances')}
+  </label>
+</div>
+<div className="form-text mb-4">
+  {tr('settingsPage.allowRequestsHint', 'Employees submit a request; an admin sets the installments and approves it. Admins can still create advances directly.')}
+</div>
+
 
           <div className="mb-4">
             <label className="form-label fw-semibold">

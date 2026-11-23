@@ -3,6 +3,7 @@ import { useState } from 'react';
 import {
   cancelSalaryAdvance,
   disburseSalaryAdvance,
+  rejectSalaryAdvanceRequest,
 } from '../../../services/salaryAdvance.api';
 import ModalShell from './ModalShell';
 import { useAdvanceT } from './useAdvanceHooks';
@@ -11,12 +12,14 @@ import { DISBURSEMENT_METHODS, SETTLEMENT_METHODS, apiError, money } from './adv
 /**
  * mode 'disburse' → record that the money was actually paid out
  * mode 'cancel'   → cancel before payout, or settle the remaining balance after payout
+ * mode 'reject'   → reject an employee request (reason is shown to the employee)
  *
  * onDone(updatedAdvance, fullResponse, mode)
  */
 export default function AdvanceActionModal({ mode, advance, onClose, onDone }) {
   const tr = useAdvanceT();
   const isCancel = mode === 'cancel';
+  const isReject = mode === 'reject';
   const needsSettlement = isCancel && advance.status === 'disbursed';
 
   const [method, setMethod] = useState('');
@@ -26,9 +29,11 @@ export default function AdvanceActionModal({ mode, advance, onClose, onDone }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(null);
 
-  const canSubmit = isCancel
-    ? reason.trim().length > 0 && (!needsSettlement || !!settlementMethod)
-    : true;
+  const canSubmit = isReject
+    ? reason.trim().length > 0
+    : isCancel
+      ? reason.trim().length > 0 && (!needsSettlement || !!settlementMethod)
+      : true;
 
   const submit = async (event) => {
     event.preventDefault();
@@ -38,16 +43,21 @@ export default function AdvanceActionModal({ mode, advance, onClose, onDone }) {
     setError(null);
 
     try {
-      const res = isCancel
-        ? await cancelSalaryAdvance(advance._id, {
-            reason: reason.trim(),
-            settlementMethod: needsSettlement ? settlementMethod : undefined,
-            settlementNote: note.trim() || undefined,
-          })
-        : await disburseSalaryAdvance(advance._id, {
-            method: method || undefined,
-            note: note.trim() || undefined,
-          });
+      let res;
+      if (isReject) {
+        res = await rejectSalaryAdvanceRequest(advance._id, { reason: reason.trim() });
+      } else if (isCancel) {
+        res = await cancelSalaryAdvance(advance._id, {
+          reason: reason.trim(),
+          settlementMethod: needsSettlement ? settlementMethod : undefined,
+          settlementNote: note.trim() || undefined,
+        });
+      } else {
+        res = await disburseSalaryAdvance(advance._id, {
+          method: method || undefined,
+          note: note.trim() || undefined,
+        });
+      }
 
       onDone(res.data, res, mode);
     } catch (err) {
@@ -57,11 +67,23 @@ export default function AdvanceActionModal({ mode, advance, onClose, onDone }) {
     }
   };
 
+  const title = isReject
+    ? tr('reject.title', 'Reject request')
+    : isCancel
+      ? tr('cancel.title', 'Cancel advance')
+      : tr('disburse.title', 'Record disbursement');
+
+  const confirmLabel = isReject
+    ? tr('reject.confirm', 'Reject request')
+    : isCancel
+      ? tr('cancel.confirm', 'Cancel advance')
+      : tr('disburse.confirm', 'Confirm disbursement');
+
   return (
     <ModalShell
       size="md"
-      icon={isCancel ? 'fa-ban' : 'fa-hand-holding-usd'}
-      title={isCancel ? tr('cancel.title', 'Cancel advance') : tr('disburse.title', 'Record disbursement')}
+      icon={isReject ? 'fa-times-circle' : isCancel ? 'fa-ban' : 'fa-hand-holding-usd'}
+      title={title}
       busy={submitting}
       onClose={onClose}
       footer={(
@@ -72,11 +94,11 @@ export default function AdvanceActionModal({ mode, advance, onClose, onDone }) {
           <button
             type="submit"
             form="advance-action-form"
-            className={`btn ${isCancel ? 'btn-danger' : 'btn-primary'}`}
+            className={`btn ${isCancel || isReject ? 'btn-danger' : 'btn-primary'}`}
             disabled={!canSubmit || submitting}
           >
             {submitting && <span className="spinner-border spinner-border-sm me-1" />}
-            {isCancel ? tr('cancel.confirm', 'Cancel advance') : tr('disburse.confirm', 'Confirm disbursement')}
+            {confirmLabel}
           </button>
         </>
       )}
@@ -92,7 +114,7 @@ export default function AdvanceActionModal({ mode, advance, onClose, onDone }) {
           <strong>{advance.user?.name}</strong> · {money(advance.amount)}
         </div>
 
-        {!isCancel && (
+        {!isCancel && !isReject && (
           <>
             <div className="alert alert-info py-2 small">
               {tr(
@@ -108,6 +130,21 @@ export default function AdvanceActionModal({ mode, advance, onClose, onDone }) {
                 <option key={key} value={key}>{tr(`method.${key}`, label)}</option>
               ))}
             </select>
+          </>
+        )}
+
+        {isReject && (
+          <>
+            <div className="alert alert-warning py-2 small">
+              {tr('reject.hint', 'The employee will be notified and will see this reason.')}
+            </div>
+            <label className="form-label small fw-semibold mb-1">{tr('reject.reason', 'Reason for rejection')}</label>
+            <textarea
+              rows={3} maxLength={500} autoFocus
+              className="form-control form-control-sm"
+              value={reason}
+              onChange={(e) => setReason(e.target.value)}
+            />
           </>
         )}
 
@@ -149,15 +186,19 @@ export default function AdvanceActionModal({ mode, advance, onClose, onDone }) {
           </>
         )}
 
-        <label className="form-label small fw-semibold mb-1">
-          {isCancel ? tr('cancel.settlementNote', 'Note (optional)') : tr('disburse.note', 'Note (optional)')}
-        </label>
-        <input
-          type="text" maxLength={500}
-          className="form-control form-control-sm"
-          value={note}
-          onChange={(e) => setNote(e.target.value)}
-        />
+        {!isReject && (
+          <>
+            <label className="form-label small fw-semibold mb-1">
+              {isCancel ? tr('cancel.settlementNote', 'Note (optional)') : tr('disburse.note', 'Note (optional)')}
+            </label>
+            <input
+              type="text" maxLength={500}
+              className="form-control form-control-sm"
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+            />
+          </>
+        )}
       </form>
     </ModalShell>
   );

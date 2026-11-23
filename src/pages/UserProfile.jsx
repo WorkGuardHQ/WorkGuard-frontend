@@ -1,6 +1,6 @@
 // UserProfile.jsx
 import { useEffect, useMemo, useState, useCallback ,lazy, Suspense } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useRegisterOverlay } from "../helpers/keyboardActions";
 import { isViewControlOnly } from '../helpers/auth';
@@ -23,6 +23,11 @@ import UserEffectiveAttendancePolicy   from '../components/userProfile/UserEffec
 const UserDevices = lazy(() =>
   import('../components/adminDevice/UserDevices')
 );
+
+const MyAdvancesSection = lazy(() =>
+  import('../components/payroll/advances/MyAdvancesSection')
+);
+
 // import EmployeePayrollHistory          from './payroll/EmployeePayrollHistory';
 const EmployeePayrollHistory = lazy(() =>
   import('./payroll/EmployeePayrollHistory')
@@ -33,10 +38,14 @@ import '../style/UserProfile.css';
 
 const PAGE_SIZE = 7;
 
-function Section({ icon, title, badge, defaultOpen = false, children, accent = '#6366f1', className = ''  }) {
-  const [open, setOpen] = useState(defaultOpen);
+function Section({ icon, title, badge, defaultOpen = false, forceOpen = false, id, children, accent = '#6366f1', className = ''  }) {
+   const [open, setOpen] = useState(defaultOpen || forceOpen);
+
+     // لو اتفعّل forceOpen بعد أول render (تغيّر الـ hash)
+  useEffect(() => { if (forceOpen) setOpen(true); }, [forceOpen]);
+
   return (
-        <div className={`up-section ${className}`}>
+        <div id={id} className={`up-section ${className}`}>
 
       <button className="up-section__header" onClick={() => setOpen(v => !v)} style={{ '--accent': accent }} aria-expanded={open}>
         <span className="up-section__left">
@@ -77,6 +86,11 @@ function UserProfile() {
   const { t } = useTranslation();
   const { id } = useParams();
   const navigate = useNavigate();
+
+  const location = useLocation();
+const openAdvances = location.hash === '#advances';
+
+const openFeedback = location.hash === '#feedback';
 
   const viewControlOnly = isViewControlOnly();
 const isOwnProfile = id === 'me';
@@ -161,6 +175,28 @@ useEffect(() => {
   setPage(1);
   reloadMonth();
 }, [user?._id, year, month, isViewControlOwnProfile, reloadMonth]);
+
+
+useEffect(() => {
+  if (loadingUser || !openAdvances) return;
+
+  const timer = setTimeout(() => {
+    document.getElementById('advances')?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  }, 200);
+
+  return () => clearTimeout(timer);
+}, [loadingUser, openAdvances, location.key]);
+
+useEffect(() => {
+  if (loadingUser || !openFeedback) return;
+  const timer = setTimeout(() => {
+    document.getElementById('feedback')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 150); // بعد ما الـ accordion يتفتح ويتحسب الارتفاع
+  return () => clearTimeout(timer);
+}, [loadingUser, openFeedback, location.key]);
 
   // useEffect(() => {
   //   if (!user?._id) return;
@@ -296,8 +332,12 @@ useRegisterOverlay(!!detailsDate, closeDetails);
 </Suspense>
 
             </Section>)}
+
+
+
            </div>
         )}
+
 
    {!isAdmin && isOwnProfile && !viewControlOnly && (
      <Section icon="fas fa-file-invoice-dollar" title={t("PayrollHistory")} accent="#10b981">
@@ -314,7 +354,23 @@ useRegisterOverlay(!!detailsDate, closeDetails);
      </Section>
    )}
 
-        <Section icon="fas fa-comments" title={t("FeedbackWarnings")} accent="#ef4444">
+
+            {/*   سلف الراتب (الموظف) */}
+{!isAdmin && isOwnProfile && !viewControlOnly && (
+  <Section 
+   id="advances"
+  forceOpen={openAdvances}
+  icon="fas fa-hand-holding-usd" title={t("SalaryAdvances", "Salary Advances")} accent="#0ea5e9">
+    <Suspense fallback={<div>Loading...</div>}>
+      <MyAdvancesSection />
+    </Suspense>
+  </Section>
+)}
+
+        <Section
+         id="feedback"
+  forceOpen={openFeedback}
+        icon="fas fa-comments" title={t("FeedbackWarnings")} accent="#ef4444">
           <UserFeedbackSection userId={user._id} isAdmin={isAdmin}
             timezone={user.workTimezone}
  />

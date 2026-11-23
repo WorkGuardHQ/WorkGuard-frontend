@@ -1552,7 +1552,8 @@
   "invalidType": "يُسمح فقط بصور JPEG أو PNG أو WebP",
   "tooLarge": "يجب ألا يتجاوز حجم الصورة 2 ميجابايت"
 },
-"originalHireDate":"تاريخ التوظيف الأصلي"
+"originalHireDate":"تاريخ التوظيف الأصلي",
+"SalaryAdvances":"السلف"
 }
 
 

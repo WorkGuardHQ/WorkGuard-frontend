@@ -7,7 +7,8 @@
   "checkedInNow": "{{num}} موظف حاضر الآن",
   "activeEmployees": "{{num}} موظف نشط",
   "pendingLeaves": "{{num}} طلب إجازة بانتظار الموافقة",
-   "pendingDevices": "{{num}} جهاز بانتظار الموافقة" 
+   "pendingDevices": "{{num}} جهاز بانتظار الموافقة" ,
+    "pendingAdvances": "{{num}} طلب سلفة في انتظار المراجعة"
 },
   "quickActions": {
      "activeEmployees": "الموظفين على رأس العمل",

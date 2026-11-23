@@ -1,5 +1,5 @@
 // src/services/salaryAdvance.api.js
-import { apiGet, apiPost, apiPatch, apiPut } from '../helpers/api';
+import { apiGet, apiPost, apiPatch } from '../helpers/api';
 
 /** 📋 List advances (admin, scoped) */
 export const getSalaryAdvances = async (params = {}) => {
@@ -19,6 +19,18 @@ export const createSalaryAdvance = async (payload) => {
   return data;
 };
 
+/** ✅ Approve an employee request (admin sets installments + start period) */
+export const approveSalaryAdvanceRequest = async (id, payload) => {
+  const { data } = await apiPatch(`/salary-advances/${id}/approve`, payload);
+  return data;
+};
+
+/** ❌ Reject an employee request (reason is shown to the employee) */
+export const rejectSalaryAdvanceRequest = async (id, payload) => {
+  const { data } = await apiPatch(`/salary-advances/${id}/reject`, payload);
+  return data;
+};
+
 /** 💵 Record the actual disbursement */
 export const disburseSalaryAdvance = async (id, payload = {}) => {
   const { data } = await apiPatch(`/salary-advances/${id}/disburse`, payload);
@@ -31,9 +43,19 @@ export const cancelSalaryAdvance = async (id, payload) => {
   return data;
 };
 
-/** 👤 Employee self-service (read-only) */
-export const getMySalaryAdvances = async () => {
-  const { data } = await apiGet('/salary-advances/my');
+/** 👤 Employee self-service */
+export const getMySalaryAdvances = async (params = {}) => {
+  const { data } = await apiGet('/salary-advances/my', { params });
+  return data;
+};
+
+export const requestMySalaryAdvance = async (payload) => {
+  const { data } = await apiPost('/salary-advances/my/request', payload);
+  return data;
+};
+
+export const withdrawMySalaryAdvance = async (id) => {
+  const { data } = await apiPatch(`/salary-advances/my/${id}/withdraw`, {});
   return data;
 };
 

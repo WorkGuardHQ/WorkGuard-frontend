@@ -7,7 +7,8 @@
   "checkedInNow": "{{num}} employee(s) currently checked in",
   "activeEmployees": "{{num}} active employee(s)",
   "pendingLeaves": "{{num}} leave request(s) pending approval",
-  "pendingDevices": "{{num}} device(s) awaiting approval" 
+  "pendingDevices": "{{num}} device(s) awaiting approval" ,
+  "pendingAdvances": "{{num}} advance request(s) waiting for review"
 },
   "quickActions": {
     "activeEmployees": "Active employees" ,
@@ -40,6 +41,7 @@
     "salaryAdvances": {
   "title": "Salary Advances",
   "description": "Manage employee salary advances and installment deductions"
+  
 },
 "advanceSettings": {
   "title": "Advance Settings",

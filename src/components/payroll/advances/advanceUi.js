@@ -2,11 +2,14 @@
 // Constants + pure helpers shared by the salary-advance screens.
 
 export const ADVANCE_STATUS = {
+  requested: { color: 'warning',   icon: 'fa-clock',            label: 'Pending review' },
   approved:  { color: 'info',      icon: 'fa-hourglass-half',   label: 'Awaiting disbursement' },
   disbursed: { color: 'primary',   icon: 'fa-hand-holding-usd', label: 'Disbursed' },
   completed: { color: 'success',   icon: 'fa-check-circle',     label: 'Completed' },
   cancelled: { color: 'secondary', icon: 'fa-ban',              label: 'Cancelled' },
+  rejected:  { color: 'danger',    icon: 'fa-times-circle',     label: 'Rejected' },
 };
+
 
 export const INSTALLMENT_STATUS = {
   scheduled: { color: 'secondary', label: 'Scheduled' },
@@ -35,8 +38,9 @@ export const money = (value) => {
     : '—';
 };
 
+// السلفة المطلوبة لسه ملهاش فترة → '—' بدل "undefined/undefined"
 export const periodLabel = (year, month) =>
-  `${String(month).padStart(2, '0')}/${year}`;
+  year && month ? `${String(month).padStart(2, '0')}/${year}` : '—';
 
 export const monthName = (month) =>
   new Date(2000, month - 1).toLocaleString('en', { month: 'long' });

@@ -3,7 +3,7 @@ import { useRef, useState, useEffect, useCallback } from 'react';
 import { useNavigate }     from 'react-router-dom';
 import { useTranslation }  from 'react-i18next';
 import useDashboardStats from '../../hooks/useDashboardStats';
-
+import { isGlobalAdmin } from '../../helpers/auth';
 
 // import { getAllUsers } from '../../services/user.api';
 
@@ -42,10 +42,11 @@ const ADMIN_MODULES = [
   { id: 'payroll',          icon: 'fa-money-bill-wave', color: '#10B981', path: '/payroll' },
   
    // Salary Advances
-  { id: 'salaryAdvances', icon: 'fa-hand-holding-usd', color: '#0D9488', path: '/salary-advances' },
+ { id: 'salaryAdvances', icon: 'fa-hand-holding-usd', color: '#0D9488',
+  path: '/salary-advances', statKey: 'pendingAdvances' },
   { id: 'advanceSettings', icon: 'fa-sliders-h', color: '#64748B', path: '/salary-advances/settings', globalOnly: true },
 
-  
+
   { id: 'overtimePolicies', icon: 'fa-business-time',   color: '#8B5CF6', path: '/admin/overtime-policies' },
   { id: 'bonusPolicies',    icon: 'fa-gift',            color: '#F43F5E', path: '/admin/bonus-policies' },
   
@@ -64,6 +65,7 @@ const STAT_TOOLTIP_KEYS = {
   activeEmployees: 'stats.activeEmployees',
   pendingLeaves:   'stats.pendingLeaves',
   pendingDevices:  'stats.pendingDevices',
+  pendingAdvances: 'stats.pendingAdvances',
 };
 /* ══════════════════════════════════════════════════════════════════════════════
    Component
@@ -72,6 +74,9 @@ export default function DashboardPage() {
   const { t }    = useTranslation('Dashboard');
   const navigate = useNavigate();
   const stats = useDashboardStats();
+
+  const globalAdmin = isGlobalAdmin();
+const visibleModules = ADMIN_MODULES.filter((m) => !m.globalOnly || globalAdmin);
 
 const trackRef = useRef(null);
 const [canPrev, setCanPrev] = useState(false);
@@ -229,7 +234,7 @@ const scrollByDir = (dir) => {
             </h2>
           </div>
           <div className="modules-grid-simple">
-            {ADMIN_MODULES.map(module => (
+            {visibleModules.map(module => (
               <div
                 key={module.id}
                 className="module-card-simple"

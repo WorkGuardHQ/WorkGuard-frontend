@@ -68,6 +68,7 @@ const SalaryAdvancesPage =lazy(()=> import('./pages/payroll/SalaryAdvancesPage')
 
 const AdvanceSettingsPage =lazy(()=> import('./pages/payroll/AdvanceSettingsPage'));
 
+
 const EmployeeLeaveProfile = lazy(() => import('./pages/leave/EmployeeLeaveProfile'));
 const HolidaysPage = lazy(() => import('./pages/Holidays/HolidaysPage'));
 const DepartmentsPage = lazy(() => import('./pages/Departments/DepartmentsPage'));

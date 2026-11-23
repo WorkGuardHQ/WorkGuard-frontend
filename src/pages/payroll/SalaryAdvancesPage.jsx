@@ -1,6 +1,6 @@
 // src/pages/payroll/SalaryAdvancesPage.jsx
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate,useSearchParams  } from 'react-router-dom';
 import { getSalaryAdvances, getAdvanceSettings } from '../../services/salaryAdvance.api';
 import Toast from '../../components/ui/Toast';
 import ProfileAvatar from '../../components/common/ProfileAvatar';
@@ -9,6 +9,7 @@ import { isGlobalAdmin } from '../../helpers/auth';
 import EmployeePicker from '../../components/payroll/advances/EmployeePicker';
 import AdvanceStatusBadge from '../../components/payroll/advances/AdvanceStatusBadge';
 import AdvanceFormModal from '../../components/payroll/advances/AdvanceFormModal';
+import AdvanceApproveModal from '../../components/payroll/advances/AdvanceApproveModal';
 import AdvanceActionModal from '../../components/payroll/advances/AdvanceActionModal';
 import AdvanceDetailsModal from '../../components/payroll/advances/AdvanceDetailsModal';
 import { useAdvanceT } from '../../components/payroll/advances/useAdvanceHooks';
@@ -30,14 +31,18 @@ export default function SalaryAdvancesPage() {
   const navigate = useNavigate();
   const isGlobal = isGlobalAdmin();
 
-  const [filters, setFilters] = useState({ status: '', employee: null });
+  const [searchParams] = useSearchParams();
+const initialStatus = ADVANCE_STATUS[searchParams.get('status')] ? searchParams.get('status') : '';
+
+const [filters, setFilters] = useState({ status: initialStatus, employee: null });
   const [page, setPage] = useState(1);
   const [items, setItems] = useState([]);
   const [pagination, setPagination] = useState({ page: 1, pages: 1, total: 0 });
+  const [pendingCount, setPendingCount] = useState(0);
   const [tz, setTz] = useState(BROWSER_TZ);
   const [loading, setLoading] = useState(true);
   const [settings, setSettings] = useState(null);
-  const [modal, setModal] = useState(null); // { type: 'create' | 'details' | 'disburse' | 'cancel', advance? }
+  const [modal, setModal] = useState(null); // { type: 'create'|'details'|'approve'|'reject'|'disburse'|'cancel', advance? }
   const [toast, setToast] = useState(null);
 
   const requestId = useRef(0); // ignore responses of superseded requests
@@ -68,7 +73,15 @@ export default function SalaryAdvancesPage() {
     }
   }, [filters.status, filters.employee?._id, tr]);
 
+  // pending-requests counter (limit 1 → only the pagination total matters)
+  const loadPending = useCallback(() => {
+    getSalaryAdvances({ status: 'requested', limit: 1 })
+      .then((res) => setPendingCount(res.pagination?.total || 0))
+      .catch(() => {});
+  }, []);
+
   useEffect(() => { load(page); }, [load, page]);
+  useEffect(() => { loadPending(); }, [loadPending]);
 
   useEffect(() => {
     let cancelled = false;
@@ -95,10 +108,15 @@ export default function SalaryAdvancesPage() {
     closeModal();
 
     const drafts = res?.refreshedDraftRuns || 0;
+    const base = {
+      approve:  tr('toast.approved', 'Request approved. Record the disbursement once the money is paid.'),
+      reject:   tr('toast.rejected', 'Request rejected.'),
+      cancel:   tr('toast.cancelled', 'Advance cancelled.'),
+      disburse: tr('toast.disbursed', 'Disbursement recorded.'),
+    }[mode];
+
     const message = [
-      mode === 'cancel'
-        ? tr('toast.cancelled', 'Advance cancelled.')
-        : tr('toast.disbursed', 'Disbursement recorded.'),
+      base,
       drafts > 0
         ? tr('toast.draftsUpdated', '{{count}} draft payroll(s) were updated.', { count: drafts })
         : null,
@@ -106,6 +124,7 @@ export default function SalaryAdvancesPage() {
 
     setToast({ type: 'success', message });
     load(page);
+    loadPending();
   };
 
   const canCreate = !!settings?.enabled;
@@ -145,6 +164,18 @@ export default function SalaryAdvancesPage() {
         <div className="alert alert-warning py-2 small">
           <i className="fas fa-exclamation-triangle me-2" />
           {tr('disabledNotice', 'Salary advances are disabled for this company. Existing advances keep being deducted.')}
+        </div>
+      )}
+
+      {pendingCount > 0 && filters.status !== 'requested' && (
+        <div className="alert alert-warning py-2 small d-flex justify-content-between align-items-center">
+          <span>
+            <i className="fas fa-clock me-2" />
+            {tr('pending.banner', '{{count}} advance request(s) are waiting for your review.', { count: pendingCount })}
+          </span>
+          <button className="btn btn-sm btn-warning" onClick={() => updateFilters({ status: 'requested' })}>
+            {tr('pending.view', 'Review')}
+          </button>
         </div>
       )}
 
@@ -210,15 +241,25 @@ export default function SalaryAdvancesPage() {
                       <div className="d-flex align-items-center gap-2">
                         <ProfileAvatar name={a.user?.name} src={a.user?.avatar?.sm} userId={a.user?._id} size={36} />
                         <div>
-                          <div className="fw-semibold">{a.user?.name}</div>
+                          <div className="fw-semibold">
+                            {a.user?.name}
+                            {a.source === 'employee_request' && (
+                              <i
+                                className="fas fa-user-edit ms-2 text-muted small"
+                                title={tr('source.employee', 'Requested by the employee')}
+                              />
+                            )}
+                          </div>
                           <div className="text-muted small">{a.user?.email}</div>
                         </div>
                       </div>
                     </td>
                     <td className="text-end fw-semibold" data-label={tr('table.amount', 'Amount')}>{money(a.amount)}</td>
-                    <td className="text-center" data-label={tr('table.installments', 'Installments')}>{a.installmentsCount}</td>
+                    <td className="text-center" data-label={tr('table.installments', 'Installments')}>
+                      {a.installmentsCount ?? (a.preferredInstallments ? `(${a.preferredInstallments})` : '—')}
+                    </td>
                     <td data-label={tr('table.startPeriod', 'First deduction')}>
-                      {periodLabel(a.startPeriod.year, a.startPeriod.month)}
+                      {periodLabel(a.startPeriod?.year, a.startPeriod?.month)}
                     </td>
                     <td className="text-center" data-label={tr('table.status', 'Status')}>
                       <AdvanceStatusBadge status={a.status} />
@@ -237,6 +278,25 @@ export default function SalaryAdvancesPage() {
                       >
                         <i className="fas fa-eye" />
                       </button>
+
+                      {a.status === 'requested' && (
+                        <>
+                          <button
+                            className="btn btn-sm btn-outline-success me-1"
+                            title={tr('actions.approve', 'Approve')}
+                            onClick={() => setModal({ type: 'approve', advance: a })}
+                          >
+                            <i className="fas fa-check" />
+                          </button>
+                          <button
+                            className="btn btn-sm btn-outline-danger"
+                            title={tr('actions.reject', 'Reject')}
+                            onClick={() => setModal({ type: 'reject', advance: a })}
+                          >
+                            <i className="fas fa-times" />
+                          </button>
+                        </>
+                      )}
 
                       {a.status === 'approved' && (
                         <button
@@ -303,7 +363,16 @@ export default function SalaryAdvancesPage() {
         />
       )}
 
-      {(modal?.type === 'disburse' || modal?.type === 'cancel') && (
+      {modal?.type === 'approve' && settings && (
+        <AdvanceApproveModal
+          advance={modal.advance}
+          settings={settings}
+          onClose={closeModal}
+          onDone={handleActionDone}
+        />
+      )}
+
+      {['disburse', 'cancel', 'reject'].includes(modal?.type) && (
         <AdvanceActionModal
           mode={modal.type}
           advance={modal.advance}
