@@ -95,6 +95,10 @@
     "jobScheduling": {
   "title": "Automated Jobs",
   "description": "Configure when automated system jobs run"
+},
+"allowances": {
+  "title": "Allowances",
+  "description": "Manage allowances by company, branch, department or employee"
 }
   }
 }

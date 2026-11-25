@@ -46,6 +46,7 @@ const ADMIN_MODULES = [
   path: '/salary-advances', statKey: 'pendingAdvances' },
   { id: 'advanceSettings', icon: 'fa-sliders-h', color: '#64748B', path: '/salary-advances/settings', globalOnly: true },
 
+{ id: 'allowances', icon: 'fas fa-wallet me-2', color: '#0EA5E9', path: '/admin/allowances'},
 
   { id: 'overtimePolicies', icon: 'fa-business-time',   color: '#8B5CF6', path: '/admin/overtime-policies' },
   { id: 'bonusPolicies',    icon: 'fa-gift',            color: '#F43F5E', path: '/admin/bonus-policies' },

@@ -974,6 +974,13 @@ function RunRow({ run, navigate, t, isMultiBranch = false }) {
       <td className="text-end text-info" data-label={t('payroll.bonus')}>
         {(run.bonus?.total || 0) > 0 ? <strong>+ {run.bonus.total.toFixed(2)}</strong> : <span className="text-muted">—</span>}
       </td>
+
+          <td className="text-end" style={{ color: '#0f766e' }} data-label={t('payroll.allowances', 'Allowances')}>
+        {(run.allowances?.total || 0) > 0
+          ? <strong>+ {run.allowances.total.toFixed(2)}</strong>
+          : <span className="text-muted">—</span>}
+      </td>
+
       <td className="text-end text-primary" data-label={t('payroll.advances', { defaultValue: 'Advances' })}>
         {advancesTotal > 0 ? <strong>- {advancesTotal.toFixed(2)}</strong> : <span className="text-muted">—</span>}
       </td>
@@ -1183,11 +1190,13 @@ This action cannot be undone.`;
     deductions: a.deductions + (r.deductions?.total || 0),
     overtime:   a.overtime   + (r.overtime?.total   || 0),
     bonus:      a.bonus      + (r.bonus?.total      || 0),
+    allowances: a.allowances + (r.allowances?.total || 0),
     advances:   a.advances   + (r.advances?.total   || 0),
     net:        a.net        + (r.netSalary          || 0),
-  }), { base: 0, deductions: 0, overtime: 0, bonus: 0, advances: 0, net: 0 });
+  }), { base: 0, deductions: 0, overtime: 0, bonus: 0, allowances: 0, advances: 0, net: 0 });
 
   const totals = calcTotals(singleRuns);
+const allowancesLabel = t('payroll.allowances', { defaultValue: 'Allowances' });
 
   const tableHead = (
     <tr>
@@ -1199,6 +1208,8 @@ This action cannot be undone.`;
       <th className="text-end text-danger">{t('payroll.totalDeductions')}</th>
       <th className="text-end text-success">{t('payroll.overtime')}</th>
       <th className="text-end text-info">{t('payroll.bonus')}</th>
+      <th className="text-end text-info">{allowancesLabel}</th>
+      
       <th className="text-end text-primary">{advancesLabel}</th>
       <th className="text-end fw-bold">{t('payroll.netSalary')}</th>
       <th className="text-center">{t('common.status')}</th>
@@ -1386,7 +1397,7 @@ This action cannot be undone.`;
               <tbody>
                 {singleRuns.length === 0 && multiBranchRuns.length === 0 ? (
                   <tr>
-                    <td colSpan="12" className="text-center text-muted py-5">
+                    <td colSpan="13" className="text-center text-muted py-5">
                       <i className="fas fa-inbox fa-2x mb-2 d-block opacity-25" />
                       {t('payroll.noRuns')}
                     </td>
@@ -1405,6 +1416,9 @@ This action cannot be undone.`;
                     <td className="text-end text-danger" data-label={t('payroll.totalDeductions')}>- {totals.deductions.toFixed(2)}</td>
                     <td className="text-end text-success" data-label={t('payroll.overtime')}>+ {totals.overtime.toFixed(2)}</td>
                     <td className="text-end text-info" data-label={t('payroll.bonus')}>+ {totals.bonus.toFixed(2)}</td>
+
+                  <td className="text-end" style={{ color: '#0f766e' }} data-label={t('payroll.allowances', 'Allowances')}>+ {totals.allowances.toFixed(2)}</td>
+
                     <td className="text-end text-primary" data-label={advancesLabel}>- {totals.advances.toFixed(2)}</td>
                     <td className="text-end text-success" data-label={t('payroll.netSalary')}>{totals.net.toFixed(2)}</td>
                     <td colSpan="2" />
@@ -1474,6 +1488,9 @@ This action cannot be undone.`;
                     <td className="text-end text-danger" data-label={t('payroll.totalDeductions')}>- {mt.deductions.toFixed(2)}</td>
                     <td className="text-end text-success" data-label={t('payroll.overtime')}>+ {mt.overtime.toFixed(2)}</td>
                     <td className="text-end text-info" data-label={t('payroll.bonus')}>+ {mt.bonus.toFixed(2)}</td>
+
+                    <td className="text-end" style={{ color: '#0f766e' }} data-label={t('payroll.allowances', 'Allowances')}>+ {mt.allowances.toFixed(2)}</td>
+
                     <td className="text-end text-primary" data-label={advancesLabel}>- {mt.advances.toFixed(2)}</td>
                     <td className="text-end text-success" data-label={t('payroll.netSalary')}>{mt.net.toFixed(2)}</td>
                   </>); })()}

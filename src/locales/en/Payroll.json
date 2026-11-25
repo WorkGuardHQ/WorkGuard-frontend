@@ -158,9 +158,175 @@
     "not_found": "Payroll record not found"
   }
 
-  
+  ,"allowances": "Allowances" 
   },
   
+  "allowance": {
+    "terms": {
+      "percent": "Percentage of base salary",
+      "perDay": "Amount per working day",
+      "amount": "Monthly amount",
+      "method": "Calculation method",
+      "perDaySuffix": "/ day",
+      "partial": "Partial month",
+      "partialHint": "Applies when the employee joined or left during the month.",
+      "unpaid": "Absence impact",
+      "perDayNote": "Per-day allowances count actual working days only, so they are never prorated or reduced for absence.",
+      "excludeRemote": "Do not count remote working days",
+      "countPaidLeave": "Also count paid leave days",
+      "advanced": "Advanced: tax & insurance treatment",
+      "tax": "Income tax",
+      "insurance": "Social insurance",
+      "taxNote": "Recorded for future payroll compliance. It does not change the amount today."
+    },
+    "col": {
+      "allowance": "Allowance",
+      "value": "Value",
+      "basis": "How it was calculated",
+      "source": "Comes from",
+      "amount": "Amount",
+      "appliesTo": "Applies to",
+      "rules": "Rules",
+      "period": "Period",
+      "status": "Status",
+      "version": "Version",
+      "code": "Code",
+      "name": "Name",
+      "description": "Description"
+    },
+    "total": "Total allowances",
+    "err": {
+      "value": "Enter a valid amount",
+      "save": "Failed to save allowance",
+      "type": "Choose an allowance type",
+      "target": "Choose who this applies to",
+      "percent": "Percentage cannot exceed 100",
+      "load": "Failed to load",
+      "typeRequired": "Code and name are required"
+    },
+    "revise": "Change allowance",
+    "saveVersion": "Save new version",
+    "effectiveFrom": "New version effective from",
+    "open": "Open",
+    "exclude": "Exclude from this allowance (remove an inherited allowance for this target)",
+    "endTitle": "End or cancel allowance",
+    "cancelIt": "Cancel allowance",
+    "endIt": "End allowance",
+    "lastMonth": "Last month paid",
+    "reviseNote": "This creates version {{next}}. The current version ends the month before the new one starts, so past months keep their original amounts.",
+    "currentRange": "Current version: {{from}} → {{to}}",
+    "cancelNote": "The chosen month is before this allowance starts ({{from}}), so it will be cancelled completely.",
+    "endNote": "The allowance is paid through {{to}} and stops after that. Earlier months are not changed.",
+    "new": "New allowance",
+    "type": "Allowance type",
+    "choose": "Choose...",
+    "noTypes": "Create an allowance type first from the Types tab.",
+    "appliesTo": "Applies to",
+    "globalNote": "All employees in the company",
+    "role": {
+      "staff": "Staff",
+      "admin": "Admins"
+    },
+    "multiNote": "Branch and department allowances do not apply to employees assigned to more than one branch or department. Use an employee-level allowance for them.",
+    "excluded": "Excluded",
+    "badge": {
+      "absence": "Reduced by absence",
+      "noRemote": "Excl. remote",
+      "paidLeave": "Incl. paid leave"
+    },
+    "filter": {
+      "activeIn": "Active in month",
+      "history": "Include replaced and cancelled versions"
+    },
+    "bulk": {
+      "title": "Assign to many employees",
+      "done": "{{created}} assigned, {{skipped}} skipped",
+      "preview": "Preview",
+      "apply": "Apply",
+      "target": "Employees in",
+      "matched": "Employees matched",
+      "willCreate": "Will receive it",
+      "conflicts": "Already have one",
+      "skip": "Skip employees who already have an overlapping allowance of this type and apply to the rest",
+      "branch": "A branch",
+      "department": "A department",
+      "role": "A role",
+      "users": "Specific employees"
+    },
+    "empty": "No allowances found",
+    "history": "Version history",
+    "saved": "Allowance saved",
+    "status": {
+      "replaced": "Replaced / cancelled",
+      "scheduled": "Scheduled",
+      "ended": "Ended",
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "preview": {
+      "show": "Show effective allowances",
+      "applied": "Allowances this employee receives",
+      "none": "No allowances apply in this month.",
+      "excluded": "Excluded (inherited but removed)",
+      "note": "Priority: employee › department › branch › role › company-wide, decided separately for each allowance type. Branch and department allowances are skipped for employees assigned to more than one."
+    },
+    "period": {
+      "from": "Effective from",
+      "to": "Until",
+      "open": "No end date",
+      "hint": "Allowances apply by whole months. Changes cannot take effect on a month that is already approved."
+    },
+    "typeCreated": "Allowance type created",
+    "typeDeactivated": "Type deactivated. It is no longer applied in new payroll calculations; approved payrolls are not affected.",
+    "typeActivated": "Type activated",
+    "newType": "New allowance type",
+    "typeNote": "A type is just a name (e.g. Transport). Amounts and rules are set when you assign it to employees.",
+    "noTypesYet": "No allowance types yet",
+    "deactivate": "Deactivate",
+    "activate": "Activate",
+    "searchEmployee": "Search employee by name...",
+    "scope": {
+      "global": "Company-wide",
+      "role": "Role",
+      "branch": "Branch",
+      "department": "Department",
+      "user": "Employee"
+    },
+    "method": {
+      "fixed": "Fixed amount",
+      "percent": "% of base salary",
+      "perDay": "Per working day"
+    },
+    "partial": {
+      "prorate": "Prorate by days employed",
+      "full": "Full amount",
+      "none": "No allowance for partial months"
+    },
+    "unpaid": {
+      "none": "Not affected by absence",
+      "deduct": "Deduct for absence / unpaid leave days"
+    },
+    "treatment": {
+      "country": "Per country rule",
+      "subject": "Subject",
+      "exempt": "Exempt"
+    },
+    "basis": {
+      "fullMonth": "Full month",
+      "days": "{{count}} working day(s)",
+      "prorated": "Prorated {{pct}}%",
+      "unpaid": "− {{count}} unpaid/absent day(s)"
+    },
+    "title": "Allowances",
+    "intro": "Allowances are added to the monthly net salary. Changes take effect from the month you choose and never alter payrolls that are already approved.",
+    "tab": {
+      "assignments": "Allowances",
+      "types": "Types",
+      "preview": "Employee preview"
+    }
+  },
+ 
+
   "overtimeEntry": {
     "types": {
       "BEFORE_SHIFT": "Before Shift",

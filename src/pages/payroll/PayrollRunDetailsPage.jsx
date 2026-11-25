@@ -1211,7 +1211,7 @@ import { getPayrollRunById, approvePayroll, updateManualAdjustment } from '../..
 import Toast from '../../components/ui/Toast';
 import ProfileAvatar from '../../components/common/ProfileAvatar';
 import AdvancesBreakdownCard from '../../components/payroll/advances/AdvancesBreakdownCard';
-
+import AllowancesBreakdownCard from '../../components/payroll/allowances/AllowancesBreakdownCard';
 
 import { formatDisplayDate } from '../../helpers/timezone';
 import '../../style/payroll-mobile.css';
@@ -1823,6 +1823,7 @@ const daily = run?.audit?.daily || [];
   // ✅ بنستخدم الـ snapshot لو موجود، fallback للـ populate
   const advances = run.advances || { total: 0, breakdown: [] };
 
+  const allowances = run.allowances || { total: 0, breakdown: [] };
 
   const empData     = run.employeeSnapshot || run.user;
 
@@ -1879,6 +1880,9 @@ const daily = run?.audit?.daily || [];
             {' − '}<span className="text-danger">{fmt(run.deductions?.total)}</span>
             {overtime.total > 0 && <> + <span className="text-success">{fmt(overtime.total)} OT</span></>}
             {bonus.total > 0    && <> + <span className="text-info">{fmt(bonus.total)} Bonus</span></>}
+
+            <AllowancesBreakdownCard allowances={allowances} />
+
             {advances.total > 0 && <> − <span className="text-primary">{fmt(advances.total)} Advances</span></>}
 
             {' = '}<strong>{fmt(run.netSalaryBeforeAdjustment ?? run.netSalary)}</strong>
@@ -2221,7 +2225,8 @@ const daily = run?.audit?.daily || [];
           </div>
         </div>
       )}
-
+      
+<AllowancesBreakdownCard allowances={run.allowances} />
 <AdvancesBreakdownCard advances={advances} />
 
 

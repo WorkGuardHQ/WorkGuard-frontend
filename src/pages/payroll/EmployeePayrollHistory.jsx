@@ -142,6 +142,8 @@ const openRun = (run) => {
                 const ot         = run.overtime?.total   || 0;
                 const bonus      = run.bonus?.total      || 0;
 
+                                const allowances = run.allowances?.total || 0;
+
                 return (
                   <div className="col-6 col-md-4 col-lg-3" key={run._id}>
                     <div
@@ -189,6 +191,15 @@ const openRun = (run) => {
                               <span>+{fmt(bonus)}</span>
                             </div>
                           )}
+
+
+                                                  {allowances > 0 && (
+                            <div className="d-flex justify-content-between" style={{ color: '#0f766e' }}>
+                              <span><i className="fas fa-wallet me-1" />{t('payroll.allowances', 'Allowances')}</span>
+                              <span>+{fmt(allowances)}</span>
+                            </div>
+                          )}
+
 {(run.advances?.total || 0) > 0 && (
   <div className="d-flex justify-content-between text-primary">
     <span><i className="fas fa-hand-holding-usd me-1" />{t('payroll.advance.title', { defaultValue: 'Salary Advances' })}</span>

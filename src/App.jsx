@@ -78,6 +78,7 @@ const EmployeeDirectory = lazy(() => import('./pages/EmployeeDirectory'));
 const OvertimePoliciesPage = lazy(() => import('./pages/Overtimepoliciespage'));
 const BonusPoliciesPage = lazy(() => import('./pages/BonusPoliciesPage'));
 const OvertimeEntriesPage = lazy(() => import('./pages/OvertimeEntriesPage'));
+const AllowancesPage = lazy(() => import('./pages/payroll/AllowancesPage'));
 const ReportPage = lazy(() => import('./pages/ReportsPage'));
 const TenantEmailSettingsPage = lazy(() => import('./pages/TenantEmailSettingsPage'));
 const AttendanceRepairPage = lazy(() =>
@@ -146,6 +147,7 @@ const KNOWN_ROUTE_PATTERNS = [
   '/employees/:userId/payroll/preview',
   '/payroll/:id',
   '/payroll',
+    '/admin/allowances',
   '/salary-advances',
 '/salary-advances/settings',
   '/request-leave',
@@ -411,6 +413,12 @@ function App() {
                 path="/payroll"
                 element={<RequireAdmin><PayrollRunsListPage /></RequireAdmin>}
               />
+
+
+<Route
+  path="/admin/allowances"
+  element={<RequireAdmin><AllowancesPage /></RequireAdmin>}
+/>
 
 <Route
   path="/salary-advances"

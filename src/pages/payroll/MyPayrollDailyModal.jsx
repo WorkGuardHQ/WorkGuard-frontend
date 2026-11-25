@@ -8,6 +8,9 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getMyPayrollDaily } from '../../services/payroll.api';
+
+import { describeBasis } from '../../helpers/allowanceHelpers';
+
 import '../../style/my-payroll-daily-modal.css';
 
 const amount = (value) => {
@@ -75,43 +78,46 @@ export default function MyPayrollDailyModal({
   const [tz, setTz] = useState('UTC');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+const [monthlyAllowances, setMonthlyAllowances] = useState({ total: 0, items: [] });
 
   // Load approved payroll daily breakdown
   useEffect(() => {
     let cancelled = false;
 
-    const loadDailyPayroll = async () => {
-      try {
-        setLoading(true);
-        setError(false);
-        setDays([]);
-        setMonthlyBonus({ total: 0, entries: [] });
+  const loadDailyPayroll = async () => {
+  try {
+    setLoading(true);
+    setError(false);
+    setDays([]);
+    setMonthlyBonus({ total: 0, entries: [] });
+    setMonthlyAllowances({ total: 0, items: [] });
 
-        const res = await getMyPayrollDaily(runId);
-        const body = res?.data ?? res;
+    const res = await getMyPayrollDaily(runId);
+    const body = res?.data ?? res;
 
-        if (cancelled) return;
+    if (cancelled) return;
 
-        setDays(Array.isArray(body?.days) ? body.days : []);
-
-        setMonthlyBonus({
-          total: amount(body?.monthlyBonus?.total),
-          entries: Array.isArray(body?.monthlyBonus?.entries)
-            ? body.monthlyBonus.entries
-            : [],
-        });
-
-        setTz(body?.timezone || 'UTC');
-      } catch (err) {
-        if (!cancelled) {
-          setDays([]);
-          setMonthlyBonus({ total: 0, entries: [] });
-          setError(true);
-        }
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    };
+    setDays(Array.isArray(body?.days) ? body.days : []);
+    setMonthlyBonus({
+      total: amount(body?.monthlyBonus?.total),
+      entries: Array.isArray(body?.monthlyBonus?.entries) ? body.monthlyBonus.entries : [],
+    });
+    setMonthlyAllowances({
+      total: amount(body?.monthlyAllowances?.total),
+      items: Array.isArray(body?.monthlyAllowances?.items) ? body.monthlyAllowances.items : [],
+    });
+    setTz(body?.timezone || 'UTC');
+  } catch (err) {
+    if (!cancelled) {
+      setDays([]);
+      setMonthlyBonus({ total: 0, entries: [] });
+      setMonthlyAllowances({ total: 0, items: [] });
+      setError(true);
+    }
+  } finally {
+    if (!cancelled) setLoading(false);
+  }
+};
 
     loadDailyPayroll();
 
@@ -178,6 +184,8 @@ export default function MyPayrollDailyModal({
 
   const hasMonthlyBonus =
     monthlyBonus.total > 0 || monthlyBonus.entries.length > 0;
+
+      const hasMonthlyAllowances = monthlyAllowances.total > 0 || monthlyAllowances.items.length > 0;
 
   return (
     <div
@@ -464,6 +472,31 @@ export default function MyPayrollDailyModal({
                     </div>
                   </div>
                 )}
+
+                               {hasMonthlyAllowances && (
+                  <div className="card border-0 bg-light mt-4">
+                    <div className="card-body">
+                      <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                        <h6 className="fw-bold mb-0">
+                          <i className="fas fa-wallet me-2" style={{ color: '#0f766e' }} />
+                          {t('payroll.allowances', 'Allowances')}
+                        </h6>
+                        <span className="text-success fw-bold">+{money(monthlyAllowances.total)}</span>
+                      </div>
+                      {monthlyAllowances.items.map((item, index) => (
+                        <div key={`${item.code || 'al'}-${index}`}
+                          className="d-flex justify-content-between align-items-center border-top py-2 small">
+                          <span>
+                            <span className="fw-semibold">{item.name}</span>
+                            <span className="text-muted ms-2">{describeBasis(item, t)}</span>
+                          </span>
+                          <span className="text-success fw-semibold">+{money(item.amount)}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
               </>
             )}
           </div>

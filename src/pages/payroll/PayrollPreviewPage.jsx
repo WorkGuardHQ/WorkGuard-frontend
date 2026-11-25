@@ -733,6 +733,7 @@ import {
 
 import AdvancesBreakdownCard from '../../components/payroll/advances/AdvancesBreakdownCard';
 
+import AllowancesBreakdownCard from '../../components/payroll/allowances/AllowancesBreakdownCard';
 
 import Toast from '../../components/ui/Toast';
 import '../../style/payroll-mobile.css';
@@ -937,6 +938,11 @@ const PayrollPreviewPage = () => {
                 {payroll.bonus?.total > 0 && (
                   <> + <span className="text-info">{payroll.bonus.total} Bonus</span></>
                 )}
+
+                                {payroll.allowances?.total > 0 && (
+                  <> + <span style={{ color: '#0f766e' }}>{payroll.allowances.total} Allowances</span></>
+                )}
+
                 {payroll.advances?.total > 0 && (
   <> − <span className="text-primary">{payroll.advances.total} Advances</span></>
 )}
@@ -1187,6 +1193,7 @@ const PayrollPreviewPage = () => {
             </div>
           )}
 
+<AllowancesBreakdownCard allowances={payroll.allowances} />
 
 <AdvancesBreakdownCard advances={payroll.advances} />
 
