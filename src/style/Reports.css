@@ -1572,3 +1572,5 @@
 .umr-inst-row--deducted     { background: #ecfdf5; }
 .umr-inst-row--cancelled    { background: #fef2f2; }
 .umr-inst-row--current td   { font-weight: 700; }
+.et-val-allowance   { color: #0f766e; font-weight: 600; }
+.cyr-td-allowances  { color: #0f766e; font-weight: 600; }

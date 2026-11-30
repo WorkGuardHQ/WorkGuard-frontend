@@ -3,6 +3,7 @@ import { useState }          from 'react';
 import { useTranslation }    from 'react-i18next';
 import { CompanyKpiCards }   from './ReportSummaryCards';
 import EmployeesTable from './EmployeesTable';
+import AllowancesByType from './AllowancesByType';
 import '../../style/Reports.css';
 
 function fmt(v, dec = 2) {
@@ -38,6 +39,7 @@ function MonthlyBreakdown({ months = [], yearTotals = {} }) {
 <th>{t('table.deductionsyear')}</th>
 <th>{t('table.overtimeyear')}</th>
 <th>{t('table.bonusyear')}</th>
+<th>{t('table.allowancesyear', { defaultValue: 'Allowances' })}</th>
 <th>{t('table.advancesyear', { defaultValue: 'Advances' })}</th> 
 
 <th>{t('table.netSalaryyear')}</th>
@@ -72,7 +74,7 @@ function MonthlyBreakdown({ months = [], yearTotals = {} }) {
 <td className="cyr-td-bonus">
   {fmt(mo.totals?.bonusTotal)}
 </td>
-
+<td className="cyr-td-allowances">{fmt(mo.totals?.allowancesTotal)}</td>
 <td className="cyr-td-advances">{fmt(mo.totals?.advancesTotal)}</td>  
 
 <td className="cyr-td-net">
@@ -103,6 +105,7 @@ function MonthlyBreakdown({ months = [], yearTotals = {} }) {
 <td>{fmt(yearTotals.overtimeTotal)}</td>
 
 <td>{fmt(yearTotals.bonusTotal)}</td>
+<td>{fmt(yearTotals.allowancesTotal)}</td>
 <td>{fmt(yearTotals.advancesTotal)}</td>
 <td>{fmt(yearTotals.netSalary)}</td>
 
@@ -130,7 +133,7 @@ export default function CompanyYearReport({ report, onPageChange, }) {
 
   if (!report) return null;
 
-  const { totals = {}, months = [], employees = [], meta = {}, advancesSummary ={} } = report;
+  const { totals = {}, months = [], employees = [], meta = {}, advancesSummary ={} , allowancesSummary = null } = report;
 
   return (
     <div>
@@ -179,6 +182,8 @@ export default function CompanyYearReport({ report, onPageChange, }) {
         advancesSummary={advancesSummary}
 
  />
+
+      <AllowancesByType summary={allowancesSummary} isYear />
 
       {/* Monthly breakdown */}
       <div className="report-section">

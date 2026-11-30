@@ -2,6 +2,8 @@
 import { useTranslation }  from 'react-i18next';
 import { CompanyKpiCards } from './ReportSummaryCards';
 import EmployeesTable      from './EmployeesTable';
+import AllowancesByType from './AllowancesByType';
+
 import '../../style/Reports.css';
 
 function fmt(v, dec = 2) {
@@ -128,7 +130,7 @@ export default function CompanyMonthReport({
   const { t } = useTranslation('companyReport');
   if (!report) return null;
 
-  const { totals={}, employees=[], rankings={}, skipped=[], meta={}, pagination , advancesSummary } = report;
+  const { totals={}, employees=[], rankings={}, skipped=[], meta={}, pagination , advancesSummary, allowancesSummary } = report;
   const { period } = report;
 
   const periodStr = period
@@ -184,6 +186,9 @@ TZ: {meta.timezone}
 
 />
 
+      <AllowancesByType summary={allowancesSummary} />
+
+      
       {/* Rankings */}
       <Rankings rankings={rankings} />
 

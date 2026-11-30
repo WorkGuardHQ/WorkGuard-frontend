@@ -32,11 +32,11 @@ export default function AssignmentsPanel({ types, activeTypes, branches, departm
 
   const [modal, setModal] = useState(null);   // { kind: 'create'|'bulk'|'revise'|'end'|'history', a? }
 
-  const load = useCallback(async (p = page) => {
+  const load = useCallback(async () => {
     try {
       setLoading(true);
       const res = await getAllowances({
-        page: p, limit: PAGE_SIZE,
+        page, limit: PAGE_SIZE,
         type: filters.type || undefined,
         scope: filters.scope || undefined,
         includeInactive: filters.includeInactive ? 'true' : undefined,
@@ -47,12 +47,12 @@ export default function AssignmentsPanel({ types, activeTypes, branches, departm
     } catch (err) {
       notify('error', apiError(err, t('allowance.err.load', 'Failed to load')).message);
     } finally { setLoading(false); }
-  }, [filters, page]);
+  }, [filters, page, notify, t]);
 
-  useEffect(() => { load(page); }, [load]);      // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { load(); }, [load]);
 
   const setF = (patch) => { setFilters((f) => ({ ...f, ...patch })); setPage(1); };
-  const refresh = () => { setModal(null); load(page); };
+  const refresh = () => { setModal(null); load(); };
   const scopeChoices = SCOPE_OPTIONS.filter((s) => isGlobal || ['branch', 'department', 'user'].includes(s.value));
 
   const ruleBadges = (a) => {
@@ -144,6 +144,9 @@ export default function AssignmentsPanel({ types, activeTypes, branches, departm
               )}
               {rows.map((a) => {
                 const st = statusOf(a, now);
+                // أدمن الفرع بيشوف global/role (قراءة فقط) لكن ما يقدرش يديرهم — فنخفي الأزرار بدل ما تطلع 403
+                const canManage = isGlobal || ['branch', 'department', 'user'].includes(a.scope);
+                const editable = a.active && canManage && !(a.toYM && a.toYM < now);   // المنتهي ما ينفعش تعديله/إنهاؤه
                 return (
                   <tr key={a._id} className={a.active ? '' : 'table-light text-muted'}>
                     <td>
@@ -165,7 +168,7 @@ export default function AssignmentsPanel({ types, activeTypes, branches, departm
                     <td className="small text-nowrap">{formatYM(a.fromYM)} → {a.toYM ? formatYM(a.toYM) : t('allowance.open', 'Open')}</td>
                     <td className="text-center"><span className={`badge ${st.cls}`}>{t(st.key, st.def)}</span></td>
                     <td className="text-center text-nowrap">
-                      {a.active && (
+                      {editable && (
                         <>
                           <button className="btn btn-sm btn-outline-primary me-1" title={t('allowance.revise', 'Change allowance')}
                             onClick={() => setModal({ kind: 'revise', a })}><i className="fas fa-pen" /></button>

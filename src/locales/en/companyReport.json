@@ -46,7 +46,8 @@
     "remoteDays":       "Remote Days",
     "onsiteDays":       "Onsite Days",
      "manualAdjustmentTotal": "Manual Adjustments",
-      "advancesTotal": "Salary Advances", "advancesOutstanding": "Outstanding Advances" 
+      "advancesTotal": "Salary Advances", "advancesOutstanding": "Outstanding Advances" ,
+      "allowancesTotal": "Total Allowances"
   },
   "payrollStatus": {
     "approved":      "Approved",
@@ -65,7 +66,16 @@
     "rankings":        "Rankings",
     "employeesList":   "Employees List",
     "monthlyBreakdown":"Monthly Breakdown",
-    "skipped":         "Skipped Employees"
+    "skipped":         "Skipped Employees",
+     "allowancesByType": "Allowances by Type"
+  },
+    "allowancesByType": {
+    "allowance": "Allowance",
+    "code": "Code",
+    "total": "Total",
+    "share": "Share",
+    "employees": "Employees",
+    "employeeMonths": "Employee-months"
   },
   "table": {
     "name":           "Name",
@@ -120,7 +130,9 @@
     "bonusyear": "Bonus",
     "netSalaryyear": "Net Salary",
     "netPercentageyear": "Net %",
-    "advances": "Advances", "advancesyear": "Advances", "advancesOutstanding": "Outstanding Adv." 
+    "advances": "Advances", "advancesyear": "Advances", "advancesOutstanding": "Outstanding Adv." ,
+      "allowances": "Allowances",
+    "allowancesyear": "Allowances"
   },
   "dayStatus": {
     "WORKING_DAY":          "Working",

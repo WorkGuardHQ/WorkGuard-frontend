@@ -253,6 +253,10 @@ else if (sortKey === 'overtimeTotal') {
   av = a.payroll?.overtime?.total ?? 0;
   bv = b.payroll?.overtime?.total ?? 0;
 }
+else if (sortKey === 'allowancesTotal') {
+  av = a.payroll?.allowances?.total ?? 0;
+  bv = b.payroll?.allowances?.total ?? 0;
+}
 else if (sortKey === 'advancesTotal') {
   av = a.payroll?.advances?.total ?? 0;
   bv = b.payroll?.advances?.total ?? 0;
@@ -307,6 +311,8 @@ else {
   skey="bonusTotal"
   {...thProps}
 />
+
+<SortTh label={t('table.allowances', { defaultValue: 'Allowances' })} skey="allowancesTotal" {...thProps} />
 
 <SortTh label={t('table.advances', { defaultValue: 'Advances' })} skey="advancesTotal" {...thProps} />
 <SortTh label={t('table.advancesOutstanding', { defaultValue: 'Outstanding Adv.' })} skey="advancesOutstanding" {...thProps} />
@@ -420,7 +426,10 @@ const branchStr =
                   <td className={(p?.bonus?.total ?? 0) > 0 ? 'et-val-bonus' : ''}>
                     {p ? fmt(p.bonus?.total, 2) : '—'}
                   </td>
-
+                  <td className={(p?.allowances?.total ?? 0) > 0 ? 'et-val-allowance' : ''}>
+                    {p ? fmt(p.allowances?.total, 2) : '—'}
+                  </td>
+                  
 <td className={(p?.advances?.total ?? 0) > 0 ? 'et-val-advance' : ''}>
   {p ? fmt(p.advances?.total, 2) : '—'}
 </td>

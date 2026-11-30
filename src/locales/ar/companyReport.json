@@ -45,7 +45,8 @@
     "remoteDays":       "أيام ريموت",
     "onsiteDays":       "أيام حضور",
     "manualAdjustmentTotal":"إجمالي التعديل اليدوي",
-    "advancesTotal": "السلف المخصومة", "advancesOutstanding": "السلف المتبقية"
+    "advancesTotal": "السلف المخصومة", "advancesOutstanding": "السلف المتبقية",
+    "allowancesTotal": "إجمالي البدلات"
   },
   "payrollStatus": {
     "approved":      "معتمد",
@@ -64,7 +65,8 @@
     "rankings":        "التصنيفات",
     "employeesList":   "قائمة الموظفين",
     "monthlyBreakdown":"التفصيل الشهري",
-    "skipped":         "موظفون استُثنوا"
+    "skipped":         "موظفون استُثنوا",
+    "allowancesByType": "البدلات حسب النوع"
   },
   "table": {
     "name":           "الاسم",
@@ -119,7 +121,9 @@
     "bonusyear": "إجمالي المكافآت",
     "netSalaryyear": "صافي الرواتب",
     "netPercentageyear": "نسبة الصافي",
-    "advances": "السلف", "advancesyear": "السلف", "advancesOutstanding": "المتبقي من السلف"
+    "advances": "السلف", "advancesyear": "السلف", "advancesOutstanding": "المتبقي من السلف",
+     "allowances": "البدلات",
+    "allowancesyear": "البدلات"
   },
   "dayStatus": {
     "WORKING_DAY":          "حضور",
@@ -128,6 +132,14 @@
     "LEAVE_UNPAID":         "إجازة غير مدفوعة",
     "NON_WORKING_DAY":      "يوم إجازة",
     "NO_DATA":              "لا يوجد"
+  },
+    "allowancesByType": {
+    "allowance": "البدل",
+    "code": "الكود",
+    "total": "الإجمالي",
+    "share": "النسبة",
+    "employees": "الموظفون",
+    "employeeMonths": "شهور الموظفين"
   },
   "otType": {
     "BEFORE_SHIFT":      "قبل الشيفت",

@@ -40,6 +40,8 @@ export function CompanyKpiCards({ totals = {}, empCount = 0 , multiBranch = 0, a
     { key: 'overtimeTotal',   val: fmt(totals.overtimeTotal, 2),       color: 'purple', icon: 'fa-bolt' },
     { key: 'bonusTotal',      val: fmt(totals.bonusTotal, 2),          color: 'purple', icon: 'fa-star' },
 
+        { key: 'allowancesTotal', val: fmt(totals.allowancesTotal, 2),     color: 'teal',   icon: 'fa-wallet', def: 'Total Allowances' },
+        
         { key: 'advancesTotal',   val: fmt(totals.advancesTotal, 2),   color: 'blue',   icon: 'fa-hand-holding-dollar' },
 
  {
@@ -74,7 +76,7 @@ export function CompanyKpiCards({ totals = {}, empCount = 0 , multiBranch = 0, a
         <div key={c.key} className={`kpi-card ${c.color}`} title={c.hint}>
           <div className="kpi-label">
             <i className={`fa-solid ${c.icon} me-1`} />
-            {t(`kpi.${c.key}`)}
+                        {t(`kpi.${c.key}`, c.def ?? c.key)}
           </div>
           <div className="kpi-value">{c.val}</div>
         </div>

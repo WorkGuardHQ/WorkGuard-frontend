@@ -5,6 +5,7 @@ import DailyDetailsTable from './DailyDetailsTable';
 import {
   formatDisplayDate,
 } from '../../helpers/timezone';
+import UserAllowancesDetail from './UserAllowancesDetail';
 import '../../style/Reports.css';
 
 /* ── utils ──────────────────────────────────────────────── */
@@ -181,6 +182,8 @@ function SalarySummary({ payrollRun }) {
     { label:'Base Salary',        value: p.baseSalary,             sign:'+', color:'#1e40af' },
     { label:'Overtime',           value: p.overtime?.total,         sign:'+', color:'#7c3aed', hide: !p.overtime?.total },
     { label:'Bonus',              value: p.bonus?.total,            sign:'+', color:'#059669', hide: !p.bonus?.total },
+    { label:'Allowances',         value: p.allowances?.total,       sign:'+', color:'#0f766e', hide: !p.allowances?.total },
+
     { label:'Deductions',         value: p.deductions?.total,       sign:'−', color:'#dc2626' },
     { label:'Salary Advances', value: p.advances?.total,   sign:'−', color:'#4f46e5', hide: !p.advances?.total },
   ];
@@ -1272,6 +1275,8 @@ const TZ = report?.timezone || 'UTC';
   //    fallback to any recalculated data
   const overtime = payrollRun?.overtime || null;
   const bonus    = payrollRun?.bonus    || null;
+    const allowances = payrollRun?.allowances || null;
+
   const deductions = payrollRun?.deductions || null;
   const details    = payrollRun?.details    || null;
 const attendancePolicies =
@@ -1285,6 +1290,8 @@ const bonusPolicies =
 
   const hasOT    = (overtime?.total || 0) > 0 || (overtime?.breakdown?.length || 0) > 0;
   const hasBonus = (bonus?.total    || 0) > 0 || (bonus?.breakdown?.length    || 0) > 0;
+
+    const hasAllowances = (allowances?.total || 0) > 0 || (allowances?.breakdown?.length || 0) > 0;
 
   return (
     <div className="user-month-report">
@@ -1409,6 +1416,17 @@ const bonusPolicies =
 />
       </Section>
 
+      {/* ── Allowances ── */}
+      <Section
+        title="Allowances"
+        icon={<i className="fa-solid fa-wallet" />}
+        color="#0f766e"
+        badge={hasAllowances ? `+ ${fmt(allowances?.total)}` : '0'}
+        defaultOpen={hasAllowances}
+      >
+        <UserAllowancesDetail allowances={allowances} />
+      </Section>
+      
 {/* Salary Advances" */}
 <Section
   title="Salary Advances"

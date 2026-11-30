@@ -1,6 +1,6 @@
 // src/components/payroll/allowances/BulkAssignModal.jsx
 // إسناد جماعي: Preview الأول (كام موظف + تعارضات) وبعدين تنفيذ atomic
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { previewBulkAllowance, bulkCreateAllowances } from '../../../services/allowance.api';
 import { currentYM, apiError } from '../../../helpers/allowanceHelpers';
@@ -23,6 +23,9 @@ export default function BulkAssignModal({ types, branches, departments, isGlobal
 
   const set = (patch) => { setForm((f) => ({ ...f, ...patch })); setPreview(null); };  // أي تغيير يلغي الـ preview القديم
 
+  // التخطي بيتفعّل بس لو فيه conflicts فعلاً في الـ preview الحالي
+  const skip = !!(preview?.conflicts > 0 && form.skipConflicts);
+
   const buildPayload = () => ({
     typeId: form.typeId,
     targets: {
@@ -35,7 +38,7 @@ export default function BulkAssignModal({ types, branches, departments, isGlobal
     rules: form.rules,
     fromYM: form.fromYM,
     toYM: form.toYM,
-    skipConflicts: form.skipConflicts,
+    skipConflicts: skip,
   });
 
   const problem = () => {
@@ -68,10 +71,7 @@ export default function BulkAssignModal({ types, branches, departments, isGlobal
     finally { setBusy(false); }
   };
 
-  // لو المستخدم غيّر skipConflicts بعد الـ preview، الأرقام لسه صحيحة — منلغيش الـ preview
-  useEffect(() => { if (preview && preview.conflicts === 0) setForm((f) => ({ ...f, skipConflicts: false })); }, [preview]);
-
-  const canExecute = preview && preview.willCreate > 0 && (preview.conflicts === 0 || form.skipConflicts);
+  const canExecute = preview && preview.willCreate > 0 && (preview.conflicts === 0 || skip);
 
   const modes = [
     { id: 'branch', key: 'allowance.bulk.branch', def: 'A branch' },
