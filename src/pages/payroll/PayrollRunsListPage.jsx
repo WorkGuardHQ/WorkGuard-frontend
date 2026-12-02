@@ -1231,6 +1231,13 @@ const allowancesLabel = t('payroll.allowances', { defaultValue: 'Allowances' });
     <i className="fas fa-hand-holding-usd me-1" />
     {t('payroll.advance.title', { defaultValue: 'Salary Advances' })}
   </button>
+
+   <button className="btn btn-outline-primary btn-sm" onClick={() => navigate('/admin/allowances')}>
+    <i className="fas fa-wallet me-1" />
+    {t('payroll.allowances', { defaultValue: 'Allowances' })}
+  </button>
+
+ 
 </div>
       </div>
 
