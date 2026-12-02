@@ -1,6 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { useEffect, lazy, Suspense } from 'react';
-
+import MobileBottomNav from './components/MobileBottomNav';
 import {
   RequireAuth,
   RequireAdmin,
@@ -526,6 +526,7 @@ function App() {
           </Suspense>
         </div>
         {!isNoFooterRoute && <AppFooter />}
+        {!isNoNavbarRoute && localStorage.getItem('token') && <MobileBottomNav />}
       </>
     );
   }

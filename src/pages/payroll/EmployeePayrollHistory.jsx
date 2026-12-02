@@ -9,7 +9,7 @@ import { useTranslation }      from 'react-i18next';
 import { getPayrollRuns, getMyPayrollRuns } from '../../services/payroll.api';
   import MyPayrollDailyModal from './MyPayrollDailyModal';
  import MyAdvancesSection from '../../components/payroll/advances/MyAdvancesSection';
-
+import BodyPortal from '../../components/common/BodyPortal';
 
 import '../../style/employee-payroll-history.css';
 const fmt = (n) =>
@@ -252,15 +252,17 @@ const openRun = (run) => {
         )}
       </div>
 
-      {/* {self && <div className="px-4 pb-4"><MyAdvancesSection /></div>}
+      {/* {self && <div className="px-4 pb-4"><MyAdvancesSection /></div>} */}
       
-          {dailyRun && (
-         <MyPayrollDailyModal
-           runId={dailyRun.id}
-           monthLabel={dailyRun.label}
-           onClose={() => setDailyRun(null)}
-         />
-       )} */}
+        {dailyRun && (
+  <BodyPortal>
+    <MyPayrollDailyModal
+      runId={dailyRun.id}
+      monthLabel={dailyRun.label}
+      onClose={() => setDailyRun(null)}
+    />
+  </BodyPortal>
+)}
     </div>
   );
 };
