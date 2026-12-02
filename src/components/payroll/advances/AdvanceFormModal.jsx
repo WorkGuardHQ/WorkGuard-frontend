@@ -17,11 +17,11 @@ const MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
 /**
  * settings → { maxInstallmentPercent, maxInstallments }  (from GET /salary-advances/settings)
  */
-export default function AdvanceFormModal({ settings, onClose, onCreated }) {
+export default function AdvanceFormModal({ settings, initialEmployee = null,  onClose, onCreated }) {
   const tr = useAdvanceT();
   const start = useMemo(defaultStartPeriod, []);
 
-  const [employee, setEmployee] = useState(null);
+  const [employee, setEmployee] = useState(initialEmployee);
   const [amount, setAmount] = useState('');
   const [count, setCount] = useState('1');
   const [year, setYear] = useState(String(start.year));
@@ -113,7 +113,10 @@ export default function AdvanceFormModal({ settings, onClose, onCreated }) {
         <div className="row g-3">
           <div className="col-12">
             <label className="form-label small fw-semibold mb-1">{tr('form.employee', 'Employee')}</label>
-            <EmployeePicker value={employee} onChange={setEmployee} autoFocus />
+            {/* <EmployeePicker value={employee} onChange={setEmployee} autoFocus /> */}
+
+            <EmployeePicker value={employee} onChange={setEmployee} autoFocus={!initialEmployee} disabled={!!initialEmployee} />
+
           </div>
 
           <div className="col-6">

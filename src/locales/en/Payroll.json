@@ -419,5 +419,27 @@
     "LATE": "Late Arrival",
     
     "EARLY_LEAVE": "Early Departure"
+  },
+  "advance": {
+
+  "userSection": {
+  "title": "Salary advances",
+  "new": "New advance",
+  "details": "Details",
+  "loading": "Loading...",
+  "empty": "No salary advances for this employee yet.",
+  "disabled": "Salary advances are disabled for this company",
+  "forbidden": "You don't have permission to view this employee's advances.",
+  "stats": { "total": "Total advanced", "pending": "Needs action" },
+  "filter": { "all": "All" },
+  "toast": {
+    "approved": "Request approved. Record the disbursement once the money is paid.",
+    "rejected": "Request rejected.",
+    "disbursed": "Disbursement recorded.",
+    "cancelled": "Advance cancelled.",
+    "created": "Advance created.",
+    "draftsUpdated": "{{count}} draft payroll(s) updated."
+  }
+}
   }
 }

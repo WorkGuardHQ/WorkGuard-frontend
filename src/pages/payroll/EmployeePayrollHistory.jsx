@@ -252,7 +252,7 @@ const openRun = (run) => {
         )}
       </div>
 
-      {self && <div className="px-4 pb-4"><MyAdvancesSection /></div>}
+      {/* {self && <div className="px-4 pb-4"><MyAdvancesSection /></div>}
       
           {dailyRun && (
          <MyPayrollDailyModal
@@ -260,7 +260,7 @@ const openRun = (run) => {
            monthLabel={dailyRun.label}
            onClose={() => setDailyRun(null)}
          />
-       )}
+       )} */}
     </div>
   );
 };

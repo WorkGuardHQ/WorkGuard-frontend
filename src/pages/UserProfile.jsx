@@ -27,6 +27,9 @@ const UserDevices = lazy(() =>
 const MyAdvancesSection = lazy(() =>
   import('../components/payroll/advances/MyAdvancesSection')
 );
+const UserAdvancesSection = lazy(() =>
+  import('../components/payroll/advances/UserAdvancesSection')
+);
 
 // import EmployeePayrollHistory          from './payroll/EmployeePayrollHistory';
 const EmployeePayrollHistory = lazy(() =>
@@ -333,7 +336,19 @@ useRegisterOverlay(!!detailsDate, closeDetails);
 
             </Section>)}
 
-
+{!isViewControlOwnProfile && (
+  <Section
+    id="advances"
+    forceOpen={openAdvances}
+    icon="fas fa-hand-holding-usd"
+    title={t("SalaryAdvances", "Salary Advances")}
+    accent="#0ea5e9"
+  >
+    <Suspense fallback={<div>Loading...</div>}>
+      <UserAdvancesSection userId={user._id} user={user} />
+    </Suspense>
+  </Section>
+)}
 
            </div>
         )}
