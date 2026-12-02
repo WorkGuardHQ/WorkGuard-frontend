@@ -87,7 +87,33 @@
   height: 17px;
   padding: 0 4px;
   border-radius: 20px;
-  background: #0fb760;
+  background: #0bf5f5;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 17px;
+  text-align: center;
+  border: 2px solid var(--mbn-bg, #fff);
+  z-index: 2;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+.mbn-icon-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mbn-badge {
+  position: absolute;
+  top: -9px;
+  right: -12px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 20px;
+  background: #04a804;
   color: #fff;
   font-size: 10px;
   font-weight: 800;

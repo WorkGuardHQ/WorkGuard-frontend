@@ -57,11 +57,11 @@
 // }
 
 
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { isAdmin, isViewControlOnly } from '../helpers/auth';
-import { getDashboardStats } from "../services/admin.api";
+import useDashboardStats from '../hooks/useDashboardStats';
 import '../style/MobileBottomNav.css';
 
 export default function MobileBottomNav() {
@@ -69,35 +69,7 @@ export default function MobileBottomNav() {
   const admin = isAdmin();
   const viewControlOnly = isViewControlOnly();
 
-  const [attendanceCount, setAttendanceCount] = useState(0);
-
-  // Fetch attendance count and refresh every 60 seconds
-  useEffect(() => {
-    if (!admin) return;
-
-    let mounted = true;
-
-    const fetchStats = async () => {
-      try {
-        const res = await getDashboardStats();
-
-        if (mounted) {
-          setAttendanceCount(res.data?.checkedInNow ?? 0);
-        }
-      } catch (error) {
-        console.error('Failed to fetch dashboard stats:', error);
-      }
-    };
-
-    fetchStats();
-
-    const interval = setInterval(fetchStats, 60000);
-
-    return () => {
-      mounted = false;
-      clearInterval(interval);
-    };
-  }, [admin]);
+  const stats = useDashboardStats();
 
   const items = [
     !viewControlOnly && {
@@ -117,7 +89,7 @@ export default function MobileBottomNav() {
       icon: 'fa-solid fa-clipboard-check',
       label: t('emp.attendance'),
       end: false,
-      badge: attendanceCount,
+      badge: stats?.checkedInNow,
     },
     !viewControlOnly && {
       to: '/my-leaves',
@@ -155,12 +127,8 @@ export default function MobileBottomNav() {
             {item.badge > 0 && (
               <span
                 className="mbn-badge"
-                title={t('stats.checkedInNow', {
-                  num: item.badge,
-                })}
-                aria-label={t('stats.checkedInNow', {
-                  num: item.badge,
-                })}
+                title={t('stats.checkedInNow', { num: item.badge })}
+                aria-label={t('stats.checkedInNow', { num: item.badge })}
               >
                 {item.badge}
               </span>
