@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
-
+import { useSearchParams } from 'react-router-dom';
 import { getOvertimeEntries ,getOvertimeStats }  from '../services/Overtime & Bonus/overtimeEntry.api';
 import OvertimeEntryTable      from '../components/overtimeEntry/OvertimeEntryTable';
 import OvertimeEntryFilters    from '../components/overtimeEntry/OvertimeEntryFilters';
@@ -32,7 +32,15 @@ const OvertimeEntriesPage = () => {
 
   const [entries,setEntries] = useState([]);
   const [loading,setLoading] = useState(true);
-  const [filters, setFilters] = useState(DEFAULT_FILTERS);
+
+  const [searchParams] = useSearchParams();
+const initialStatus = ['pending', 'approved', 'rejected'].includes(searchParams.get('status'))
+  ? searchParams.get('status') : '';
+
+const [filters, setFilters] = useState({ ...DEFAULT_FILTERS, status: initialStatus });
+const [activeType, setActiveType] = useState(initialStatus === 'pending' ? 'PENDING' : null);
+
+  // const [filters, setFilters] = useState(DEFAULT_FILTERS);
  const [pagination, setPagination] = useState({
   page: 1,
   total: 0,
@@ -42,7 +50,7 @@ const OvertimeEntriesPage = () => {
 });
   const [showModal,  setShowModal]  = useState(false);
   const [toast,      setToast]      = useState(null);
-  const [activeType, setActiveType] = useState(null);
+  // const [activeType, setActiveType] = useState(null);
 const [statsData, setStatsData] = useState({});
 
 // const loadStats = async ()=>{
@@ -101,7 +109,13 @@ const stats = [
     color: 'primary',
     typeKey: null
   },
-
+{
+  label: t('overtimeEntry.statuses.pending'),
+  value: statsData?.pendingEntries || 0,
+  icon: 'fa-hourglass-half',
+  color: 'warning',
+  typeKey: 'PENDING'
+},
   {
     label: t('overtimeEntry.types.EXCEPTIONAL'),
     value: statsData?.exceptionalEntries || 0,
@@ -147,7 +161,10 @@ const handleStatClick = (typeKey) => {
 
     return;
   }
-
+if (newType === 'PENDING') {
+  setFilters({ ...DEFAULT_FILTERS, status: 'pending' });
+  return;
+}
   if (newType === 'EXCEPTIONAL') {
 
     setFilters(prev => ({
@@ -239,7 +256,10 @@ const showToast = (toastData) => {
         <OvertimeEntryTable
           entries={entries}
           loading={loading}
+            filters={filters}
+  pendingCount={statsData?.pendingEntries || 0}
           onReload={() => loadEntries(pagination.page)}
+          
           // onToast={setToast}
           onToast={showToast}
         />

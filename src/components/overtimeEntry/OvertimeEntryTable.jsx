@@ -1,12 +1,15 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+
 import { useTranslation } from 'react-i18next';
 import {
   formatDisplayDate
 } from '../../helpers/timezone';
 
-import { deleteOvertimeEntry } from '../../services/Overtime & Bonus/overtimeEntry.api';
-import ProfileAvatar from '../common/ProfileAvatar';
+import { deleteOvertimeEntry , approveOvertimeEntry, rejectOvertimeEntry,
+  bulkApproveOvertime, bulkRejectOvertime} from '../../services/Overtime & Bonus/overtimeEntry.api';
 
+import ProfileAvatar from '../common/ProfileAvatar';
+import RejectReasonModal from './RejectReasonModal';
 import { TypeBadge, StatusBadge, SourceBadge } from './OvertimeEntryBadges';
 import '../../style/OvertimeEntryTable.css';
 
@@ -27,10 +30,108 @@ export default function OvertimeEntryTable({
   entries = [],
   loading,
   onReload,
-  onToast
+  onToast,
+  filters = {},
+  pendingCount = 0
 }) {
   const { t }  = useTranslation('overtimeEntry');
   const [actionLoading, setActionLoading] = useState(null);
+
+
+  const [selected, setSelected]         = useState(new Set());
+const [rejectTarget, setRejectTarget] = useState(null); // { ids, single }
+
+// أي تحديث للبيانات يمسح الاختيار
+useEffect(() => { setSelected(new Set()); }, [entries]);
+
+const pendingOnPage = entries.filter(e => e.status === 'pending');
+
+const toggleOne = (id) => setSelected(prev => {
+  const next = new Set(prev);
+  next.has(id) ? next.delete(id) : next.add(id);
+  return next;
+});
+
+const toggleAllOnPage = () => setSelected(prev =>
+  prev.size === pendingOnPage.length ? new Set() : new Set(pendingOnPage.map(e => e._id))
+);
+
+const errMsg = (err) => err?.response?.data?.message || t('overtimeEntry.actionError');
+
+const reportBulk = (res, okKey) => {
+  const parts = [t(okKey, { count: res.updated })];
+  if (res.skippedLocked) parts.push(t('overtimeEntry.skippedLocked', { count: res.skippedLocked }));
+  if (res.hasMore)       parts.push(t('overtimeEntry.hasMore'));
+
+  const hasWarning = res.skippedLocked || res.hasMore;
+  onToast({
+    type: hasWarning ? 'warning' : 'success',
+    message: parts.join(' — '),
+  });
+};
+
+/* ── موظف واحد: اعتماد ── */
+const handleApproveOne = async (entry) => {
+  setActionLoading(entry._id);
+  try {
+    await approveOvertimeEntry(entry._id);
+    onToast({ type: 'success', message: t('overtimeEntry.approved') });
+    onReload();
+  } catch (err) {
+    onToast({ type: 'error', message: errMsg(err) });
+  } finally { setActionLoading(null); }
+};
+
+/* ── اعتماد المحدد ── */
+const handleApproveSelected = async () => {
+  setActionLoading('bulk');
+  try {
+    const res = await bulkApproveOvertime({ entryIds: [...selected] });
+    reportBulk(res, 'overtimeEntry.approvedCount');
+    onReload();
+  } catch (err) {
+    onToast({ type: 'error', message: errMsg(err) });
+  } finally { setActionLoading(null); }
+};
+
+/* ── اعتماد كل الـ Pending (بنطاق التاريخ فقط) ── */
+const handleApproveAll = () => {
+  onToast({
+    type: 'warning',
+    message: t('overtimeEntry.confirmApproveAll', { count: pendingCount }),
+    onConfirm: async () => {
+      setActionLoading('bulk');
+      try {
+        const res = await bulkApproveOvertime({
+          allPending: true, dateFrom: filters.dateFrom || undefined, dateTo: filters.dateTo || undefined,
+        });
+        reportBulk(res, 'overtimeEntry.approvedCount');
+        onReload();
+      } catch (err) {
+        onToast({ type: 'error', message: errMsg(err) });
+      } finally { setActionLoading(null); }
+    }
+  });
+};
+
+/* ── رفض (واحد أو محدد) عبر المودال ── */
+const submitReject = async (reason) => {
+  const target = rejectTarget;
+  setActionLoading('reject');
+  try {
+    if (target.single) {
+      await rejectOvertimeEntry(target.ids[0], reason);
+      onToast({ type: 'success', message: t('overtimeEntry.rejected') });
+    } else {
+      const res = await bulkRejectOvertime({ entryIds: target.ids, reason });
+      reportBulk(res, 'overtimeEntry.rejectedCount');
+    }
+    setRejectTarget(null);
+    onReload();
+  } catch (err) {
+    onToast({ type: 'error', message: errMsg(err) });
+  } finally { setActionLoading(null); }
+};
 
   //timezone helper
 const getEntryTimezone = (entry) => {
@@ -93,7 +194,7 @@ const getEntryTimezone = (entry) => {
           <div className="table-responsive">
             <table className="table table-hover mb-0 oet-skel">
               <thead className="table-light">
-                <tr>{[...Array(8)].map((_, i) => (
+                <tr>{[...Array(10)].map((_, i) => (
                   <th key={i}><div className="placeholder-glow"><span className="placeholder col-8" /></div></th>
                 ))}</tr>
               </thead>
@@ -125,20 +226,87 @@ const getEntryTimezone = (entry) => {
     );
   }
 
+
+
+  const renderActions = (entry) => {
+  const busy = actionLoading === entry._id || actionLoading === 'bulk';
+
+  if (entry.status === 'pending') return (
+    <div className="btn-group btn-group-sm">
+      <button className="btn btn-outline-success" disabled={busy}
+        onClick={() => handleApproveOne(entry)} title={t('overtimeEntry.approve')}>
+        {actionLoading === entry._id ? <span className="spinner-border spinner-border-sm" /> : <i className="fas fa-check" />}
+      </button>
+      <button className="btn btn-outline-danger" disabled={busy}
+        onClick={() => setRejectTarget({ ids: [entry._id], single: true })} title={t('overtimeEntry.reject')}>
+        <i className="fas fa-times" />
+      </button>
+    </div>
+  );
+
+  if (entry.status === 'rejected') return (
+    <button className="btn btn-sm btn-outline-success" disabled={busy}
+      onClick={() => handleApproveOne(entry)} title={t('overtimeEntry.approve')}>
+      <i className="fas fa-check" />
+    </button>
+  );
+
+  if (entry.type === 'EXCEPTIONAL' && entry.source === 'manual') return (
+    <button className="btn btn-sm btn-outline-danger" onClick={() => handleDelete(entry)}
+      disabled={actionLoading === entry._id} title={t('overtimeEntry.delete')}>
+      {actionLoading === entry._id ? <span className="spinner-border spinner-border-sm" /> : <i className="fas fa-trash" />}
+    </button>
+  );
+
+  return <span className="text-muted small">—</span>;
+};
+
   /* =========================
      Table
   ========================= */
   return (
     <div className="card shadow-sm oet">
       <div className="card-body p-0">
+
+        {pendingCount > 0 && (
+  <div className="d-flex flex-wrap align-items-center gap-2 p-3 border-bottom bg-warning-subtle">
+    <span className="small fw-semibold">
+      <i className="fas fa-hourglass-half me-1" />
+      {t('overtimeEntry.pendingBanner', { count: pendingCount })}
+    </span>
+    <div className="ms-auto d-flex flex-wrap gap-2">
+      <button className="btn btn-sm btn-success" disabled={!selected.size || !!actionLoading}
+        onClick={handleApproveSelected}>
+        <i className="fas fa-check me-1" />{t('overtimeEntry.approveSelected', { count: selected.size })}
+      </button>
+      <button className="btn btn-sm btn-outline-danger" disabled={!selected.size || !!actionLoading}
+        onClick={() => setRejectTarget({ ids: [...selected], single: false })}>
+        <i className="fas fa-times me-1" />{t('overtimeEntry.rejectSelected', { count: selected.size })}
+      </button>
+      <button className="btn btn-sm btn-outline-success" disabled={!!actionLoading}
+        onClick={handleApproveAll}>
+        {t('overtimeEntry.approveAllPending')}
+      </button>
+    </div>
+  </div>
+)}
+
         <div className="table-responsive">
           <table className="table table-hover align-middle mb-0 oet-table">
             <thead className="table-light">
               <tr>
+                <th style={{ width: 36 }}>
+  {pendingOnPage.length > 0 && (
+    <input type="checkbox" className="form-check-input"
+      checked={selected.size === pendingOnPage.length}
+      onChange={toggleAllOnPage} />
+  )}
+</th>
                 <th>{t('overtimeEntry.table.employee')}</th>
                 <th>{t('overtimeEntry.table.date')}</th>
                 <th>{t('overtimeEntry.table.type')}</th>
                 <th>{t('overtimeEntry.table.source')}</th>
+                <th>{t('overtimeEntry.table.status')}</th>
                 <th className="text-center">{t('overtimeEntry.table.minutes')}</th>
                 <th className="text-center">{t('overtimeEntry.table.multiplier')}</th>
                 <th className="text-end">{t('overtimeEntry.table.amount')}</th>
@@ -150,6 +318,13 @@ const getEntryTimezone = (entry) => {
             <tbody>
               {entries.map(entry => (
                 <tr key={entry._id}>
+
+<td>
+  {entry.status === 'pending' && (
+    <input type="checkbox" className="form-check-input"
+      checked={selected.has(entry._id)} onChange={() => toggleOne(entry._id)} />
+  )}
+</td>
 
                   {/* Employee */}
                   <td>
@@ -242,6 +417,15 @@ const getEntryTimezone = (entry) => {
                   {/* Source */}
                   <td data-label={t('overtimeEntry.table.source')}><SourceBadge source={entry.source} /></td>
 
+<td data-label={t('overtimeEntry.table.status')}>
+  <StatusBadge status={entry.status} />
+  {entry.status === 'rejected' && entry.rejectedReason && (
+    <div className="text-muted" style={{ fontSize: 11 }} title={entry.rejectedReason}>
+      {entry.rejectedReason.length > 25 ? entry.rejectedReason.slice(0, 25) + '…' : entry.rejectedReason}
+    </div>
+  )}
+</td>
+
                   {/* Minutes */}
                   <td className="text-center" data-label={t('overtimeEntry.table.minutes')}>
                     {entry.type === 'EXCEPTIONAL' ? (
@@ -288,8 +472,8 @@ const getEntryTimezone = (entry) => {
                   </td>
 
                   {/* Actions */}
-                  <td className="text-center">
-                    {/* Delete — بس للـ EXCEPTIONAL manual */}
+                  {/* <td className="text-center">
+                   
                     {entry.type === 'EXCEPTIONAL' && entry.source === 'manual' ? (
                       <button
                         className="btn btn-sm btn-outline-danger"
@@ -304,14 +488,23 @@ const getEntryTimezone = (entry) => {
                     ) : (
                       <span className="text-muted small">—</span>
                     )}
-                  </td>
-
+                  </td> */}
+<td className="text-center">{renderActions(entry)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       </div>
+
+      <RejectReasonModal
+  show={!!rejectTarget}
+  count={rejectTarget?.ids.length || 1}
+  loading={actionLoading === 'reject'}
+  onClose={() => setRejectTarget(null)}
+  onSubmit={submitReject}
+/>
+
     </div>
   );
 }

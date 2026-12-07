@@ -37,7 +37,7 @@ const QUICK_ACTIONS = [
 
 const ADMIN_MODULES = [
   { id: 'leaves',           icon: 'fa-umbrella-beach',  color: '#14B8A6', path: '/admin/leaves',statKey: 'pendingLeaves' },
-  { id: 'overtimeEntries',  icon: 'fa-tasks',           color: '#F59E0B', path: '/admin/overtime-entries' },
+  { id: 'overtimeEntries',  icon: 'fa-tasks',           color: '#F59E0B', path: '/admin/overtime-entries', statKey: 'pendingOvertime' },
   { id: 'devices',          icon: 'fa-desktop',          color: '#38BDF8', path: '/admin/devices' , statKey: 'pendingDevices'},
   { id: 'payroll',          icon: 'fa-money-bill-wave', color: '#10B981', path: '/payroll' },
   
@@ -67,6 +67,7 @@ const STAT_TOOLTIP_KEYS = {
   pendingLeaves:   'stats.pendingLeaves',
   pendingDevices:  'stats.pendingDevices',
   pendingAdvances: 'stats.pendingAdvances',
+  pendingOvertime: 'stats.pendingOvertime',
 };
 /* ══════════════════════════════════════════════════════════════════════════════
    Component

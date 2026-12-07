@@ -8,7 +8,8 @@
   "activeEmployees": "{{num}} active employee(s)",
   "pendingLeaves": "{{num}} leave request(s) pending approval",
   "pendingDevices": "{{num}} device(s) awaiting approval" ,
-  "pendingAdvances": "{{num}} advance request(s) waiting for review"
+  "pendingAdvances": "{{num}} advance request(s) waiting for review",
+  "pendingOvertime": "{{num}} pending overtime entries"
 },
   "quickActions": {
     "activeEmployees": "Active employees" ,

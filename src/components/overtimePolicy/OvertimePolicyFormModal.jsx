@@ -50,6 +50,7 @@ const defaultForm = () => ({
   scopeId:    '',
   scopeLabel: '',
   nightShift: { startTime: '22:00', endTime: '06:00' },
+  approvalMode: 'auto',
   rules: {
     beforeShift:     defaultShiftRule(),
     afterShiftDay:   defaultShiftRule(),
@@ -105,6 +106,8 @@ const resolvedTimezone = isEdit
         //scopeLabel: '',
         scopeLabel: editingPolicy.scopeName || '',
         nightShift: editingPolicy.nightShift || { startTime: '22:00', endTime: '06:00' },
+         approvalMode: editingPolicy.approvalMode || 'auto',
+
         rules: {
           beforeShift:     { ...defaultShiftRule(),                    ...(editingPolicy.rules?.beforeShift     || {}) },
           afterShiftDay:   { ...defaultShiftRule(),                    ...(editingPolicy.rules?.afterShiftDay   || {}) },
@@ -249,6 +252,7 @@ if (form.name.trim().length < 3)
       const payload = {
         name:       form.name.trim(),
         nightShift: form.nightShift,
+         approvalMode: form.approvalMode,
         rules:      buildRulesPayload(),
         monthlyCap: {
           enabled:  form.monthlyCap.enabled,
@@ -552,6 +556,29 @@ const timezoneSource = isEdit
                   </div>
                 </div>
               </div>
+
+{/* ── Approval Mode ── */}
+<div className="mb-4">
+  <h6 className="fw-semibold mb-2">
+    <i className="fas fa-user-check me-2 text-success" />
+    {t('overtimePolicy.fields.approvalMode')}
+  </h6>
+  <div className="form-check form-switch mb-1">
+    <input
+      className="form-check-input"
+      type="checkbox"
+      id="approvalMode"
+      checked={form.approvalMode === 'manual'}
+      onChange={e => setField('approvalMode', e.target.checked ? 'manual' : 'auto')}
+    />
+    <label className="form-check-label small" htmlFor="approvalMode">
+      {t('overtimePolicy.fields.approvalManual')}
+    </label>
+  </div>
+  <div className="text-muted small">
+    {t('overtimePolicy.fields.approvalHint')}
+  </div>
+</div>
 
               {/* ── OT Rules ── */}
               <div className="mb-4">

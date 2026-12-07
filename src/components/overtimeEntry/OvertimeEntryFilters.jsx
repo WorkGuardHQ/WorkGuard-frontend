@@ -86,6 +86,19 @@ export default function OvertimeEntryFilters({
             </select>
           </div>
 
+{/* Status */}
+<div className="col-6 col-md-2">
+  <label className="form-label small">{t('overtimeEntry.filters.status')}</label>
+  <select className="form-select form-select-sm"
+    value={filters.status || ''}
+    onChange={e => onChange('status', e.target.value)}>
+    <option value="">{t('overtimeEntry.filters.allStatuses')}</option>
+    {['pending', 'approved', 'rejected'].map(s => (
+      <option key={s} value={s}>{t(`overtimeEntry.statuses.${s}`)}</option>
+    ))}
+  </select>
+</div>
+
           {/* Date From */}
           <div className="col-6 col-md-2">
             <label className="form-label small">{t('overtimeEntry.filters.dateFrom')}</label>

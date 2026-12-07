@@ -8,7 +8,8 @@
   "activeEmployees": "{{num}} موظف نشط",
   "pendingLeaves": "{{num}} طلب إجازة بانتظار الموافقة",
    "pendingDevices": "{{num}} جهاز بانتظار الموافقة" ,
-    "pendingAdvances": "{{num}} طلب سلفة في انتظار المراجعة"
+    "pendingAdvances": "{{num}} طلب سلفة في انتظار المراجعة",
+    "pendingOvertime": "{{num}} طلبات أوفرتايم معلقة"
 },
   "quickActions": {
      "activeEmployees": "الموظفين على رأس العمل",

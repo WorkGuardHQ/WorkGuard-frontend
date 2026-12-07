@@ -33,6 +33,9 @@
     "scope": "Scope",
     "scopeId": "Scope Target",
     "isActive": "Active",
+    "approvalMode":"Overtime approval",
+    "approvalManual":"Requires admin approval",
+    "approvalHint":"When enabled, automatic overtime stays pending and is not paid until approved",
     "version": "Version",
     "nightShiftStart": "Night Shift Start",
     "nightShiftEnd": "Night Shift End",
@@ -90,6 +93,9 @@
     "afterShiftNight": "After Shift Night OT applies when checkout falls within the night window",
     "weeklyOff": "Weekend OT is for employees who attend on their weekly day off",
     "holiday": "Holiday OT is for employees who attend on official holidays",
-   "cap": "Monthly cap: maximum overtime hours counted per month — any hours exceeding the cap are unpaid. When the cap is exceeded, each entry is reduced by the same ratio. Example: cap is 10 hours, employee worked 4 hours before shift and 16 hours after = 20 actual hours → each entry is paid at half: 2 hours before shift + 8 hours after shift"
+   "cap": "Monthly cap: maximum overtime hours counted per month — any hours exceeding the cap are unpaid. When the cap is exceeded, each entry is reduced by the same ratio. Example: cap is 10 hours, employee worked 4 hours before shift and 16 hours after = 20 actual hours → each entry is paid at half: 2 hours before shift + 8 hours after shift",
+   "approval":"Manual approval: entries stay pending and are not paid until an admin approves"
   }
+  ,
+  "approvalManualBadge":"Needs approval"
 }}

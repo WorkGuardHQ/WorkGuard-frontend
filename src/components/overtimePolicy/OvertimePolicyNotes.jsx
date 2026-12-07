@@ -19,6 +19,8 @@ export default function OvertimePolicyNotes() {
     { icon: 'fa-calendar-times',  key: 'weeklyOff',       color: 'success' },
     { icon: 'fa-umbrella-beach',  key: 'holiday',         color: 'danger' },
     { icon: 'fa-hourglass-half',  key: 'cap',             color: 'warning' },
+        { icon: 'fa-hourglass-half',  key: 'cap',             color: 'warning' },
+    { icon: 'fa-user-check',      key: 'approval',        color: 'success' },
   ];
 
   return (

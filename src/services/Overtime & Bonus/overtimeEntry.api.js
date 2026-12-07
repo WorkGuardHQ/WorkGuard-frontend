@@ -66,3 +66,16 @@ export const deleteOvertimeEntry = async (id) => {
   const { data } = await apiDelete(`/overtime-entries/${id}`);
   return data;
 };
+
+
+export const bulkApproveOvertime =async(payload)=>{
+const {data} =await apiPost('/overtime-entries/bulk-approve', payload);
+return data;
+
+
+}
+
+export const bulkRejectOvertime  =async(payload)=>{
+const {data} =await apiPost('/overtime-entries/bulk-reject', payload);
+return data;
+}

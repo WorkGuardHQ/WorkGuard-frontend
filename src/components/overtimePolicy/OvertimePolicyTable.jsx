@@ -215,6 +215,13 @@ export default function OvertimePolicyTable({
                     {/* Name */}
                     <td data-label={t('overtimePolicy.table.name')}>
                       <div className="fw-semibold">{policy.name}</div>
+
+                      {policy.approvalMode === 'manual' && (
+    <span className="badge bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25 mt-1">
+      <i className="fas fa-user-check me-1" />
+      {t('overtimePolicy.approvalManualBadge')}
+    </span>
+  )}
                     </td>
 
                     {/* Scope */}
