@@ -1553,7 +1553,55 @@
   "tooLarge": "يجب ألا يتجاوز حجم الصورة 2 ميجابايت"
 },
 "originalHireDate":"تاريخ التوظيف الأصلي",
-"SalaryAdvances":"السلف"
+"SalaryAdvances":"السلف",
+"history": {
+  "title": "سجل التغييرات",
+  "allFields": "كل الحقول",
+  "empty": "لا توجد تغييرات مسجلة",
+  "loadFailed": "فشل تحميل السجل",
+  "when": "التاريخ والوقت",
+  "field": "الحقل",
+  "change": "التغيير",
+  "by": "بواسطة",
+  "entityType": "النوع", "entity": { "user": "الموظفين", "department": "الأقسام" },
+  "employee": "الموظف", "allEmployees": "كل الموظفين (اكتب للبحث)",
+"department": "القسم", "allDepartments": "كل الأقسام",
+"from": "من", "to": "إلى",
+  "export": "تصدير Excel",
+  "deleted": "(محذوف)",
+  "departmentDeleted": "تم حذف القسم",
+  "yes": "نعم",
+  "no": "لا",
+  "source": { "admin": "مسؤول", "bulk_import": "استيراد", "system": "النظام" },
+  "becameManager": "أصبح مديرًا لقسم {{name}}",
+"removedManager": "لم يعد مديرًا لقسم {{name}}",
+  "fields": {
+    "salary": "الراتب",
+    "birthDate": "تاريخ الميلاد",
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "role": "الدور",
+    "phone": "الهاتف",
+    "address": "العنوان",
+    "branches": "الفروع",
+    "departments": "الأقسام",
+    "manager": "المدير",
+    "managedDepartment": "إدارة الأقسام",
+    "workStartTime": "بداية الشيفت",
+    "workEndTime": "نهاية الشيفت",
+    "workingDaysNames": "أيام العمل",
+    "workingHoursPerDay": "ساعات العمل يوميًا",
+    "requiredWorkingDays": "أيام العمل المطلوبة",
+    "isNightShift": "شيفت ليلي",
+    "workTimezone": "المنطقة الزمنية للعمل",
+    "allowedTransitMinutes": "دقائق الانتقال المسموحة",
+    "isFullyRemote": "عمل عن بُعد بالكامل",
+    "allowRemoteAbsence": "السماح بالغياب عن بُعد",
+    "workforceParticipation": "حالة المشاركة في القوى العاملة"
+  }
+},
+"birthDate": "تاريخ الميلاد",
+"managesDepartments": "يدير الأقسام"
 }
 
 

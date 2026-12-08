@@ -328,7 +328,7 @@
 }
 
 /* decorative corner circle */
-.att-stat-card::after {
+/* .att-stat-card::after {
   content: '';
   position: absolute;
   right: -14px; top: -14px;
@@ -336,7 +336,7 @@
   border-radius: 50%;
   opacity: .06;
   background: currentColor;
-}
+} */
 
 .att-stat-icon {
   width: 42px; height: 42px;
@@ -856,16 +856,7 @@
   overflow: hidden;
 }
 
-/* decorative ring */
-.att-modal-header::after {
-  content: '';
-  position: absolute;
-  right: -40px; top: -40px;
-  width: 160px; height: 160px;
-  border: 32px solid rgba(255,255,255,.04);
-  border-radius: 50%;
-  pointer-events: none;
-}
+
 
 .att-modal-avatar {
   width: 42px; height: 42px;

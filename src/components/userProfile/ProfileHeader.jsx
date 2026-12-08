@@ -255,7 +255,7 @@
 // src/components/userProfile/
 import { useTranslation } from 'react-i18next';
 import { employmentStatusMap } from '../../helpers/userHelpers';
-import { formatDisplayDate } from '../../helpers/timezone';
+import { formatDisplayDate,formatCalendarDate  } from '../../helpers/timezone';
 import ProfileAvatar from '../common/ProfileAvatar';
 import AvatarUploader from './AvatarUploader';
 
@@ -433,6 +433,18 @@ export default function UserHeader({ user, isAdmin, isViewControlOwnProfile = fa
               </bdi>
             </Row>
           )}
+
+          {user.birthDate && (
+  <Row icon="fa-cake-candles" label={t('birthDate')}>
+    <bdi>{formatCalendarDate(user.birthDate)}</bdi>
+  </Row>
+)}
+{user.managedDepartments?.length > 0 && (
+  <Row icon="fa-user-tie" label={t('managesDepartments')}>
+    <bdi>{user.managedDepartments.map((d) => d.name).join(', ')}</bdi>
+  </Row>
+)}
+
           {adminScopeLabel && (
             <Row icon="fa-shield-halved" label={t('adminScope')}>
               <bdi>{adminScopeLabel}</bdi>

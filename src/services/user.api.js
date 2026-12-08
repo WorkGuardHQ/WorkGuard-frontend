@@ -209,5 +209,9 @@ export const uploadMyAvatar = (blob) => {
   return apiPutFile('/users/me/avatar', form);
 };
 
-/** 🗑️ Remove my avatar */
+/** Remove my avatar */
 export const removeMyAvatar = () => apiDelete('/users/me/avatar');
+
+/**get user history */
+export const getUserHistory = (userId, params = {}) =>
+  apiGet(`/users/${userId}/history`, { params });

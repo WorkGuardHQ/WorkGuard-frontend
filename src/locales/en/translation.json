@@ -1642,5 +1642,33 @@
   "invalidType": "Only JPEG, PNG or WebP images are allowed",
   "tooLarge": "Image must be 2MB or smaller"
 },
-"originalHireDate":"Original Hire Date"
+"originalHireDate":"Original Hire Date",
+"history": {
+  "title": "Change History", "allFields": "All fields", "empty": "No changes recorded",
+  "loadFailed": "Failed to load history", "when": "When", "field": "Field", "change": "Change",
+  "by": "Changed by", "deleted": "(deleted)", "departmentDeleted": "Department was deleted",
+  "entityType": "Type",
+   "entity": { "user": "Employees",
+   "department": "Departments" },
+   "employee": "Employee", "allEmployees": "All employees (type to search)",
+"department": "Department", "allDepartments": "All departments",
+"from": "From", "to": "To",
+  "export": "Export Excel",
+  "source": { "admin": "Admin", "bulk_import": "Import", "system": "System" },
+  "becameManager": "Became manager of {{name}}",
+"removedManager": "No longer manager of {{name}}",
+  "fields": {
+    "salary": "Salary", "birthDate": "Birth date", "name": "Name", "email": "Email", "role": "Role",
+    "phone": "Phone", "address": "Address", "branches": "Branches", "departments": "Departments",
+    "manager": "Manager", "workStartTime": "Shift start", "workEndTime": "Shift end",
+    "managedDepartment": "Department management",
+    "workingDaysNames": "Working days", "workingHoursPerDay": "Hours/day",
+    "requiredWorkingDays": "Required days", "isNightShift": "Night shift", "workTimezone": "Work timezone",
+    "allowedTransitMinutes": "Transit allowance", "isFullyRemote": "Fully remote",
+    "allowRemoteAbsence": "Remote absence", "workforceParticipation": "Workforce status",
+    "yes": "Yes", 
+    "no": "No"
+  }
+},
+"birthDate": "Birth date", "managesDepartments": "Manages"
 }

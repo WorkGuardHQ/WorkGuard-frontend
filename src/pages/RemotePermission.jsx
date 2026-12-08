@@ -216,7 +216,7 @@ const showToast = (type, message, onConfirm = null) => {
 
   return (
     <div className="remote-permission-container">
-      <div className="container">
+      
         <div className="permission-card">
 
           {/* Header */}
@@ -266,7 +266,7 @@ const showToast = (type, message, onConfirm = null) => {
           </ul>
 
           {/* Tab Content */}
-          <div className="p-4">
+          <div className="p-3">
             {activeTab === 'single' && (
               <SinglePermission
                 selectedUser={selectedUser}
@@ -324,7 +324,7 @@ const showToast = (type, message, onConfirm = null) => {
             )}
           </div>
         </div>
-      </div>
+     
 
       {/* ── Bulk Result Modal — يظهر فقط لو في تخطيات ── */}
       {bulkResult && (

@@ -4,7 +4,8 @@
   "tabs": {
     "companyMonth": "تقرير شهري",
     "companyYear":  "تقرير سنوي",
-    "employee":     "موظف"
+    "employee":     "موظف",
+    "history": "سجل التغييرات"
   },
   "filters": {
     "year":          "السنة",

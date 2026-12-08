@@ -9,6 +9,7 @@ import ReportFilters from '../components/reports/ReportFilters';
 import CompanyMonthReport  from '../components/reports/CompanyMonthReport';
 import CompanyYearReport   from '../components/reports/CompanyYearReport';
 import UserMonthReport     from '../components/reports/UserMonthReport';
+import HistoryReport from '../components/reports/HistoryReport';
 
 import {
   getCompanyMonthReport,  downloadCompanyMonthPdf,  downloadCompanyMonthExcel,
@@ -26,6 +27,8 @@ const TABS = [
   { key: 'companyMonth', icon: 'fa-calendar-day' },
   { key: 'companyYear',  icon: 'fa-calendar'      },
   { key: 'employee',     icon: 'fa-user-tie'       },
+    { key: 'history',      icon: 'fa-clock-rotate-left' },
+
 ];
 
 function getAdminScopeFromToken() {
@@ -212,6 +215,8 @@ fetchReport(
 }
   }, [lastParams, fetchReport]);
 
+const isHistory = activeTab === 'history';
+
   /* ── Render ──────────────────────────────────────────── */
   return (
     <div className="reports-page" dir={isRTL ? 'rtl' : 'ltr'}>
@@ -238,6 +243,8 @@ fetchReport(
         ))}
       </div>
 
+{!isHistory && (
+
       <ReportFilters
         activeTab={activeTab}
         branches={branches}
@@ -249,22 +256,23 @@ fetchReport(
         loading={loading}
         downloadLoading={dlLoading}
       />
+)}
 
-      {loading && (
+      {!isHistory && loading && (
         <div className="report-loading">
           <i className="fa-solid fa-spinner fa-spin fa-lg" />
           {t('filters.generating')}
         </div>
       )}
 
-      {!loading && !report && (
+      {!isHistory && !loading && !report && (
         <div className="report-empty">
           <i className="fa-solid fa-chart-column" />
           <p>{t('empty.selectFilters')}</p>
         </div>
       )}
 
-      {!loading && report && (
+      {!isHistory && !loading && report && (
         <>
           {activeTab === 'companyMonth' && (
             <CompanyMonthReport
@@ -273,6 +281,8 @@ fetchReport(
               onPageChange={handlePageChange}
             />
           )}
+     
+
           {activeTab === 'companyYear' && (
             <CompanyYearReport
               report={report}
@@ -286,6 +296,9 @@ fetchReport(
         </>
       )}
 
+    {isHistory && (
+  <HistoryReport departments={departments} onError={showError} />
+)}
       <Toast
         show={toast.show}
         message={toast.message}

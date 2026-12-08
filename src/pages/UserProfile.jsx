@@ -4,7 +4,9 @@ import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useRegisterOverlay } from "../helpers/keyboardActions";
 import { isViewControlOnly } from '../helpers/auth';
-import { getProfile, getUserById } from '../services/user.api';
+import { getProfile, getUserById ,getUserHistory } from '../services/user.api';
+
+
 import { getUserMonthlyReport }    from '../services/admin.api';
 import { getAttendanceDayDetails } from '../services/admin.api';
 import { getUserDevices }          from '../services/device.api';
@@ -30,19 +32,25 @@ const MyAdvancesSection = lazy(() =>
 const UserAdvancesSection = lazy(() =>
   import('../components/payroll/advances/UserAdvancesSection')
 );
+const HistoryTimeline = lazy(() => import('../components/history/HistoryTimeline'));
 
 // import EmployeePayrollHistory          from './payroll/EmployeePayrollHistory';
 const EmployeePayrollHistory = lazy(() =>
   import('./payroll/EmployeePayrollHistory')
 );
+
 import UserAssignedAttendancePolicies  from '../components/userProfile/UserAssignedAttendancePolicies';
 
 import '../style/UserProfile.css';
 
 const PAGE_SIZE = 7;
 
-function Section({ icon, title, badge, defaultOpen = false, forceOpen = false, id, children, accent = '#6366f1', className = ''  }) {
+function Section({ icon, title, badge, defaultOpen = false, forceOpen = false, lazyMount = false, id, children, accent = '#6366f1', className = ''  }) {
    const [open, setOpen] = useState(defaultOpen || forceOpen);
+
+     const [everOpened, setEverOpened] = useState(open);
+
+       useEffect(() => { if (open) setEverOpened(true); }, [open]);
 
      // لو اتفعّل forceOpen بعد أول render (تغيّر الـ hash)
   useEffect(() => { if (forceOpen) setOpen(true); }, [forceOpen]);
@@ -63,7 +71,7 @@ function Section({ icon, title, badge, defaultOpen = false, forceOpen = false, i
         </span>
       </button>
       <div className={`up-section__body ${open ? 'up-section__body--open' : ''}`}>
-        <div className="up-section__content">{children}</div>
+         <div className="up-section__content">{(!lazyMount || everOpened) && children}</div>
       </div>
     </div>
   );
@@ -316,6 +324,8 @@ useRegisterOverlay(!!detailsDate, closeDetails);
             <Section icon="fas fa-shield-alt" title={t("AttendancePolicies")} accent="#0ea5e9">
               <UserAssignedAttendancePolicies userId={user._id} />
             </Section>)}
+
+
             {!isViewControlOwnProfile && (
             <Section icon="fas fa-file-invoice-dollar"
              title={t("PayrollHistory")} accent="#10b981">
@@ -335,6 +345,17 @@ useRegisterOverlay(!!detailsDate, closeDetails);
 </Suspense>
 
             </Section>)}
+
+
+
+{!isViewControlOwnProfile && (
+  <Section lazyMount icon="fas fa-clock-rotate-left" title={t('history.title')} accent="#64748b">
+    <Suspense fallback={<div>Loading...</div>}>
+      <HistoryTimeline fetcher={getUserHistory} entityId={user._id} exportUrl={`/users/${user._id}/history`}/>
+    </Suspense>
+  </Section>
+)}
+
 
 {!isViewControlOwnProfile && (
   <Section

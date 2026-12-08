@@ -64,6 +64,7 @@ const DEFAULTS = {
   allowedTransitMinutes:0,
   adminScopeType:       'BRANCH',
   adminScopeBranches:   [],
+  birthDate: '',
 };
 
 /* ══════════════════════════════════════════════════════════════════════════════
@@ -275,6 +276,7 @@ if (
         departments:          form.departments,
         phone:                form.phone,
         address:              form.address,
+        birthDate: form.birthDate || undefined,
         // salary:               Number(form.salary),
         // workingDaysNames:     form.workingDaysNames,
         // workStartTime:        fmtTime(form.workStartTime),
@@ -492,7 +494,20 @@ if (
                   onChange={e => set('address', e.target.value)} />
               </div>
 
-           
+           <div className="col-md-4 mb-3">
+  <label className="form-label">
+    {t('addEmployee.fields.birthDate')}
+    <span className="badge bg-secondary ms-2" style={{ fontSize: 10 }}>
+      {t('common.optional') || 'Optional'}
+    </span>
+  </label>
+  <input
+    type="date" className="form-control"
+    value={form.birthDate}
+    max={new Date().toISOString().slice(0, 10)}
+    onChange={e => set('birthDate', e.target.value)}
+  />
+</div>
 
 {!isViewControlSelected && (
   <div className="col-md-4 mb-3">

@@ -2,11 +2,18 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useRegisterOverlay } from '../../helpers/keyboardActions';
 
-import { getDepartments, deactivateDepartment, reactivateDepartment, deleteDepartment } from '../../services/department.api';
+import { getDepartments, deactivateDepartment, reactivateDepartment, deleteDepartment, getDepartmentHistory } from '../../services/department.api';
 import DepartmentFormModal from '../../components/department/DepartmentFormModal';
 import AssignEmployeesModal from '../../components/department/AssignEmployeesModal';
+
+import HistoryTimeline from '../../components/history/HistoryTimeline';
+import {DEPARTMENT_FIELDS} from '../../components/history/historyConstants';
+
+import ProfileAvatar from '../../components/common/ProfileAvatar';
 import Toast from '../../components/ui/Toast';
 import '../../style/departments.css';
+
+
 
 const DepartmentsPage = () => {
   const { t } = useTranslation('department');
@@ -25,6 +32,9 @@ const DepartmentsPage = () => {
   const [toast, setToast] = useState(null);
   const [confirmDelete, setConfirmDelete] = useState(null);
 
+const [historyDept, setHistoryDept] = useState(null);
+
+useRegisterOverlay(!!historyDept, () => setHistoryDept(null));
 
   //closeFormModal
   const closeFormModal = () => {
@@ -51,7 +61,7 @@ useRegisterOverlay(showAssignModal, closeAssignModal);
     try {
       setLoading(true);
       const res = await getDepartments({ limit: 50 });
-      console.table(res.data.departments);
+     
 
       setDepartments(res.data?.departments || []);
     } catch {
@@ -309,21 +319,29 @@ useRegisterOverlay(showAssignModal, closeAssignModal);
 
                         {/* Manager */}
                         <td>
-                          {dept.manager ? (
-                            <div className="d-flex align-items-center gap-2">
-                              <div
-                                className="rounded-circle bg-primary text-muted d-flex align-items-center justify-content-center dept-avatar-manager"
-                              >
-                                {dept.manager.name?.[0]?.toUpperCase() || '?'}
-                              </div>
-                              <div>
-                                <div className="small fw-semibold">{dept.manager.name}</div>
-                                <div className="text-muted dept-text-fs-11">{dept.manager.email}</div>
-                              </div>
-                            </div>
-                          ) : (
-                            <span className="text-muted small">{t('departments.page.noManager')}</span>
-                          )}
+                        
+{dept.manager ? (
+  <div className="d-flex align-items-center gap-2">
+    <ProfileAvatar
+  name={dept.manager.name}
+  src={dept.manager.avatar?.sm}
+  userId={dept.manager._id}
+  size={48}
+/>
+
+    <div>
+      <div className="small fw-semibold">{dept.manager.name}</div>
+      <div className="text-muted dept-text-fs-11">
+        {dept.manager.email}
+      </div>
+    </div>
+  </div>
+) : (
+  <span className="text-muted small">
+    {t('departments.page.noManager')}
+  </span>
+)}
+
                         </td>
 
                         {/* Employee Count */}
@@ -361,6 +379,11 @@ useRegisterOverlay(showAssignModal, closeAssignModal);
                             >
                               <i className="fas fa-user-plus" />
                             </button>
+
+<button className="btn btn-sm btn-outline-secondary" title={t('departments.actions.history')}
+        onClick={() => setHistoryDept(dept)}>
+  <i className="fas fa-clock-rotate-left" />
+</button>
 
                             {/* Edit */}
                             <button
@@ -489,6 +512,29 @@ useRegisterOverlay(showAssignModal, closeAssignModal);
           />
         )}
 
+{historyDept && (
+  <>
+    <div className="modal-backdrop fade show dept-modal-backdrop" onClick={() => setHistoryDept(null)} />
+    <div className="modal fade show d-block dept-modal">
+      <div className="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div className="modal-content">
+          <div className="modal-header">
+            <h6 className="modal-title">{t('departments.history.title', { name: historyDept.name })}</h6>
+            <button className="btn-close" onClick={() => setHistoryDept(null)} />
+          </div>
+          <div className="modal-body">
+           <HistoryTimeline
+  fetcher={getDepartmentHistory}
+  entityId={historyDept._id}
+  fields={DEPARTMENT_FIELDS}
+  exportUrl={`/departments/${historyDept._id}/history`}
+/>
+          </div>
+        </div>
+      </div>
+    </div>
+  </>
+)}
         {/* Toast */}
         {toast && (
           <Toast

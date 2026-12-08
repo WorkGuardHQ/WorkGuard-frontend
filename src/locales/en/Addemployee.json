@@ -76,6 +76,7 @@
     "phone":           "Phone Number",
     "address":         "Address",
     "salary":          "Monthly Salary",
+    "birthDate":       "Birth Date",
     "workingDays":     "Working Days",
     "workStartTime":   "Work Start Time",
     "workEndTime":     "Work End Time",

@@ -61,6 +61,7 @@
     "phone":           "رقم الهاتف",
     "address":         "العنوان",
     "salary":          "الراتب الشهري",
+    "birthDate":       "تاريخ الميلاد",
     "workingDays":     "أيام العمل",
     "workStartTime":   "وقت بدء العمل",
     "workEndTime":     "وقت انتهاء العمل",

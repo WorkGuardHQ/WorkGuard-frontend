@@ -4,6 +4,9 @@ import { assignEmployees, removeEmployee } from '../../services/department.api';
 import { searchUsers,getDepartmentUsers } from '../../services/user.api';
 import { getBranchLookup } from '../../services/branch.api';
 // import { apiGet } from '../../helpers/api';
+
+import ProfileAvatar from '../common/ProfileAvatar';
+
 import Toast from '../ui/Toast';
 import '../../style/departments.css';
 
@@ -188,12 +191,7 @@ showToast(t('departments.assignModal.assignedToast', { name: user.name }), "succ
   setDeptBranchFilter('');
 }, [dept._id]);
 
-  const Avatar = ({ name, color = '#0d6efd' }) => (
-    <div className="rounded-circle d-flex align-items-center justify-content-center text-white flex-shrink-0 assign-avatar"
-      style={{ background: color }}>
-      {name?.[0]?.toUpperCase() || '?'}
-    </div>
-  );
+  
 
   return (
     <>
@@ -245,7 +243,12 @@ showToast(t('departments.assignModal.assignedToast', { name: user.name }), "succ
                       {assignedEmployees.map(user => (
                         <div key={user._id} className="d-flex align-items-center justify-content-between p-2 rounded mb-1 bg-primary bg-opacity-10">
                           <div className="d-flex align-items-center gap-2">
-                            <Avatar name={user.name} color="#0d6efd" />
+                           <ProfileAvatar
+  name={user.name}
+  src={user.avatar?.sm}
+  userId={user._id}
+  size={40}
+/>
                             <div>
                               <div className="fw-semibold small">{user.name}</div>
                               <div className="text-muted assign-text-fs-11">{user.email}</div>
@@ -337,7 +340,12 @@ showToast(t('departments.assignModal.assignedToast', { name: user.name }), "succ
                         <div key={user._id}
                           className={`d-flex align-items-center justify-content-between p-2 rounded mb-1 ${isAssigned ? 'bg-success bg-opacity-10' : 'bg-light'}`}>
                           <div className="d-flex align-items-center gap-2">
-                            <Avatar name={user.name} color={isAssigned ? '#198754' : '#6c757d'} />
+                            <ProfileAvatar
+  name={user.name}
+  src={user.avatar?.sm}
+  userId={user._id}
+  size={40}
+/>
                             <div>
                               <div className="fw-semibold small">
                                 {user.name}

@@ -5,7 +5,9 @@
   "tabs": {
     "companyMonth": "Company Month",
     "companyYear":  "Company Year",
-    "employee":     "Employee"
+    "employee":     "Employee",
+    "history": "Change History"
+
   },
   "filters": {
     "year":          "Year",

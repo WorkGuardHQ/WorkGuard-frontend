@@ -24,6 +24,7 @@
     "originalEmploymentStartDateNote":      "Set this only if the employee actually joined before their WorkGuard tracking started (migration case). Leave empty to clear it.",
     "address":         "Address",
     "salary":          "Monthly Salary",
+    "birthDate":       "Birth Date",
     "workingDays":     "Working Days",
     "workStartTime":   "Work Start Time",
     "workEndTime":     "Work End Time",

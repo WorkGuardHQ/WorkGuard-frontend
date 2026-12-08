@@ -72,3 +72,7 @@ export const assignEmployees = (departmentId, userIds) => {
 export const removeEmployee = (departmentId, userId) => {
   return apiDelete(`/departments/${departmentId}/employees/${userId}`);
 };
+
+
+export const getDepartmentHistory = (departmentId, params = {}) =>
+  apiGet(`/departments/${departmentId}/history`, { params });

@@ -146,6 +146,7 @@ setOriginalHireDateFromServer(user.originalEmploymentStartDate || null);
             : '',
           phone:    user.phone   || '',
           address:  user.address   || '',
+          birthDate: user.birthDate ? String(user.birthDate).slice(0, 10) : '',
           salary:  user.salary   || '',
           branches: (user.branches    || []).map(b => b._id || b),
           departments: (user.departments || []).map(d => d._id || d),
@@ -420,6 +421,7 @@ ev.preventDefault();
         email:                 form.email,
         phone:                 form.phone,
         address:               form.address,
+        birthDate: form.birthDate || null,
         // salary:                Number(form.salary),
           salary:               isViewControlSelected ? 0 : Number(form.salary),
         // ✅ نبعت الحقل ده بس لو المستخدم فعليًا غيّره — منعًا لإعادة كتابته
@@ -669,6 +671,17 @@ allowedTransitMinutes: isViewControlSelected
                 <input className="form-control" value={form.address}
                   onChange={e => set('address', e.target.value)} />
               </div>
+
+<div className="col-md-4 mb-3">
+  <label className="form-label">{t('fields.birthDate')}</label>
+  <input
+    type="date"
+    className="form-control"
+    value={form.birthDate}
+    max={new Date().toISOString().slice(0, 10)}
+    onChange={e => set('birthDate', e.target.value)}
+  />
+</div>
 
 <div className="col-md-4 mb-3">
   <label className="form-label">

@@ -10,6 +10,7 @@
       "noDepartmentsFound": "No departments found",
       "createFirst": "Create First Department"
     },
+
     "stats": {
       "total": "Total Departments",
       "active": "Active",
@@ -29,8 +30,11 @@
       "edit": "Edit",
       "deactivate": "Deactivate",
       "reactivate": "Reactivate",
-      "delete": "Delete"
+      "delete": "Delete",
+      "history": "Change history"
     },
+     "history": { "title": "Change history — {{name}}" }
+,
     "confirm": {
       "deleteTitle": "🗑️ Delete Department",
       "deactivateTitle": "⏸️ Deactivate Department",

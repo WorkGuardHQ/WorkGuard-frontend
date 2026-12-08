@@ -4,13 +4,15 @@ import Toast from '../ui/Toast';
 import { createDepartment, updateDepartment } from '../../services/department.api';
 import { getBranchLookup } from '../../services/branch.api';
 import { searchUsers } from '../../services/user.api';
+import ProfileAvatar from '../common/ProfileAvatar';
 import '../../style/departments.css';
 const initialForm = {
   name: '',
   description: '',
   branches: [],
   manager: '',
-  managerName: ''
+  managerName: '',
+  managerAvatar: ''
 };
 
 const DepartmentFormModal = ({ show, editingDept, onClose, onSuccess }) => {
@@ -45,7 +47,8 @@ const DepartmentFormModal = ({ show, editingDept, onClose, onSuccess }) => {
         description: editingDept.description || '',
         branches: editingDept.branches?.map(b => b._id || b) || [],
         manager: editingDept.manager?._id || editingDept.manager || '',
-        managerName: editingDept.manager?.name || ''
+        managerName: editingDept.manager?.name || '',
+        managerAvatar: editingDept.manager?.avatar?.sm || ''
       });
     } else {
       setForm(initialForm);
@@ -95,14 +98,20 @@ const DepartmentFormModal = ({ show, editingDept, onClose, onSuccess }) => {
   };
 
   const selectManager = (user) => {
-    setForm(prev => ({ ...prev, manager: user._id, managerName: user.name }));
-    setShowManagerSearch(false);
-    setManagerSearch('');
-    setManagerResults([]);
-  };
+  setForm(prev => ({
+    ...prev,
+    manager: user._id,
+    managerName: user.name,
+    managerAvatar: user.avatar?.sm || ''
+  }));
+
+  setShowManagerSearch(false);
+  setManagerSearch('');
+  setManagerResults([]);
+};
 
   const clearManager = () => {
-    setForm(prev => ({ ...prev, manager: '', managerName: '' }));
+    setForm(prev => ({ ...prev, manager: '', managerName: '', managerAvatar: '' }));
   };
 
   const submit = async () => {
@@ -208,9 +217,12 @@ const DepartmentFormModal = ({ show, editingDept, onClose, onSuccess }) => {
                 {form.manager ? (
                   <div className="d-flex align-items-center justify-content-between p-2 rounded bg-primary bg-opacity-10 mb-2">
                     <div className="d-flex align-items-center gap-2">
-                      <div className="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center flex-shrink-0 form-avatar">
-                        {form.managerName?.[0]?.toUpperCase() || '?'}
-                      </div>
+                      <ProfileAvatar
+  name={form.managerName}
+  src={form.managerAvatar}
+  userId={form.manager}
+  size={40}
+/>
                       <div>
                         <div className="fw-semibold small">{form.managerName}</div>
                         <div className="text-muted form-text-fs-11">{t('departments.formModal.selectedAsManager')}</div>
@@ -271,9 +283,12 @@ const DepartmentFormModal = ({ show, editingDept, onClose, onSuccess }) => {
                             className="d-flex align-items-center justify-content-between p-2 rounded mb-1 bg-white border form-manager-result-item"
                             onClick={() => selectManager(user)}>
                             <div className="d-flex align-items-center gap-2">
-                              <div className="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center flex-shrink-0 form-avatar-sm">
-                                {user.name?.[0]?.toUpperCase() || '?'}
-                              </div>
+                              <ProfileAvatar
+                                name={user.name}
+                                src={user.avatar?.sm}
+                                userId={user._id}
+                                size={40}
+                              />
                               <div>
                                 <div className="small fw-semibold">{user.name}</div>
                                 <div className="text-muted form-text-fs-11">{user.email}</div>

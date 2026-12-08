@@ -10,6 +10,8 @@
       "noDepartmentsFound": "لا توجد أقسام",
       "createFirst": "إنشاء أول قسم"
     },
+      
+  "history": { "title": "سجل تغييرات قسم {{name}}" },
     "stats": {
       "total": "إجمالي الأقسام",
       "active": "نشط",
@@ -29,7 +31,8 @@
       "edit": "تعديل",
       "deactivate": "إلغاء التفعيل",
       "reactivate": "إعادة التفعيل",
-      "delete": "حذف"
+      "delete": "حذف",
+      "history": "سجل التغييرات"
     },
     "confirm": {
       "deleteTitle": "🗑️ حذف القسم",

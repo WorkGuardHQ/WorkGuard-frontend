@@ -120,3 +120,11 @@ export const downloadUserMonthExcel = (userId, params = {}) =>
       format: 'excel',
     })}`
   );
+
+
+
+export const getHistoryReport = (params = {}) =>
+  apiGet(`/reports/history?${toQuery(params)}`);
+
+export const downloadHistoryExcel = (params = {}) =>
+  downloadReportFile(`/reports/history?${toQuery({ ...params, format: 'excel' })}`);
