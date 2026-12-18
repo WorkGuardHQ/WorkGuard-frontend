@@ -100,7 +100,7 @@ useEffect(() => {
           <div className="logo-fallback" style={{ display: 'none' }}>
             WorkGuard
           </div>
-          <h2 className="card-title">{t('login')}</h2>
+          <h2 className="card-title">{t('login', 'Login')}</h2>
         </div>
       
         <form onSubmit={handleSubmit}>
@@ -109,7 +109,7 @@ useEffect(() => {
 
   <div className="mb-3 login-field">
     <label className="form-label">
-      {t('email')}
+      {t('email','Email')}
     </label>
 
     <div className="input-group">
@@ -131,7 +131,7 @@ useEffect(() => {
 
   <div className="mb-3 login-field">
     <label className="form-label">
-      {t('password')}
+      {t('password','Password')}
     </label>
 
     <div className="input-group">
@@ -168,7 +168,7 @@ useEffect(() => {
 </div>
 
           <button type="submit" className="btn btn-success w-100 animate-button">
-            <i className="fas fa-sign-in-alt me-2"></i>{t('login')}
+            <i className="fas fa-sign-in-alt me-2"></i>{t('login', 'Login')}
           </button>
           <div className="text-center mt-3">
             <button
@@ -176,7 +176,7 @@ useEffect(() => {
               className="btn btn-link forgot-password-link"
               onClick={() => setShowModal(true)}
             >
-              {t('forgotPassword.title')}
+              {t('forgotPassword.title','Forgot Password')}
             </button>
           </div>
         </form>
@@ -188,7 +188,7 @@ useEffect(() => {
           <div className="modal-dialog modal-dialog-centered">
             <div className="modal-content glass-card">
               <div className="modal-header">
-                <h5 className="modal-title">{t('resetPassword')}</h5>
+                <h5 className="modal-title">{t('resetPassword','Reset Password')}</h5>
                 <button
                   type="button"
                   className="btn-close btn"
@@ -198,7 +198,7 @@ useEffect(() => {
               <div className="modal-body">
                 <form onSubmit={handleResetSubmit}>
                   <div className="mb-3">
-                    <label className="form-label">{t('email')}</label>
+                    <label className="form-label">{t('email','Email')}</label>
                     <div className="input-group">
                       <span className="input-group-text">
                         <i className="fas fa-envelope"></i>
@@ -213,7 +213,7 @@ useEffect(() => {
                     </div>
                   </div>
                   <button type="submit" className="btn btn-success w-100 animate-button">
-                    <i className="fas fa-paper-plane me-2"></i>{t('submit')}
+                    <i className="fas fa-paper-plane me-2"></i>{t('submit','Submit')}
                   </button>
                 </form>
               </div>
