@@ -215,3 +215,21 @@ export const removeMyAvatar = () => apiDelete('/users/me/avatar');
 /**get user history */
 export const getUserHistory = (userId, params = {}) =>
   apiGet(`/users/${userId}/history`, { params });
+
+
+export const getUserPayment = (id) => apiGet(`/users/${id}/payment`);
+
+
+export const revealUserIban = (id) => apiPost(`/users/${id}/payment/reveal`);
+
+
+export const getEmployeeCodeSettings = () => apiGet('/users/employee-code/settings');
+
+export const updateEmployeeCodeSettings = (data) => apiPut('/users/employee-code/settings', data);
+
+export const updateBaseCurrency = (currency) => apiPut('/users/currency/settings', { currency });
+
+export const setNationalId    = (id, value) => apiPut(`/users/${id}/national-id`, { value }).then((r) => r.data);
+export const revealNationalId = (id)        => apiPost(`/users/${id}/national-id/reveal`).then((r) => r.data);
+
+// export const updateBaseCurrency = (data) => apiPut('/users/currency/settings', data);

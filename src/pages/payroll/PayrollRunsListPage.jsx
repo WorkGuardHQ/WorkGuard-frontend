@@ -824,7 +824,7 @@ function StatsBar({ stats, loading }) {
 }
 
 /* ── Bulk Result Modal ── */
-function BulkResultModal({ result, onClose, onContinue, continuing, t }) {
+function BulkResultModal({ result, onClose, onContinue, continuing, t,onOpenRegister }) {
   if (!result) return null;
   const { summary, results = [], pagination } = result;
   const successKey = summary.generated != null ? 'generated' : 'approved';
@@ -916,6 +916,11 @@ function BulkResultModal({ result, onClose, onContinue, continuing, t }) {
             </div>
           </div>
           <div className="modal-footer">
+            {summary.approved != null && summary.approved > 0 && onOpenRegister && (
+  <button className="btn btn-outline-info me-auto" onClick={onOpenRegister}>
+    <i className="fas fa-file-export me-1" />Export register & attach proof
+  </button>
+)}
             <button className="btn btn-secondary" onClick={onClose}>Close</button>
           </div>
         </div>
@@ -1516,6 +1521,7 @@ const allowancesLabel = t('payroll.allowances', { defaultValue: 'Allowances' });
           onContinue={continueBulk}
           continuing={bulkLoading}
           t={t}
+          onOpenRegister={() => navigate(`/reports/payroll-register?year=${filters.year}&month=${filters.month}`)}
         />
       )}
 

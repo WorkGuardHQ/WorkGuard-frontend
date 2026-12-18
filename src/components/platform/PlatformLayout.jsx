@@ -124,7 +124,7 @@ export default function PlatformLayout({ children }) {
                     <img
               src={logo}
               alt="WorkGuard HR"
-              className="platform-login-logo"
+              className="platform-logo"
             />
              {/* WorkGuard */}
           </div>

@@ -1,408 +1,38 @@
-/* ===================================
-   NAVBAR - PROFESSIONAL MODERN DESIGN
-   =================================== */
+/* ==========================================================================
+   WORKGUARD NAVBAR
+   1. المتغيرات      2. البار واللوجو     3. اللينكات والقوائم
+   4. أزرار الأكشن   5. اللغة            6. الإشعارات
+   7. بادج الحضور    8. موبايل وتابلت (≤991)   9. إشعارات الموبايل (≤767)
+   ========================================================================== */
 
-/* === Main Navbar === */
-/* .modern-navbar {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.189);
-  padding: 0.75rem 0;
-  transition: all 0.3s ease;
-  backdrop-filter: blur(10px);
+/* ===== 1. المتغيرات ===== */
+:root {
+  --wg-navy:         #0a2048;
+  --wg-navy-deep:    #071a3a;
+  --wg-accent:       #22b0e6;
+  --wg-accent-light: #7fd3f5;
+  --wg-accent-soft:  rgba(34, 176, 230, 0.13);
+  --wg-accent-line:  rgba(34, 176, 230, 0.32);
+  --wg-accent-text:  #0b6fa8;
+  --wg-nav-text:     #e8f0f8;
+  --wg-nav-muted:    #bccbdc;
+  --wg-ink:          #14233b;
+  --wg-paper:        #f7fafd;
+  --wg-paper-hover:  #eaf2fb;
+  --wg-paper-tint:   #e3f1fb;
+  --wg-border:       #e1e8f0;
 }
 
-.modern-navbar.scrolled {
-  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.2);
-} */
-.modern-navbar {
-background: linear-gradient(
-  90deg,
-  #0d183d 0%,
-  #141052 50%,
-  #6332ae 100%
-);
-border-bottom: 1px solid rgba(255,255,255,.15);
-
-box-shadow:
-0 8px 25px rgba(0,0,0,.25);
-
-}
-.modern-navbar.scrolled{
-    background: rgba(18,25,55,.90);
-    backdrop-filter: blur(22px);
-}
-/* === Container === */
-.navbar-container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-/* === Logo === */
-.navbar-logo-wrapper {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.navbar-logo {
-  height: 45px;
-  width: auto;
-  object-fit: contain;
-  /* filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2)); */
-  filter: drop-shadow(0 2px 8px rgb(1, 22, 26));
-  /* filter: drop-shadow(0 2px 8px rgb(249, 249, 254)); */
-  transition: transform 0.3s ease;
-}
-
-.navbar-logo:hover {
-  transform: scale(1.05);
-}
-
-.navbar-brand-text {
-  color: white;
-  font-size: 20px;
-  font-weight: 700;
-  margin: 0;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  display: none;
-}
-
-/* === Toggler === */
-.modern-navbar-toggler {
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-radius: 8px;
-  padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
-}
-
-.modern-navbar-toggler:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.5);
-}
-
-.modern-navbar-toggler:focus {
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
-}
-
-.navbar-toggler-icon-custom {
-  width: 24px;
-  height: 2px;
-  background: white;
-  display: block;
-  position: relative;
-  transition: all 0.3s ease;
-}
-
-.navbar-toggler-icon-custom::before,
-.navbar-toggler-icon-custom::after {
-  content: '';
-  width: 24px;
-  height: 2px;
-  background: white;
-  position: absolute;
-  left: 0;
-  transition: all 0.3s ease;
-}
-
-.navbar-toggler-icon-custom::before {
-  top: -8px;
-}
-
-.navbar-toggler-icon-custom::after {
-  bottom: -8px;
-}
-
-/* === Collapse === */
-.navbar-collapse-modern {
-  transition: all 0.3s ease;
-}
-
-/* === Nav Links === */
-.navbar-nav-modern {
-  gap: 4px;
-  align-items: center;
-}
-
-.nav-item-modern {
-  position: relative;
-}
-
-.nav-link-modern {
-  color: rgba(255, 255, 255, 0.9) !important;
-  font-weight: 500;
-  font-size: 14px;
-  padding: 8px 16px !important;
-  border-radius: 8px;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-}
-
-.nav-link-modern:hover {
-  background: rgba(255, 255, 255, 0.15);
-  color: white !important;
-  transform: translateY(-2px);
-}
-
-.nav-link-modern.active {
-  background: rgba(255, 255, 255, 0.2);
-  color: white !important;
-  font-weight: 600;
-}
-
-.nav-link-modern i {
-  font-size: 14px;
-}
-
-/* === Dropdown Menu === */
-.dropdown-menu-modern {
-  background: white;
-  border: none;
-  border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
-  padding: 8px;
-  margin-top: 8px;
-  min-width: 200px;
-}
-
-.dropdown-item-modern {
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-size: 14px;
-  color: #374151;
-  transition: all 0.2s ease;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.dropdown-item-modern:hover {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-}
-
-.dropdown-item-modern i {
-  width: 18px;
-  text-align: center;
-}
-
-/* === Language Selector === */
-.language-selector {
-  background: rgba(255, 255, 255, 0.15);
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-radius: 8px;
-  color: white;
-  font-weight: 600;
-  font-size: 13px;
-  padding: 8px 12px;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  min-width: 100px;
-}
-
-.language-selector:focus {
-  background: rgba(255, 255, 255, 0.25);
-  border-color: rgba(255, 255, 255, 0.5);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
-  outline: none;
-  color: white;
-}
-
-.language-selector option {
-  background: white;
-  color: #374151;
-  font-weight: 500;
-}
-
-/* === Logout Button === */
-.logout-btn {
-  background: rgba(239, 68, 68, 0.9);
-  border: none;
-  border-radius: 8px;
-  color: white;
-  font-weight: 600;
-  font-size: 13px;
-  padding: 8px 16px;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.logout-btn:hover {
-  background: rgba(220, 38, 38, 1);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4);
-}
-
-.logout-btn:active {
-  transform: translateY(0);
-}
-
-.logout-btn i {
-  font-size: 14px;
-}
-
-/* === Right Section === */
-.navbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-/* === Error Alert === */
-.navbar-error {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  border-radius: 8px;
-  color: #fecaca;
-  padding: 8px 16px;
-  font-size: 13px;
-  margin: 0;
-  font-weight: 500;
-}
-
-/* === Mobile Styles === */
-@media (max-width: 991px) {
-  .navbar-collapse-modern {
-    background: rgba(255, 255, 255, 0.98);
-    margin-top: 16px;
-    border-radius: 12px;
-    padding: 16px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-  }
-
-  .navbar-nav-modern {
-    flex-direction: column;
-    width: 100%;
-    gap: 4px;
-  }
-
-  .nav-link-modern {
-    color: #374151 !important;
-    width: 100%;
-    justify-content: flex-start;
-  }
-
-  .nav-link-modern:hover {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white !important;
-  }
-
-  .nav-link-modern.active {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white !important;
-  }
-
-  .navbar-actions {
-    width: 100%;
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid #e5e7eb;
-    flex-direction: column;
-  }
-
-  .language-selector {
-    width: 100%;
-    background: white;
-    border-color: #e5e7eb;
-    color: #374151;
-  }
-
-  .language-selector:focus {
-    background: white;
-    color: #374151;
-    border-color: #667eea;
-  }
-
-  .logout-btn {
-    width: 100%;
-    justify-content: center;
-  }
-
-  /* Dropdown in Mobile */
-  .dropdown-menu-modern {
-    position: static !important;
-    transform: none !important;
-    box-shadow: none;
-    background: #f9fafb;
-    margin-top: 4px;
-  }
-
-  .dropdown-item-modern {
-    padding-right: 30px;
-  }
-}
-
-/* === Tablet Styles === */
-@media (min-width: 768px) and (max-width: 991px) {
-  .navbar-brand-text {
-    display: block;
-  }
-}
-
-/* === Desktop Large === */
-@media (min-width: 1200px) {
-  .navbar-container {
-    padding: 0 40px;
-  }
-
-  .navbar-brand-text {
-    display: block;
-  }
-
-  .nav-link-modern {
-    font-size: 15px;
-    padding: 10px 18px !important;
-  }
-
-  .navbar-logo {
-    height: 50px;
-  }
-}
-
-/* === Smooth Scroll Behavior === */
-html {
-  scroll-padding-top: 80px;
-}
-
-/* === Body Padding for Fixed Navbar === */
-/* body {
-  padding-top: 70px;
-}
-
-@media (min-width: 992px) {
-  body {
-    padding-top: 75px;
-  }
-} */
-/* === Body Padding for Fixed Navbar ===
-   ✅ FIX: بدل رقم ثابت (70px) كان بيفترض إن النافبار دايمًا نفس
-   الارتفاع، دلوقتي بناخد الارتفاع الحقيقي المحسوب لحظيًا من
-   Navbar.jsx (عن طريق ResizeObserver) والمخزّن في المتغيّر
-   --app-navbar-height على <html>. الأرقام اللي فاضلة هنا (70px /
-   75px) بقت مجرد fallback احتياطي للحظة الأولى قبل ما الـ JS
-   يشتغل، أو لو الـ JS اتعطل لأي سبب.
-*/
+html { scroll-padding-top: 80px; }
 body {
   padding-top: var(--app-navbar-height, 70px);
   transition: padding-top 0.15s ease;
 }
-
 @media (min-width: 992px) {
-  body {
-    padding-top: var(--app-navbar-height, 75px);
-  }
+  body { padding-top: var(--app-navbar-height, 75px); }
 }
 
-/* تأكيد إضافي: النافبار نفسها المفروض تاخد عرض الشاشة كاملة وتقعد
-   فوق كل حاجة، وأي محتوى تحتها (بما فيه الـ dropdowns بتاعتها)
-   بيبقى فوق باقي عناصر الصفحة */
+/* ===== 2. البار واللوجو ===== */
 .modern-navbar {
   position: fixed;
   top: 0;
@@ -410,323 +40,208 @@ body {
   right: 0;
   width: 100%;
   z-index: 1030;
+  background: var(--wg-navy) !important;
+  border-bottom: 1px solid var(--wg-accent-line) !important;
+  box-shadow: 0 5px 18px rgba(3, 13, 29, 0.25) !important;
 }
-/* === Animations === */
-@keyframes fadeInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.modern-navbar.scrolled {
+  background: var(--wg-navy-deep) !important;
+  border-bottom-color: rgba(34, 176, 230, 0.36) !important;
+  box-shadow: 0 6px 20px rgba(3, 13, 29, 0.3) !important;
+}
+.modern-navbar,
+.modern-navbar .navbar-container,
+.modern-navbar .navbar-collapse-modern,
+.modern-navbar .navbar-actions { overflow: visible !important; }
+
+html[dir="rtl"] .modern-navbar,
+html[dir="rtl"] .modern-navbar .navbar-container,
+html[dir="rtl"] .modern-navbar .navbar-nav-modern,
+html[dir="rtl"] .modern-navbar .navbar-actions { direction: rtl; }
+
+.navbar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.navbar-logo-wrapper { display: flex; align-items: center; gap: 12px; }
+.navbar-logo {
+  height: 45px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+.modern-navbar .navbar-logo { filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.28)); }
+.navbar-logo:hover { transform: scale(1.05); }
+.navbar-brand-text {
+  display: none;
+  margin: 0;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+@media (min-width: 768px) and (max-width: 991px), (min-width: 1200px) {
+  .navbar-brand-text { display: block; }
+}
+@media (min-width: 1200px) {
+  .navbar-container { padding: 0 40px; }
+  .navbar-logo { height: 50px; }
 }
 
-.navbar-collapse-modern.show {
-  animation: fadeInDown 0.3s ease-out;
-}
-
-/* === Accessibility === */
-.nav-link-modern:focus,
-.logout-btn:focus,
-.language-selector:focus {
-  outline: 2px solid rgba(255, 255, 255, 0.5);
-  outline-offset: 2px;
-}
-
-@media (max-width: 991px) {
-  .nav-link-modern:focus {
-    outline-color: #667eea;
-  }
-}
-
-/* === Loading State === */
-.navbar-loading {
-  opacity: 0.7;
-  pointer-events: none;
-}
-/* ===============================
-   Language Switcher - Pro Style
-   =============================== */
-
-.lang-switcher-pro {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-/* Globe button — border removed, unified with other navbar icon buttons
-   (see section 17 below for the full unified treatment) */
-.lang-trigger {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  border: none;
-  background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  color: #475569;
-  transition: all 0.2s ease;
-}
-
-.lang-trigger i {
-  font-size: 16px;
-}
-
-.lang-trigger:hover {
-  background: #f8fafc;
-  color: #667eea;
-}
-
-.lang-trigger:active {
-  transform: scale(0.96);
-}
-
-/* Dropdown menu */
-.lang-menu {
-  position: absolute;
-  top: calc(100% + 10px);
-  right: 0;
-  min-width: 160px;
-  background: #ffffff;
-  border-radius: 12px;
-  box-shadow: 
-    0 10px 25px rgba(0, 0, 0, 0.08),
-    0 4px 10px rgba(0, 0, 0, 0.04);
-  border: 1px solid #e5e7eb;
-  padding: 6px;
-  z-index: 10000;
-  animation: dropdownFade 0.15s ease-out;
-}
-
-/* Dropdown animation */
-@keyframes dropdownFade {
-  from {
-    opacity: 0;
-    transform: translateY(-6px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Menu item */
-.lang-item {
-  width: 100%;
-  padding: 10px 12px;
+/* Hamburger */
+.modern-navbar .modern-navbar-toggler {
+  padding: 8px 12px;
+  border: 1px solid rgba(220, 235, 250, 0.24);
   border-radius: 8px;
-  border: none;
-  background: transparent;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 14px;
-  font-weight: 500;
-  color: #334155;
-  cursor: pointer;
-  transition: background 0.15s ease;
+  background: rgba(255, 255, 255, 0.06);
+  transition: all 0.3s ease;
 }
-
-.lang-item:hover {
-  background: #f1f5f9;
+.modern-navbar .modern-navbar-toggler:hover {
+  border-color: rgba(34, 176, 230, 0.5);
+  background: rgba(255, 255, 255, 0.1);
 }
-
-.lang-item.active {
-  background: #eef2ff;
-  color: #4f46e5;
-  font-weight: 600;
+.modern-navbar-toggler:focus { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2); }
+.navbar-toggler-icon-custom,
+.navbar-toggler-icon-custom::before,
+.navbar-toggler-icon-custom::after {
+  width: 24px;
+  height: 2px;
+  background: #fff;
+  transition: all 0.3s ease;
 }
+.navbar-toggler-icon-custom { display: block; position: relative; }
+.navbar-toggler-icon-custom::before,
+.navbar-toggler-icon-custom::after { content: ''; position: absolute; left: 0; }
+.navbar-toggler-icon-custom::before { top: -8px; }
+.navbar-toggler-icon-custom::after  { bottom: -8px; }
 
-.lang-item i {
-  font-size: 12px;
-  color: #4f46e5;
-}
+/* ===== 3. اللينكات والقوائم ===== */
+.navbar-collapse-modern { transition: all 0.3s ease; }
+.navbar-collapse-modern.show { animation: fadeInDown 0.3s ease-out; }
+.navbar-nav-modern { gap: 4px; align-items: center; }
+.nav-item-modern { position: relative; }
 
-/* RTL support */
-html[dir="rtl"] .lang-menu {
-  right: auto;
-  left: 0;
-}
-
-html[dir="rtl"] .notification-dropdown {
-  right: auto;
-  left: 0;
-}
-.logout-btn {
-  background: transparent;
-    /* background: rgba(255, 0, 0, 0.651); */
-
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  border-radius: 10px;
-  color: white;
-  font-weight: 600;
-  font-size: 13px;
-  padding: 8px 14px;
-  transition: all 0.25s ease;
+.modern-navbar .nav-link-modern {
   display: flex;
   align-items: center;
   gap: 6px;
-}
-
-.logout-btn:hover {
-  background: rgba(254, 50, 50, 0.664);
-  border-color: rgba(239, 68, 68, 0.6);
-  color: #fee2e2;
-}
-
-.logout-btn i {
+  padding: 8px 16px !important;
+  border-radius: 8px;
+  color: var(--wg-nav-muted) !important;
   font-size: 14px;
+  font-weight: 500;
+  text-align: start;
+  white-space: nowrap;
+  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
 }
+.nav-link-modern i { font-size: 14px; }
+.modern-navbar .nav-link-modern:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: #fff !important;
+}
+.modern-navbar .nav-link-modern.active {
+  background: var(--wg-accent-soft) !important;
+  border-bottom: 1px solid var(--wg-accent) !important;
+  color: var(--wg-accent-light) !important;
+  font-weight: 650;
+}
+.modern-navbar .nav-link-modern.active i { color: var(--wg-accent-light); }
+@media (min-width: 1200px) {
+  .modern-navbar .nav-link-modern { font-size: 15px; padding: 10px 18px !important; }
+}
+
+.modern-navbar .dropdown-menu-modern {
+  min-width: 200px;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid var(--wg-border);
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 14px 36px rgba(5, 18, 38, 0.2);
+}
+.dropdown-item-modern {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #374151;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+.dropdown-item-modern i { width: 18px; text-align: center; }
+.modern-navbar .dropdown-item-modern:hover {
+  background: var(--wg-paper-hover);
+  color: var(--wg-accent-text);
+}
+
+/* ===== 4. أزرار الأكشن ===== */
+.modern-navbar .navbar-actions { display: flex; align-items: center; gap: 8px; }
+.modern-navbar .navbar-actions > * { flex: 0 0 auto; overflow: visible; }
+.modern-navbar .navbar-actions .lang-switcher-pro { display: flex; align-items: center; }
+
 .nav-link-icon-btn {
-  background: #f1f5f9;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  color: #616366;
   text-decoration: none;
   transition: background 0.15s, color 0.15s;
 }
-
-.nav-link-icon-btn:hover,
-.nav-link-icon-btn.active {
-  background: #f1f5f9;
-  color: #2563eb;
-}
-/* Desktop: icon only */
-@media (min-width: 992px) {
-  .logout-text {
-    display: none;
-  }
-
-  .logout-btn {
-    padding: 8px;
-    width: 40px;
-    justify-content: center;
-  }
-}
-/* ===============================
-   FIX MOBILE NAVBAR ACTIONS
-   =============================== */
-@media (max-width: 991px) {
-
-  /* Language globe button */
-  .lang-trigger {
-    background: #f1f5f9;
-    color: #334155;
-  }
-
-  .lang-trigger:hover {
-    background: #e0e7ff;
-    color: #4f46e5;
-  }
-
-  /* Logout button */
-  .logout-btn {
-    width: 100%;
-    justify-content: center;
-    background: lch(80.53% 3 9.27 / 0.58);
-    color: #b91c1c;
-    border: 1px solid #fecaca;
-  }
-
-  .logout-btn:hover {
-    background: #fecaca;
-    color: #991b1b;
-  }
-
-  .logout-btn i {
-    color: #b91c1c;
-  }
-}
-
-/* ===================================================================
-   17. UNIFIED NAVBAR ACTION ICONS (bell / language / settings / help)
-   -------------------------------------------------------------------
-   Goal: pure layout/consistency fix, NO new colors introduced.
-   - Removes the borders/outlines that were sitting around the icon
-     buttons.
-   - Guarantees the notification bell always resolves to the same
-     look as the other icon buttons, regardless of CSS import order
-     (this is what caused it to "disappear"/blend into the background
-     on some breakpoints — two different stylesheets were fighting
-     over its background/color).
-   - Scoped under `.modern-navbar` so nothing outside the navbar is
-     touched, and specific enough to win over the global .css rules
-     without needing !important.
-   =================================================================== */
-
-/* --- Desktop / tablet: icons sit on the gradient navbar --- */
-.modern-navbar .navbar-actions .notification-bell,
-.modern-navbar .navbar-actions .lang-switcher-pro {
-  display: flex;
-  align-items: center;
-}
-
 .modern-navbar .navbar-actions .nav-link-icon-btn,
 .modern-navbar .navbar-actions .lang-trigger,
 .modern-navbar .navbar-actions .notification-bell__button {
   width: 40px;
   height: 40px;
   min-width: 40px;
-  border: none;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.92);
-  box-shadow: none;
+  border: 1px solid rgba(220, 235, 250, 0.16) !important;
+  border-radius: 10px !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: var(--wg-nav-text) !important;
+  box-shadow: none !important;
 }
-
 .modern-navbar .navbar-actions .nav-link-icon-btn:hover,
 .modern-navbar .navbar-actions .nav-link-icon-btn.active,
 .modern-navbar .navbar-actions .lang-trigger:hover,
 .modern-navbar .navbar-actions .notification-bell__button:hover {
-  background: rgba(255, 255, 255, 0.22);
-  color: #ffffff;
-  transform: translateY(-2px);
+  border-color: rgba(34, 176, 230, 0.5) !important;
+  background: var(--wg-accent-soft) !important;
+  color: var(--wg-accent-light) !important;
 }
 
-.modern-navbar .navbar-actions .notification-bell__badge {
-  border-color: #4d4ca7;
+/* Logout */
+.modern-navbar .logout-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid rgba(220, 235, 250, 0.24) !important;
+  border-radius: 10px !important;
+  background: transparent !important;
+  color: var(--wg-nav-text) !important;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.25s ease;
 }
-
-/* Keep the actions row tidy and evenly spaced */
-.modern-navbar .navbar-actions {
-  gap: 8px;
-  overflow: visible;
+.logout-btn i { font-size: 14px; }
+.modern-navbar .logout-btn:hover {
+  border-color: rgba(227, 75, 85, 0.55) !important;
+  background: rgba(227, 75, 85, 0.13) !important;
+  color: #ffdadd !important;
 }
-
-/* Prevent any icon (especially the bell, which carries an absolutely
-   positioned badge) from being squeezed to 0 width by flex-wrap on
-   narrow / tablet screens — this was the real reason it could vanish
-   next to the other icons */
-.modern-navbar .navbar-actions > * {
-  flex: 0 0 auto;
-  overflow: visible;
-}
-
-.modern-navbar .navbar-collapse-modern {
-  overflow: visible;
-}
-
-/* Subtle divider + breathing room before the logout button, no new
-   colors: reuses the same translucent white already used on the
-   navbar border/shadows above */
 @media (min-width: 992px) {
+  .logout-text { display: none; }
   .modern-navbar .navbar-actions .logout-btn {
     position: relative;
-    margin-left: 14px;
+    width: 40px;
+    padding: 8px;
+    margin-inline-start: 14px;
   }
-
   .modern-navbar .navbar-actions .logout-btn::before {
     content: '';
     position: absolute;
-    left: -10px;
+    inset-inline-start: -10px;
     top: 50%;
     width: 1px;
     height: 22px;
@@ -735,150 +250,186 @@ html[dir="rtl"] .notification-dropdown {
   }
 }
 
-.modern-navbar .notification-dropdown {
+.nav-link-modern:focus,
+.logout-btn:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+/* رسالة الخطأ وحالة التحميل */
+.navbar-error {
+  margin: 0;
+  padding: 8px 16px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.15);
+  color: #fecaca;
+  font-size: 13px;
+  font-weight: 500;
+}
+.navbar-loading { opacity: 0.7; pointer-events: none; }
+
+/* ===== 5. اللغة ===== */
+.lang-switcher-pro { position: relative; display: flex; align-items: center; }
+.lang-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.lang-trigger i { font-size: 16px; }
+.modern-navbar .lang-trigger-text { color: currentColor; font-weight: 700; }
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
   z-index: 10000;
+  min-width: 160px;
+  padding: 6px;
+  animation: dropdownFade 0.15s ease-out;
 }
-
-/* --- Mobile: the collapsed menu switches to a white panel, so the
-   icon buttons switch with it to stay visible and consistent --- */
-@media (max-width: 991px) {
-  .modern-navbar .navbar-collapse-modern .navbar-actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    border-top: 1px solid #e5e7eb;
-  }
-
-  .modern-navbar .navbar-collapse-modern .navbar-actions .nav-link-icon-btn,
-  .modern-navbar .navbar-collapse-modern .navbar-actions .lang-trigger,
-  .modern-navbar .navbar-collapse-modern .navbar-actions .notification-bell__button {
-    background: #f1f5f9;
-    color: #475569;
-  }
-
-  .modern-navbar .navbar-collapse-modern .navbar-actions .nav-link-icon-btn:hover,
-  .modern-navbar .navbar-collapse-modern .navbar-actions .nav-link-icon-btn.active,
-  .modern-navbar .navbar-collapse-modern .navbar-actions .lang-trigger:hover,
-  .modern-navbar .navbar-collapse-modern .navbar-actions .notification-bell__button:hover {
-    background: #e0e7ff;
-    color: #4f46e5;
-    transform: none;
-  }
-
-  .modern-navbar .navbar-collapse-modern .navbar-actions .logout-btn {
-    order: 99;
-    width: 100%;
-    margin-left: 0;
-  }
-
-  .modern-navbar .navbar-collapse-modern .navbar-actions .logout-btn::before {
-    display: none;
-  }
-
-  .modern-navbar .navbar-collapse-modern .notification-dropdown,
-  .modern-navbar .navbar-collapse-modern .lang-menu {
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
-    width: min(92vw, 340px);
-  }
+html[dir="rtl"] .lang-menu { right: auto; left: 0; }
+.modern-navbar .lang-menu {
+  border: 1px solid var(--wg-border);
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 14px 36px rgba(5, 18, 38, 0.2);
 }
-
-/* ===================================================================
-   18. NOTIFICATION PANEL — CREATIVE STYLE
-   -------------------------------------------------------------------
-   Reuses only colors already defined in this system (the navbar
-   gradient stops, --primary-color, --danger-color / #ef4444) — no
-   new palette introduced. Pure CSS, targets only the classNames the
-   components already render.
-   =================================================================== */
-
-/* Gentle pulse on the unread badge so the bell reads as "alive"
-   without any layout shift */
-@keyframes bellBadgePulse {
-  0%   { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
-  70%  { box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+.lang-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
 }
+.modern-navbar .lang-item { color: #334155; text-align: start; }
+.modern-navbar .lang-item:hover { background: #f1f5f9; color: var(--wg-ink); }
+.lang-item.active { font-weight: 600; }
+.modern-navbar .lang-item.active { background: var(--wg-paper-tint); color: var(--wg-accent-text); }
+.lang-item i { font-size: 12px; }
+.modern-navbar .lang-item.active i { color: var(--wg-accent-text); }
+.lang-item i { color: #4f46e5; }
 
-.modern-navbar .notification-bell__badge {
-  animation: bellBadgePulse 2.2s ease-out infinite;
+/* ===== 6. الإشعارات ===== */
+/* الـ !important هنا مقصودة: فيه stylesheet تاني بينافس على ستايل الجرس */
+.modern-navbar .notification-bell,
+.modern-navbar .notification-bell__button {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  overflow: visible !important;
+  flex-shrink: 0 !important;
 }
-
-.modern-navbar .notification-bell__button:hover i {
-  transform: rotate(-12deg);
+.modern-navbar .notification-bell {
+  position: relative !important;
+  align-items: center;
+  width: auto !important;
+  height: auto !important;
 }
-
+.modern-navbar .notification-bell__button {
+  align-items: center !important;
+  justify-content: center !important;
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+  min-height: 40px !important;
+}
 .modern-navbar .notification-bell__button i {
+  display: inline-block !important;
+  font-size: 18px !important;
+  line-height: 1 !important;
   transition: transform 0.25s ease;
 }
+.modern-navbar .notification-bell__button:hover i { transform: rotate(-12deg); }
 
-/* --- Panel shell --- */
+.notification-bell__badge {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  border: 2px solid;
+  border-radius: 50%;
+  background: #ef4444;
+  color: #fff;
+  font-size: 10px;
+}
+.modern-navbar .notification-bell__badge {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 2 !important;
+  border-color: var(--wg-navy) !important;
+  animation: bellBadgePulse 2.2s ease-out infinite;
+}
+html[dir="rtl"] .modern-navbar .notification-bell__badge { right: auto !important; left: 0 !important; }
+
 .modern-navbar .notification-dropdown {
-  
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 10000;
   width: 360px;
   max-width: 92vw;
   overflow: hidden;
-  border: 1px solid rgba(43, 63, 135, 0.08);
-  border-radius: 16px;
-  box-shadow:
-    0 20px 45px rgba(20, 20, 60, 0.18),
-    0 4px 12px rgba(20, 20, 60, 0.08);
+  border: 1px solid var(--wg-border);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 18px 42px rgba(5, 18, 38, 0.22);
   animation: dropdownFade 0.18s ease-out;
 }
+html[dir="rtl"] .modern-navbar .notification-dropdown { right: auto; left: 0; }
 
-/* --- Header: mirrors the navbar's own gradient for visual continuity --- */
 .modern-navbar .notification-dropdown__header {
-  background: linear-gradient(90deg, #2b3f87 0%, #4d4ca7 55%, #7b4bb8 100%);
-  color: #fff;
-  border-bottom: none;
   padding: 14px 16px;
+  border-bottom: 1px solid var(--wg-accent-line);
+  background: var(--wg-navy) !important;
+  color: #fff;
   font-size: 15px;
   letter-spacing: 0.2px;
 }
-
 .modern-navbar .notification-dropdown__mark-all {
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  padding: 5px 10px;
+  border: 1px solid rgba(127, 211, 245, 0.45);
+  border-radius: 999px;
+  background: var(--wg-accent-soft);
+  color: var(--wg-accent-light);
   font-size: 12px;
   font-weight: 600;
-  padding: 5px 10px;
-  border-radius: 999px;
   cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
 }
-
 .modern-navbar .notification-dropdown__mark-all:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(34, 176, 230, 0.24);
   transform: translateY(-1px);
 }
-
-/* --- List --- */
 .modern-navbar .notification-dropdown__list {
   max-height: 380px;
   overflow-y: auto;
   padding: 6px;
   background: #fff;
 }
-
-.modern-navbar .notification-dropdown__list::-webkit-scrollbar {
-  width: 6px;
-}
-
+.modern-navbar .notification-dropdown__list::-webkit-scrollbar { width: 6px; }
 .modern-navbar .notification-dropdown__list::-webkit-scrollbar-thumb {
   background: rgba(77, 76, 167, 0.25);
   border-radius: 999px;
 }
+.modern-navbar .notification-dropdown__list::-webkit-scrollbar-track { background: transparent; }
 
-.modern-navbar .notification-dropdown__list::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-/* --- Individual notification --- */
 .modern-navbar .notification-item {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr auto;
   grid-template-areas:
@@ -886,51 +437,26 @@ html[dir="rtl"] .notification-dropdown {
     "message message";
   column-gap: 10px;
   row-gap: 3px;
-  padding: 12px 12px 12px 16px;
+  width: 100%;
   margin-bottom: 4px;
+  padding: 12px 12px 12px 16px;
   border: 1px solid transparent;
   border-radius: 10px;
   background: #fff;
-  position: relative;
+  text-align: start;
+  cursor: pointer;
   transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
 }
+html[dir="rtl"] .modern-navbar .nav-link-modern,
+html[dir="rtl"] .modern-navbar .dropdown-item-modern,
+html[dir="rtl"] .modern-navbar .lang-item,
+html[dir="rtl"] .modern-navbar .notification-item { text-align: right; }
 
-.modern-navbar .notification-item:hover {
-  background: #f8f9ff;
-  border-color: rgba(102, 126, 234, 0.15);
-  transform: translateX(-2px);
-}
-
-.modern-navbar .notification-item__title {
-  grid-area: title;
-  font-size: 13.5px;
-  color: #1f2340;
-}
-
-.modern-navbar .notification-item__time {
-  grid-area: time;
-  justify-self: end;
-  align-self: start;
-  font-size: 10.5px;
-  color: #9ca3af;
-  white-space: nowrap;
-  padding-top: 2px;
-}
-
-.modern-navbar .notification-item__message {
-  grid-area: message;
-  font-size: 12.5px;
-  color: #667085;
-  line-height: 1.5;
-}
-
-/* Unread state: accent bar + soft tint + live dot, all reusing the
-   existing brand/danger colors */
 .modern-navbar .notification-item--unread {
-  background: linear-gradient(90deg, rgba(102, 126, 234, 0.07), rgba(102, 126, 234, 0) 60%);
-  border-color: rgba(102, 126, 234, 0.12);
+  border-color: rgba(34, 176, 230, 0.28);
+  background: rgba(34, 176, 230, 0.08);
 }
-
+.modern-navbar .notification-item:hover { border-color: var(--wg-border); background: #f7f9fb; }
 .modern-navbar .notification-item--unread::before {
   content: '';
   position: absolute;
@@ -939,1126 +465,218 @@ html[dir="rtl"] .notification-dropdown {
   bottom: 10px;
   width: 3px;
   border-radius: 3px;
-  background: linear-gradient(180deg, #667eea, #764ba2);
+  background: var(--wg-accent);
 }
+html[dir="rtl"] .modern-navbar .notification-item--unread::before { left: auto; right: 0; }
 
+.modern-navbar .notification-item__title {
+  grid-area: title;
+  color: #1c2b40;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.modern-navbar .notification-item--unread .notification-item__title { color: #111327; font-weight: 700; }
 .modern-navbar .notification-item--unread .notification-item__title::after {
   content: '';
   display: inline-block;
   width: 6px;
   height: 6px;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   border-radius: 50%;
   background: #ef4444;
   vertical-align: middle;
 }
-
-.modern-navbar .notification-item--unread .notification-item__title {
-  font-weight: 700;
-  color: #111327;
+.modern-navbar .notification-item__time {
+  grid-area: time;
+  justify-self: end;
+  align-self: start;
+  margin-top: 2px;
+  padding-top: 2px;
+  color: #9ca3af;
+  font-size: 10.5px;
+  white-space: nowrap;
 }
-
-/* --- Empty state --- */
+.modern-navbar .notification-item__message {
+  grid-area: message;
+  color: #647286;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
 .modern-navbar .notification-dropdown__empty {
   padding: 36px 16px;
-  text-align: center;
   color: #9aa0b4;
   font-size: 13px;
+  text-align: center;
 }
-
 .modern-navbar .notification-dropdown__empty::before {
   content: '🔔';
   display: block;
-  font-size: 26px;
   margin-bottom: 10px;
+  font-size: 26px;
   opacity: 0.5;
 }
-
-/* --- Footer --- */
 .modern-navbar .notification-dropdown__view-all {
   padding: 12px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #4d4ca7;
-  background: #fafaff;
-  border-top: 1px solid #f0f0f5;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.modern-navbar .notification-dropdown__view-all:hover {
-  background: #eef0ff;
-  color: #2b3f87;
-}
-
-@media (max-width: 991px) {
-  .modern-navbar .navbar-collapse-modern .notification-dropdown {
-    width: min(92vw, 360px);
-  }
-}
-
-/* ===================================================================
-   19. FORCE THE BELL TO ALWAYS RENDER
-   -------------------------------------------------------------------
-   Belt-and-suspenders fix: whatever else on the page tries to hide,
-   shrink, or clip the bell, these rules win. Scoped tightly to the
-   bell itself so nothing else on the navbar is affected.
-   =================================================================== */
-.modern-navbar .notification-bell,
-.modern-navbar .notification-bell__button {
-  display: flex !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-}
-
-.modern-navbar .notification-bell {
-  position: relative !important;
-  flex-shrink: 0 !important;
-  width: auto !important;
-  height: auto !important;
-  overflow: visible !important;
-}
-
-.modern-navbar .notification-bell__button {
-  width: 40px !important;
-  height: 40px !important;
-  min-width: 40px !important;
-  min-height: 40px !important;
-  flex-shrink: 0 !important;
-  align-items: center !important;
-  justify-content: center !important;
-  overflow: visible !important;
-}
-
-.modern-navbar .notification-bell__button i {
-  display: inline-block !important;
-  font-size: 18px !important;
-  line-height: 1 !important;
-}
-
-.modern-navbar .notification-bell__badge {
-  display: flex !important;
-  visibility: visible !important;
-  opacity: 1 !important;
-  z-index: 2 !important;
-}
-
-/* Make sure nothing between the navbar and the bell clips it */
-.modern-navbar,
-.modern-navbar .navbar-container,
-.modern-navbar .navbar-collapse-modern,
-.modern-navbar .navbar-actions {
-  overflow: visible !important;
-}
-
-/* ===================================================================
-   20. THE REAL FIX — keep the icon row OUT of the hamburger drawer
-   -------------------------------------------------------------------
-   Root cause: on narrow screens, Bootstrap's own CSS does
-   `.collapse:not(.show) { display: none; }` on the WHOLE
-   `#navbarNav` panel — which contains both the nav links AND the
-   bell/lang/settings/help/logout row. So the bell wasn't broken, it
-   was simply a child of a hidden parent until the ☰ button was
-   tapped.
-
-   Fix (CSS-only, no JSX/logic touched): force the panel itself to
-   always render, but only hide the *links list* when collapsed. The
-   action icons (including the bell) then always sit in the top bar,
-   right next to the hamburger button, and only the nav links go into
-   the drawer.
-   =================================================================== */
-@media (max-width: 991px) {
-  /* Defeat Bootstrap's display:none on the collapsed panel */
-
-  .modern-navbar .navbar-collapse-modern {
-    display: flex !important;
-    flex-basis: 100%;
-    flex-direction: column;
-    background: transparent;
-    box-shadow: none;
-    margin-top: 0;
-    padding: 0;
-    border-radius: 0;
-    animation: none;
-  }
-
-  /* Links: hidden unless the drawer is explicitly opened */
-  .modern-navbar .navbar-collapse-modern .navbar-nav-modern {
-    display: none;
-  }
-
-  .modern-navbar .navbar-collapse-modern.show .navbar-nav-modern {
-    display: flex;
-  }
-
-  .modern-navbar .navbar-collapse-modern.show {
-    background: rgba(255, 255, 255, 0.98);
-    margin-top: 12px;
-    padding: 16px;
-    border-radius: 12px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-    animation: fadeInDown 0.3s ease-out;
-  }
-
-  /* Actions row: ALWAYS visible, sits inline in the top bar */
-  .modern-navbar .navbar-collapse-modern .navbar-actions {
-    display: flex !important;
-    width: auto;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    justify-content: flex-end;
-    align-items: center;
-    margin-top: 0;
-    padding-top: 0;
-    border-top: none;
-    gap: 8px;
-    margin-left: auto;
-  }
-
-  /* Once the drawer is open, let the actions row breathe below the
-     links, centered, same as before */
-  .modern-navbar .navbar-collapse-modern.show .navbar-actions {
-    width: 100%;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid #e5e7eb;
-  }
-
-  /* Icons on the gradient bar (collapsed/compact state) stay in the
-     glassy white-on-brand style already defined in section 17 */
-  .modern-navbar .navbar-collapse-modern:not(.show) .nav-link-icon-btn,
-  .modern-navbar .navbar-collapse-modern:not(.show) .lang-trigger,
-  .modern-navbar .navbar-collapse-modern:not(.show) .notification-bell__button {
-    background: rgba(255, 255, 255, 0.12);
-    color: rgba(255, 255, 255, 0.92);
-  }
-
-  .modern-navbar .navbar-collapse-modern:not(.show) .logout-btn {
-    width: 40px;
-    padding: 8px;
-    justify-content: center;
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    color: #fff;
-  }
-
-  .modern-navbar .navbar-collapse-modern:not(.show) .logout-text {
-    display: none;
-  }
-
-  /* Reposition the toggler so it sits before the (now visible)
-     actions row instead of at the far right */
-  .modern-navbar .modern-navbar-toggler {
-    order: 2;
-    margin-left: 8px;
-  }
-
-  .modern-navbar .navbar-collapse-modern {
-    order: 3;
-  }
-}
-
-/* ===================================================================
-   21. NOTIFICATION PANEL AS A CENTERED MODAL ON SMALL SCREENS
-   -------------------------------------------------------------------
-   Layout above (logo + bell/globe/help/logout row beside the
-   hamburger) stays exactly as-is. The only change: on tablet/mobile
-   widths, tapping the bell no longer opens a small anchored popup —
-   it opens a centered card in the middle of the page, with a dimmed
-   backdrop behind it, like a proper modal. Pure CSS, same JSX/logic;
-   the bell keeps toggling it open/closed exactly as before.
-   =================================================================== */
-@media (max-width: 991px) {
-  .modern-navbar .notification-bell {
-    z-index: 20001 !important;
-  }
-
-   .modern-navbar .notification-dropdown {
-    position: fixed !important;
-    top: 50% !important;
-    left: 50% !important;
-    right: auto !important;
-    bottom: auto !important;
-    transform: translate(-50%, -50%) !important;
-    width: min(90vw, 400px) !important;
-    max-width: 90vw !important;
-    max-height: min(75vh, 560px) !important;
-    margin: 0 !important;
-    border-radius: 18px !important;
-    display: flex;
-    flex-direction: column;
-    z-index: 20000 !important;
-    animation: notificationModalPop 0.2s ease-out;
-  }
-
-  /* Dimmed backdrop behind the centered card */
-  .modern-navbar .notification-dropdown::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 15, 40, 0.55);
-    z-index: -1;
-  }
-
-  .modern-navbar .notification-dropdown__header {
-    flex: 0 0 auto;
-  }
-
-  .modern-navbar .notification-dropdown__list {
-    flex: 1 1 auto;
-    max-height: none !important;
-  }
-
-  .modern-navbar .notification-dropdown__view-all {
-    flex: 0 0 auto;
-  }
-}
-
-@keyframes notificationModalPop {
-  from { opacity: 0; transform: translate(-50%, -50%) scale(0.94); }
-  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-}
-
-.notification-bell__badge{
-
-    position:absolute;
-
-    top:2px;
-    right:1px;
-
-    min-width:18px;
-    height:18px;
-
-    border-radius:50%;
-
-    background:#ef4444;
-
-    color:#fff;
-
-    font-size:10px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    border:2px solid #4d4ca7;
-}
-/* --- Panel shell --- */
-.modern-navbar .notification-dropdown {
-  position: absolute;       
-  top: calc(100% + 10px);    
-  right: 0;                 
-  background: #fff;         
-  z-index: 10000;           
-  width: 360px;
-  max-width: 92vw;
-  overflow: hidden;
-  border: 1px solid rgba(43, 63, 135, 0.08);
-  border-radius: 16px;
-  box-shadow:
-    0 20px 45px rgba(20, 20, 60, 0.18),
-    0 4px 12px rgba(20, 20, 60, 0.08);
-  animation: dropdownFade 0.18s ease-out;
-}
-/* .notification-dropdown {
-  position: absolute; right: 0; margin-top: 8px; width: 340px;
-  background: #fff; border: 1px solid #e5e5e5; border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.12); z-index: 1000;
-}
-.notification-dropdown__header {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 10px 14px; border-bottom: 1px solid #eee; font-weight: 600;
-} */
-.notification-dropdown__list { max-height: 360px; overflow-y: auto; }
-.notification-item {
-  display: block; width: 100%; text-align: left; background: none; border: none;
-  padding: 10px 14px; border-bottom: 1px solid #f2f2f2; cursor: pointer;
-}
-.notification-item--unread { background: #f5f9ff; }
-.notification-item__title { font-weight: 600; font-size: 14px; }
-.notification-item__message { font-size: 13px; color: #555; }
-.notification-item__time { font-size: 11px; color: #999; margin-top: 2px; }
-
-
-@media (max-width: 991px) {
-  .lang-menu {
-    position: fixed !important;
-    top: 50% !important;
-    left: 50% !important;
-    right: auto !important;
-    transform: translate(-50%, -50%) !important;
-    width: min(90vw, 300px) !important;
-    max-height: 70vh;
-    overflow-y: auto;
-    z-index: 20000 !important;
-  }
-
-  .lang-menu::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background: rgba(15, 15, 40, 0.55);
-    z-index: -1;
-  }
-}
-
-/* ============================================================
-   MOBILE / TABLET NAVBAR — CLEAN COMPACT MODE
-   ============================================================ */
-
-@media (max-width: 991px) {
-
-  /* ------------------------------------------------------------
-     1. Main navbar layout
-     ------------------------------------------------------------ */
-
-  .modern-navbar .navbar-container {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    min-height: 64px;
-  }
-
-  /* Logo stays on the left */
-  .modern-navbar .navbar-logo-wrapper {
-    flex: 0 0 auto;
-  }
-
-  .modern-navbar .navbar-logo {
-    height: 42px;
-  }
-
-
-  /* ------------------------------------------------------------
-     2. Hamburger
-     ------------------------------------------------------------ */
-
-  .modern-navbar .modern-navbar-toggler {
-    order: 3;
-    margin-left: 8px;
-    flex: 0 0 auto;
-    width: 42px;
-    height: 42px;
-    padding: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-
-  /* ------------------------------------------------------------
-     3. Actions area
-        Closed state:
-        ONLY notification bell is visible
-     ------------------------------------------------------------ */
-
-  .modern-navbar .navbar-collapse-modern {
-    order: 4;
-    flex: 1 0 100%;
-  }
-
-  .modern-navbar .navbar-collapse-modern .navbar-actions {
-    order: 1;
-    display: flex !important;
-    align-items: center;
-    justify-content: flex-end;
-    width: auto;
-    margin-left: auto;
-    padding: 0;
-    border: none;
-    gap: 8px;
-  }
-
-  /* Hide everything except notification bell
-     while menu is closed */
-  .modern-navbar
-  .navbar-collapse-modern:not(.show)
-  .navbar-actions > *:not(.notification-bell) {
-    display: none !important;
-  }
-
-  /* Bell remains visible */
-  .modern-navbar
-  .navbar-collapse-modern:not(.show)
-  .navbar-actions
-  .notification-bell {
-    display: flex !important;
-    flex: 0 0 auto;
-  }
-
-
-  /* ------------------------------------------------------------
-     4. When hamburger menu is OPEN
-     ------------------------------------------------------------ */
-
-  .modern-navbar .navbar-collapse-modern.show {
-    display: flex !important;
-    flex-direction: column;
-    width: 100%;
-    flex-basis: 100%;
-    margin-top: 12px;
-    padding: 14px;
-    background: rgba(255, 255, 255, 0.98);
-    border-radius: 14px;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.14);
-  }
-
-  /* Show navigation links */
-  .modern-navbar
-  .navbar-collapse-modern.show
-  .navbar-nav-modern {
-    display: flex !important;
-    width: 100%;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
-  }
-
-  .modern-navbar
-  .navbar-collapse-modern.show
-  .navbar-nav-modern
-  .nav-link-modern {
-    width: 100%;
-    justify-content: flex-start;
-    padding: 11px 14px !important;
-  }
-
-
-  /* ------------------------------------------------------------
-     5. Actions inside OPEN menu
-     ------------------------------------------------------------ */
-
-  .modern-navbar
-  .navbar-collapse-modern.show
-  .navbar-actions {
-    width: 100%;
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid #e5e7eb;
-
-    display: flex !important;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-  }
-
-  /*
-     In the opened menu:
-     show Language / Settings / Help / Logout.
-
-     Bell is also allowed to remain visible.
-  */
-
-  .modern-navbar
-  .navbar-collapse-modern.show
-  .navbar-actions > * {
-    display: flex;
-  }
-
-  /* Don't let logout take the entire row */
-  .modern-navbar
-  .navbar-collapse-modern.show
-  .navbar-actions
-  .logout-btn {
-    width: auto;
-    min-width: 110px;
-    justify-content: center;
-  }
-
-
-  /* ------------------------------------------------------------
-     6. Icon buttons
-     ------------------------------------------------------------ */
-
-  .modern-navbar
-  .navbar-collapse-modern.show
-  .navbar-actions
-  .nav-link-icon-btn,
-  .modern-navbar
-  .navbar-collapse-modern.show
-  .navbar-actions
-  .lang-trigger,
-  .modern-navbar
-  .navbar-collapse-modern.show
-  .navbar-actions
-  .notification-bell__button {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    border-radius: 10px;
-  }
-
-
-  /* ------------------------------------------------------------
-     7. Bell dropdown
-     ------------------------------------------------------------ */
-
-  .modern-navbar .notification-dropdown {
-    z-index: 20000 !important;
-  }
-
-
-  /* ------------------------------------------------------------
-     8. Language dropdown
-     ------------------------------------------------------------ */
-
-  .modern-navbar .lang-menu {
-    z-index: 20000 !important;
-  }
-}
-
-
-/* ============================================================
-   VERY SMALL PHONES
-   ============================================================ */
-
-@media (max-width: 480px) {
-
-  .modern-navbar .navbar-container {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-
-  .modern-navbar .navbar-logo {
-    height: 38px;
-  }
-
-  .modern-navbar .modern-navbar-toggler {
-    width: 40px;
-    height: 40px;
-  }
-}
-
-/* ============================================================
-   MOBILE NAVBAR — BELL + HAMBURGER ON SAME ROW
-   ============================================================ */
-
-@media (max-width: 991px) {
-
-  .modern-navbar .navbar-container {
-    display: flex;
-    align-items: center;
-    flex-wrap: nowrap;
-    min-height: 54px;
-  }
-
-  /* Logo */
-  .modern-navbar .navbar-logo-wrapper {
-    flex: 0 0 auto;
-   
-  }
-
-  .modern-navbar .navbar-logo {
-    height: 42px;
-  }
-
-  /* Collapse itself must NOT create a new row */
-  .modern-navbar .navbar-collapse-modern {
-    display: contents !important;
-    flex: 0 0 auto !important;
-    width: auto !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-  }
-
-  /* Actions become direct flex items of navbar-container */
-  .modern-navbar .navbar-collapse-modern .navbar-actions {
-    display: flex !important;
-    align-items: center;
-    justify-content: flex-end;
-
-    width: auto !important;
-    flex: 0 0 auto !important;
-
-    margin: 0 0 0 auto !important;
-    padding: 0 !important;
-    border: none !important;
-
-    gap: 8px;
-  }
-
-  /* Closed state:
-     show ONLY notification bell */
-  .modern-navbar
-  .navbar-collapse-modern:not(.show)
-  .navbar-actions > *:not(.notification-bell) {
-    display: none !important;
-  }
-
-  .modern-navbar
-  .navbar-collapse-modern:not(.show)
-  .navbar-actions .notification-bell {
-    display: flex !important;
-    flex: 0 0 auto;
-  }
-
-  /* Hamburger */
-  .modern-navbar .modern-navbar-toggler {
-    order: 3;
-
-    width: 42px;
-    height: 42px;
-    min-width: 42px;
-
-    margin: 0 0 0 8px !important;
-    padding: 8px;
-
-    flex: 0 0 auto;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  /* ----------------------------------------------------------
-     OPEN MENU
-     ---------------------------------------------------------- */
-
-  .modern-navbar
-  .navbar-collapse-modern.show {
-    display: flex !important;
-
-    position: absolute!important;
-
-    top: calc(100% + 10px)!important;
-    left: 12px!important;
-    right: 12px!important;
-
-    width: auto !important;
-
-    flex-direction: column!important;
-
-    margin: 0 !important;
-    padding: 14px !important;
-
-    background: linear-gradient(
-  145deg,
-  rgba(248, 248, 255, 0.98),
-  rgba(238, 237, 252, 0.97)
-) !important;
-
-    border: 1px solid rgba(77, 76, 167, 0.18)!important;
-
-border-radius: 18px !important;
-
-    box-shadow:
-  0 18px 40px rgba(45, 38, 110, 0.16),
-  0 4px 12px rgba(45, 38, 110, 0.08)!important;
-
-    z-index: 1040;
-  }
-
-  /* Navigation links inside opened menu */
-  .modern-navbar
-  .navbar-collapse-modern.show
-  .navbar-nav-modern {
-    display: flex !important;
-
-    width: 100%;
-
-    flex-direction: column;
-    align-items: stretch;
-
-    gap: 4px;
-  }
-
-  .modern-navbar
-  .navbar-collapse-modern.show
-  .nav-link-modern {
-    width: 100%;
-
-    justify-content: flex-start;
-
-    padding: 11px 14px !important;
-  }
-
-  /* Actions inside opened menu */
-  .modern-navbar
-  .navbar-collapse-modern.show
-  .navbar-actions {
-    width: 100% !important;
-
-    margin: 12px 0 0 0 !important;
-    padding-top: 12px !important;
-
-    border-top: 1px solid #e5e7eb !important;
-
-    display: flex !important;
-
-    flex-wrap: wrap;
-
-    justify-content: center;
-
-    gap: 10px;
-  }
-
-  .modern-navbar
-  .navbar-collapse-modern.show
-  .navbar-actions > * {
-    display: flex !important;
-  }
-
-  /* Logout inside menu */
-  .modern-navbar
-  .navbar-collapse-modern.show
-  .logout-btn {
-    width: auto !important;
-    min-width: 110px;
-    justify-content: center;
-  }
-}
-
-
-/* Small phones */
-@media (max-width: 480px) {
-
-  .modern-navbar .navbar-container {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-
-  .modern-navbar .navbar-logo {
-    height: 38px;
-  }
-
-  .modern-navbar .modern-navbar-toggler {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-  }
-}
-
-/* ==========================================================================
-   WORKGUARD NAVBAR — BRAND BLUE PATCH
-   --------------------------------------------------------------------------
-   بيستبدل بلوك "SAFE THEME + RTL PATCH" القديم في آخر navbar-modern.css.
-   الألوان مأخوذة من اللوجو: أزرق ملكي غامق للبار + سماوي #22b0e6 (لون Guard).
-   ========================================================================== */
-
-:root {
-  --wg-navy:        #0a2048;
-  --wg-navy-deep:   #071a3a;
-  --wg-navy-raised: #12306a;
-
-  --wg-accent:        #22b0e6;
-  --wg-accent-light:  #7fd3f5;
-  --wg-accent-soft:   rgba(34, 176, 230, 0.13);
-  --wg-accent-line:   rgba(34, 176, 230, 0.32);
-  --wg-accent-text:   #0b6fa8;   /* سماوي غامق للنصوص على خلفية فاتحة */
-
-  --wg-nav-text:   #e8f0f8;
-  --wg-nav-muted:  #bccbdc;
-  --wg-ink:        #14233b;
-
-  --wg-paper:        #f7fafd;
-  --wg-paper-hover:  #eaf2fb;
-  --wg-paper-tint:   #e3f1fb;
-  --wg-border:       #e1e8f0;
-}
-
-/* Main bar */
-.modern-navbar {
-  background: var(--wg-navy) !important;
-  border-bottom: 1px solid var(--wg-accent-line) !important;
-  box-shadow: 0 5px 18px rgba(3, 13, 29, 0.25) !important;
-}
-
-.modern-navbar.scrolled {
-  background: var(--wg-navy-deep) !important;
-  border-bottom-color: rgba(34, 176, 230, 0.36) !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  box-shadow: 0 6px 20px rgba(3, 13, 29, 0.3) !important;
-}
-
-.modern-navbar .navbar-logo {
-  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.28));
-}
-
-/* Links: الأزرق السماوي للصفحة النشطة بس */
-.modern-navbar .nav-link-modern {
-  color: var(--wg-nav-muted) !important;
-  text-align: start;
-  transition: color 180ms ease, background 180ms ease, border-color 180ms ease;
-}
-
-.modern-navbar .nav-link-modern:hover {
-  color: #fff !important;
-  background: rgba(255, 255, 255, 0.07) !important;
-  transform: none !important;
-}
-
-.modern-navbar .nav-link-modern.active {
-  color: var(--wg-accent-light) !important;
-  background: var(--wg-accent-soft) !important;
-  border-bottom: 1px solid var(--wg-accent) !important;
-  box-shadow: none !important;
-  font-weight: 650;
-}
-
-.modern-navbar .nav-link-modern.active i {
-  color: var(--wg-accent-light);
-}
-
-/* Action icons */
-.modern-navbar .navbar-actions .nav-link-icon-btn,
-.modern-navbar .navbar-actions .lang-trigger,
-.modern-navbar .navbar-actions .notification-bell__button {
-  border: 1px solid rgba(220, 235, 250, 0.16) !important;
-  border-radius: 10px !important;
-  background: rgba(255, 255, 255, 0.06) !important;
-  color: var(--wg-nav-text) !important;
-  box-shadow: none !important;
-}
-
-.modern-navbar .navbar-actions .nav-link-icon-btn:hover,
-.modern-navbar .navbar-actions .nav-link-icon-btn.active,
-.modern-navbar .navbar-actions .lang-trigger:hover,
-.modern-navbar .navbar-actions .notification-bell__button:hover {
-  border-color: rgba(34, 176, 230, 0.5) !important;
-  background: var(--wg-accent-soft) !important;
-  color: var(--wg-accent-light) !important;
-  transform: none !important;
-}
-
-.modern-navbar .lang-trigger-text {
-  color: currentColor;
-  font-weight: 700;
-}
-
-/* Logout: محايد، والأحمر تحذير عند الـ hover بس */
-.modern-navbar .navbar-actions .logout-btn,
-.modern-navbar .logout-btn {
-  border: 1px solid rgba(220, 235, 250, 0.24) !important;
-  border-radius: 10px !important;
-  background: transparent !important;
-  color: var(--wg-nav-text) !important;
-  box-shadow: none !important;
-}
-
-.modern-navbar .navbar-actions .logout-btn:hover,
-.modern-navbar .logout-btn:hover {
-  border-color: rgba(227, 75, 85, 0.55) !important;
-  background: rgba(227, 75, 85, 0.13) !important;
-  color: #ffdadd !important;
-  transform: none !important;
-}
-
-/* Hamburger */
-.modern-navbar .modern-navbar-toggler {
-  border: 1px solid rgba(220, 235, 250, 0.24);
-  background: rgba(255, 255, 255, 0.06);
-}
-
-.modern-navbar .modern-navbar-toggler:hover {
-  border-color: rgba(34, 176, 230, 0.5);
-  background: rgba(255, 255, 255, 0.1);
-}
-
-/* Language / generic dropdown */
-.modern-navbar .lang-menu,
-.modern-navbar .dropdown-menu-modern {
-  border: 1px solid var(--wg-border);
-  border-radius: 11px;
-  background: #fff;
-  box-shadow: 0 14px 36px rgba(5, 18, 38, 0.2);
-}
-
-.modern-navbar .lang-item {
-  color: #334155;
-  text-align: start;
-}
-
-.modern-navbar .lang-item:hover {
-  background: #f1f5f9;
-  color: var(--wg-ink);
-}
-
-.modern-navbar .lang-item.active {
-  background: var(--wg-paper-tint);
-  color: var(--wg-accent-text);
-}
-
-.modern-navbar .lang-item.active i {
-  color: var(--wg-accent-text);
-}
-
-.modern-navbar .dropdown-item-modern:hover {
-  background: var(--wg-paper-hover);
-  color: var(--wg-accent-text);
-}
-
-/* Notification panel */
-.modern-navbar .notification-dropdown {
-  border: 1px solid var(--wg-border);
-  border-radius: 13px;
-  background: #fff;
-  box-shadow: 0 18px 42px rgba(5, 18, 38, 0.22);
-}
-
-.modern-navbar .notification-dropdown__header {
-  border-bottom: 1px solid var(--wg-accent-line);
-  background: var(--wg-navy) !important;
-  color: #fff;
-}
-
-.modern-navbar .notification-dropdown__mark-all {
-  border: 1px solid rgba(127, 211, 245, 0.45);
-  background: var(--wg-accent-soft);
-  color: var(--wg-accent-light);
-}
-
-.modern-navbar .notification-dropdown__mark-all:hover {
-  background: rgba(34, 176, 230, 0.24);
-}
-
-.modern-navbar .notification-dropdown__list {
-  background: #fff;
-}
-
-.modern-navbar .notification-item {
-  text-align: start;
-}
-
-.modern-navbar .notification-item:hover {
-  border-color: var(--wg-border);
-  background: #f7f9fb;
-  transform: none;
-}
-
-.modern-navbar .notification-item__title {
-  color: #1c2b40;
-}
-
-.modern-navbar .notification-item__message {
-  color: #647286;
-}
-
-.modern-navbar .notification-item--unread {
-  border-color: rgba(34, 176, 230, 0.28);
-  background: rgba(34, 176, 230, 0.08);
-}
-
-.modern-navbar .notification-item--unread::before {
-  background: var(--wg-accent) !important;
-}
-
-.modern-navbar .notification-dropdown__view-all {
   border-top: 1px solid #e9edf2;
   background: #f8f9fb;
   color: var(--wg-accent-text);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease, color 0.2s ease;
 }
+.modern-navbar .notification-dropdown__view-all:hover { background: var(--wg-paper-tint); color: #084f78; }
 
-.modern-navbar .notification-dropdown__view-all:hover {
-  background: var(--wg-paper-tint);
-  color: #084f78;
+/* ===== 7. بادج الحضور ===== */
+.navbar-attendance-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  margin-inline-start: 7px;
+  padding: 0 6px;
+  border-radius: 20px;
+  background: #f59e0b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: middle;
 }
-
-/* Badge: الأحمر يفضل أحمر (تنبيه)، بس الإطار بلون البار */
-.modern-navbar .notification-bell__badge,
-.modern-navbar .navbar-actions .notification-bell__badge {
-  border-color: var(--wg-navy) !important;
+.navbar-attendance-badge.has-tooltip { position: relative; cursor: help; }
+.navbar-attendance-badge.has-tooltip::after,
+.navbar-attendance-badge.has-tooltip::before {
+  position: absolute;
+  inset-inline-start: 50%;
+  z-index: 1100;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
-
-/* ------------------------------ RTL ------------------------------ */
-html[dir="rtl"] .modern-navbar {
-  direction: rtl;
+.navbar-attendance-badge.has-tooltip::after {
+  content: attr(data-tooltip);
+  top: calc(100% + 8px);
+  transform: translateX(-50%) translateY(-4px);
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #1f2937;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: opacity 0.15s ease, transform 0.15s ease;
 }
-
-html[dir="rtl"] .modern-navbar .navbar-container,
-html[dir="rtl"] .modern-navbar .navbar-nav-modern,
-html[dir="rtl"] .modern-navbar .navbar-actions {
-  direction: rtl;
+.navbar-attendance-badge.has-tooltip::before {
+  content: "";
+  top: calc(100% + 3px);
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-bottom-color: #1f2937;
+  transition: opacity 0.15s ease;
 }
+.navbar-attendance-badge.has-tooltip:hover::after,
+.navbar-attendance-badge.has-tooltip:hover::before { opacity: 1; visibility: visible; }
+.navbar-attendance-badge.has-tooltip:hover::after { transform: translateX(-50%) translateY(0); }
 
-html[dir="rtl"] .modern-navbar .nav-link-modern,
-html[dir="rtl"] .modern-navbar .dropdown-item-modern,
-html[dir="rtl"] .modern-navbar .lang-item,
-html[dir="rtl"] .modern-navbar .notification-item {
-  text-align: right;
-}
-
-html[dir="rtl"] .modern-navbar .navbar-actions {
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  margin-inline-start: auto;
-}
-
-html[dir="rtl"] .modern-navbar .navbar-actions .logout-btn {
-  margin-left: 0 !important;
-  margin-right: 0 !important;
-  margin-inline-start: 12px;
-}
-
-html[dir="rtl"] .modern-navbar .navbar-actions .logout-btn::before {
-  left: auto !important;
-  right: auto !important;
-  inset-inline-start: -10px;
-}
-
-html[dir="rtl"] .modern-navbar .lang-menu,
-html[dir="rtl"] .modern-navbar .notification-dropdown {
-  right: auto;
-  left: 0;
-}
-
-html[dir="rtl"] .modern-navbar .notification-bell__badge {
-  right: auto !important;
-  left: 0 !important;
-}
-
-html[dir="rtl"] .modern-navbar .notification-item--unread::before {
-  left: auto !important;
-  right: 0 !important;
-}
-
-html[dir="rtl"] .modern-navbar .notification-item--unread .notification-item__title::after {
-  margin-left: 0;
-  margin-right: 6px;
-}
-
-html[dir="rtl"] .modern-navbar .modern-navbar-toggler {
-  margin-left: 0;
-  margin-right: 8px;
-}
-
-/* ------------------------ Open mobile drawer ------------------------ */
+/* ===== 8. موبايل وتابلت ===== */
 @media (max-width: 991px) {
+  .modern-navbar .navbar-container {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    min-height: 54px;
+  }
+  .modern-navbar .navbar-logo-wrapper { flex: 0 0 auto; }
+  .modern-navbar .navbar-logo { height: 42px; }
+
+  .modern-navbar .modern-navbar-toggler {
+    order: 3;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    margin: 0;
+    margin-inline-start: 8px;
+    padding: 8px;
+  }
+
+  /* مقفول: الجرس بس جنب الهامبرجر */
+  .modern-navbar .navbar-collapse-modern { display: contents !important; }
+  .modern-navbar .navbar-collapse-modern .navbar-nav-modern { display: none; }
+  .modern-navbar .navbar-collapse-modern .navbar-actions {
+    justify-content: flex-end;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    margin-inline-start: auto !important;
+    padding: 0 !important;
+  }
+  .modern-navbar .navbar-collapse-modern:not(.show) .navbar-actions > *:not(.notification-bell) {
+    display: none !important;
+  }
+  .modern-navbar .navbar-collapse-modern:not(.show) .notification-bell__button {
+    border-color: rgba(220, 235, 250, 0.22) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #fff !important;
+  }
+  .modern-navbar .navbar-collapse-modern:not(.show) .notification-bell:has(.notification-dropdown) .notification-bell__button {
+    border-color: rgba(255, 255, 255, 0.4) !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+  }
+
+  /* مفتوح */
   .modern-navbar .navbar-collapse-modern.show {
-    border: 1px solid var(--wg-accent-line) !important;
-    background: var(--wg-paper) !important;
-    box-shadow: 0 14px 34px rgba(5, 18, 38, 0.22) !important;
+    display: flex !important;
+    flex-direction: column;
+    position: absolute !important;
+    top: calc(100% + 10px);
+    left: 12px;
+    right: 12px;
+    z-index: 1040;
+    padding: 14px;
+    border: 1px solid var(--wg-accent-line);
+    border-radius: 18px;
+    background: var(--wg-paper);
+    box-shadow: 0 14px 34px rgba(5, 18, 38, 0.22);
   }
-
+  .modern-navbar .navbar-collapse-modern.show .navbar-nav-modern {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
   .modern-navbar .navbar-collapse-modern.show .nav-link-modern {
+    justify-content: flex-start;
+    width: 100%;
+    padding: 11px 14px !important;
     color: var(--wg-ink) !important;
-    text-align: start;
   }
-
   .modern-navbar .navbar-collapse-modern.show .nav-link-modern:hover {
     background: var(--wg-paper-hover) !important;
     color: var(--wg-navy) !important;
   }
-
   .modern-navbar .navbar-collapse-modern.show .nav-link-modern.active {
     border: 1px solid var(--wg-accent-line) !important;
     background: var(--wg-navy) !important;
     color: var(--wg-accent-light) !important;
-    box-shadow: none !important;
   }
-
-  .modern-navbar .navbar-collapse-modern.show .nav-link-modern.active i {
-    color: var(--wg-accent-light);
-  }
+  .modern-navbar .nav-link-modern:focus { outline-color: #667eea; }
 
   .modern-navbar .navbar-collapse-modern.show .navbar-actions {
-    border-top: 1px solid var(--wg-accent-line) !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100% !important;
+    margin: 12px 0 0 !important;
+    padding-top: 12px !important;
+    border-top: 1px solid var(--wg-accent-line);
+    gap: 10px;
   }
+  .modern-navbar .navbar-collapse-modern.show .navbar-actions > * { display: flex !important; }
 
   .modern-navbar .navbar-collapse-modern.show .navbar-actions .nav-link-icon-btn,
   .modern-navbar .navbar-collapse-modern.show .navbar-actions .lang-trigger,
@@ -2067,119 +685,120 @@ html[dir="rtl"] .modern-navbar .modern-navbar-toggler {
     background: var(--wg-paper-tint) !important;
     color: var(--wg-navy) !important;
   }
-
   .modern-navbar .navbar-collapse-modern.show .navbar-actions .nav-link-icon-btn:hover,
   .modern-navbar .navbar-collapse-modern.show .navbar-actions .nav-link-icon-btn.active,
   .modern-navbar .navbar-collapse-modern.show .navbar-actions .lang-trigger:hover,
   .modern-navbar .navbar-collapse-modern.show .navbar-actions .notification-bell__button:hover {
     background: rgba(34, 176, 230, 0.22) !important;
-    color: var(--wg-navy) !important;
   }
 
   .modern-navbar .navbar-collapse-modern.show .logout-btn {
-    border: 1px solid rgba(185, 28, 28, 0.32) !important;
-    background: transparent !important;
+    order: 99;
+    width: auto !important;
+    min-width: 110px;
+    border-color: rgba(185, 28, 28, 0.32) !important;
     color: #a52d35 !important;
   }
-
   .modern-navbar .navbar-collapse-modern.show .logout-btn:hover {
     background: #feecee !important;
     color: #8f1f28 !important;
   }
 
-  .modern-navbar .navbar-collapse-modern.show .logout-btn i {
-    color: currentColor !important;
+  .modern-navbar .dropdown-menu-modern {
+    position: static !important;
+    transform: none !important;
+    margin-top: 4px;
   }
+  .dropdown-item-modern { padding-right: 30px; }
 
-  /* الجرس برا الدرج (الشريط المقفول): أبيض، حتى بعد اللمس (hover بيفضل عالق على الموبايل) */
-  .modern-navbar .navbar-collapse-modern:not(.show) .notification-bell__button,
-  .modern-navbar .navbar-collapse-modern:not(.show) .notification-bell__button:hover {
-    border-color: rgba(220, 235, 250, 0.22) !important;
-    background: rgba(255, 255, 255, 0.08) !important;
-    color: #fff !important;
+  /* قائمة اللغة والإشعارات في نص الشاشة */
+  .lang-menu {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 20000 !important;
+    width: min(90vw, 300px) !important;
+    max-height: 70vh;
+    overflow-y: auto;
   }
-
-  /* الجرس وهو مفتوح: خلفية أفتح شوية عشان يبان إنه الزرار اللي بيقفل */
-  .modern-navbar .navbar-collapse-modern:not(.show) .notification-bell:has(.notification-dropdown) .notification-bell__button {
-    background: rgba(255, 255, 255, 0.2) !important;
-    border-color: rgba(255, 255, 255, 0.4) !important;
-  }
-
-  .modern-navbar .notification-dropdown::before,
-  .modern-navbar .lang-menu::before {
-    background: rgba(4, 12, 28, 0.62) !important;
-  }
-}
-
-/* ==========================================================================
-   لوحة الإشعارات على الموبايل: شاشة كاملة (تحت الناف بار)
-   الناف بار بيفضل ظاهر فوق، والجرس فيه هو زرار القفل.
-   ========================================================================== */
-@keyframes wgNotifIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
-
-@media (max-width: 767px) {
+  .modern-navbar .notification-bell { z-index: 20001 !important; }
   .modern-navbar .notification-dropdown {
     position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 20000 !important;
+    display: flex;
+    flex-direction: column;
+    width: min(90vw, 400px) !important;
+    max-width: 90vw !important;
+    max-height: min(75vh, 560px) !important;
+    border-radius: 18px !important;
+  }
+  .lang-menu::before,
+  .modern-navbar .notification-dropdown::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: rgba(4, 12, 28, 0.62);
+  }
+  .modern-navbar .notification-dropdown__header,
+  .modern-navbar .notification-dropdown__view-all { flex: 0 0 auto; }
+  .modern-navbar .notification-dropdown__list { flex: 1 1 auto; max-height: none !important; }
+}
+
+@media (max-width: 480px) {
+  .modern-navbar .navbar-container { padding-inline: 12px; }
+  .modern-navbar .navbar-logo { height: 38px; }
+  .modern-navbar .modern-navbar-toggler { width: 40px; height: 40px; min-width: 40px; }
+}
+
+/* ===== 9. إشعارات الموبايل: شاشة كاملة تحت البار ===== */
+@media (max-width: 767px) {
+  .modern-navbar .notification-dropdown {
     top: var(--app-navbar-height, 64px) !important;
     right: 0 !important;
     bottom: 0 !important;
     left: 0 !important;
+    transform: none !important;
     width: 100% !important;
     max-width: none !important;
-    height: auto !important;
     max-height: none !important;
     margin: 0 !important;
     border: 0 !important;
     border-radius: 0 !important;
     box-shadow: none !important;
-    transform: none !important;
-    display: flex;
-    flex-direction: column;
-    animation: wgNotifIn 180ms ease-out;
     padding-bottom: env(safe-area-inset-bottom, 0px);
+    animation: wgNotifIn 180ms ease-out;
   }
-
-  /* مفيش داعي للخلفية المعتمة، اللوحة واخدة الشاشة */
-  .modern-navbar .notification-dropdown::before {
-    display: none !important;
-  }
-
-  .modern-navbar .notification-dropdown__header {
-    flex: 0 0 auto;
-    min-height: 56px;
-    padding: 14px 16px;
-    font-size: 16px;
-  }
-
-  .modern-navbar .notification-dropdown__list {
-    flex: 1 1 auto;
-    max-height: none !important;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    padding: 8px;
-  }
-
-  .modern-navbar .notification-item {
-    padding: 14px 14px 14px 16px;
-  }
-
-  .modern-navbar .notification-item__title {
-    font-size: 14.5px;
-  }
-
-  .modern-navbar .notification-item__message {
-    font-size: 13px;
-  }
-
-  .modern-navbar .notification-dropdown__view-all {
-    flex: 0 0 auto;
-    padding: 16px;
-    font-size: 14px;
-  }
+  .modern-navbar .notification-dropdown::before { display: none; }
+  .modern-navbar .notification-dropdown__header { min-height: 56px; font-size: 16px; }
+  .modern-navbar .notification-dropdown__list { padding: 8px; -webkit-overflow-scrolling: touch; }
+  .modern-navbar .notification-item { padding: 14px 14px 14px 16px; }
+  .modern-navbar .notification-item__title { font-size: 14.5px; }
+  .modern-navbar .notification-item__message { font-size: 13px; }
+  .modern-navbar .notification-dropdown__view-all { padding: 16px; font-size: 14px; }
 }
+
+/* ===== Animations ===== */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes dropdownFade {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes bellBadgePulse {
+  0%   { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+  70%  { box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+@keyframes wgNotifIn { from { opacity: 0; } to { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
   .modern-navbar *,
@@ -2191,72 +810,74 @@ html[dir="rtl"] .modern-navbar .modern-navbar-toggler {
   }
 }
 
-.navbar-attendance-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 6px;
-  margin-inline-start: 7px;
-  border-radius: 20px;
-  background: #f59e0b;
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1;
-  vertical-align: middle;
+/* ===== صفحة /notifications ===== */
+
+/* الحاوية اللي جواها الإشعارات */
+:has(> .notification-item):not(.notification-dropdown__list) {
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  padding: 16px 12px;
 }
-.navbar-attendance-badge.has-tooltip {
+
+.notification-item:not(.notification-dropdown *) {
   position: relative;
-  cursor: help;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title time"
+    "message message";
+  gap: 6px 12px;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 14px 18px;
+  border: 1px solid #e1e8f0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(10, 32, 72, 0.06);
+  text-align: start;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.notification-item:not(.notification-dropdown *):hover {
+  border-color: #22b0e6;
+  box-shadow: 0 6px 18px rgba(10, 32, 72, 0.1);
+}
+.notification-item:not(.notification-dropdown *):focus-visible {
+  outline: 2px solid #22b0e6;
+  outline-offset: 2px;
+}
+.notification-item--unread:not(.notification-dropdown *) {
+  background: #f0f9fe;
+  border-inline-start: 4px solid #22b0e6;
 }
 
-/* الصندوق */
-.navbar-attendance-badge.has-tooltip::after {
-  content: attr(data-tooltip);
-  position: absolute;
-  top: calc(100% + 8px);
-  inset-inline-start: 50%;
-  transform: translateX(-50%) translateY(-4px);
-  background: #1f2937;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.4;
+.notification-item:not(.notification-dropdown *) .notification-item__title {
+  grid-area: title;
+  color: #14233b;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.notification-item--unread:not(.notification-dropdown *) .notification-item__title { font-weight: 700; }
+.notification-item:not(.notification-dropdown *) .notification-item__message {
+  grid-area: message;
+  color: #55657d;
+  font-size: 13.5px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.notification-item:not(.notification-dropdown *) .notification-item__time {
+  grid-area: time;
+  color: #8793a6;
+  font-size: 11.5px;
   white-space: nowrap;
-  padding: 6px 10px;
-  border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.15s ease, transform 0.15s ease;
-  z-index: 1100;
 }
 
-/* السهم الصغير */
-.navbar-attendance-badge.has-tooltip::before {
-  content: "";
-  position: absolute;
-  top: calc(100% + 3px);
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-  border: 5px solid transparent;
-  border-bottom-color: #1f2937;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: opacity 0.15s ease;
-  z-index: 1100;
-}
-
-.navbar-attendance-badge.has-tooltip:hover::after,
-.navbar-attendance-badge.has-tooltip:hover::before {
-  opacity: 1;
-  visibility: visible;
-}
-
-.navbar-attendance-badge.has-tooltip:hover::after {
-  transform: translateX(-50%) translateY(0);
+@media (max-width: 480px) {
+  .notification-item:not(.notification-dropdown *) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "message" "time";
+    padding: 12px 14px;
+  }
 }

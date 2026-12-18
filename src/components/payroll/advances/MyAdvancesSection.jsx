@@ -11,7 +11,7 @@ import MyAdvanceRequestModal from './MyAdvanceRequestModal';
 import Toast from '../../ui/Toast';
 import { useAdvanceT } from './useAdvanceHooks';
 import { BROWSER_TZ, apiError, money, periodLabel } from './advanceUi';
-
+import AttachmentPanel from '../../attachments/AttachmentPanel'
 export default function MyAdvancesSection() {
   const tr = useAdvanceT();
   const PAGE_SIZE = 5;
@@ -169,6 +169,32 @@ if (!advances.length && !options.canRequest)
                   </>
                 )}
 
+
+{['approved', 'disbursed', 'completed'].includes(a.status) && (
+  <details className="advance-proof-section mt-3">
+    <summary className="advance-proof-summary">
+      <span>
+        <i className="fas fa-paperclip me-2" />
+        {tr('details.proof', 'Transfer proof')}
+      </span>
+
+      <span className="small text-muted">
+        {tr('details.manageProof', 'View or upload proof')}
+        <i className="fas fa-chevron-down ms-2" />
+      </span>
+    </summary>
+
+    <div className="pt-3">
+      <AttachmentPanel
+        subjectType="advance"
+        subjectId={a._id}
+        categories={['advance_proof']}
+        title={tr('details.proof', 'Transfer proof')}
+        canDelete={false}
+      />
+    </div>
+  </details>
+)}
                 {hasSchedule && (
                   <details>
                     <summary className="small text-primary" style={{ cursor: 'pointer' }}>

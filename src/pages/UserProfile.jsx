@@ -6,6 +6,7 @@ import { useRegisterOverlay } from "../helpers/keyboardActions";
 import { isViewControlOnly } from '../helpers/auth';
 import { getProfile, getUserById ,getUserHistory } from '../services/user.api';
 
+import AttachmentPanel from '../components/attachments/AttachmentPanel';
 
 import { getUserMonthlyReport }    from '../services/admin.api';
 import { getAttendanceDayDetails } from '../services/admin.api';
@@ -277,7 +278,7 @@ useRegisterOverlay(!!detailsDate, closeDetails);
  />
       </div>
 
- 
+
 
 {!isViewControlOwnProfile && (
   <div className="up-quick-actions">
@@ -306,8 +307,16 @@ useRegisterOverlay(!!detailsDate, closeDetails);
 
   </div>
 )}
-      <div className="up-body">
 
+
+
+      <div className="up-body">
+ {!isViewControlOwnProfile && (
+  <Section lazyMount icon="fas fa-folder-open" title={t('Documents', 'Documents')} accent="#0ea5e9">
+    <AttachmentPanel subjectType="user" subjectId={user._id}
+      categories={['contract', 'national_id', 'certificate', 'other']} title=" " />
+  </Section>
+)}
         {isAdmin && (
          <div className="up-admin-grid">
 
@@ -316,6 +325,8 @@ useRegisterOverlay(!!detailsDate, closeDetails);
               <UserBiometricsSettings user={user} isAdmin={isAdmin} />
             </Section>
             )}
+
+            
             <Section icon="fas fa-briefcase" title={t("EmploymentStatus")}  accent="#f59e0b">
               <UserEmploymentStatus user={user} isAdmin={isAdmin} onUpdated={() => window.location.reload()} />
             </Section>

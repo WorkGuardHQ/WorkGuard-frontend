@@ -1,6 +1,21 @@
 {
   "title": "Email Settings",
   "subtitle": "Configure your company email to send notifications and alerts",
+
+  
+  "title": "Company Settings",
+  "subtitle": "Manage email delivery, payroll defaults, employee codes and Document storage",
+  "settings": {
+    "payrollIdentity": "Payroll & employee identity",
+    "baseCurrency": "Company currency",
+    "baseCurrencyHint": "Default currency for new employees. It does not change existing employees.",
+    "codePrefix": "Employee code prefix",
+    "nextCode": "Next code",
+    "save": "Save",
+    "saved": "Settings saved successfully",
+    "failed": "Failed to save settings"
+  }
+,
   "currentSettings": "Current Settings",
   "noSettings": "No settings configured",
   "noSettingsDesc": "Add your company email settings to send notifications from a custom address",

@@ -111,7 +111,7 @@
   },
 
   "toast": {
-    "success":   "Employee data updated successfully ✅",
+    "success":   "Employee data updated successfully ",
     "error":     "An error occurred. Please try again.",
     "loadError": "Failed to load employee data"
   },
@@ -121,5 +121,13 @@
   "optional": "Optional"},
 
   "minutes": "min",
-  "currency": "EGP"
+  "currency": "EGP",
+
+  "currencyField": {
+  "label": "Salary currency",
+   "select": "Select currency", "required": "Currency is required",
+  "changeWarning": "Changing the currency does not convert amounts. Enter the salary in the new currency. Past payroll keeps its original currency.",
+  "confirmChange": "I entered the salary in the new currency", "confirmRequired": "Please confirm the currency change"
+}
+
 }

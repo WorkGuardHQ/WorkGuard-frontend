@@ -1484,7 +1484,7 @@
  
 
 "Logout":"Log Out",
-"emailSettings": "Email Settings",
+"emailSettings": "Company Settings",
   "profile": "My Profile",
   "name": "Name",
   "email": "Email",
@@ -1658,7 +1658,9 @@
   "becameManager": "Became manager of {{name}}",
 "removedManager": "No longer manager of {{name}}",
   "fields": {
-    "salary": "Salary", "birthDate": "Birth date", "name": "Name", "email": "Email", "role": "Role",
+    "salary": "Salary",
+    "currency":"Currency",
+     "birthDate": "Birth date", "name": "Name", "email": "Email", "role": "Role",
     "phone": "Phone", "address": "Address", "branches": "Branches", "departments": "Departments",
     "manager": "Manager", "workStartTime": "Shift start", "workEndTime": "Shift end",
     "managedDepartment": "Department management",
@@ -1666,9 +1668,42 @@
     "requiredWorkingDays": "Required days", "isNightShift": "Night shift", "workTimezone": "Work timezone",
     "allowedTransitMinutes": "Transit allowance", "isFullyRemote": "Fully remote",
     "allowRemoteAbsence": "Remote absence", "workforceParticipation": "Workforce status",
+    "employeeCode": "Employee code", "payrollBranch": "Payroll branch", "paymentMethod": "Payment method", "bankAccount": "Bank account (IBAN)" ,
+    "nationalId": "National ID",
     "yes": "Yes", 
     "no": "No"
   }
 },
-"birthDate": "Birth date", "managesDepartments": "Manages"
+"birthDate": "Birth date", "managesDepartments": "Manages",
+"employeeCode": "Employee code",
+"employeePayment": {
+  "title": "Payroll & Payment", "employeeCode": "Employee code", "codeAuto": "Auto-generated if empty",
+  "payrollBranch": "Payroll branch", "payrollBranchHint": "The branch whose payroll sheet includes this employee (prevents double payment).",
+  "method": "Payment method", "clearIban": "Remove stored IBAN",
+  "ibanHint": "Stored encrypted. Leave empty to keep the current one.",
+  "methods": { "bank_transfer": "Bank transfer", "cash": "Cash", "cheque": "Cheque", "other": "Other" }
+}
+,
+"mbn": {
+  "main": "Main navigation",
+  "home": "Home",
+  "myAttendance": "Check in/out",
+  "records": "Attendance",
+  "requests": "Requests",
+  "myLeaves": "My leaves",
+  "account": "Account",
+  "profile": "Profile",
+  "leaves": "Leaves",
+  "devices": "Devices",
+  "overtime": "Overtime",
+  "advances": "Salary advances",
+  "pending": "Pending review: {{num}}",
+  "noPending": "No pending requests"
+},
+"currencyField": {
+  "label": "Salary currency", "select": "Select currency", "required": "Currency is required",
+  "changeWarning": "Changing the currency does not convert amounts. Enter the salary in the new currency. Past payroll keeps its original currency.",
+  "confirmChange": "I entered the salary in the new currency", "confirmRequired": "Please confirm the currency change"
+},
+"Documents":"Documents"
 }

@@ -3,11 +3,17 @@ import { debounce } from '../helpers/debounce';
 import { useNavigate }                       from 'react-router-dom';
 import { useTranslation }                    from 'react-i18next';
 import { TIMEZONES } from '../constants/timezones';
-import { addUser }        from '../services/user.api';
+import { addUser ,getEmployeeCodeSettings,setNationalId }        from '../services/user.api';
 import { getBranches }    from '../services/branch.api';
 import { getDepartments } from '../services/department.api';
 import { resolvePolicy }  from '../services/attendancePolicy.api';
 import { getTokenPayload, isGlobalAdmin } from '../helpers/auth';
+
+import EmployeePaymentFields from '../components/employee/EmployeePaymentFields';
+
+import CurrencySelect from '../components/employee/CurrencySelect';
+import NationalIdField from '../components/employee/NationalIdField';
+
 import OverageConfirmationToast from '../components/subscription/OverageConfirmationToast';
 import Toast from '../components/ui/Toast';
 import '../style/AddEmployee.css';
@@ -65,6 +71,12 @@ const DEFAULTS = {
   adminScopeType:       'BRANCH',
   adminScopeBranches:   [],
   birthDate: '',
+   employeeCode: '',
+    payrollBranch: '',
+     paymentMethod: '',
+      iban: '',
+       clearIban: false,
+       currency: '',
 };
 
 /* ══════════════════════════════════════════════════════════════════════════════
@@ -89,7 +101,7 @@ export default function AddEmployee() {
   const [toast,         setToast]         = useState({ show: false, message: '', type: 'success' });
   const [submitting,    setSubmitting]    = useState(false);
   const [overageWarning, setOverageWarning] = useState(null);
-
+const [nationalId, setNid] = useState(undefined);
   /* ── derived (validation/UI فوري فقط، مش حسابات مالية) ─────────────────── */
   const workingHours = calcWorkingHours(form.workStartTime, form.workEndTime, form.isNightShift);
 
@@ -127,6 +139,11 @@ export default function AddEmployee() {
       .then(res => setDepartments(res.data?.departments || res.data || []))
       .catch(() => {});
   }, []);
+useEffect(() => {
+  getEmployeeCodeSettings()
+    .then(r => setForm(prev => prev.currency ? prev : { ...prev, currency: r.data?.baseCurrency || '' }))
+    .catch(() => {});
+}, []);
 
   /* ── fetch policy + preview when relevant fields change ────────────────── */
 
@@ -236,6 +253,8 @@ useEffect(() => {
     if (!form.email.trim())                e.email            = t('emailRequired');
     if (!form.branches.length)             e.branches         = t('branchesRequired');
    
+    if (!isViewControlSelected && !form.currency) e.currency = t('currencyField.required');
+
     if (!isViewControlSelected && (!form.salary || +form.salary <= 0)) e.salary = t('salaryRequired');
 if (!isViewControlSelected && !form.workingDaysNames.length) e.workingDaysNames = t('workingDaysRequired');
 if (!isViewControlSelected && workingHours <= 0) e.time = t('endTimeAfterStart');
@@ -282,6 +301,7 @@ if (
         // workStartTime:        fmtTime(form.workStartTime),
         // workEndTime:          fmtTime(form.workEndTime),
         salary:               isViewControlSelected ? 0 : Number(form.salary),
+        currency: isViewControlSelected ? undefined : (form.currency || undefined),
   workingDaysNames:     isViewControlSelected ? [] : form.workingDaysNames,
   workStartTime:        isViewControlSelected ? '09:00' : fmtTime(form.workStartTime),
   workEndTime:          isViewControlSelected ? '17:00' : fmtTime(form.workEndTime),
@@ -302,6 +322,14 @@ if (
           ? form.isFullyRemote
           : undefined, 
 
+// Global Admin payment fields
+          ...(isGlobal && !isViewControlSelected && {
+  employeeCode: form.employeeCode.trim() || undefined,
+  payrollBranch: form.payrollBranch || undefined,
+  paymentMethod: form.paymentMethod || undefined,
+  iban: form.paymentMethod === 'bank_transfer' && form.iban.trim() ? form.iban.trim() : undefined,
+}),
+
       };
 
       if (form.role === 'admin') {
@@ -311,12 +339,25 @@ if (
         };
       }
 
-      await addUser({
-        ...body,
-        confirmOverage: forceConfirm,
-      });
-      showToast('success', t('success'));
-      setTimeout(() => navigate('/admin/employees'), 1800);
+     const res = await addUser({
+  ...body,
+  confirmOverage: forceConfirm,
+});
+
+const created = res.data?.user || res.data?.data?.user || res.data?.data;
+
+let nidFailed = false;
+if (nationalId) {
+  try { await setNationalId(created._id || created.id, nationalId); }
+  catch { nidFailed = true; }
+}
+showToast(
+  nidFailed ? 'warning' : 'success',
+  nidFailed ? 'Employee created, but the ID number was not saved. Open Edit to add it.' : t('success')
+);
+setTimeout(() => navigate('/admin/employees'), nidFailed ? 3500 : 1800);
+
+
     } catch (err) {
       const response = err?.response?.data;
 
@@ -522,8 +563,15 @@ if (
     />
     {errors.salary && <div className="invalid-feedback">{errors.salary}</div>}
   </div>
+  
 )}
 
+{!isViewControlSelected && (
+  <div className="col-md-4 mb-3">
+    <label className="form-label">{t('currencyField.label')} *</label>
+    <CurrencySelect value={form.currency} onChange={(v) => set('currency', v)} error={errors.currency} />
+  </div>
+)}
             </div>
           </div>
         </div>
@@ -644,6 +692,14 @@ if (
           </div>
         )}
 
+
+{isGlobal && !isViewControlSelected && (
+  <>
+    <EmployeePaymentFields form={form} set={set} branches={branches} />
+    <NationalIdField onChange={setNid} />
+  </>
+)}
+
         {/* ══ Work Schedule ═══════════════════════════════════════════════ */}
 
         {!isViewControlSelected && (
@@ -652,6 +708,7 @@ if (
             {t('addEmployee.sections.workSchedule')}
           </div>
           <div className="card-body">
+
 
             <label className="form-label">{t('workingDaysNames')} *</label>
             <div className="d-flex flex-wrap gap-3 mb-1">
@@ -794,7 +851,7 @@ if (
                   <div key={item.label} className="col-md-4">
                     <div className="text-muted small">{item.label}</div>
                     <div className="fs-5 fw-bold">
-                      {item.value} {t('addEmployee.salary.currency')}
+                      {item.value} {form.currency}
                     </div>
                     {item.sub && <div className="text-muted" style={{ fontSize: '0.73rem' }}>{item.sub}</div>}
                   </div>
@@ -841,19 +898,19 @@ if (
                       {lateOneHour != null && (
                         <li>
                           {t('addEmployee.policy.lateExample')}{' '}
-                          <strong>{lateOneHour} {t('addEmployee.salary.currency')}</strong>
+                          <strong>{lateOneHour} {form.currency}</strong>
                         </li>
                       )}
                       {earlyOneHour != null && (
                         <li>
                           {t('addEmployee.policy.earlyExample')}{' '}
-                          <strong>{earlyOneHour} {t('addEmployee.salary.currency')}</strong>
+                          <strong>{earlyOneHour} {form.currency}</strong>
                         </li>
                       )}
                       {absenceOneDay != null && (
                         <li>
                           {t('addEmployee.policy.absenceExample')}{' '}
-                          <strong>{absenceOneDay} {t('addEmployee.salary.currency')}</strong>
+                          <strong>{absenceOneDay} {form.currency}</strong>
                         </li>
                       )}
                     </ul>

@@ -6,7 +6,8 @@
     "companyMonth": "Company Month",
     "companyYear":  "Company Year",
     "employee":     "Employee",
-    "history": "Change History"
+    "history": "Change History",
+       "payrollRegister": "Payroll Register"
 
   },
   "filters": {
@@ -124,7 +125,7 @@
     "annual":         "Annual",
     "sick":           "Sick",
     "unpaid":         "Unpaid",
-      
+   
     "employees": "Employees",
     "baseSalaryyear": "Base Salary",
     "deductionsyear": "Deductions",
@@ -256,5 +257,19 @@
   "topNetSalary":  "Top Net Salary",
 "topDeductions":"Top Deductions",
   "employeeDetails":   "Employee Details",
-  "monthlyBreakdown":  "Monthly Breakdown"
+  "monthlyBreakdown":  "Monthly Breakdown",
+  "currencyWarning": "Totals combine different currencies ({{list}}). Filter by a single currency for accurate figures."
+,
+"register": {
+  "payrollBranch": "Payroll branch", "myBranches": "My branches", "currency": "Currency",
+  "allCurrencies": "All currencies", "includeBank": "Include bank data", "export": "Export Excel",
+  "code": "Code", "net": "Net salary", "batch": "Batch", "multi": "multi-branch", "deductions": "Deductions",
+  "empty": "No approved payroll for these filters",
+  "warnDraft": "{{n}} payroll run(s) are still draft and are NOT included.",
+  "warnLegacy": "{{n}} older run(s) have no payroll branch and may be missing here. Run the backfill script.",
+  "warnCurrency": "{{n}} run(s) have no currency. Fix the employee currency before paying.",
+  "infoOnly": "{{n}} employee(s) work in your branches but are paid by another branch. They are listed without amounts.",
+  "warnExported": "{{n}} employee(s) were already exported in a previous batch this month:",
+  "confirmReexport": "I understand, export again (risk of paying twice)"
+}
 }

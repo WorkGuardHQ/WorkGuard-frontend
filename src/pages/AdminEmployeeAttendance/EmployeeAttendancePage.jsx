@@ -79,15 +79,15 @@ const EmployeeAttendancePage = () => {
   // Filters
   // ─────────────────────────────────────────
   const handleFiltersChange = (newFilters) => {
-    setPage(1);
+  setPage(1);
+  clearTimeout(nameTimer.current);
 
-    if (newFilters.name !== filters.name) {
-      clearTimeout(nameTimer.current);
-      nameTimer.current = setTimeout(() => setFilters(newFilters), 500);
-    } else {
-      setFilters(newFilters);
-    }
-  };
+  if (newFilters.name !== filters.name) {
+    nameTimer.current = setTimeout(() => setFilters(newFilters), 500);
+  } else {
+    setFilters(newFilters);
+  }
+};
 
   // ─────────────────────────────────────────
   // 🔥 OPEN DETAILS (FIXED 100%)

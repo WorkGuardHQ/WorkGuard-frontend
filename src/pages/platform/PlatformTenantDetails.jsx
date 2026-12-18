@@ -7,6 +7,8 @@ import PlatformLayout from '../../components/platform/PlatformLayout';
 import RenewalModal   from './RenewalModal';
 import TenantBillingCard
 from '../../components/platform/TenantBillingCard';
+import TenantStorageCard from '../../components/platform/PlatformTenantDetails';
+
 import Toast          from '../../components/ui/Toast';
 
 /* ── helpers ── */
@@ -455,7 +457,7 @@ export default function PlatformTenantDetails() {
 <TenantBillingCard
  billing={tenant.billing}
  />
-
+<TenantStorageCard tenantId={tenant._id} onToast={setToast} />
 
         {/* ── Subscription History (Snapshots) ── */}
         <Section title="Subscription History" icon="fa-history">

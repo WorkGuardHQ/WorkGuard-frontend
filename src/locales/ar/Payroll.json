@@ -1,5 +1,6 @@
 {
   "payroll": {
+    "paymentProof":"إثبات الدفع",
     "deductionTotal": "إجمالي الخصم",
 "date": "التاريخ",
 "status": "الحالة",

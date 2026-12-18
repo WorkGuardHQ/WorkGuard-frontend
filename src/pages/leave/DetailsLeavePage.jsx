@@ -19,6 +19,9 @@ import { formatDisplayDate, formatDisplayTime, formatCalendarDate } from '../../
 import { runLeaveAction } from '../../components/leave/hooks/runLeaveAction.js';
 import { getTodayString } from '../../helpers/dateHelpers';
 
+
+import AttachmentPanel from'../../components/attachments/AttachmentPanel';
+
 import Toast from '../../components/ui/Toast';
 
 function DayStatusBadge({ appliedStatus, isWeeklyOff, holiday }) {
@@ -412,6 +415,12 @@ const canWithdraw    = isOwn && leave.status === 'pending';
           </div>
         </div>
       )}
+
+{/* AttachmentPanel */}
+{leave.leaveType === 'sick' && (
+  <AttachmentPanel subjectType="leave" subjectId={leave._id} categories={['leave_proof']}
+    title={t('leave.proof', { defaultValue: 'Medical proof' })} />
+)}
 
       {/* ===== Leave Balance — سنة الإجازة ✅ ===== */}
       {isAdmin && summary && (

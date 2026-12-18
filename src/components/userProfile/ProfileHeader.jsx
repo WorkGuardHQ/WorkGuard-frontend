@@ -258,6 +258,7 @@ import { employmentStatusMap } from '../../helpers/userHelpers';
 import { formatDisplayDate,formatCalendarDate  } from '../../helpers/timezone';
 import ProfileAvatar from '../common/ProfileAvatar';
 import AvatarUploader from './AvatarUploader';
+import { formatMoney } from '../../helpers/currency';
 
 import '../../style/profileHeader.css';
 
@@ -307,8 +308,7 @@ function Fact({ icon, label, children }) {
 }
 
 export default function UserHeader({ user, isAdmin, isViewControlOwnProfile = false ,  canEditAvatar = false, onAvatarChange,}) {
-  const { t } = useTranslation();
-  if (!user) return null;
+const { t, i18n } = useTranslation();  if (!user) return null;
 
   const currentStatus = user?.employmentHistory?.at(-1)?.status;
   const empStatus = employmentStatusMap[currentStatus] || employmentStatusMap.active;
@@ -418,6 +418,11 @@ export default function UserHeader({ user, isAdmin, isViewControlOwnProfile = fa
           <Row icon="fa-envelope" label={t('Email')} ltr>
             <a href={`mailto:${user.email}`}>{user.email}</a>
           </Row>
+          
+          {isAdmin && user.employeeCode && (
+  <Row icon="fa-id-badge" label={t('employeeCode')} ltr>{user.employeeCode}</Row>
+)}
+
           {user.phone && (
             <Row icon="fa-phone" label={t('phone')} ltr>
               <a href={`tel:${user.phone}`}>{user.phone}</a>
@@ -452,7 +457,9 @@ export default function UserHeader({ user, isAdmin, isViewControlOwnProfile = fa
           )}
           {isAdmin && !isViewControlOwnProfile && user.salary && (
             <Row icon="fa-coins" label={t('salary')}>
-              <bdi>{`${user.salary} ${t('currency')}`}</bdi>
+              {/* <bdi>{`${user.salary} ${t('currency')}`}</bdi> */}
+           
+           <bdi>{formatMoney(user.salary, user.currency, i18n.language)}</bdi>
             </Row>
           )}
           <Row icon="fa-location-dot" label={t('address')}>

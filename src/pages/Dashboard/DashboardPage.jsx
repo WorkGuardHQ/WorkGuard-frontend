@@ -12,15 +12,18 @@ import logo from '../../assets/loginlogo.png';
 
 
 const QUICK_ACTIONS = [
- {
-  id: 'empattendance',
-  icon: 'fa-solid fa-clipboard-check',
-  color: '#f59e0b',
-  path: '/employee-attendance',
-  statKey: 'checkedInNow',
-  mobileOnly: true,
-},
-  
+//  {
+//   id: 'empattendance',
+//   icon: 'fa-solid fa-clipboard-check',
+//   color: '#f59e0b',
+//   path: '/employee-attendance',
+//   statKey: 'checkedInNow',
+//   mobileOnly: true,
+// },
+  { id: 'viewEmployees',    icon: 'fa-users',           color: '#3b82f6', path: '/admin/employees', 
+    //showActiveCount: true,
+     statKey: 'activeEmployees'
+    },
   { id: 'addEmployee',      icon: 'fa-user-plus',      color: '#10b981', path: '/add-employee'          },
   {
     id: 'bulkImportEmployees',
@@ -28,10 +31,7 @@ const QUICK_ACTIONS = [
     color: '#06b6d4',
     path: '/admin/employees/bulk-import',
   },
-  { id: 'viewEmployees',    icon: 'fa-users',           color: '#3b82f6', path: '/admin/employees', 
-    //showActiveCount: true,
-     statKey: 'activeEmployees'
-    },
+  
   { id: 'reports',          icon: 'fa-chart-line',      color: '#8b5cf6', path: '/admin/reports'         },
 ];
 

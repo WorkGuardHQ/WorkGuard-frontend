@@ -432,7 +432,14 @@ body.platform-page{
    
    
 }
-
+.platform-logo {
+  display: block;
+  width: 500px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
+}
 /* ===================================
    13. RESPONSIVE DESIGN
    =================================== */
@@ -924,3 +931,43 @@ html, body {
   overflow-x: clip;
 }
 ═══════════════════════════════════════════════════════════ */
+
+/* advance-proof-section */
+.advance-proof-section {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #f9fafb;
+  padding: 12px 14px;
+}
+
+.advance-proof-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  list-style: none;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.advance-proof-summary::-webkit-details-marker {
+  display: none;
+}
+
+.advance-proof-summary > span:first-child {
+  color: #334155;
+}
+
+.advance-proof-summary i {
+  transition: transform 0.2s ease;
+}
+
+.advance-proof-section[open] .advance-proof-summary .fa-chevron-down {
+  transform: rotate(180deg);
+}
+
+.notfound{
+  background-color: #0119302a;
+}

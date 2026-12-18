@@ -179,6 +179,17 @@ TZ: {meta.timezone}
     n: meta.totalUsersIncluded,
   })}
 </small>
+
+{meta.mixedCurrencies && (
+  <div className="alert alert-warning small py-2 mb-3">
+    <i className="fa-solid fa-triangle-exclamation me-2" />
+    {t('currencyWarning', {
+      defaultValue: 'Totals combine different currencies ({{list}}). Filter by a single currency for accurate figures.',
+      list: (meta.currencies || []).join(', '),
+    })}
+  </div>
+)}
+
       {/* KPI Cards */}
       <CompanyKpiCards totals={totals} empCount={meta.totalUsersIncluded} 
         multiBranch={meta.multibranchEmployees}

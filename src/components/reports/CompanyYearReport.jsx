@@ -161,6 +161,8 @@ export default function CompanyYearReport({ report, onPageChange, }) {
 
   TZ: {meta.timezone}
 
+{meta.currencies?.length === 1 && ` · ${meta.currencies[0]}`}
+
   {meta.totalUsersSkipped > 0 &&
     ` · ${meta.totalUsersSkipped} Skipped`}
 
@@ -177,6 +179,17 @@ export default function CompanyYearReport({ report, onPageChange, }) {
       </div>
 
       {/* KPI */}
+
+      {meta.mixedCurrencies && (
+  <div className="alert alert-warning small py-2 mb-3">
+    <i className="fa-solid fa-triangle-exclamation me-2" />
+    {t('currencyWarning', {
+      defaultValue: 'Totals combine different currencies ({{list}}). Filter by a single currency for accurate figures.',
+      list: (meta.currencies || []).join(', '),
+    })}
+  </div>
+)}
+
       <CompanyKpiCards totals={totals} empCount={meta.totalUsersIncluded}
         multiBranch={meta.multibranchEmployees}
         advancesSummary={advancesSummary}

@@ -1,15 +1,18 @@
 
 
 // src/pages/Reports/ReportsPage.jsx
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback,useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import Toast from '../components/ui/Toast';
+import { useNavigate, useSearchParams } from 'react-router-dom';  
 
 import ReportFilters from '../components/reports/ReportFilters';
 import CompanyMonthReport  from '../components/reports/CompanyMonthReport';
 import CompanyYearReport   from '../components/reports/CompanyYearReport';
 import UserMonthReport     from '../components/reports/UserMonthReport';
 import HistoryReport from '../components/reports/HistoryReport';
+import PayrollRegisterReport from '../components/reports/PayrollRegisterReport';
+
 
 import {
   getCompanyMonthReport,  downloadCompanyMonthPdf,  downloadCompanyMonthExcel,
@@ -27,7 +30,9 @@ const TABS = [
   { key: 'companyMonth', icon: 'fa-calendar-day' },
   { key: 'companyYear',  icon: 'fa-calendar'      },
   { key: 'employee',     icon: 'fa-user-tie'       },
-    { key: 'history',      icon: 'fa-clock-rotate-left' },
+   
+     { key: 'payrollRegister', icon: 'fa-file-invoice-dollar' },
+  { key: 'history', icon: 'fa-clock-rotate-left' },
 
 ];
 
@@ -50,8 +55,18 @@ function extractArray(res, keys = ['branches','departments','data','users']) {
 export default function ReportsPage() {
   const { t, i18n } = useTranslation('companyReport');
   const isRTL = i18n.language === 'ar';
+const tabsRef = useRef(null);
 
-  const [activeTab,  setActiveTab]  = useState('companyMonth');
+const [arrows, setArrows] = useState({ prev: false, next: false });
+
+
+
+const [searchParams] = useSearchParams();
+const tabParam = searchParams.get('tab');
+const initialTab = TABS.some((x) => x.key === tabParam) ? tabParam : 'companyMonth';
+
+const [activeTab, setActiveTab] = useState(initialTab);
+  // const [activeTab,  setActiveTab]  = useState('companyMonth');
   const [report,     setReport]     = useState(null);
   const [loading,    setLoading]    = useState(false);
   const [dlLoading,  setDlLoading]  = useState(false);
@@ -66,6 +81,10 @@ export default function ReportsPage() {
 
   const [toast, setToast] = useState({ show:false, message:'', type:'error' });
   const showError = msg => setToast({ show:true, message:msg, type:'error' });
+
+
+
+  const isStandalone = activeTab === 'history' || activeTab === 'payrollRegister';
 
   /* ── Load branches, departments, scope on mount ──────── */
   useEffect(() => {
@@ -87,6 +106,35 @@ export default function ReportsPage() {
     }
     loadMeta();
   }, []);
+
+
+//
+
+const updateArrows = useCallback(() => {
+  const el = tabsRef.current;
+  if (!el) return;
+  const max = el.scrollWidth - el.clientWidth;
+  const pos = Math.abs(el.scrollLeft); // شغالة في RTL و LTR
+  setArrows({ prev: pos > 2, next: pos < max - 2 });
+}, []);
+
+useEffect(() => {
+  const observer = new ResizeObserver(updateArrows);
+  observer.observe(tabsRef.current);
+  updateArrows();
+  return () => observer.disconnect();
+}, [updateArrows, i18n.language]);
+
+
+ const scrollTabs = (direction) => {
+  const step = (direction === 'next' ? 180 : -180) * (isRTL ? -1 : 1);
+  tabsRef.current?.scrollBy({ left: step, behavior: 'smooth' });
+};
+
+useEffect(() => {
+  tabsRef.current?.querySelector('.active')
+    ?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+}, [activeTab, isRTL]);
 
   /* ── Tab change resets report ────────────────────────── */
   const handleTabChange = tab => {
@@ -230,20 +278,49 @@ const isHistory = activeTab === 'history';
         </h2>
       </div>
 
-      <div className="report-tabs">
-        {TABS.map(tab => (
-          <button
-            key={tab.key}
-            className={`report-tab-btn ${activeTab === tab.key ? 'active' : ''}`}
-            onClick={() => handleTabChange(tab.key)}
-          >
-            <i className={`fa-solid ${tab.icon}`} />
-            {t(`tabs.${tab.key}`)}
-          </button>
-        ))}
-      </div>
+     <div className="report-tabs-wrapper">
 
-{!isHistory && (
+{arrows.prev && (
+  <button
+    type="button"
+    className="report-tabs-arrow"
+    onClick={() => scrollTabs('prev')}
+    aria-label="Previous tabs"
+  >
+    
+    <i className={`fa-solid fa-chevron-${isRTL ? 'right' : 'left'}`} />
+
+  </button>
+)}
+
+  <div className="report-tabs" ref={tabsRef} onScroll={updateArrows}>
+    {TABS.map(tab => (
+      <button
+        key={tab.key}
+        className={`report-tab-btn ${activeTab === tab.key ? 'active' : ''}`}
+        onClick={() => handleTabChange(tab.key)}
+      >
+        <i className={`fa-solid ${tab.icon}`} />
+        {t(`tabs.${tab.key}`)}
+      </button>
+    ))}
+  </div>
+
+
+{arrows.next && (
+
+  <button
+    type="button"
+    className="report-tabs-arrow"
+    onClick={() => scrollTabs('next')}
+    aria-label="Next tabs"
+  >
+    <i className={`fa-solid fa-chevron-${isRTL ? 'left' : 'right'}`} />
+  </button>
+)}
+</div>
+
+{!isStandalone && (
 
       <ReportFilters
         activeTab={activeTab}
@@ -258,21 +335,21 @@ const isHistory = activeTab === 'history';
       />
 )}
 
-      {!isHistory && loading && (
+      {!isStandalone && loading && (
         <div className="report-loading">
           <i className="fa-solid fa-spinner fa-spin fa-lg" />
           {t('filters.generating')}
         </div>
       )}
 
-      {!isHistory && !loading && !report && (
+      {!isStandalone && !loading && !report && (
         <div className="report-empty">
           <i className="fa-solid fa-chart-column" />
           <p>{t('empty.selectFilters')}</p>
         </div>
       )}
 
-      {!isHistory && !loading && report && (
+      {!isStandalone && !loading && report && (
         <>
           {activeTab === 'companyMonth' && (
             <CompanyMonthReport
@@ -296,9 +373,18 @@ const isHistory = activeTab === 'history';
         </>
       )}
 
-    {isHistory && (
+    {/* {isStandalone && (
   <HistoryReport departments={departments} onError={showError} />
+  
+)} */}
+
+{activeTab === 'payrollRegister' && (
+  <PayrollRegisterReport branches={branches} departments={departments} adminScope={adminScope} onError={showError}
+  initialYear={Number(searchParams.get('year')) || undefined}
+  initialMonth={Number(searchParams.get('month')) || undefined} />
 )}
+{activeTab === 'history' && <HistoryReport departments={departments} onError={showError} />}
+
       <Toast
         show={toast.show}
         message={toast.message}

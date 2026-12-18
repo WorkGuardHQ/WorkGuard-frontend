@@ -4,11 +4,17 @@ import { debounce } from '../helpers/debounce';
 import { useNavigate, useParams }            from 'react-router-dom';
 import { useTranslation }                    from 'react-i18next';
 import { TIMEZONES } from '../constants/timezones';
-import { getUserById, updateUser } from '../services/user.api';
+import { getUserById, updateUser, getUserPayment ,setNationalId } from '../services/user.api';
+import NationalIdField from '../components/employee/NationalIdField';
+
+import CurrencySelect from '../components/employee/CurrencySelect';
+import EmployeePaymentFields from '../components/employee/EmployeePaymentFields';
+
 import { getBranches }             from '../services/branch.api';
 import { getDepartments }          from '../services/department.api';
 import { resolvePolicy }           from '../services/attendancePolicy.api';
 import { getTokenPayload, isGlobalAdmin } from '../helpers/auth';
+
 import OverageConfirmationToast from '../components/subscription/OverageConfirmationToast';
 import Toast from '../components/ui/Toast';
 
@@ -91,6 +97,9 @@ export default function EditEmployee() {
   const [loading,       setLoading]       = useState(true);
   const [forbidden,     setForbidden]     = useState(false);
   const [overageWarning, setOverageWarning] = useState(null);
+const [maskedIban, setMaskedIban] = useState(null);
+const [nidMasked, setNidMasked] = useState(null);
+const [nationalId, setNid] = useState(undefined);
 
   /* ── derived flags ────────────────────────────────────────────────────── */
   const targetIsAdmin  = targetUser?.role === 'admin';
@@ -132,6 +141,7 @@ setOriginalHireDateFromServer(user.originalEmploymentStartDate || null);
           name: user.name || '',
           email:   user.email  || '',
           role:  user.role   || 'staff',
+          employeeCode: user.employeeCode || '', payrollBranch: user.payrollBranch || '', paymentMethod: user.paymentMethod || '', iban: '', clearIban: false,
           // originalEmploymentStartDate: user.originalEmploymentStartDate
           //   ? String(user.originalEmploymentStartDate).slice(0, 10)
           //   : '',
@@ -148,6 +158,8 @@ setOriginalHireDateFromServer(user.originalEmploymentStartDate || null);
           address:  user.address   || '',
           birthDate: user.birthDate ? String(user.birthDate).slice(0, 10) : '',
           salary:  user.salary   || '',
+          currency: user.currency || '',
+salaryCurrencyConfirmed: false,
           branches: (user.branches    || []).map(b => b._id || b),
           departments: (user.departments || []).map(d => d._id || d),
           workingDaysNames:      user.workingDaysNames      || ['Sunday','Monday','Tuesday','Wednesday','Thursday'],
@@ -163,6 +175,11 @@ setOriginalHireDateFromServer(user.originalEmploymentStartDate || null);
           // adminScopeBranches:    user.adminScope?.branches  || [],
            workforceParticipation: user.workforceParticipation || 'INCLUDED', 
         });
+
+        // if (isGlobal) getUserPayment(id).then((r) => setMaskedIban(r.data.ibanMasked)).catch(() => {});
+if (isGlobal) getUserPayment(id).then((r) => { setMaskedIban(r.data.ibanMasked); setNidMasked(r.data.nationalIdMasked || null); }).catch(() => {});
+
+
       } catch {
         showToast('error', t('toast.loadError'));
       } finally {
@@ -358,6 +375,13 @@ useEffect(() => {
     if (!form.name.trim())                 e.name             = t('validation.nameRequired');
     if (!form.email.trim())                e.email            = t('validation.emailRequired');
     if (!form.branches.length)             e.branches         = t('validation.branchesRequired');
+
+    if (!isViewControlSelected && !form.currency) e.currency = t('currencyField.required');
+if (
+  !isViewControlSelected && targetUser?.currency &&
+  form.currency !== targetUser.currency && !form.salaryCurrencyConfirmed
+) e.currency = t('currencyField.confirmRequired');
+
     // if (!form.salary || +form.salary <= 0) e.salary           = t('validation.salaryRequired');
     // if (!form.workingDaysNames.length)     e.workingDaysNames = t('validation.workingDaysRequired');
     // if (workingHours <= 0)                 e.time             = t('validation.endTimeAfterStart');
@@ -462,6 +486,21 @@ allowedTransitMinutes: isViewControlSelected
           workforceParticipation: isGlobal ? form.workforceParticipation : undefined,  
 // ✅ أدمن الفرع ما يبعتش الحقل خالص
           isFullyRemote: isGlobal ? form.isFullyRemote : undefined,
+
+
+...(isGlobal && !isViewControlSelected && {
+  employeeCode: form.employeeCode.trim() || undefined,
+  payrollBranch: form.payrollBranch || undefined,
+  paymentMethod: form.paymentMethod || null,
+  ...(form.clearIban ? { iban: null } : form.iban.trim() ? { iban: form.iban.trim() } : {}),
+}),
+
+...(isGlobal && !isViewControlSelected && form.currency && form.currency !== (targetUser?.currency || '')
+  ? targetUser?.currency
+    ? { currency: form.currency, confirmCurrencyChange: true }
+    : { currency: form.currency }
+  : {}),
+
       };
 
       if (isGlobal)        body.role = form.role;
@@ -474,11 +513,19 @@ allowedTransitMinutes: isViewControlSelected
         ...body,
         confirmOverage: forceConfirm,
       });
-
+let nidFailed = false;
+if (isGlobal && !isViewControlSelected && nationalId !== undefined) {
+  try { await setNationalId(id, nationalId); } catch { nidFailed = true; }
+}
       setOverageWarning(null);
 
-      showToast('success', t('toast.success'));
-      setTimeout(() => navigate(-1), 1800);
+      // showToast('success', t('toast.success'));
+      // setTimeout(() => navigate(-1), 1800);
+      showToast(nidFailed ? 'warning' : 'success', nidFailed ? 'Employee updated, but the ID number was not saved.' : t('toast.success')); 
+      
+      
+      setTimeout(() => navigate(-1), nidFailed ? 3500 : 1800);
+
     } catch (err) {
 
       const response = err?.response?.data;
@@ -720,6 +767,31 @@ allowedTransitMinutes: isViewControlSelected
                 {errors.salary && <div className="invalid-feedback">{errors.salary}</div>}
               </div>
 )}
+
+{!isViewControlSelected && (
+  <div className="col-md-4 mb-3">
+    <label className="form-label">{t('currencyField.label')} *</label>
+    <CurrencySelect
+      value={form.currency}
+      onChange={(v) => set('currency', v)}
+      // disabled={!isGlobal || !!targetUser?.currency === false ? !isGlobal : !isGlobal}
+      disabled={!isGlobal}
+      error={errors.currency}
+    />
+    {form.currency && targetUser?.currency && form.currency !== targetUser.currency && (
+      <div className="alert alert-warning small mt-2 mb-0">
+        {t('currencyField.changeWarning')}
+        <div className="form-check mt-1">
+          <input type="checkbox" className="form-check-input" id="curConfirm"
+            checked={form.salaryCurrencyConfirmed}
+            onChange={(e) => set('salaryCurrencyConfirmed', e.target.checked)} />
+          <label className="form-check-label" htmlFor="curConfirm">{t('currencyField.confirmChange')}</label>
+        </div>
+      </div>
+    )}
+  </div>
+)}
+
             </div>
           </div>
         </div>
@@ -834,6 +906,15 @@ allowedTransitMinutes: isViewControlSelected
             </div>
           </div>
         )}
+
+
+{isGlobal && !isViewControlSelected && (
+  <>
+    <EmployeePaymentFields form={form} set={set} branches={branches} maskedIban={maskedIban} />
+    <NationalIdField userId={id} masked={nidMasked} onChange={setNid} canReveal />
+  </>
+)}
+
 
         {/* ══ Work Schedule ═══════════════════════════════════════════════ */}
         {!isViewControlSelected && (
@@ -980,7 +1061,7 @@ allowedTransitMinutes: isViewControlSelected
                 ].map(item => (
                   <div key={item.label} className="col-md-4">
                     <div className="text-muted small">{item.label}</div>
-                    <div className="fs-5 fw-bold">{item.value} {t('currency')}</div>
+                    <div className="fs-5 fw-bold">{item.value} {form.currency}</div>
                     {item.sub && <div className="text-muted" style={{ fontSize: '0.73rem' }}>{item.sub}</div>}
                   </div>
                 ))}
@@ -1023,13 +1104,13 @@ allowedTransitMinutes: isViewControlSelected
                     <strong>{t('policy.examplesTitle')}</strong>
                     <ul className="mb-0 mt-1">
                       {lateOneHour != null && (
-                        <li>{t('policy.lateExample')} <strong>{lateOneHour} {t('currency')}</strong></li>
+                        <li>{t('policy.lateExample')} <strong>{lateOneHour}{form.currency}</strong></li>
                       )}
                       {earlyOneHour != null && (
-                        <li>{t('policy.earlyExample')} <strong>{earlyOneHour} {t('currency')}</strong></li>
+                        <li>{t('policy.earlyExample')} <strong>{earlyOneHour} {form.currency}</strong></li>
                       )}
                       {absenceOneDay != null && (
-                        <li>{t('policy.absenceExample')} <strong>{absenceOneDay} {t('currency')}</strong></li>
+                        <li>{t('policy.absenceExample')} <strong>{absenceOneDay} {form.currency}</strong></li>
                       )}
                     </ul>
                   </div>

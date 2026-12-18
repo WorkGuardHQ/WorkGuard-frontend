@@ -1212,7 +1212,7 @@ import Toast from '../../components/ui/Toast';
 import ProfileAvatar from '../../components/common/ProfileAvatar';
 import AdvancesBreakdownCard from '../../components/payroll/advances/AdvancesBreakdownCard';
 import AllowancesBreakdownCard from '../../components/payroll/allowances/AllowancesBreakdownCard';
-
+import AttachmentPanel from '../../components/attachments/AttachmentPanel'
 import { formatDisplayDate } from '../../helpers/timezone';
 import '../../style/payroll-mobile.css';
 
@@ -1242,7 +1242,7 @@ const fmtMin = (m) => m ? `${Math.floor(m/60)}h ${m%60}m` : '—';
 /* ════════════════════════════════════════════════
    Employee Card — from snapshot (frozen at generate time)
 ════════════════════════════════════════════════ */
-function EmployeeCard({ snap, period, t ,tz,avatarSrc, userId}) {
+function EmployeeCard({ snap, period, t ,tz,avatarSrc, userId, currency}) {
   if (!snap) return null;
 
   const latestHistory = snap.employmentHistory?.length
@@ -1307,7 +1307,9 @@ function EmployeeCard({ snap, period, t ,tz,avatarSrc, userId}) {
                 <div className="text-muted small">{t('payroll.baseSalary')}</div>
                 <div className="fw-bold text-success">
                   {snap.salary?.toLocaleString() || '—'}
-                  <span className="text-muted small ms-1">{t('common.currency')}</span>
+                  {/* <span className="text-muted small ms-1">{t('common.currency')}</span> */}
+
+                  <span className="text-muted small ms-1">{currency || ''}</span>
                 </div>
               </div>
               <div className="col-6 col-sm-3">
@@ -1686,6 +1688,9 @@ const [adjustAmount, setAdjustAmount] = useState('');
   const [adjustReason, setAdjustReason] = useState('');
   const [savingAdjustment, setSavingAdjustment] = useState(false);
   const [editingAdjustment, setEditingAdjustment] = useState(false);
+
+  const REGISTER_ROUTE = '/admin/reports';   // ← غيّريه لمسار صفحة الـ Register عندك
+
   const loadRun = useCallback(async () => {
     try {
       setLoading(true);
@@ -1850,7 +1855,10 @@ const daily = run?.audit?.daily || [];
       {/* Employee Card — from snapshot */}
 
       <EmployeeCard snap={empData} period={run.period} t={t} tz={tz}  avatarSrc={run.user?.avatar?.lg}
-  userId={run.user?._id}/>
+  userId={run.user?._id}
+  
+    currency={run.currency || empData?.currency}
+  />
 
       {/* <EmployeeCard snap={empData} period={run.period} t={t} /> */}
 
@@ -2410,6 +2418,24 @@ const daily = run?.audit?.daily || [];
           {t('payroll.multiplePoliciesWarning')}
         </div>
       )}
+
+{isApproved && (
+  <div className="alert alert-info d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <span className="small">
+      <i className="fas fa-receipt me-2" />
+      {t('payroll.proofHint', { defaultValue: 'Paid this salary? Export the payroll register and attach the payment proof to its batch (optional).' })}
+    </span>
+    <button className="btn btn-sm btn-info"
+      onClick={() => navigate(`${REGISTER_ROUTE}?tab=payrollRegister&year=${run.period.year}&month=${run.period.month}`)}>
+      <i className="fas fa-file-export me-1" />
+      {t('payroll.openRegister', { defaultValue: 'Open payroll register' })}
+    </button>
+  </div>
+)}
+{isApproved && (
+  <AttachmentPanel subjectType="payrollRun" subjectId={run._id} categories={['payroll_run_proof']}
+    title={t('payroll.paymentProof', { defaultValue: 'Payment proof' })} />
+)}
 
       {/* Actions */}
       {!isApproved && (

@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getTodayString } from '../../helpers/dateHelpers';
 
+import { uploadAttachment } from '../../services/attachment.api';
 
 import { calendarDaysBetween } from '../../helpers/dateHelpers';
 
@@ -43,7 +44,7 @@ const { t: tCommon } = useTranslation('translation');
   const [loading, setLoading] = useState(false);
   const [avail, setAvail] = useState(null);
   const [submitted, setSubmitted] = useState(false);
-
+const [proofFile, setProofFile] = useState(null);
 
   const [toast, setToast] = useState({
     show: false,
@@ -148,19 +149,23 @@ const estimatedDays = useMemo(() => {
     try {
       setLoading(true);
 
-      await submitLeave({
-        leaveType: form.leaveType,
-        startDate: form.startDate,
-        endDate: form.endDate,
-        reason: form.reason,
-        branchId
-      });
-      setSubmitted(true);
-      showToast(t('leave.toastSubmitted'), 'success');
+     const res = await submitLeave({
+  leaveType: form.leaveType, startDate: form.startDate, endDate: form.endDate, reason: form.reason, branchId,
+});
+const leaveId = res.data?.leave?._id;
 
-      setTimeout(() => {
-        navigate('/my-leaves');
-      }, 1200);
+let proofFailed = false;
+if (form.leaveType === 'sick' && proofFile && leaveId) {
+  try { await uploadAttachment({ file: proofFile, category: 'leave_proof', subjectId: leaveId }); }
+  catch { proofFailed = true; }
+}
+
+setSubmitted(true);
+showToast(
+  proofFailed ? t('leave.proofFailed', 'Request sent, but the file was not uploaded. You can add it from the request details.') : t('leave.toastSubmitted'),
+  proofFailed ? 'warning' : 'success'
+);
+setTimeout(() => navigate(proofFailed && leaveId ? `/leaves/${leaveId}` : '/my-leaves'), proofFailed ? 2500 : 1200);
 
     } catch (err) {
       showToast(
@@ -372,6 +377,16 @@ min={getTodayString(branchTZ || 'UTC')}
               }
             />
           </div>
+
+{/* Attachment */}
+{form.leaveType === 'sick' && (
+  <div className="col-12">
+    <label className="form-label">{t('leave.proofLabel', 'Medical report (optional)')}</label>
+    <input type="file" className="form-control" accept="application/pdf,image/*"
+      onChange={(e) => setProofFile(e.target.files?.[0] || null)} />
+    <div className="form-text">PDF or image, up to 3 MB. Images are compressed automatically.</div>
+  </div>
+)}
 
         </div>
 

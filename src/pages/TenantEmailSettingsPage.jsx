@@ -1,6 +1,7 @@
 // src/pages/settings/TenantEmailSettingsPage.jsx
 import { useEffect, useState, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
+
 import Toast from '../components/ui/Toast';
 import '../style/TenantEmailSettings.css';
 import {
@@ -9,6 +10,10 @@ import {
   deleteEmailSettings,
   testEmailSettings,
 } from '../services/tenantEmail.service';
+import StorageRetentionSettings from '../components/settings/StorageRetentionSettings';
+import { isGlobalAdmin } from '../helpers/auth';
+
+import PayrollIdentitySettings from '../components/settings/PayrollIdentitySettings';
 
 const EMPTY_FORM = {
   user: '', password: '', smtpHost: 'smtp.gmail.com', smtpPort: '587', fromName: 'WorkGuard',
@@ -370,7 +375,20 @@ export default function TenantEmailSettingsPage() {
             </form>
           )}
         </div>
+
+          {/* Payroll identity (Global Admin) */}
+       {isGlobalAdmin() && (
+        <>
+  <div className="mt-4">
+    <PayrollIdentitySettings onToast={(type, msg) => showToast(msg, type)} />
+  </div>
+  <div className="mt-4">
+    <StorageRetentionSettings onToast={(type, msg) => showToast(msg, type)} />
+  </div></>
+)}
+      
       </div>
+
 
       <Toast
         show={toast.show}

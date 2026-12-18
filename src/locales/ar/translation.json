@@ -1367,7 +1367,7 @@
 
 
  
-"emailSettings": "إعدادات البريد",
+"emailSettings": "إعدادات الشركه",
   
   "profile": "ملفي الشخصي",
   "name": "الاسم",
@@ -1577,6 +1577,7 @@
 "removedManager": "لم يعد مديرًا لقسم {{name}}",
   "fields": {
     "salary": "الراتب",
+    "currency": "العملة",
     "birthDate": "تاريخ الميلاد",
     "name": "الاسم",
     "email": "البريد الإلكتروني",
@@ -1597,11 +1598,44 @@
     "allowedTransitMinutes": "دقائق الانتقال المسموحة",
     "isFullyRemote": "عمل عن بُعد بالكامل",
     "allowRemoteAbsence": "السماح بالغياب عن بُعد",
-    "workforceParticipation": "حالة المشاركة في القوى العاملة"
+    "workforceParticipation": "حالة المشاركة في القوى العاملة",
+    "employeeCode": "كود الموظف", "payrollBranch": "فرع الصرف", "paymentMethod": "طريقة الدفع", "bankAccount": "الحساب البنكي (IBAN)",
+    "nationalId":"الهوية الوطنية"
   }
 },
 "birthDate": "تاريخ الميلاد",
-"managesDepartments": "يدير الأقسام"
+"managesDepartments": "يدير الأقسام",
+"employeeCode": "كود الموظف",
+"employeePayment": {
+  "title": "الرواتب والدفع", "employeeCode": "كود الموظف", "codeAuto": "يُولَّد تلقائيًا إذا ترك فارغًا",
+  "payrollBranch": "فرع صرف الراتب", "payrollBranchHint": "الفرع الذي يظهر الموظف في كشف رواتبه (يمنع الدفع المزدوج).",
+  "method": "طريقة الدفع", "clearIban": "حذف الـ IBAN المحفوظ",
+  "ibanHint": "يُخزَّن مشفّرًا. اتركه فارغًا للإبقاء على الحالي.",
+  "methods": { "bank_transfer": "تحويل بنكي", "cash": "نقدًا", "cheque": "شيك", "other": "أخرى" }
+},
+"mbn": {
+  "main": "التنقل الرئيسي",
+  "home": "الرئيسية",
+  "myAttendance": "حضوري",
+  "records": "سجلات الحضور",
+  "requests": "الطلبات",
+  "myLeaves": "إجازاتي",
+  "account": "حسابي",
+  "profile": "الملف الشخصي",
+  "leaves": "الإجازات",
+  "devices": "الأجهزة",
+  "overtime": "العمل الإضافي",
+  "advances": "السلف المالية",
+  "pending": "قيد المراجعة: {{num}}",
+  "noPending": "لا توجد طلبات معلّقة"
+},
+"currencyField": {
+  "label": "عملة الراتب", "select": "اختر العملة", "required": "العملة مطلوبة",
+  "changeWarning": "تغيير العملة لا يحوّل المبالغ. أدخل الراتب بالعملة الجديدة. الرواتب السابقة تحتفظ بعملتها الأصلية.",
+  "confirmChange": "أدخلت الراتب بالعملة الجديدة", "confirmRequired": "يرجى تأكيد تغيير العملة"
+},
+"Documents":"المستندات"
+
 }
 
 

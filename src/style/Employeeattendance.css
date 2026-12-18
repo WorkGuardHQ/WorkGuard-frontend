@@ -1520,3 +1520,105 @@
     padding: .6rem;
   }
 }
+
+
+/* ═══ Compact filters — الصقيه في آخر Employeeattendance.css ═══ */
+.att-filters-card { padding: .9rem 1rem; margin-bottom: 1rem; }
+.att-filters-bar  { display: flex; align-items: flex-end; gap: .5rem; }
+.att-filter-search { flex: 1; min-width: 0; }
+.att-filter-group .form-control,
+.att-filter-group .form-select { width: 100%; min-width: 0; }
+.att-filters-toggle { display: none; }
+.att-filter-footer { margin-top: .6rem; justify-content: space-between; }
+.att-filter-check { margin: 0; }
+.att-filter-check span { font-size: .83rem; font-weight: 500; color: var(--att-navy); }
+
+/* ديسكتوب: كل الحقول في صف واحد (أو صفين لو الشاشة ضيقة) */
+@media (min-width: 769px) {
+  .att-filters-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 .75rem;
+    align-items: flex-end;
+  }
+  .att-filters-bar,
+  .att-filters-body,
+  .att-filters-grid { display: contents; }
+  .att-filters-card .att-filter-group { flex: 1 1 160px; min-width: 0; }
+  .att-filter-footer { flex-basis: 100%; }
+}
+
+/* موبايل: بحث + زرار، والباقي مطوي */
+@media (max-width: 768px) {
+  .att-filters-card { padding: .6rem; }
+
+  .att-filter-search label {
+    position: absolute;
+    width: 1px; height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .att-filters-toggle {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: .4rem;
+    min-width: 64px;
+    height: 44px;
+    border: 1.5px solid var(--att-border);
+    border-radius: var(--att-radius-sm);
+    background: #fafbff;
+    color: var(--att-navy);
+    cursor: pointer;
+  }
+  .att-filters-card.is-open .att-filters-toggle { border-color: var(--att-navy); }
+  .att-filters-count {
+    min-width: 18px; height: 18px;
+    border-radius: 9px;
+    background: var(--att-amber);
+    color: var(--att-navy);
+    font-size: .7rem;
+    font-weight: 700;
+    line-height: 18px;
+  }
+
+  .att-filters-body { display: none; }
+  .att-filters-card.is-open .att-filters-body {
+    display: block;
+    margin-top: .7rem;
+    padding-top: .7rem;
+    border-top: 1px solid var(--att-border);
+  }
+  .att-filters-card .att-filters-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem;
+  }
+  .att-filter-footer { margin-top: .4rem; }
+}
+
+/* على الموبايل: زرار "عرض كل الإشعارات" فوق، تحت العنوان مباشرة
+   الصقيه في آخر ملف CSS بتاع النافبار */
+@media (max-width: 767px) {
+  .modern-navbar .notification-dropdown {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+  .modern-navbar .notification-dropdown__header { order: 0; }
+  .modern-navbar .notification-dropdown__view-all {
+    order: 1;
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 16px;
+    border-top: 0;
+    border-bottom: 1px solid #e1e8f0;
+    background: #e3f1fb;
+    color: #0b6fa8;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .modern-navbar .notification-dropdown__list { order: 2; min-height: 0; }
+}

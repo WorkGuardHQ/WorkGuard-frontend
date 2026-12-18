@@ -14,9 +14,11 @@ function toQuery(params = {}) {
 /** Blob download — بيستخدم axios instance مباشرة */
 
 
-export async function downloadReportFile(url, filename) {
-  const response = await apiInstance.get(url, { responseType: 'blob' });
-
+export async function downloadReportFile(url, filename, options = {}) {
+  // const response = await apiInstance.get(url, { responseType: 'blob' });
+ const response = await apiInstance.request({
+    url, method: options.method || 'get', data: options.data, responseType: 'blob',
+  });
   // ✅ لو مفيش filename متبعت يدويًا، هات الاسم من الـ header
   //    اللي الباك إند بيبعته أصلاً في Content-Disposition
   let resolvedFilename = filename;
@@ -57,6 +59,17 @@ export async function downloadReportFile(url, filename) {
   document.body.removeChild(link);
   URL.revokeObjectURL(link.href);
 }
+
+// أخطاء الـ blob (409 مثلًا) بترجع كـ Blob، دي بتحوّلها لـ JSON
+export async function parseBlobError(err) {
+  try { return JSON.parse(await err.response.data.text()); } catch { return null; }
+}
+
+export const getPayrollRegister = (params = {}) =>
+  apiGet(`/payroll/register?${toQuery(params)}`);
+
+export const exportPayrollRegister = (body) =>
+  downloadReportFile('/payroll/register/export', null, { method: 'post', data: body });
 /* ─────────────────────────────────────────────────────────────
    COMPANY MONTH
    params: { year, month, branchId?, departmentId?,

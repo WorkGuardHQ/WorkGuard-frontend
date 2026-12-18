@@ -22,46 +22,68 @@
 .reports-title-icon {
   color: #1F3864;
 }
-/* ═══════════════════════════════════════════
-   TABS
-═══════════════════════════════════════════ */
-.report-tabs {
-  display: flex;
-  gap: 0.25rem;
-  background: #fff;
-  border-radius: 12px;
-  padding: 0.35rem;
-  box-shadow: 0 1px 6px rgba(0,0,0,0.07);
-  margin-bottom: 1.25rem;
-  width: fit-content;
-}
-
-.report-tab-btn {
-  padding: 0.5rem 1.25rem;
-  border: none;
-  border-radius: 8px;
-  background: transparent;
-  color: #6c757d;
-  font-weight: 500;
-  font-size: 0.875rem;
-  cursor: pointer;
-  transition: all 0.2s;
+/* ═══ TABS ═══ */
+.report-tabs-wrapper {
   display: flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 6px;
+  margin-bottom: 1.25rem;
 }
+.report-tabs {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 5px;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 1px 6px rgba(0,0,0,.07);
+}
+.report-tabs::-webkit-scrollbar { display: none; }
 
-.report-tab-btn:hover {
-  background: #f0f4ff;
+.report-tab-btn {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  height: 36px;
+  padding: 0 1.1rem;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #6c757d;
+  font-size: .875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.report-tab-btn:hover { background: #f0f4ff; color: #1F3864; }
+.report-tab-btn.active { background: #1F3864; color: #fff; }
+
+.report-tabs-arrow {
+  flex: 0 0 28px;
+  height: 28px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
   color: #1F3864;
+  font-size: .7rem;
+  box-shadow: 0 1px 6px rgba(0,0,0,.1);
+  cursor: pointer;
+  transition: background .2s, color .2s;
 }
+.report-tabs-arrow:hover { background: #1F3864; color: #fff; }
 
-.report-tab-btn.active {
-  background: #1F3864;
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(31,56,100,0.25);
+.report-tab-btn:focus-visible,
+.report-tabs-arrow:focus-visible {
+  outline: 2px solid #0d6efd;
+  outline-offset: -2px;
 }
-
 /* ═══════════════════════════════════════════
    FILTER CARD
 ═══════════════════════════════════════════ */
@@ -571,16 +593,45 @@
 /* ═══════════════════════════════════════════
    RESPONSIVE
 ═══════════════════════════════════════════ */
-@media (max-width: 768px) {
-  .reports-page   { padding: 0.75rem; }
-  .report-tabs    { width: 100%; }
-  .report-tab-btn { flex: 1; justify-content: center; padding: 0.5rem 0.5rem; }
-  .kpi-grid       { grid-template-columns: repeat(2, 1fr); }
-  .rankings-grid  { grid-template-columns: 1fr; }
-  .filter-row     { flex-direction: column; }
-  .filter-group   { min-width: 100%; }
-}
 
+@media (max-width: 768px) {
+  .reports-page {
+    padding: 0.75rem;
+  }
+
+  /* .report-tabs {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    flex-wrap: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  } */
+
+  /* .report-tab-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    justify-content: center;
+    padding: 0.5rem 0.75rem;
+  } */
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rankings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-row {
+    flex-direction: column;
+  }
+
+  .filter-group {
+    min-width: 100%;
+  }
+}
 /* ═══════════════════════════════════════════════════════════
    USER MONTH REPORT — UserMonthReport.jsx styles
 ═══════════════════════════════════════════════════════════ */
@@ -1574,3 +1625,5 @@
 .umr-inst-row--current td   { font-weight: 700; }
 .et-val-allowance   { color: #0f766e; font-weight: 600; }
 .cyr-td-allowances  { color: #0f766e; font-weight: 600; }
+
+

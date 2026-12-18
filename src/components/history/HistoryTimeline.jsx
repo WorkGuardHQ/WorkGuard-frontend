@@ -11,6 +11,9 @@ import { FIELDS, SOURCE_COLOR } from './historyConstants';
 //   'requiredWorkingDays', 'isNightShift', 'workTimezone', 'allowedTransitMinutes',
 //   'isFullyRemote', 'allowRemoteAbsence', 'workforceParticipation',
 // ];
+
+
+
 const LIST_FIELDS = new Set(['branches', 'departments']);
 //  const SOURCE_COLOR = { admin: 'primary', bulk_import: 'info', system: 'secondary' };
 const PAGE_LIMIT = 15;
@@ -23,6 +26,11 @@ function useValueRenderer() {
     if (v === null || v === undefined || v === '') return '—';
     if (field === 'birthDate') return formatCalendarDate(v);           // بدون TZ shift
     if (field === 'salary') return Number(v).toLocaleString();
+
+    if (field === 'paymentMethod') {
+    return t(`employeePayment.methods.${v}`);
+  }
+  
     if (typeof v === 'boolean') return t(v ? 'history.yes' : 'history.no');
     if (Array.isArray(v)) return v.join(', ') || '—';
     return String(v);
@@ -58,6 +66,29 @@ export function ChangeCell({ row }) {
   );
 }
 
+
+if (row.field === 'bankAccount') {
+  return (
+    <span dir="ltr">
+      <span className="text-muted text-decoration-line-through">{row.meta?.oldMasked || '—'}</span>
+      <i className="fas fa-arrow-right mx-2 small text-muted" />
+      <strong>{row.meta?.newMasked || '—'}</strong>
+    </span>
+  );
+}
+
+
+if (row.field === 'salary') {
+  const fmt = (v, cur) => (v == null ? '—' : `${Number(v).toLocaleString()}${cur ? ` ${cur}` : ''}`);
+  return (
+    <span dir="ltr">
+      <span className="text-muted text-decoration-line-through">{fmt(row.oldValue, row.meta?.oldCurrency)}</span>
+      <i className="fas fa-arrow-right mx-2 small text-muted" />
+      <strong>{fmt(row.newValue, row.meta?.newCurrency)}</strong>
+    </span>
+  );
+}
+
   if (LIST_FIELDS.has(row.field)) {
     const { added, removed } = listDiff(row);
     return (
@@ -74,6 +105,7 @@ export function ChangeCell({ row }) {
   const oldV = row.oldNames ? row.oldNames.filter(Boolean).join(', ') || '—' : scalar(row.field, row.oldValue);
   const newV = row.newNames ? row.newNames.filter(Boolean).join(', ') || '—' : scalar(row.field, row.newValue);
 
+  
   return (
     <span dir="auto">
       <span className="text-muted text-decoration-line-through">{oldV}</span>

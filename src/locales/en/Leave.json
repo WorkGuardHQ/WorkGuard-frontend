@@ -1,5 +1,6 @@
 {
   "leave": {
+    "proof":"Medical proof",
     "Paid": "Paid",
     "Unpaid": "Unpaid",
     "deduct": "Deduct Salary",

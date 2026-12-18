@@ -6,7 +6,7 @@ function NotFound() {
 
 
   return (
-    <div className="container mt-4 text-center">
+    <div className="container mt-4 text-center notfound" >
   <img src={logo} alt="WorkGuard HR" className="  mb-3 logo" style={{ width: '20rem', height: '8rem', paddingTop:'30px'}} />
     <h2>{t("common.notfoundPageH")}</h2>
           <p>{t("common.notfoundpageP")}</p>

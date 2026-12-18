@@ -8,7 +8,7 @@ import AdvanceStatusBadge from './AdvanceStatusBadge';
 import InstallmentsTable from './InstallmentsTable';
 import { useAdvanceT } from './useAdvanceHooks';
 import { DISBURSEMENT_METHODS, SETTLEMENT_METHODS, money, periodLabel } from './advanceUi';
-
+import AttachmentPanel from '../../attachments/AttachmentPanel';
 /**
  * Shows the list row immediately, then merges the full record
  * (approver / disburser / rejecter names) fetched by id.
@@ -142,6 +142,13 @@ export default function AdvanceDetailsModal({ advance, tz, onClose, onAction }) 
           )}
         </div>
       )}
+
+
+{['approved', 'disbursed', 'completed'].includes(a.status) && (
+  <AttachmentPanel subjectType="advance" subjectId={a._id} categories={['advance_proof']}
+    title={tr('details.proof', 'Transfer proof')} />
+)}
+
 
       {hasSchedule && (
         <>

@@ -1,0 +1,34 @@
+{
+  "attachments": {
+    "title": "Documents", "optional": "Optional", "type": "Type",
+    "note": "Note (optional)", "upload": "Upload file", "empty": "No documents yet",
+    "formats": "PDF, JPG, PNG, WebP. Images are compressed automatically.",
+    "view": "View", "download": "Download", "keep": "Keep permanently",
+    "legalHold": "Legal hold", "deletesOn": "Deletes on", "expires": "Expires",
+    "stage": { "preparing": "Preparing…", "uploading": "Uploading…", "confirming": "Verifying…" },
+    "categories": {
+      "contract": "Contract", "national_id": "National ID (photo)", "certificate": "Certificate",
+      "other": "Other document", "leave_proof": "Medical / leave proof",
+      "advance_proof": "Advance transfer proof", "payment_proof": "Payroll payment proof",
+       "payroll_run_proof": "Employee payment proof"
+    },
+    "uploaded": "File uploaded", "deleted": "File deleted",
+    "kept": "File will be kept permanently", "holdUpdated": "Legal hold updated",
+    "confirmDelete": "Delete this file permanently? This cannot be undone.",
+    "unsupported": "Only PDF, JPG, PNG or WebP files are allowed",
+    "putFailed": "Upload failed. Please try again.", "uploadError": "Upload failed", "loadError": "Failed to load documents"
+  },
+  "payrollBatches": {
+    "title": "Export batches & payment proof", "noProof": "No proof", "proofs": "{{count}} proof(s)",
+    "employees": "employees", "empty": "No exports for this period yet",
+    "hint": "Attach the bank transfer receipt or payment confirmation to the batch it belongs to."
+  },
+  "settings": {
+    "title": "Document storage & retention", "usage": "Storage used", "files": "files",
+    "retention": "Retention period (months)", "permanent": "Permanent", "default": "Default",
+    "afterEmployment": "after employment ends", "afterUpload": "after upload",
+    "note": "Changes apply to files uploaded after saving. Expired files get a 7-day notice before deletion.",
+    "save": "Save", "saved": "Settings saved", "reset": "Reset to default", "nearFull": "Storage is almost full"
+  },
+  "nationalId": {"label":"National ID number","encrypted":"Encrypted","reveal":"Reveal (logged)","hide":"Hide","change":"Change","remove":"Remove","willRemove":"The ID number will be removed when you save.","invalid":"5–30 letters or digits","hint":"Stored encrypted. Never shown in exports, imports or reports."}
+}

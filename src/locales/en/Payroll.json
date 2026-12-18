@@ -2,7 +2,7 @@
   "payroll": {
     "runsTitle": "Payroll Runs",
     "timezone": "Payroll Timezone",
-    
+    "paymentProof":"paymentProof",
     "previewTitle": "Payroll Preview",
     "detailsTitle": "Payroll Details",
     "period": "Period",

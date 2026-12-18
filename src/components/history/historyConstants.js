@@ -1,5 +1,5 @@
 export const FIELDS = [
-  'salary', 'birthDate', 'name', 'email', 'role', 'phone', 'address',
+  'salary','currency', 'birthDate', 'name', 'email', 'role', 'phone', 'address',
   'branches', 'departments', 
   //'manager',
    'managedDepartment',
@@ -8,6 +8,7 @@ export const FIELDS = [
   'isFullyRemote',
    //'allowRemoteAbsence',
     'workforceParticipation',
+    'employeeCode', 'payrollBranch', 'paymentMethod', 'bankAccount','nationalId',
 ];
 
 export const DEPARTMENT_FIELDS = ['manager'];
