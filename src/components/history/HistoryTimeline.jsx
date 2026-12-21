@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatDisplayDate, formatCalendarDate } from '../../helpers/timezone';
 import { downloadReportFile } from '../../services/report.api';
-
+import { isGlobalAdmin } from '../../helpers/auth';
 import { FIELDS, SOURCE_COLOR } from './historyConstants';
 //  const FIELDS = [
 //   'salary', 'birthDate', 'name', 'email', 'role', 'phone', 'address',
@@ -17,7 +17,7 @@ import { FIELDS, SOURCE_COLOR } from './historyConstants';
 const LIST_FIELDS = new Set(['branches', 'departments']);
 //  const SOURCE_COLOR = { admin: 'primary', bulk_import: 'info', system: 'secondary' };
 const PAGE_LIMIT = 15;
-
+const SENSITIVE_FIELDS = ['bankAccount', 'nationalId'];
 /* ───── عرض القيم ───── */
 function useValueRenderer() {
   const { t } = useTranslation();
@@ -77,6 +77,15 @@ if (row.field === 'bankAccount') {
   );
 }
 
+if (row.field === 'nationalId') {
+  return (
+    <span dir="ltr">
+      <span className="text-muted text-decoration-line-through">{row.oldValue || '—'}</span>
+      <i className="fas fa-arrow-right mx-2 small text-muted" />
+      <strong>{row.newValue || '—'}</strong>
+    </span>
+  );
+}
 
 if (row.field === 'salary') {
   const fmt = (v, cur) => (v == null ? '—' : `${Number(v).toLocaleString()}${cur ? ` ${cur}` : ''}`);
@@ -164,7 +173,12 @@ export default function HistoryTimeline({ fetcher, entityId, fields = FIELDS, ex
   
         <select className="form-select form-select-sm w-auto" value={field} onChange={(e) => setField(e.target.value)}>
           <option value="">{t('history.allFields')}</option>
-          {fields.map((f) => <option key={f} value={f}>{t(`history.fields.${f}`)}</option>)}
+      
+
+          {fields.filter((f) => !SENSITIVE_FIELDS.includes(f) || isGlobalAdmin()).map((f) => (
+  <option key={f} value={f}>{t(`history.fields.${f}`)}</option>
+))}
+
         </select>
       </div>
 
