@@ -1672,7 +1672,9 @@
     "nationalId": "National ID",
     "yes": "Yes", 
     "no": "No"
-  }
+  },
+  "yes": "Yes", 
+    "no": "No"
 },
 "birthDate": "Birth date", "managesDepartments": "Manages",
 "employeeCode": "Employee code",
