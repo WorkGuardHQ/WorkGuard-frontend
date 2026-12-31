@@ -29,6 +29,7 @@ const localeLoaders = {
     AdminJobScheduling: () =>
       import("./locales/en/AdminJobScheduling.json"),
     Attachments: () => import("./locales/en/Attachments.json"),
+    statutory: () => import('./locales/en/statutory.json'),
   },
 
   ar: {
@@ -54,6 +55,7 @@ const localeLoaders = {
     AdminJobScheduling: () =>
       import("./locales/ar/AdminJobScheduling.json"),
     Attachments: () => import("./locales/ar/Attachments.json"),
+    statutory: () => import('./locales/ar/statutory.json'),
   },
 };
 
@@ -81,6 +83,7 @@ const namespaces = [
   "BulkImport",
   "AdminJobScheduling",
   "Attachments",
+  "statutory",
 ];
 
 // ─────────────────────────────────────────────────────────────

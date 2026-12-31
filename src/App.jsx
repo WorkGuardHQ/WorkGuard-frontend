@@ -48,6 +48,8 @@ const CreateLeavePolicyPage = lazy(() =>
 const SubmitLeavePage = lazy(() =>
   import('./pages/leave/SubmitLeavePage')
 );
+const StatutoryPage = lazy(() => import('./pages/payroll/StatutoryPage'));
+
 const Attendance = lazy(() => import('./pages/Attendance'));
 const UserProfile = lazy(() => import('./pages/UserProfile'));
 const DashboardPage = lazy(() => import('./pages/Dashboard/DashboardPage'));
@@ -157,6 +159,7 @@ const KNOWN_ROUTE_PATTERNS = [
   '/platform/tenants',
   '/platform/plans',
   '/platform/tenants/:id',
+  '/admin/statutory',
   '/not-found',
 ];
 
@@ -419,6 +422,7 @@ function App() {
   path="/admin/allowances"
   element={<RequireAdmin><AllowancesPage /></RequireAdmin>}
 />
+<Route path="/admin/statutory" element={<RequireAdmin><StatutoryPage /></RequireAdmin>} />
 
 <Route
   path="/salary-advances"

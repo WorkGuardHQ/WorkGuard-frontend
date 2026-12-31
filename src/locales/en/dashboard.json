@@ -100,6 +100,8 @@
 "allowances": {
   "title": "Allowances",
   "description": "Manage allowances by company, branch, department or employee"
-}
+},
+"statutory": { "title": "Tax & insurance", "description": "Schemes, assignments and monthly report" }
+
   }
 }

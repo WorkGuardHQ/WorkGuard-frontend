@@ -13,6 +13,8 @@ import EmployeePaymentFields from '../components/employee/EmployeePaymentFields'
 
 import CurrencySelect from '../components/employee/CurrencySelect';
 import NationalIdField from '../components/employee/NationalIdField';
+import CountrySelect from '../components/common/CountrySelect';
+import EmploymentFields from '../components/employee/EmploymentFields';
 
 import OverageConfirmationToast from '../components/subscription/OverageConfirmationToast';
 import Toast from '../components/ui/Toast';
@@ -77,6 +79,10 @@ const DEFAULTS = {
       iban: '',
        clearIban: false,
        currency: '',
+       nationality: '',
+       employmentType: 'FULL_TIME',
+        hasDisability: false,
+
 };
 
 /* ══════════════════════════════════════════════════════════════════════════════
@@ -296,6 +302,11 @@ if (
         phone:                form.phone,
         address:              form.address,
         birthDate: form.birthDate || undefined,
+        nationality: form.nationality || undefined,
+
+        employmentType: form.employmentType, 
+        hasDisability: isGlobal ? form.hasDisability : undefined,
+
         // salary:               Number(form.salary),
         // workingDaysNames:     form.workingDaysNames,
         // workStartTime:        fmtTime(form.workStartTime),
@@ -549,6 +560,14 @@ setTimeout(() => navigate('/admin/employees'), nidFailed ? 3500 : 1800);
     onChange={e => set('birthDate', e.target.value)}
   />
 </div>
+
+<div className="col-md-4 mb-3">
+  <label className="form-label">{t('addEmployee.fields.nationality')}</label>
+  <CountrySelect value={form.nationality} onChange={(v) => set('nationality', v)} />
+</div>
+
+
+<EmploymentFields form={form} set={set} isGlobal={isGlobal} />
 
 {!isViewControlSelected && (
   <div className="col-md-4 mb-3">

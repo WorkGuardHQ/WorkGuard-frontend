@@ -1,5 +1,11 @@
 {
   "payroll": {
+
+    "statutory": { "title": "Tax & insurance", "short": "Tax/Ins", "regenerate": "Regenerate",
+  "regenerateConfirm": "Regenerate this payroll? Any manual adjustment will be reset.",
+  "regenerateFailed": "Failed to regenerate", "mixed": "Mixed currencies" }
+
+,
     "runsTitle": "Payroll Runs",
     "timezone": "Payroll Timezone",
     "paymentProof":"paymentProof",
@@ -148,6 +154,7 @@
      "advances": "Salary Advances",
      "overtimePay":"Overtime pay",
        "bulkReason": {
+        "statutory_stale": "Tax or insurance settings changed. Regenerate this payroll first.",
     "approved": "Already approved",
     "draft_exists": "A draft payroll already exists",
     "advances_refreshed": "Salary advance deductions have changed and were updated. Review the revised net salary before approving again.",

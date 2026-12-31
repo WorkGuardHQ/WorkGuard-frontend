@@ -42,11 +42,11 @@ const ADMIN_MODULES = [
   { id: 'payroll',          icon: 'fa-money-bill-wave', color: '#10B981', path: '/payroll' },
   
    // Salary Advances
- { id: 'salaryAdvances', icon: 'fa-hand-holding-usd', color: '#0D9488',
-  path: '/salary-advances', statKey: 'pendingAdvances' },
-  { id: 'advanceSettings', icon: 'fa-sliders-h', color: '#64748B', path: '/salary-advances/settings', globalOnly: true },
+//  { id: 'salaryAdvances', icon: 'fa-hand-holding-usd', color: '#0D9488',
+//   path: '/salary-advances', statKey: 'pendingAdvances' },
+//   { id: 'advanceSettings', icon: 'fa-sliders-h', color: '#64748B', path: '/salary-advances/settings', globalOnly: true },
 
-{ id: 'allowances', icon: 'fas fa-wallet me-2', color: '#0EA5E9', path: '/admin/allowances'},
+// { id: 'allowances', icon: 'fas fa-wallet me-2', color: '#0EA5E9', path: '/admin/allowances'},
 
   { id: 'overtimePolicies', icon: 'fa-business-time',   color: '#8B5CF6', path: '/admin/overtime-policies' },
   { id: 'bonusPolicies',    icon: 'fa-gift',            color: '#F43F5E', path: '/admin/bonus-policies' },
@@ -58,6 +58,8 @@ const ADMIN_MODULES = [
   { id: 'branches',         icon: 'fa-building',         color: '#F97316', path: '/adminbranches' },
   { id: 'departments',      icon: 'fa-sitemap',          color: '#A855F7', path: '/admin/departments' },
   { id: 'remotePermission', icon: 'fa-map-marker-alt',   color: '#64748B', path: '/admin/RemotePermission' },
+
+  { id: 'statutory', icon: 'fa-landmark', color: '#7C3AED', path: '/admin/statutory', globalOnly: true },
   { id: 'jobScheduling',    icon: 'fa-clock',            color: '#3B82F6', path: '/admin/job-scheduling' },
 ];
 // مفتاح الإحصائية → مفتاح الترجمة

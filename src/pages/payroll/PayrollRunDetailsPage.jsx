@@ -1207,11 +1207,14 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useParams, useNavigate }           from 'react-router-dom';
 import { useTranslation }                   from 'react-i18next';
-import { getPayrollRunById, approvePayroll, updateManualAdjustment } from '../../services/payroll.api';
+import { getPayrollRunById, approvePayroll, updateManualAdjustment,generatePayroll } from '../../services/payroll.api';
 import Toast from '../../components/ui/Toast';
 import ProfileAvatar from '../../components/common/ProfileAvatar';
 import AdvancesBreakdownCard from '../../components/payroll/advances/AdvancesBreakdownCard';
 import AllowancesBreakdownCard from '../../components/payroll/allowances/AllowancesBreakdownCard';
+import StatutoryBreakdownCard from '../../components/payroll/statutory/StatutoryBreakdownCard';
+
+
 import AttachmentPanel from '../../components/attachments/AttachmentPanel'
 import { formatDisplayDate } from '../../helpers/timezone';
 import '../../style/payroll-mobile.css';
@@ -1759,7 +1762,8 @@ const handleApprove = () => {
         // Refresh payroll data if advances changed during approval
         if (
           code === 'ADVANCES_REFRESHED' ||
-          code === 'ADVANCES_CHANGED'
+          code === 'ADVANCES_CHANGED'|| 
+          code === 'STATUTORY_STALE'
         ) {
           await loadRun();
         }
@@ -1889,7 +1893,9 @@ const daily = run?.audit?.daily || [];
             {overtime.total > 0 && <> + <span className="text-success">{fmt(overtime.total)} OT</span></>}
             {bonus.total > 0    && <> + <span className="text-info">{fmt(bonus.total)} Bonus</span></>}
 
-            <AllowancesBreakdownCard allowances={allowances} />
+            {/* <AllowancesBreakdownCard allowances={allowances} /> */}
+{allowances.total > 0 && <> + {fmt(allowances.total)} Allowances</>}
+{!!run.statutory?.employeeTotal && <> − <span className="text-danger">{fmt(run.statutory.employeeTotal)} Tax & insurance</span></>}
 
             {advances.total > 0 && <> − <span className="text-primary">{fmt(advances.total)} Advances</span></>}
 
@@ -2235,6 +2241,8 @@ const daily = run?.audit?.daily || [];
       )}
       
 <AllowancesBreakdownCard allowances={run.allowances} />
+<StatutoryBreakdownCard statutory={run.statutory} />
+
 <AdvancesBreakdownCard advances={advances} />
 
 
@@ -2437,9 +2445,24 @@ const daily = run?.audit?.daily || [];
     title={t('payroll.paymentProof', { defaultValue: 'Payment proof' })} />
 )}
 
+
       {/* Actions */}
       {!isApproved && (
         <div className="d-flex justify-content-end gap-2 mb-4">
+
+          {run.statutory?.stale && (
+  <button className="btn btn-warning" disabled={approving} onClick={() => setConfirmAction({
+    message: 'Regenerate this payroll? Any manual adjustment will be reset.',
+    action: async () => {
+      try {
+        await generatePayroll({ userId: run.user?._id, year: run.period.year, month: run.period.month });
+        await loadRun();
+      } catch (err) {
+        setToast({ type: 'error', message: err.response?.data?.message || 'Failed to regenerate' });
+      }
+    },
+  })}>Regenerate</button>
+)}
           <button className="btn btn-success" disabled={approving} onClick={handleApprove}>
             {approving
               ? <span className="spinner-border spinner-border-sm me-1" />

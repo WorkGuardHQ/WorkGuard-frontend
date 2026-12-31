@@ -13,6 +13,9 @@ import { describeBasis } from '../../helpers/allowanceHelpers';
 
 import '../../style/my-payroll-daily-modal.css';
 
+import { useSt } from '../../components/payroll/statutory/shared';
+function IncomeTaxLabel() { const tr = useSt(); return tr('Income tax'); }
+
 const amount = (value) => {
   const number = Number(value);
   return Number.isFinite(number) ? number : 0;
@@ -78,6 +81,8 @@ export default function MyPayrollDailyModal({
   const [tz, setTz] = useState('UTC');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [monthlyStatutory, setMonthlyStatutory] = useState(null);
+
 const [monthlyAllowances, setMonthlyAllowances] = useState({ total: 0, items: [] });
 
   // Load approved payroll daily breakdown
@@ -91,6 +96,7 @@ const [monthlyAllowances, setMonthlyAllowances] = useState({ total: 0, items: []
     setDays([]);
     setMonthlyBonus({ total: 0, entries: [] });
     setMonthlyAllowances({ total: 0, items: [] });
+    setMonthlyStatutory(null);
 
     const res = await getMyPayrollDaily(runId);
     const body = res?.data ?? res;
@@ -107,11 +113,14 @@ const [monthlyAllowances, setMonthlyAllowances] = useState({ total: 0, items: []
       items: Array.isArray(body?.monthlyAllowances?.items) ? body.monthlyAllowances.items : [],
     });
     setTz(body?.timezone || 'UTC');
+    setMonthlyStatutory(body?.monthlyStatutory || null);
+
   } catch (err) {
     if (!cancelled) {
       setDays([]);
       setMonthlyBonus({ total: 0, entries: [] });
       setMonthlyAllowances({ total: 0, items: [] });
+      setMonthlyStatutory(null);
       setError(true);
     }
   } finally {
@@ -496,6 +505,23 @@ const [monthlyAllowances, setMonthlyAllowances] = useState({ total: 0, items: []
                     </div>
                   </div>
                 )}
+
+{monthlyStatutory?.total ? (
+  <div className="card border-0 bg-light mt-4"><div className="card-body">
+    <div className="d-flex justify-content-between mb-2">
+      <h6 className="fw-bold mb-0">{t('payroll.statutory.title')}</h6>
+      <span className="text-danger fw-bold">-{money(monthlyStatutory.total)}</span>
+    </div>
+    {[...monthlyStatutory.insurance,
+      ...(monthlyStatutory.tax ? [{ name: t('payroll.statutory.title'), amount: monthlyStatutory.tax, isTax: true }] : []),
+    ].map((i, index) => (
+      <div key={index} className="d-flex justify-content-between border-top py-2 small">
+        <span>{i.isTax ? <IncomeTaxLabel /> : i.name}</span>
+        <span className="text-danger">-{money(i.amount)}</span>
+      </div>
+    ))}
+  </div></div>
+) : null}
 
               </>
             )}

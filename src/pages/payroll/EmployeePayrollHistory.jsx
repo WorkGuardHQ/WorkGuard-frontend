@@ -169,7 +169,11 @@ const openRun = (run) => {
 
                         <div className="fw-bold text-success mb-2 eph-net" style={{ fontSize: 16 }}>
                           {fmt(run.netSalary)}
-                          <span className="text-muted fw-normal ms-1 eph-cur" style={{ fontSize: 10 }}>{t('common.currency')}</span>
+                          <span className="text-muted fw-normal ms-1 eph-cur" style={{ fontSize: 10 }}>
+                            
+                           {/* {t('common.currency')} */}
+                            {run.currency || ''}
+                            </span>
                         </div>
 
                         <div style={{ fontSize: 11 }} className="d-flex flex-column gap-1 eph-lines">
@@ -199,6 +203,14 @@ const openRun = (run) => {
                               <span>+{fmt(allowances)}</span>
                             </div>
                           )}
+
+{(run.statutory?.total ?? run.statutory?.employeeTotal ?? 0) !== 0 && (
+  <div className="d-flex justify-content-between text-danger">
+    <span>{t('payroll.statutory.title')}</span>
+    <span>-{fmt(run.statutory.total ?? run.statutory.employeeTotal)}</span>
+  </div>
+)}
+
 
 {(run.advances?.total || 0) > 0 && (
   <div className="d-flex justify-content-between text-primary">

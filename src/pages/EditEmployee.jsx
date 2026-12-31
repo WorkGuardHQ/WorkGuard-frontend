@@ -7,13 +7,17 @@ import { TIMEZONES } from '../constants/timezones';
 import { getUserById, updateUser, getUserPayment ,setNationalId } from '../services/user.api';
 import NationalIdField from '../components/employee/NationalIdField';
 
+import EmploymentFields from '../components/employee/EmploymentFields';
+
 import CurrencySelect from '../components/employee/CurrencySelect';
 import EmployeePaymentFields from '../components/employee/EmployeePaymentFields';
+import StatutoryProfileButton from '../components/payroll/statutory/StatutoryProfileButton';
 
 import { getBranches }             from '../services/branch.api';
 import { getDepartments }          from '../services/department.api';
 import { resolvePolicy }           from '../services/attendancePolicy.api';
 import { getTokenPayload, isGlobalAdmin } from '../helpers/auth';
+import CountrySelect from '../components/common/CountrySelect';
 
 import OverageConfirmationToast from '../components/subscription/OverageConfirmationToast';
 import Toast from '../components/ui/Toast';
@@ -157,6 +161,9 @@ setOriginalHireDateFromServer(user.originalEmploymentStartDate || null);
           phone:    user.phone   || '',
           address:  user.address   || '',
           birthDate: user.birthDate ? String(user.birthDate).slice(0, 10) : '',
+          nationality: user.nationality || '',
+employmentType: user.employmentType || 'FULL_TIME', hasDisability: !!user.hasDisability,
+
           salary:  user.salary   || '',
           currency: user.currency || '',
 salaryCurrencyConfirmed: false,
@@ -446,6 +453,10 @@ ev.preventDefault();
         phone:                 form.phone,
         address:               form.address,
         birthDate: form.birthDate || null,
+        nationality: form.nationality || null,
+
+        employmentType: form.employmentType, hasDisability: isGlobal ? form.hasDisability : undefined,
+
         // salary:                Number(form.salary),
           salary:               isViewControlSelected ? 0 : Number(form.salary),
         // ✅ نبعت الحقل ده بس لو المستخدم فعليًا غيّره — منعًا لإعادة كتابته
@@ -628,6 +639,7 @@ if (isGlobal && !isViewControlSelected && nationalId !== undefined) {
             </span>
           )}
         </h2>
+        {isGlobal && !isViewControlSelected && <StatutoryProfileButton userId={id} />}
       </div>
 
       <form onSubmit={handleSubmit} noValidate>
@@ -729,6 +741,13 @@ if (isGlobal && !isViewControlSelected && nationalId !== undefined) {
     onChange={e => set('birthDate', e.target.value)}
   />
 </div>
+
+<div className="col-md-4 mb-3">
+  <label className="form-label">{t('fields.nationality')}</label>
+  <CountrySelect value={form.nationality} onChange={(v) => set('nationality', v)} />
+</div>
+
+<EmploymentFields form={form} set={set} isGlobal={isGlobal} />
 
 <div className="col-md-4 mb-3">
   <label className="form-label">

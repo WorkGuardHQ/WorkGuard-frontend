@@ -777,6 +777,8 @@ const BULK_REASON_TEXT = {
   advances_refreshed:   'Advance deductions changed and were updated. Review the new net salary, then approve again.',
   advances_changed:     'Advance deductions changed. Reload and try again.',
   advance_apply_failed: 'Not approved: an advance installment could not be recorded. Nothing was changed.',
+  statutory_stale: 'Tax or insurance settings changed. Regenerate this payroll first.',
+
   user_missing:         'Employee record not found',
   not_draft:            'No longer a draft',
   not_found:            'Payroll not found',
@@ -972,6 +974,10 @@ function RunRow({ run, navigate, t, isMultiBranch = false }) {
       <td className="text-end" data-label={t('payroll.baseSalary')}>{run.baseSalary?.toFixed(2)}</td>
       <td className="text-end text-danger" data-label={t('payroll.totalDeductions')}>
         {(run.deductions?.total || 0) > 0 ? `- ${run.deductions.total.toFixed(2)}` : '—'}
+
+       {!!run.statutory?.employeeTotal && <div className="small">{t('payroll.statutory.short')}: {run.statutory.employeeTotal.toFixed(2)}</div>}
+{run.statutory?.stale && <span className="badge bg-danger">{t('payroll.statutory.regenerate')}</span>}
+
       </td>
       <td className="text-end text-success" data-label={t('payroll.overtime')}>
         {(run.overtime?.total || 0) > 0 ? <strong>+ {run.overtime.total.toFixed(2)}</strong> : <span className="text-muted">—</span>}
@@ -1196,9 +1202,11 @@ This action cannot be undone.`;
     overtime:   a.overtime   + (r.overtime?.total   || 0),
     bonus:      a.bonus      + (r.bonus?.total      || 0),
     allowances: a.allowances + (r.allowances?.total || 0),
+    statutory: a.statutory + (r.statutory?.employeeTotal || 0),
+
     advances:   a.advances   + (r.advances?.total   || 0),
     net:        a.net        + (r.netSalary          || 0),
-  }), { base: 0, deductions: 0, overtime: 0, bonus: 0, allowances: 0, advances: 0, net: 0 });
+  }), { base: 0, deductions: 0, overtime: 0, bonus: 0, allowances: 0,statutory: 0, advances: 0, net: 0 });
 
   const totals = calcTotals(singleRuns);
 const allowancesLabel = t('payroll.allowances', { defaultValue: 'Allowances' });
@@ -1421,11 +1429,25 @@ const allowancesLabel = t('payroll.allowances', { defaultValue: 'Allowances' });
               {singleRuns.length > 0 && (
                 <tfoot className="table-light fw-bold prl-tfoot">
                   <tr>
-                    <td colSpan="4" className="text-muted fw-normal small">
-                      Page totals — {singleRuns.length} employees (Single Branch)
-                    </td>
+                   <td colSpan="4" className="text-muted fw-normal small">
+  Page totals — {singleRuns.length} employees (Single Branch)
+
+  {new Set(singleRuns.map((r) => r.currency).filter(Boolean)).size > 1 && (
+    <span className="badge bg-warning text-dark ms-2">
+      {t('payroll.multipleCurrencies', {
+        defaultValue: 'Multiple currencies — totals are not combined'
+      })}
+    </span>
+  )}
+</td>
+
+                    
                     <td className="text-end" data-label={t('payroll.baseSalary')}>{totals.base.toFixed(2)}</td>
-                    <td className="text-end text-danger" data-label={t('payroll.totalDeductions')}>- {totals.deductions.toFixed(2)}</td>
+                    <td className="text-end text-danger" data-label={t('payroll.totalDeductions')}>- {totals.deductions.toFixed(2)}
+
+                     
+{totals.statutory > 0 && <div className="small">{t('payroll.statutory.short')}: - {totals.statutory.toFixed(2)}</div>}
+                    </td>
                     <td className="text-end text-success" data-label={t('payroll.overtime')}>+ {totals.overtime.toFixed(2)}</td>
                     <td className="text-end text-info" data-label={t('payroll.bonus')}>+ {totals.bonus.toFixed(2)}</td>
 
@@ -1493,11 +1515,23 @@ const allowancesLabel = t('payroll.allowances', { defaultValue: 'Allowances' });
               <tfoot style={{ background: '#fff3cd' }} className="fw-bold prl-tfoot">
                 <tr>
                   <td colSpan="4" className="text-muted fw-normal small">
-                    Multi-branch totals
-                  </td>
+  Multi-branch totals
+
+  {new Set(multiBranchRuns.map((r) => r.currency).filter(Boolean)).size > 1 && (
+    <span className="badge bg-warning text-dark ms-2">
+      {t('payroll.multipleCurrencies', {
+        defaultValue: 'Multiple currencies — totals are not combined'
+      })}
+    </span>
+  )}
+</td>
                   {(() => { const mt = calcTotals(multiBranchRuns); return (<>
                     <td className="text-end" data-label={t('payroll.baseSalary')}>{mt.base.toFixed(2)}</td>
-                    <td className="text-end text-danger" data-label={t('payroll.totalDeductions')}>- {mt.deductions.toFixed(2)}</td>
+                    <td className="text-end text-danger" data-label={t('payroll.totalDeductions')}>- {mt.deductions.toFixed(2)}
+
+                      
+{mt.statutory > 0 && <div className="small">{t('payroll.statutory.short')}: - {mt.statutory.toFixed(2)}</div>}
+                    </td>
                     <td className="text-end text-success" data-label={t('payroll.overtime')}>+ {mt.overtime.toFixed(2)}</td>
                     <td className="text-end text-info" data-label={t('payroll.bonus')}>+ {mt.bonus.toFixed(2)}</td>
 

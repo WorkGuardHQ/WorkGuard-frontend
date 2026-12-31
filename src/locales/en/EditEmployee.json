@@ -25,6 +25,7 @@
     "address":         "Address",
     "salary":          "Monthly Salary",
     "birthDate":       "Birth Date",
+    "nationality":"Nationality",
     "workingDays":     "Working Days",
     "workStartTime":   "Work Start Time",
     "workEndTime":     "Work End Time",

@@ -6,6 +6,7 @@
 ═══════════════════════════════════════════════════════════ */
 
 .payroll-runs-page {
+  margin-top: 22px;
   --prl-border: #e2e8f0;
   --prl-soft:   #f8fafc;
   --prl-muted:  #64748b;

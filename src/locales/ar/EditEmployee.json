@@ -27,6 +27,7 @@
     "address":         "العنوان",
     "salary":          "الراتب الشهري",
     "birthDate":       "تاريخ الميلاد",
+    "nationality":"الجنسية",
     "workingDays":     "أيام العمل",
     "workStartTime":   "وقت بدء العمل",
     "workEndTime":     "وقت انتهاء العمل",

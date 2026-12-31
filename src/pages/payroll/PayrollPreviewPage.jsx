@@ -730,6 +730,7 @@ import {
   previewPayroll,
   generatePayroll
 } from '../../services/payroll.api';
+import StatutoryBreakdownCard from '../../components/payroll/statutory/StatutoryBreakdownCard';
 
 import AdvancesBreakdownCard from '../../components/payroll/advances/AdvancesBreakdownCard';
 
@@ -817,6 +818,8 @@ const PayrollPreviewPage = () => {
   payrollRunId: res.payrollRunId || null,
 });
     } catch (err) {
+      setPayroll(null);
+
       setToast({
         type:    'error',
         message: err.response?.data?.message || t('payroll.previewError')
@@ -942,6 +945,9 @@ const PayrollPreviewPage = () => {
                                 {payroll.allowances?.total > 0 && (
                   <> + <span style={{ color: '#0f766e' }}>{payroll.allowances.total} Allowances</span></>
                 )}
+
+{!!payroll.statutory?.employeeTotal && <> − <span className="text-danger">{payroll.statutory.employeeTotal} Tax & insurance</span></>}
+
 
                 {payroll.advances?.total > 0 && (
   <> − <span className="text-primary">{payroll.advances.total} Advances</span></>
@@ -1194,7 +1200,7 @@ const PayrollPreviewPage = () => {
           )}
 
 <AllowancesBreakdownCard allowances={payroll.allowances} />
-
+<StatutoryBreakdownCard statutory={payroll.statutory} />
 <AdvancesBreakdownCard advances={payroll.advances} />
 
 
